@@ -93,7 +93,7 @@ header .title{margin-left:8px;min-width:0;color:var(--sub)}header .title b{font-
 .krow.now{min-height:58px}.krow.now>span:first-child{font-weight:750;color:var(--navy)}.kstep{display:flex;align-items:center;gap:4px;margin-left:auto}.kstep button{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--navy);font-size:20px;line-height:1}.kstep button:hover{background:#E8DCC5}.kstep button:disabled{opacity:.4}.kstep b{min-width:52px;text-align:center;font:600 28px/1.2 var(--serif);color:var(--navy)}.kdiff{min-width:88px;padding:6px 10px;border-radius:8px;background:#F1E9DB;text-align:center;font-size:13px;font-weight:600;color:#4F4A3E;white-space:nowrap}
 .beats{display:flex;align-items:flex-end;justify-content:space-between;width:138px;height:22px;margin-left:auto}.beats i{width:4px;height:10px;border-radius:2px;background:#8C9CC0;transform-origin:50% 100%;transition:transform .12s,background .12s}.beats i.one{height:20px;background:var(--navy)}.beats i.hit{background:var(--red);transform:scaleY(1.25)}.krow .bp{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--sub)}.krow .bp:first-of-type:not(.beats+.bp){margin-left:auto}.beats+.bp{margin-left:4px}
 .kpick{margin:0}.kpick>summary{height:34px;justify-content:flex-end;gap:4px;font-size:13px}.kpick .keys12{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#keymsg:not(:empty)>p{margin:10px 0 0;padding:10px 13px;border-left:3px solid var(--navy);border-radius:4px 8px 8px 4px;background:#F5EFE3;color:#3F3B31}#keymsg>p.red{border-color:var(--red)}
-.krow+.tempo{margin-top:8px}.capo{border-top:1px solid #F1E9DB;margin:0}.capo summary{height:44px;font-size:15px;font-weight:500;color:#4F4A3E}.capo summary b{margin-left:auto;margin-right:6px;font-weight:600;color:var(--ink)}
+.krow+.tempo{margin-top:8px}
 .turns{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-radius:14px;background:var(--white);box-shadow:0 0 0 1px var(--line)}.turns button{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;font-weight:600;color:var(--navy);border-radius:14px}.turns button+button{box-shadow:-1px 0 var(--line)}.turns button:hover{background:var(--soft)}.turns button:disabled{opacity:.35}
 .seg{padding:9px 0 6px;background:var(--soft);border-radius:10px;text-align:center;min-width:0;transition:background .16s,transform .22s var(--ease),box-shadow .22s}.seg b{display:block;font:600 16px/1.2 var(--serif)}.seg small{display:block;font-size:11.5px;line-height:15px;min-height:15px;color:var(--sub);white-space:nowrap}.seg:hover{background:#E8DCC5}.seg[aria-pressed=true]{background:var(--navy);color:#FFF6E6}.seg[aria-pressed=true] small{color:inherit}
 .mini{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--sub);font-weight:600}.mini select{border:0;background:var(--soft);border-radius:8px;height:30px;padding:0 4px;color:var(--ink);font-weight:700}
@@ -323,18 +323,6 @@ function guessKey(chords) {
   return { key: minor ? keyName(vi, true) : top.key, sure: top.score - scored[1].score > 0.25 && top.score > 0.8 };
 }
 
-// 기타 카포: 쉬운 폼(G C D E A)으로 잡을 수 있는 자리
-function capoOptions(key) {
-  const m = majorOf(key);
-  if (!m) return [];
-  const ease = { G: 0, C: 0, D: 1, E: 1.5, A: 1.5 };
-  const out = [];
-  for (let capo = 0; capo <= 7; capo += 1) {
-    const shape = shiftKey(m, -capo);
-    if (shape in ease) out.push({ capo, shape, cost: ease[shape] + capo * 0.45 });
-  }
-  return out.sort((a, b) => a.cost - b.cost).slice(0, 3);
-}
 // 곡과 곡 사이: 얼마나 움직이고 무슨 코드로 넘어가면 되는지
 function keyMove(from, to) {
   if (!from || !to) return null;
@@ -1326,7 +1314,7 @@ const Store = {
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function nextSunday() { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return isoDay(d); }
 const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', pale: false, photos: [], songs: [], made: Date.now(), updated: 0 });
-const newSong = (title = '') => ({ id: uid(), title, artist: '', link: '', origKey: '', sheetKey: '', key: '', bpm: '', meter: '4/4', capo: 0, form: [], note: '', sheets: [], chart: '', chartKey: '', slot: '', cues: [], upSheet: false, out: false, doubt: [], auto: false });
+const newSong = (title = '') => ({ id: uid(), title, artist: '', link: '', origKey: '', sheetKey: '', key: '', bpm: '', meter: '4/4', form: [], note: '', sheets: [], chart: '', chartKey: '', slot: '', cues: [], upSheet: false, out: false, doubt: [], auto: false });
 const assetIds = (c) => new Set([...c.songs.flatMap((s) => s.sheets.flatMap((x) => [x.asset, x.alt?.asset])), c.logo, ...(c.photos || [])].filter(Boolean));
 // 곡 앞에 붙는 순번. ‘예배부름’처럼 순서 이름을 붙인 곡은 번호를 세지 않는다.
 function songNumbers(c) { let n = 0; return new Map(c.songs.filter((s) => !s.out).map((s) => [s.id, s.slot ? `${s.slot}. ` : `${n += 1}. `])); }
@@ -1469,8 +1457,8 @@ const PW = 595.28, PH = 841.89, MX = 31, FONT = '"Pretendard Variable", Pretenda
 // 종이에 쓰는 색: 먹, 짙은 남색, 금선, 송폼 띠의 미색, 챙길 말의 붉은 갈색
 const INK = '#181A20', SUB = '#6D675B', NAVY = '#17336B', GOLD = '#A9793A', BAND = '#F7F1E5', BANDLINE = '#DCCFB7', CREAM = '#FDFAF3';
 let PAPER = CREAM; // 지금 그리는 종이의 색. ‘흰 종이’를 고르면 흰색
-// 화면에 적을 키: 전조한 뒤의 쪽이면 up 반음만큼, 기타용이면 카포만큼 옮긴다
-const shownKey = (song, capo, up = 0) => { const key = up && song.key ? shiftKey(song.key, up) : song.key; return capo && song.capo && key ? shiftKey(majorOf(key), -song.capo) : key; };
+// 화면에 적을 키: 전조한 뒤의 쪽이면 up 반음만큼 옮긴다
+const shownKey = (song, up = 0) => (up && song.key ? shiftKey(song.key, up) : song.key);
 const viewFor = (page, v) => (page?.up ? { ...v, up: page.up } : v);
 const cropOf = (x) => x.crop || { x: 0, y: 0, w: 1, h: 1 };
 const setSongs = (c) => c.songs.filter((s) => !s.out);
@@ -1498,7 +1486,7 @@ const linkRect = (page, x, y, w, h, link) => { const url = shortLink(link); if (
 
 /* 쪽 나누기 */
 function chartLayout(song, view, top1) {
-  const lines = parseChart(song.chart), from = song.chartKey || song.key, to = shownKey(song, view.capo, view.up) || from;
+  const lines = parseChart(song.chart), from = song.chartKey || song.key, to = shownKey(song, view.up) || from;
   const place = (size, colW) => {
     const rows = []; const g = measure;
     for (const l of lines) {
@@ -1591,7 +1579,7 @@ function chordSize(block) {
   return Math.max(6.5, h / cropOf(block.sheet).h * block.rect.h / 0.72);
 }
 function chordShown(song, m, view, fresh) {
-  const to = shownKey(song, view.capo, view.up), moved = !!(song.sheetKey && to && majorOf(song.sheetKey) !== majorOf(to));
+  const to = shownKey(song, view.up), moved = !!(song.sheetKey && to && majorOf(song.sheetKey) !== majorOf(to));
   return { text: moved ? transposeChord(m.text, song.sheetKey, to) : m.text, draw: moved || !!m.edited || !!m.added || !!(fresh && m.sure), moved };
 }
 function drawMarks(g, block, song, view) {
@@ -1710,8 +1698,8 @@ function drawLabel(g, kind, text, x, y, w, h, size) {
 const HEAD_FORM = 13, BAND_X = 78;
 const plainNo = (num) => (num || '').trim().replace(/\.$/, '');
 const bandRoom = PW - MX * 2 - BAND_X - 14;
-const moveNote = (song, view) => (song.sheets.length && song.sheetKey && song.key && majorOf(song.sheetKey) !== majorOf(shownKey(song, view.capo)) ? `코드만 ${majorOf(song.sheetKey)}에서 ${majorOf(shownKey(song, view.capo))}로 옮김, 음표는 ${majorOf(song.sheetKey)}키` : '');
-const hasMeta = (song) => !!(shortLink(song.link) || song.capo || moveNote(song, {}));
+const moveNote = (song) => (song.sheets.length && song.sheetKey && song.key && majorOf(song.sheetKey) !== majorOf(song.key) ? `코드만 ${majorOf(song.sheetKey)}에서 ${majorOf(song.key)}로 옮김, 음표는 ${majorOf(song.sheetKey)}키` : '');
+const hasMeta = (song) => !!(shortLink(song.link) || moveNote(song));
 const noteLines = (song) => { if (!song.note) return []; useFont(measure, 10, 600); return wrapText(measure, song.note, PW - MX * 2).slice(0, 3); };
 function headHeight(song, first) {
   if (!first) return 46;
@@ -1728,7 +1716,6 @@ function drawHead(g, page, num, view, conti) {
   const url = shortLink(song.link); let edge = right; if (url && url.length < 33 && drawQR(g, url, right - 37, 22, 37)) edge -= 37 + 17;
   const cols = [['TIME', (x) => { useSerif(g, 12.5, 500); g.fillStyle = INK; g.fillText(song.meter, x - g.measureText(song.meter).width / 2, 54); }, 32]];
   if (song.bpm) cols.push(['TEMPO', (x) => { useSerif(g, 12.5, 500); const t = ` = ${song.bpm}`, w = g.measureText(t).width + 8; g.fillStyle = INK; drawNote(g, x - w / 2, 54, 12.5); g.fillText(t, x - w / 2 + 8, 54); }, 44]);
-  if (view.capo && song.capo && song.key) cols.push(['CAPO', (x) => { useSerif(g, 12.5, 500); g.fillStyle = INK; const t = `${song.capo}`, s = shownKey(song, true), w = g.measureText(t).width + 7 + chordWidth(g, s, 12.5); useSerif(g, 12.5, 500); g.fillText(t, x - w / 2, 54); g.fillStyle = NAVY; drawChord(g, s, x - w / 2 + g.measureText(t).width + 7, 54, 12.5); }, 40]);
   if (key) cols.push(['KEY', (x) => { const w = keyRun(g, song, key, 16.5, 0, 0, true); g.fillStyle = NAVY; keyRun(g, song, key, 16.5, x - w / 2, 55); }, Math.max(32, keyRun(g, song, key, 16.5, 0, 0, true))]);
   cols.forEach(([t, fn, w], i) => { const x = edge - w / 2; g.textAlign = 'center'; g.fillStyle = NAVY; drawCaps(g, t, x, 35, 7.8, 0.5); g.textAlign = 'left'; fn(x); edge -= w + 13; if (i === cols.length - 2 && key) { g.fillStyle = BANDLINE; g.fillRect(edge, 26, 0.8, 32); } edge -= i === cols.length - 2 && key ? 13 : 4; });
   const room = edge - MX - 8; if (no) { g.fillStyle = GOLD; drawCaps(g, /^\d+$/.test(no) ? `NO. ${no}` : no, MX, 19.5, 7.8, 0.9); }
@@ -1737,12 +1724,12 @@ function drawHead(g, page, num, view, conti) {
   let y = 75;
   if (song.form.length) {
     const h = formHeight(song.form, bandRoom, HEAD_FORM, song.key) + 7; g.beginPath(); g.roundRect(MX, y, right - MX, h, 3.5); g.fillStyle = BAND; g.fill(); g.strokeStyle = BANDLINE; g.lineWidth = 0.7; g.stroke();
-    g.fillStyle = NAVY; drawCaps(g, 'SONG FORM', MX + 10, y + 3.5 + HEAD_FORM * 1.02, 8, 0.4); drawForm(g, song.form, MX + BAND_X, y + 3.5, bandRoom, HEAD_FORM, shownKey(song, view.capo)); y += h + 8;
+    g.fillStyle = NAVY; drawCaps(g, 'SONG FORM', MX + 10, y + 3.5 + HEAD_FORM * 1.02, 8, 0.4); drawForm(g, song.form, MX + BAND_X, y + 3.5, bandRoom, HEAD_FORM, song.key); y += h + 8;
   }
   noteLines(song).forEach((l) => { g.fillStyle = CUE; useFont(g, 10, 600); g.fillText(l, MX, y + 9); y += 14; });
   if (hasMeta(song)) {
     let at = MX; useFont(g, 9.2, 500); const put = (t, color) => { if (!t) return 0; if (at > MX) { g.fillStyle = '#A79F8F'; g.fillText('·', at, y + 9); at += 9; } g.fillStyle = color; const s = fitText(g, t, right - at); g.fillText(s, at, y + 9); const w = g.measureText(s).width; at += w + 6; return w; };
-    put([song.capo ? `기타 카포 ${song.capo}` : '', moveNote(song, view)].filter(Boolean).join(' · '), SUB); if (url) { const w = put(`참고 영상 ${url.replace(/^https?:\/\/(www\.)?/, '')}`, NAVY); linkRect(page, at - w - 6, y, w, 13, song.link); }
+    put(moveNote(song), SUB); if (url) { const w = put(`참고 영상 ${url.replace(/^https?:\/\/(www\.)?/, '')}`, NAVY); linkRect(page, at - w - 6, y, w, 13, song.link); }
   }
 }
 /* 쪽 아래: 다음 곡과 이어 주는 코드 */
@@ -1763,8 +1750,8 @@ const ICONS = {
 Object.assign(ICONS, { note: '<path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.3" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.6" cy="15.3" rx="2.7" ry="2.2" fill="currentColor"/>', pen: '<path d="M14 5l5 5L9 20H4v-5z"/>', paste: '<path d="M8 5H6v15h12V5h-2M9 3h6v4H9zM9 12h6M9 16h4"/>', pic: '<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', go: '<path d="M4 12h15M13.5 6l6 6-6 6"/>' });
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
-const S = { conti: null, at: 'board', sel: 'cover', page: 0, tool: null, capo: false, big: false, contis: [], undo: [], redo: [], started: false, active: null, view: 'stage', open: new Set() }; // at: 표(board) 또는 한 곡(work)
-const view = () => ({ capo: S.capo });
+const S = { conti: null, at: 'board', sel: 'cover', page: 0, tool: null, big: false, contis: [], undo: [], redo: [], started: false, active: null, view: 'stage', open: new Set() }; // at: 표(board) 또는 한 곡(work)
+const view = () => ({});
 const song = () => S.conti.songs.find((s) => s.id === S.sel) || null;
 const songById = (id) => S.conti.songs.find((s) => s.id === id);
 let PAGES = [];
@@ -1815,7 +1802,7 @@ function goSec(id) { // 그 곡에서 비어 있는 칸으로 바로 데려간�
 }
 async function openConti(c) {
   if (S.conti && S.started) await save();
-  await needAssets(c); S.conti = c; S.sel = 'cover'; S.at = 'board'; S.page = 0; S.undo = []; S.redo = []; S.started = true; S.capo = false; deck?.stop(true); syncTube(null); refreshAll();
+  await needAssets(c); S.conti = c; S.sel = 'cover'; S.at = 'board'; S.page = 0; S.undo = []; S.redo = []; S.started = true; deck?.stop(true); syncTube(null); refreshAll();
 }
 
 /* 끌어서 순서 바꾸기 (마우스·터치 공통) */
@@ -1929,7 +1916,7 @@ function drawStage(turn = 0) {
   const tool = (k, t) => `<button class="btn s ${S.tool?.type === k ? 'on' : ''}" data-act="tool" data-k="${k}">${t}</button>`;
   const film = filmOn(s); $('#app').classList.toggle('film', film);
   const tips = { chord: '코드를 넣을 자리를 누르세요', form: '송폼을 표시할 자리를 누르세요', memo: '메모를 적을 자리를 누르세요', white: '지울 부분을 끌어서 덮으세요' };
-  $('.tools', st).innerHTML = film ? `<button class="btn s on" data-act="film">${hasSheet(s) ? '악보 보기' : '빈 악보 보기'}</button>${hasSheet(s) ? '' : '<button class="btn s" data-act="findsheet">악보 찾기</button><button class="btn s" data-act="files">악보 파일 고르기</button>'}<span class="sep"></span><span class="tip">← → 10초 이동, 스페이스 재생·멈춤</span>` : `${onSheet ? `${tool('form', '송폼 표시')}${tool('chord', '코드 추가')}${tool('memo', '메모')}${tool('white', '지우개')}<span class="tip">${S.tool ? tips[S.tool.type] : ''}</span>` : ''}<span class="sep"></span>${setSongs(S.conti).some((x) => x.capo) || s?.capo ? `<button class="btn s ${S.capo ? 'on' : ''}" data-act="capoview">기타 카포용</button>` : ''}${canFilm(s) ? '<button class="btn s" data-act="film">영상을 가운데로</button>' : ''}<button class="btn s" data-act="zoom">${S.big ? '한눈에 보기' : '크게 보기'}</button>`;
+  $('.tools', st).innerHTML = film ? `<button class="btn s on" data-act="film">${hasSheet(s) ? '악보 보기' : '빈 악보 보기'}</button>${hasSheet(s) ? '' : '<button class="btn s" data-act="findsheet">악보 찾기</button><button class="btn s" data-act="files">악보 파일 고르기</button>'}<span class="sep"></span><span class="tip">← → 10초 이동, 스페이스 재생·멈춤</span>` : `${onSheet ? `${tool('form', '송폼 표시')}${tool('chord', '코드 추가')}${tool('memo', '메모')}${tool('white', '지우개')}<span class="tip">${S.tool ? tips[S.tool.type] : ''}</span>` : ''}<span class="sep"></span>${canFilm(s) ? '<button class="btn s" data-act="film">영상을 가운데로</button>' : ''}<button class="btn s" data-act="zoom">${S.big ? '한눈에 보기' : '크게 보기'}</button>`;
   $('.nav', st).innerHTML = `<button class="icon" data-act="prev" aria-label="이전 쪽" ${S.page ? '' : 'disabled'}>${icon('prev')}</button><span>${S.page + 1} / ${PAGES.length}</span><button class="icon" data-act="next" aria-label="다음 쪽" ${S.page < PAGES.length - 1 ? '' : 'disabled'}>${icon('next')}</button>`;
   const stand = $('.stand', st), paper = $('.paper', st), cv = $('canvas', paper);
   const pad = innerWidth < 820 ? 36 : 84, fitW = Math.max(240, scroll.clientWidth - pad), fitH = Math.max(300, scroll.clientHeight - 76);
@@ -2000,7 +1987,7 @@ function closePop() { $('.pop')?.remove(); if (S.active) { S.active = null; $$('
 function markPop(b, m, s, fresh) {
   closePop(); S.active = m.id; $(`.hit[data-m="${m.id}"]`)?.classList.add('act');
   const v = viewFor(PAGES[S.page], view()), k = stageScale(), r = markBox(measure, b, m, s, v), el = document.createElement('form'), shown = m.type === 'chord' ? chordShown(s, m, v).text : m.text; el.className = 'pop';
-  const same = m.type === 'chord' && !fresh ? s.sheets.reduce((n, x) => n + x.marks.filter((o) => o.type === 'chord' && o.text === m.text).length, 0) : 0, to = shownKey(s, S.capo, v.up);
+  const same = m.type === 'chord' && !fresh ? s.sheets.reduce((n, x) => n + x.marks.filter((o) => o.type === 'chord' && o.text === m.text).length, 0) : 0, to = shownKey(s, v.up);
   el.innerHTML = m.type === 'form' ? `<div class="chips">${formChoices(s).map((f, i) => `<button type="button" class="chip" style="${chipLook(f.kind)}" data-f="${i}">${esc(formLabel(f))}</button>`).join('')}<button type="button" class="chip del" data-x="del" aria-label="이름표 지우기" title="지우기">${icon('trash')}</button></div>`
     : `<label class="lab" for="popin">${m.type === 'chord' ? `코드${to ? ` (${esc(to)}키 기준)` : ''}` : '메모'}</label><input class="in" id="popin" value="${esc(shown)}" autocomplete="off" spellcheck="false" placeholder="${m.type === 'chord' ? '예: G/B' : '예: 드럼만'}">${same > 1 ? `<label class="check" style="margin:0 0 10px"><input type="checkbox" id="popall"> 이 곡의 같은 코드 ${same}개 모두</label>` : ''}<div class="row"><button class="btn main s">${fresh ? '넣기' : '바꾸기'}</button><span class="grow"></span>${fresh ? '<button type="button" class="btn s" data-x="close">닫기</button>' : '<button type="button" class="btn s danger" data-x="del">지우기</button>'}</div>`;
   const W = PW * k; el.style.left = `${Math.max(4, Math.min(W - 256, r.x * k - 10))}px`; const below = (r.y + Math.max(r.h, 10)) * k + 8; el.style.top = `${below}px`; if (m.type === 'form') { el.classList.add('names'); el.style.left = `${Math.min(W - 200, (r.x + r.w) * k + 8)}px`; el.style.maxWidth = `${W - Math.min(W - 200, (r.x + r.w) * k + 8)}px`; el.style.top = `${r.y * k - 8}px`; } $('.paper').append(el);
@@ -2063,7 +2050,7 @@ async function paintFan() {
     const id = p.song?.id || 'cover', k = `${id}:${seen[id] = (seen[id] || 0) + 1}`, lack = p.song && !hasSheet(p.song); let b = old.get(k); const fresh = !b;
     if (fresh) { b = document.createElement('button'); b.className = 'fp'; b.dataset.key = k; b.dataset.act = 'fanpage'; b.append(document.createElement('canvas')); if (!calm()) { const q = spots[i], x = left + i * step; b.animate(q ? [{ transform: `translate(${q.left - home.left}px,${q.top - home.top}px) scale(${q.width / pw})` }, { transform: `translate(${x}px,0) scale(1)` }] : [{ opacity: 0, transform: `translateX(${x + 24}px)` }, { opacity: 1 }], { duration: q ? 620 : 420, delay: q ? 0 : Math.min(i, 8) * 45 + (spots.length ? 260 : 0), easing: EASE, fill: 'backwards' }); } }
     old.delete(k); b.dataset.id = id; b.dataset.n = i; b.style.setProperty('--x', (left + i * step).toFixed(1)); b.style.zIndex = n - i; b.title = `${p.song ? p.song.title || '제목 없는 곡' : '표지'} 열기`; b.setAttribute('aria-label', `${i + 1}쪽, ${b.title}`); $('small', b)?.remove(); if (lack) b.insertAdjacentHTML('beforeend', '<small>악보 없음</small>');
-    return { b, p, i, sig: `${p.song ? JSON.stringify([p.song, p.num, c.foot, c.logo, c.tint, c.pale, c.date]) : cover}|${i + 1}/${n}|${S.capo}` };
+    return { b, p, i, sig: `${p.song ? JSON.stringify([p.song, p.num, c.foot, c.logo, c.tint, c.pale, c.date]) : cover}|${i + 1}/${n}` };
   });
   old.forEach((x) => x.remove()); list.forEach(({ b }) => { if (b.parentNode !== el) el.append(b); }); let cap = $('.count', el); if (!cap) { cap = document.createElement('span'); cap.className = 'count'; el.append(cap); } cap.textContent = `PDF ${n}쪽`;
   for (const { b, i, sig } of list) { if (b.sig === sig) continue; await new Promise((r) => setTimeout(r, 0)); if (turn !== fanTurn) { fanTimer ||= 0; return; } $('canvas', b).replaceWith(pageCanvas(c, pages, i, 400, view())); b.sig = sig; }
@@ -2221,7 +2208,7 @@ async function fillIn(songs) {
   for (const x of songs) { let s = songById(x.id); if (!s || hasSheet(s)) continue; const p = pastOf(s); if (p) { await bring(s, p); past += 1; s = songById(x.id); } if (hasSheet(s)) continue; const { use } = dirFind(s); if (!use.length) continue; await importFiles(await Promise.all(use.map((f) => f.get())), s.id, true); dir += 1; }
   if (past || dir) toast([past && `${past}곡은 지난 콘티에서`, dir && `${dir}곡은 ‘${Dir.name}’ 폴더에서`].filter(Boolean).join(', ') + ' 악보를 가져왔습니다.', '되돌리기', () => { for (let i = 0; i < past + dir; i += 1) A.undo(); }); return past + dir;
 }
-async function bring(s, p) { const from = fixConti({ songs: [JSON.parse(JSON.stringify(p.s))] }).songs[0]; await needAssets({ songs: [from] }); edit(() => { const { id, title, link, slot, out, key, bpm, form } = s; Object.assign(s, from, { id, out, slot, title: title || from.title, link: link || from.link, key: key || from.key, bpm: bpm || from.bpm, form: form.length ? form : from.form, doubt: [] }); if (key && key !== from.key) s.capo = 0; }); }
+async function bring(s, p) { const from = fixConti({ songs: [JSON.parse(JSON.stringify(p.s))] }).songs[0]; await needAssets({ songs: [from] }); edit(() => { const { id, title, link, slot, out, key, bpm, form } = s; Object.assign(s, from, { id, out, slot, title: title || from.title, link: link || from.link, key: key || from.key, bpm: bpm || from.bpm, form: form.length ? form : from.form, doubt: [] }); }); }
 
 /* 다른 창에서 복사해 돌아오면 바로 받는다: 유튜브 주소는 영상 자리에, 그림은 악보 자리에 */
 const Want = { id: '', kind: '', last: '' };
@@ -2287,14 +2274,13 @@ function keyMessage(s) {
 }
 const keyPick = (s, k, label) => `<label class="krow"><span>${label}</span><select data-pick="${k}" aria-label="${label}"><option value="">모름</option>${[...MAJOR_KEYS, ...MINOR_KEYS].map((v) => `<option ${v === s[k] ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`;
 function keyTab(s) {
-  const capos = capoOptions(s.key).filter((c) => c.capo), from = fromKey(s), step = (n, t, name) => `<button data-act="keystep" data-n="${n}" aria-label="${name}" title="${name}" ${s.key || from ? '' : 'disabled'}>${t}</button>`;
+  const from = fromKey(s), step = (n, t, name) => `<button data-act="keystep" data-n="${n}" aria-label="${name}" title="${name}" ${s.key || from ? '' : 'disabled'}>${t}</button>`;
   return `<section class="sec" id="sec-key"><div class="sh"><h3>키와 템포</h3></div>${keyPick(s, 'origKey', '원곡 키')}
   <div class="krow now"><span>부를 키</span><div class="kstep">${step(-1, '−', '반음 내리기')}<b aria-live="polite">${esc(s.key || '?')}</b>${step(1, '+', '반음 올리기')}</div>${s.key && s.origKey ? `<span class="kdiff">${keyDiff(s.origKey, s.key)}</span>` : ''}</div>
   <details class="kpick" data-d="keys" ${S.open.has('keys') || !s.key ? 'open' : ''}><summary>열두 키에서 고르기${icon('dn')}</summary><div>${keyTwelve(s)}</div></details>${keyPick(s, 'sheetKey', '악보에 적힌 키')}
   ${s.doubt.length ? `<div class="msg">원곡 키가 헷갈립니다. ${esc(s.origKey)}가 아니면 고르세요.<div class="pick">${s.doubt.map((k) => `<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${k}">${k}</button>`).join('')}<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${s.origKey}">${esc(s.origKey)} 맞음</button></div></div>` : ''}
   <div class="krow"><span>템포</span><div class="beats" aria-hidden="true" title="막대 하나가 한 박, 긴 막대가 첫 박입니다">${beatBars(s.bpm, s.meter)}</div><label class="bp"><input class="in" id="bpm" data-bind="s.bpm" value="${esc(s.bpm)}" inputmode="numeric" maxlength="3" placeholder="?" aria-label="템포">BPM</label></div>
   <label class="krow"><span>박자</span><select data-pick="meter" aria-label="박자">${[...new Set(['4/4', '3/4', '6/8', '2/4', '12/8', s.meter])].map((m) => `<option ${m === s.meter ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-  ${s.key && capos.length ? `<details class="capo" data-d="capo" ${S.open.has('capo') ? 'open' : ''}><summary>기타 카포<b>${s.capo ? `${s.capo}, ${esc(shownKey(s, true))}폼` : '없음'}</b>${icon('dn')}</summary><div><div class="pick" style="margin-top:0"><button class="btn s ${s.capo ? '' : 'on'}" data-act="capo" data-n="0">안 씀</button>${capos.map((c) => `<button class="btn s ${s.capo === c.capo ? 'on' : ''}" data-act="capo" data-n="${c.capo}">카포 ${c.capo}, ${c.shape}폼</button>`).join('')}</div><p class="hint">고르면 기타용 악보를 따로 뽑을 수 있습니다.</p></div></details>` : ''}
   <div id="keymsg">${keyMessage(s)}</div><div class="row wrap tempo"><button class="btn s" data-act="metro"><i class="beat"></i>${Metro.on ? '멈춤' : '메트로놈'}</button><button class="btn s" data-act="tap">박자 두드리기</button><button class="btn s" data-act="tone" ${s.key ? '' : 'disabled'}>첫 화음 듣기</button></div></section>`;
 }
 function moreTab(s) { return `<section class="sec"><label class="f"><span>이 곡에서 전할 말</span><textarea class="in" data-bind="s.note" rows="2" placeholder="예: 2절은 건반만">${esc(s.note)}</textarea></label>${more('etc', '순서 이름, 빼기, 지우기', `${field('번호 대신 붙일 순서 이름', 's.slot', s.slot, 'id="slot" placeholder="예: 예배부름, 봉헌"')}<div class="row wrap"><button class="btn s" data-act="${s.out ? 'songin' : 'songout'}" data-id="${s.id}">${s.out ? '이번 주 곡에 넣기' : '이번 주에서 빼기'}</button><button class="btn s danger" data-act="songdel">곡 지우기</button></div>`)}</section>`; }
@@ -2409,7 +2395,7 @@ function tickListen() { // 자주 바뀌는 숫자만 고친다. 누르고 있�
 // 부를 키로 듣는 중에 원래 키 짐작이 바뀌면 옮기는 폭도 다시 맞춘다
 function aimKey(s) { const from = s && heardFrom(s); if (from && s.key) tuneTo(keyDistance(from, s.key)); }
 function tuneTo(semis, cents = L.cents) { L.semis = Math.max(-12, Math.min(12, semis)); L.cents = cents; if (deck?.web && !Cap.win) { L.semis = L.cents = 0; return; } deck?.shift.tune(L.semis, L.cents); (deck?.web ? Cap.check : deck?.check)?.start(L.semis + L.cents / 100); pipDraw(); }
-function singKey(s, k) { if (s.key !== k) edit(() => { s.key = k; s.capo = 0; }); L.aim = true; if (L.src && L.for === s.id) { aimKey(s); redrawListen(); } pipDraw(); } // 부를 키를 고르면 악보와 소리가 함께 바뀐다
+function singKey(s, k) { if (s.key !== k) edit(() => { s.key = k; }); L.aim = true; if (L.src && L.for === s.id) { aimKey(s); redrawListen(); } pipDraw(); } // 부를 키를 고르면 악보와 소리가 함께 바뀐다
 
 /* 소리 길: 원래 소리 → 키 변환 → 스피커. 분석은 바꾸기 전 소리로 한다. */
 async function buildDeck(ctx, onTap) {
@@ -2788,18 +2774,18 @@ function librarySongs() { // 지난 콘티에 있던 곡, 제목이 같으면 �
   [...S.contis].filter((c) => c.id !== S.conti.id).sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach((c) => c.songs.forEach((s) => { const k = plain(s.title); if (k && !seen.has(k)) { seen.add(k); out.push({ s, c }); } })); return out;
 }
 function exportDialog() {
-  const list = setSongs(S.conti), todo = list.flatMap((s) => songLacks(s).map((t) => [s, t])), capo = list.filter((s) => s.capo), n = buildPages(S.conti, {}).length;
+  const list = setSongs(S.conti), todo = list.flatMap((s) => songLacks(s).map((t) => [s, t])), n = buildPages(S.conti, {}).length;
   const d = openDialog('보내기', `<div class="sendgrid"><div class="pack" aria-hidden="true"><b>한 권, ${n}쪽</b></div><div>${!list.length ? '<div class="msg warn">아직 이번 주 곡이 없습니다.</div>' : ''}<button class="btn main fill first" data-act="outboth">PDF 받고 단톡방 글 복사</button><p class="hint" style="text-align:center">PDF ${n}쪽이 내려받아지고, 글은 단톡방에서 Ctrl+V만 누르면 됩니다.</p>
   <pre class="talk">${esc(contiText(false))}</pre>
   ${todo.length ? `<div class="todo"><b>비어 있는 칸 ${todo.length}개</b> 그대로 보내도 됩니다.<ul>${todo.slice(0, 6).map(([s, t]) => `<li><button data-act="fix" data-id="${s.id}" data-t="${/송폼/.test(t) ? 'form' : /악보/.test(t) ? 'sheet' : 'key'}"><b>${esc(s.title || '제목 없는 곡')}</b> ${t}</button></li>`).join('')}</ul></div>` : ''}
-  ${more('out', '다른 방법으로', `<div class="exp"><button data-act="outpdf"><b>PDF만</b><small>표지부터 마지막 곡까지</small></button><button data-act="outtext"><b>글만 복사</b><small>순번, 키, 곡 이름, 유튜브 주소</small></button><button data-act="outtext" data-full="1"><b>자세한 글 복사</b><small>템포, 송폼, 전할 말까지</small></button><button data-act="outzip"><b>이미지로 받기</b><small>쪽마다 PNG</small></button><button data-act="outprint"><b>인쇄하기</b><small>A4 세로</small></button>${capo.length ? `<button data-act="outpdf" data-capo="1"><b>기타 카포용 PDF</b><small>${esc(capo.map((s) => s.title).join(', '))}</small></button>` : ''}<button data-act="handoff"><b>편집 파일로 넘기기</b><small>받은 사람이 고쳐 돌려주면 그 곡만 합칩니다</small></button></div>`)}</div></div>`); d.className = 'send'; packInto($('.pack', d));
+  ${more('out', '다른 방법으로', `<div class="exp"><button data-act="outpdf"><b>PDF만</b><small>표지부터 마지막 곡까지</small></button><button data-act="outtext"><b>글만 복사</b><small>순번, 키, 곡 이름, 유튜브 주소</small></button><button data-act="outtext" data-full="1"><b>자세한 글 복사</b><small>템포, 송폼, 전할 말까지</small></button><button data-act="outzip"><b>이미지로 받기</b><small>쪽마다 PNG</small></button><button data-act="outprint"><b>인쇄하기</b><small>A4 세로</small></button><button data-act="handoff"><b>편집 파일로 넘기기</b><small>받은 사람이 고쳐 돌려주면 그 곡만 합칩니다</small></button></div>`)}</div></div>`); d.className = 'send'; packInto($('.pack', d));
 }
 const fileBase = () => `${S.conti.date} ${S.conti.title}`.replace(/[\\/:*?"<>|]+/g, ' ').trim();
 function download(bytes, name, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }
-async function renderAll(opt, each) { const v = { capo: !!opt.capo }, pages = buildPages(S.conti, v), out = []; for (let i = 0; i < pages.length; i += 1) { toast(`${i + 1} / ${pages.length}쪽을 만들고 있습니다.`); await new Promise((r) => setTimeout(r, 0)); out.push(await each(pageCanvas(S.conti, pages, i, 1800, v), pages[i], i)); } return out; }
-async function outPdf(capo) { const pages = await renderAll({ capo }, async (cv, p) => ({ jpeg: await canvasBytes(cv), w: cv.width, h: cv.height, links: p.links })), pdf = makePDF(pages, S.conti.title); download(pdf, `${fileBase()}${capo ? ' 기타 카포용' : ''}.pdf`, 'application/pdf'); toast(`PDF ${pages.length}쪽을 내려받았습니다.`); return pdf; }
-async function outZip() { const files = await renderAll({}, async (cv, p, i) => ({ name: `${String(i + 1).padStart(2, '0')} ${(p.kind === 'cover' ? '표지' : `${p.song.title || '제목 없음'}${p.parts > 1 ? ` ${p.part}` : ''}`).replace(/[\\/:*?"<>|]+/g, ' ')}.png`, bytes: await canvasBytes(cv, 'image/png') })); download(makeZip(files), `${fileBase()} 이미지.zip`, 'application/zip'); toast(`이미지 ${files.length}장을 내려받았습니다.`); }
-async function outPrint() { const urls = await renderAll({}, async (cv) => URL.createObjectURL(new Blob([await canvasBytes(cv)], { type: 'image/jpeg' }))); const el = $('#print'); el.innerHTML = urls.map((u) => `<img src="${u}" alt="">`).join(''); await Promise.all($$('img', el).map((i) => i.decode())); $('#toast').classList.remove('show'); dlg().close(); window.print(); }
+async function renderAll(each) { const v = {}, pages = buildPages(S.conti, v), out = []; for (let i = 0; i < pages.length; i += 1) { toast(`${i + 1} / ${pages.length}쪽을 만들고 있습니다.`); await new Promise((r) => setTimeout(r, 0)); out.push(await each(pageCanvas(S.conti, pages, i, 1800, v), pages[i], i)); } return out; }
+async function outPdf() { const pages = await renderAll(async (cv, p) => ({ jpeg: await canvasBytes(cv), w: cv.width, h: cv.height, links: p.links })), pdf = makePDF(pages, S.conti.title); download(pdf, `${fileBase()}.pdf`, 'application/pdf'); toast(`PDF ${pages.length}쪽을 내려받았습니다.`); return pdf; }
+async function outZip() { const files = await renderAll(async (cv, p, i) => ({ name: `${String(i + 1).padStart(2, '0')} ${(p.kind === 'cover' ? '표지' : `${p.song.title || '제목 없음'}${p.parts > 1 ? ` ${p.part}` : ''}`).replace(/[\\/:*?"<>|]+/g, ' ')}.png`, bytes: await canvasBytes(cv, 'image/png') })); download(makeZip(files), `${fileBase()} 이미지.zip`, 'application/zip'); toast(`이미지 ${files.length}장을 내려받았습니다.`); }
+async function outPrint() { const urls = await renderAll(async (cv) => URL.createObjectURL(new Blob([await canvasBytes(cv)], { type: 'image/jpeg' }))); const el = $('#print'); el.innerHTML = urls.map((u) => `<img src="${u}" alt="">`).join(''); await Promise.all($$('img', el).map((i) => i.decode())); $('#toast').classList.remove('show'); dlg().close(); window.print(); }
 function contiText(full) { // 쓰던 형식 그대로: 순번. 키 곡 이름, 다음 줄에 유튜브 주소
   const c = S.conti, nums = songNumbers(c), head = [shortDay(c.date), c.service || c.title].filter(Boolean).join(' ');
   return [head, '', ...setSongs(c).flatMap((s) => [`${nums.get(s.id)}${s.key ? `${s.key}${endKey(s) && endKey(s) !== s.key ? `→${endKey(s)}` : ''} ` : ''}${s.title}${full && s.bpm ? ` (${s.bpm}, ${s.meter})` : ''}`, full && s.form.length ? formText(s.form) : '', full && s.note ? s.note.replace(/\n/g, ' ') : '', shortLink(s.link), full ? ' ' : ''].filter(Boolean))].map((l) => l.trimEnd()).join('\n').trim();
@@ -3005,7 +2991,7 @@ async function demoConti() {
   const demo = JSON.parse($('#demo').textContent), c = newConti(); c.title = '예시 콘티'; c.service = '주일 2부 예배'; c.align = 'center'; c.foot = '올려 둔 음원 꼭 듣고 오기'; c.ment = '[강조] 오프닝 음악이 끝나면 조명 켜기\n\n한 주 동안 각자의 자리에서 지내다 다시 모였습니다.\n\n잠시 눈을 감고 숨을 고르겠습니다. 바쁘게 지나온 시간을 내려놓고, 우리를 부르신 분 앞에 함께 서겠습니다.\n\n[빨강] 인사: 옆 사람과 반갑게 인사해 주세요.\n첫 곡은 모두 일어나 함께 찬양하겠습니다.';
   const sheet = async (url) => { const img = await loadImage(url); return makeSheet(readSheet(canvasOf(img, img.naturalWidth, img.naturalHeight))); };
   const holy = { ...newSong('거룩 거룩 거룩'), artist: 'Holy, Holy, Holy', origKey: 'D', sheetKey: 'D', key: 'D', bpm: '92', form: parseForm('I V1 V2 V3 O'), sheets: [await sheet(demo.holy)] }; holy.form[2].memo = '반주 줄이기';
-  const grace = { ...newSong('나 같은 죄인 살리신'), artist: 'Amazing Grace', origKey: 'G', sheetKey: 'G', key: 'A', bpm: '78', meter: '3/4', capo: 2, form: parseForm('I V1 V2 INT V3x2 O'), note: '3절 반복은 악기 없이 목소리로만', sheets: [await sheet(demo.amazing)] };
+  const grace = { ...newSong('나 같은 죄인 살리신'), artist: 'Amazing Grace', origKey: 'G', sheetKey: 'G', key: 'A', bpm: '78', meter: '3/4', form: parseForm('I V1 V2 INT V3x2 O'), note: '3절 반복은 악기 없이 목소리로만', sheets: [await sheet(demo.amazing)] };
   grace.sheets[0].marks.push({ id: uid(), type: 'form', kind: 'V', text: 'V1', x: 0.045, y: 0.115 });
   const own = { ...newSong('우리의 고백 (직접 적은 예시)'), origKey: 'D', key: 'E', bpm: '72', chartKey: 'D', form: parseForm('전주8 V1 C V2 C B(드럼 빼고) B (+1) C! C T(rit. 붙드시네)'), upSheet: true, chart: '# 벌스 1\n[D]아침 빛이 [A/C#]번져 오듯\n[Bm]조용히 다가[G]오신 주\n[D]내 걸음보다 [A]먼저 가셔\n[G]길이 되어 [A]주셨네\n\n# 코러스\n[D]내 모든 날의 [A]노래가\n[Bm]주를 향해 [G]흐르네\n[Em7]넘어진 자리[D/F#]에서도\n[G]나를 [A]붙드시[D]네\n\n# 브릿지\n[Bm]두려움 대신 [G]평안을\n[D]침묵 대신 [A]찬양을' };
   const spare = { ...newSong('후보로 남겨 둔 곡'), key: 'F', out: true }; c.songs = [holy, grace, own, spare]; c.updated = Date.now(); return c;
@@ -3026,7 +3012,7 @@ const A = {
   songdel: () => { const s = song(); goBoard(); edit((c) => { c.songs = c.songs.filter((x) => x !== s); }); toast(`${s.title || '곡'}을 지웠습니다.`, '되돌리기', A.undo); },
   tint: (el) => edit((c) => { c.tint = el.dataset.k; }), pale: () => edit((c) => { c.pale = !c.pale; }),
   opengot: async () => { const c = gotConti; c.id = uid(); c.title += ' (받은 파일)'; dlg().close(); await openConti(c); await save(); }, tone: () => { const k = song().key; if (k) playKey(k); },
-  capo: (el) => { const s = song(); edit(() => { s.capo = +el.dataset.n; }); if (!s.capo) S.capo = false; }, capoview: () => { S.capo = !S.capo; closePop(); refreshPages(); drawRail(); drawStage(); toast(S.capo ? '기타 카포용 코드로 보고 있습니다.' : '모두가 보는 코드로 돌아왔습니다.'); },
+  
   metro: () => { Metro.on ? Metro.stop() : Metro.start(song()); drawPanel(); },
   tap: () => { const v = tapTempo(), s = song(); if (v) edit(() => { s.bpm = String(v); }, { soft: true }); if (v) $('#bpm').value = v; else toast('박자에 맞춰 몇 번 더 눌러 주세요.'); },
   openlink: () => { const s = song(), u = s.link.trim(); if (u && !/^https?:\/\/([\w-]+\.)*(youtube\.com|youtu\.be)\//i.test(u)) { toast('유튜브 주소(youtube.com, youtu.be)를 넣어 주세요.'); return; } window.open(u || `https://www.youtube.com/results?search_query=${encodeURIComponent(s.title)}`, '_blank', 'noopener'); },
@@ -3052,7 +3038,7 @@ const A = {
   open: async (el) => { const c = fixConti(await Store.get('contis', el.dataset.id)); dlg().close(); await openConti(c); }, copy: async (el) => { const c = fixConti(JSON.parse(JSON.stringify(S.contis.find((x) => x.id === el.dataset.id)))); c.id = uid(); c.date = nextSunday(); c.made = c.updated = Date.now(); dlg().close(); await openConti(c); await save(); toast('지난 콘티를 복사했습니다. 이번 주에 맞게 고치세요.'); },
   delconti: async (el) => { const c = S.contis.find((x) => x.id === el.dataset.id); if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.outerHTML = `<button class="btn s danger" data-act="delconti" data-id="${c.id}" data-sure="1">정말 지우기</button>`; return; } S.contis = S.contis.filter((x) => x !== c); await Store.del('contis', c.id); if (S.conti?.id === c.id) { S.started = false; await openConti(newConti()); } contisDialog(); drawRail(); },
   libadd: async (el) => { const from = S.contis.find((c) => c.id === el.dataset.c).songs.find((s) => s.id === el.dataset.id); $('#say').value = ''; drawHints(''); let s = null; edit((c) => { s = { ...newSong(from.title), link: from.link }; c.songs = [...c.songs.filter((x) => !x.out), s, ...c.songs.filter((x) => x.out)]; }); drawHeader(); const p = S.contis.find((c) => c.id === el.dataset.c); await bring(songById(s.id), { c: p, s: from }); toast(`${from.title}을 키와 악보까지 가져왔습니다.`, '되돌리기', () => { A.undo(); A.undo(); }); $('#say').focus(); },
-  export: () => { closePop(); exportDialog(); }, fix: (el) => { dlg().close(); select(el.dataset.id); goSec(el.dataset.t); }, outboth: async () => { await copyText(contiText(false)); await outPdf(false); toast('PDF를 받았고 글도 복사했습니다. 단톡방에서 Ctrl+V를 누르세요.'); }, outpdf: (el) => outPdf(el.dataset.capo === '1'), outzip: outZip, outprint: outPrint, outtext: async (el) => { await copyText(contiText(!!el.dataset.full)); toast('복사했습니다. 단톡방에 붙여 넣으세요.'); }, handoff: saveHandoff, closedlg: () => dlg().close(),
+  export: () => { closePop(); exportDialog(); }, fix: (el) => { dlg().close(); select(el.dataset.id); goSec(el.dataset.t); }, outboth: async () => { await copyText(contiText(false)); await outPdf(); toast('PDF를 받았고 글도 복사했습니다. 단톡방에서 Ctrl+V를 누르세요.'); }, outpdf: () => outPdf(), outzip: outZip, outprint: outPrint, outtext: async (el) => { await copyText(contiText(!!el.dataset.full)); toast('복사했습니다. 단톡방에 붙여 넣으세요.'); }, handoff: saveHandoff, closedlg: () => dlg().close(),
   live: () => Live.open(), liveclose: () => Live.close(), livenext: () => Live.go(1), liveprev: () => Live.go(-1), livebeat: () => { const s = Live.pages[Live.i].song; Metro.on ? Metro.stop() : Metro.start(s, true); Live.draw(); },
 };
 function flip(d) { const n = S.page + d; if (n < 0 || n >= PAGES.length) return; closePop(); S.page = n; S.tool = null; const id = PAGES[n].song?.id || 'cover', change = id !== S.sel; S.sel = id; drawRail(); drawStage(d); if (change) { drawPanel(); $('#panel').scrollTop = 0; } }
@@ -3079,7 +3065,7 @@ document.addEventListener('change', (e) => {
   if (t.dataset.sheet === 'fresh') edit(() => { const x = s.sheets[+t.dataset.i], { asset, crop, marks, lines, missed } = x; Object.assign(x, { lines: undefined, missed: undefined }, x.alt, { alt: { asset, crop, marks, lines, missed }, fresh: t.checked }); });
   if (t.dataset.sheet === 'clean') edit(() => { s.sheets[+t.dataset.i].clean = t.checked; });
   if (t.dataset.read !== undefined) { const v = t.value.trim(), old = t.dataset.read; edit(() => s.sheets.forEach((x) => { x.marks = x.marks.filter((m) => { if (m.type !== 'chord' || m.added || m.text !== old) return true; if (!v) return false; m.text = v; m.sure = true; return true; }); })); if (v && !isChord(v)) toast(`${v}는 흔한 코드 모양이 아닙니다.`); }
-  if (t.id === 'formtext') { const got = readFormLine(t.value); edit(() => { s.form = got.form; if (got.key && !s.key) s.key = got.key; }); if (got.key && got.key !== s.key) toast(`적은 줄은 ${got.key}키인데 부를 키는 ${s.key}로 되어 있습니다.`, `${got.key}키로 바꾸기`, () => edit(() => { s.key = got.key; s.capo = 0; })); }
+  if (t.id === 'formtext') { const got = readFormLine(t.value); edit(() => { s.form = got.form; if (got.key && !s.key) s.key = got.key; }); if (got.key && got.key !== s.key) toast(`적은 줄은 ${got.key}키인데 부를 키는 ${s.key}로 되어 있습니다.`, `${got.key}키로 바꾸기`, () => edit(() => { s.key = got.key; })); }
   if (t.id === 'link') { const v = t.value.trim(), n = shortLink(v); if (n !== s.link && (n || !v)) setLink(s, v); else drawPanel(); }
   if (t.dataset.pick) edit(() => { const k = t.dataset.pick; s[k] = t.value; if (k === 'origKey') { s.auto = false; s.doubt = []; s.key ||= t.value; } if (k === 'meter' && Metro.on) Metro.start(s); }); if (t.dataset.pick === 'origKey' && L.src) aimKey(s);
   if (t.dataset.form2) { const x = songById(t.dataset.form2), got = readFormLine(t.value); if (formEdit(x.form) !== formEdit(got.form)) formLater(x, got); }
