@@ -2564,7 +2564,7 @@ function drawLineAdds(over, page, k) { // 이름표가 아직 없는 줄에만 �
 
 /* ───────── 가운데 영상: 확장 ‘콘티 키맞춤’이 유튜브 화면 안에서 소리를 맡고, 여기서는 명령을 보내고 상태를 받는다 ───────── */
 const Tube = { id: '', for: '', state: '', frame: null, web: null, ping: 0, limit: 0, title: '', missing: false, win: '' }; // web: 확장 없이 공개 명령으로 다루는 영상, win: 작은 유튜브 창을 열어 둔 곡
-const WEB = /^https?:$/.test(location.protocol), HOME = '', // HOME: 웹에 올린 주소(아직 올리지 않았으면 빈칸)
+const WEB = /^https?:$/.test(location.protocol), HOME = 'https://rams-kr.github.io/contibook/', // HOME: 웹에 올린 주소(아직 올리지 않았으면 빈칸)
    CAN_HEAR = !!navigator.mediaDevices?.getDisplayMedia; // 인터넷 주소로 열면 확장 없이도 유튜브가 화면 안에 뜬다. 파일로 열면 유튜브가 막는다(오류 153).
 const tubeSay = (m) => Tube.frame?.contentWindow?.postMessage({ conti: 'in', ...m }, m.type === 'hello' ? '*' : 'https://www.youtube.com'); // 첫 인사는 화면이 아직 안 열렸을 때도 보낸다
 function tubeClose() { clearInterval(Tube.ping); clearTimeout(Tube.limit); Tube.web?.end(); Tube.frame?.remove(); if (deck?.tube || deck?.web) { deck = null; L.src = null; L.chord = ''; L.a = L.b = null; L.rate = 1; } Object.assign(Tube, { id: '', for: '', state: '', frame: null, web: null, title: '' }); drawTube(); }
