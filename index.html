@@ -1879,7 +1879,7 @@ function nextJob() {
   if (!list.length) return null; const look = Seek.id && songById(Seek.id);
   if (look) return { text: `‘${look.title}’ 악보를 ${canDrag() ? '골라 이쪽으로 끌어오세요' : '복사해 오세요'}`, sub: `${canDrag() ? '옆 창의 그림을 끌어다 놓거나, 복사해서 Ctrl+V를 누르세요.' : seekHow()}${Seek.list.length ? ` 남은 ${Seek.list.length}곡도 이어서 찾습니다.` : ''}`, act: 'seekskip', label: '건너뛰기', more: [Seek.prev && ['seekback', '앞 곡에 한 장 더'], ['seekfront', '찾는 창 보기'], ['seekstop', '그만 찾기']].filter(Boolean) }; if (Auto.on) return { text: '영상을 차례로 듣고 있습니다', sub: '찾는 대로 표에 들어갑니다. 그동안 다른 칸을 채워도 됩니다.' };
   const ear = list.filter((s) => wantsEar(s) && !Auto.bad.has(s.id)), film = list.filter((s) => !ytId(s.link) && !s.key), sheet = list.filter((s) => !hasSheet(s)), form = list.filter((s) => !s.form.length);
-  if (ear.length && CAN_HEAR) return { text: `영상 ${ear.length}개에서 키와 템포 찾기`, sub: WEB ? '확인 창에서 ‘허용’만 누르면 차례로 듣습니다. 소리는 나지 않습니다.' : HOME ? '웹 주소로 열면 한 번에 찾습니다.' : '같은 폴더의 ‘콘티북 켜기’로 열면 한 번에 찾습니다.', act: 'auto', label: WEB ? '모두 찾기' : '여는 방법' };
+  if (ear.length && CAN_HEAR) return { text: `영상 ${ear.length}개에서 키와 템포 찾기`, sub: WEB ? extHears() ? '누르면 곡을 차례로 틀어 듣습니다. 확장이 있어 허용할 것이 없습니다.' : '확인 창에서 ‘허용’만 누르면 곡을 차례로 틀어 듣습니다.' : HOME ? '웹 주소로 열면 한 번에 찾습니다.' : '같은 폴더의 ‘콘티북 켜기’로 열면 한 번에 찾습니다.', act: 'auto', label: WEB ? '모두 찾기' : '여는 방법' };
   if (film.length) return { text: `영상이나 키가 없는 곡: ${names(film)}`, sub: '영상 주소를 복사하고 돌아오면 저절로 들어갑니다.', act: 'findvideo', id: film[0].id, label: `${film[0].title || '영상'} 찾기` };
   if (sheet.length) return { text: `악보가 없는 곡: ${names(sheet)}`, sub: `검색 창이 옆에 열립니다. ${seekHow()}`, act: 'findsheet', label: '악보 찾기', more: [['files', '가진 파일 넣기']] };
   if (form.length) return { text: `송폼이 빈 곡: ${names(form)}`, sub: '표에서 바로 적으세요. V1 C V2 C처럼 적고 Enter를 누르면 다음 곡으로 갑니다.', act: 'formfirst', label: '적기' };
@@ -2114,12 +2114,12 @@ function ytFrame(box, id, { auto = false, conti = false, on = null } = {}) {
   p.hi = setInterval(() => say({ event: 'listening', id: 1 }), 400); YT.add(p); return p; // 첫 인사에는 비밀이 없으므로 화면이 열리기 전에도 보낸다
 }
 
-/* 이 화면의 소리 받기. 원래 소리는 끄고, 키를 바꾼 소리는 떠 있는 작은 창에서 내보내 되울리지 않게 한다. */
+/* 이 화면의 소리 받기. 듣기만 할 때는 노래가 그대로 들리고, 키를 바꿔 들을 때만 원래 소리를 끄고 바꾼 소리를 떠 있는 작은 창에서 내보낸다. */
 const Cap = {
   stream: null, ctx: null, shift: null, check: null, win: null, feed: null,
   async open(out) {
     const media = navigator.mediaDevices, had = !!Cap.stream; if (!media?.getDisplayMedia) { toast('영상 소리는 컴퓨터의 Chrome이나 Edge에서 들을 수 있습니다.'); return false; }
-    const ask = had ? null : media.getDisplayMedia({ video: { displaySurface: 'browser', frameRate: { max: 5 } }, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'exclude', audio: { suppressLocalAudioPlayback: true, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const ask = had ? null : media.getDisplayMedia({ video: { displaySurface: 'browser', frameRate: { max: 5 } }, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'exclude', audio: { suppressLocalAudioPlayback: out, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     const win = out && !Cap.win ? window.documentPictureInPicture?.requestWindow({ width: 380, height: 132 }).catch(() => null) : null;
     try {
       if (ask) {
@@ -2142,36 +2142,46 @@ function pipDraw() {
 }
 
 /* 한 곡을 듣고 키와 템포를 찾는다. 영상 제목에 적힌 키와 귀로 들은 키가 맞으면 12초쯤에서 끝낸다. */
-async function hearOut(p, tell, stop) {
-  const ear = makeEar(Cap.ctx.sampleRate); let live = false, idle = Date.now(); Cap.feed = (d) => { if (live) ear.push(d); };
+async function hearOut(p, tell, stop, ext = false) {
+  const ear = ext ? extEar(p) : makeEar(Cap.ctx.sampleRate), t0 = Date.now(); let live = false, idle = Date.now(); if (!ext) Cap.feed = (d) => { if (live) ear.push(d); };
   try {
     for (;;) {
-      await nap(250); if (stop() || !Cap.stream) return null; const s = p.st, now = Date.now(); live = s.playerState === 1 && now - p.moved < 1200; if (live) idle = now;
+      await nap(250); if (stop() || (!ext && !Cap.stream)) return null; if (ear.bad || (ext && !ear.ready && Date.now() - t0 > 20000)) return { bad: ear.bad || '확장이 대답하지 않음(새로고침해 주세요)' }; const s = p.st, now = Date.now(); live = s.playerState === 1 && now - p.moved < 1200; if (live) idle = now;
       if (p.err) return { bad: p.err === 101 || p.err === 150 ? '밖에서 못 트는 영상' : '열리지 않는 영상' }; if (now - idle > (s.playerState === undefined ? 12000 : 45000)) return { bad: s.playerState === undefined ? '영상이 뜨지 않음' : '재생이 멈춤' };
-      ear.step(); tell(ear, s); const r = ear.result, t = ear.tempo, hint = titleHints(s.videoData?.title), sec = ear.seconds, over = s.playerState === 0 || (s.duration && s.currentTime > s.duration - 1); if (over && !r) return { bad: '소리를 듣지 못함' }; if (!r || (sec < 12 && !over)) continue;
-      const same = hint.key && r.options.slice(0, 3).includes(hint.key), near = t && hint.bpm && [t.bpm, t.alt].some((b) => b && Math.abs(b - hint.bpm) / hint.bpm < (same ? 0.18 : 0.05)); // 제목에 적힌 키가 귀로도 맞으면, 제목의 템포도 비슷할 때 그대로 믿는다
-      if (!(same && (near || !hint.bpm)) && sec < 25 && !over) continue;
-      const key = same ? hint.key : r.key, doubt = same || (r.sure > 0 && !hint.key) ? [] : [...new Set([hint.key, ...r.options])].filter((k) => k && k !== key).slice(0, 3);
-      return { key, bpm: near ? hint.bpm : t?.bpm || 0, alt: t?.alt || 0, meter: t?.meter || '', doubt, title: videoTitle(s.videoData?.title) };
+      ear.step(); tell(ear, s); const r = ear.result, t = ear.tempo, sec = ear.seconds, over = s.playerState === 0 || (s.duration && s.currentTime > s.duration - 1); if (over && !r) return { bad: '소리를 듣지 못함' }; const v = judge(r, t, s.videoData?.title, sec, over); if (v) return { ...v, title: videoTitle(s.videoData?.title) };
     }
-  } finally { Cap.feed = null; }
+  } finally { if (ext) ear.end(); else Cap.feed = null; }
+}
+function judge(r, t, title, sec, over) { // 귀로 들은 값과 영상 제목에 적힌 값을 맞춰 본다. 아직 이르면 null.
+  if (!r || (sec < 12 && !over)) return null; const hint = titleHints(title);
+  const same = hint.key && r.options.slice(0, 3).some((k) => majorOf(k) === majorOf(hint.key)), near = t && hint.bpm && [t.bpm, t.alt].some((b) => b && Math.abs(b - hint.bpm) / hint.bpm < (same ? 0.18 : 0.05)); // 제목에 적힌 키가 귀로도 맞으면, 제목의 템포도 비슷할 때 그대로 믿는다
+  // 나란한조(C와 Am)는 음이 같아 귀로는 오가므로 제목의 키를 따른다
+  if (!(same && (near || !hint.bpm)) && sec < 25 && !over) return null;
+  const key = same ? hint.key : r.key, doubt = same || (r.sure > 0 && !hint.key) ? [] : [...new Set([hint.key, ...r.options])].filter((k) => k && k !== key).slice(0, 3);
+  return { key, bpm: near ? hint.bpm : t?.bpm || 0, alt: t?.alt || 0, meter: t?.meter || '', doubt };
+}
+function extEar(p) { // 확장이 유튜브 화면 안에서 듣고 알려 주는 값을 귀처럼 쓴다. 탭 공유가 필요 없고 노래가 그대로 들린다.
+  const ear = { result: null, tempo: null, seconds: 0, ready: false, asleep: false, bad: '', step() {}, end() { clearInterval(hi); removeEventListener('message', on); } };
+  const hi = setInterval(() => { if (!ear.ready) p.frame.contentWindow?.postMessage({ conti: 'in', type: 'hello' }, '*'); }, 300);
+  const on = (e) => { const m = e.data; if (e.source !== p.frame.contentWindow || e.origin !== 'https://www.youtube.com' || m?.conti !== 'out') return; ear.ready = true; if (m.state === 'blocked') ear.bad = '밖에서 못 트는 영상'; if (m.state === 'nosound') ear.bad = '소리를 받지 못함'; if (m.state === 'on') Object.assign(ear, { result: m.result, tempo: m.tempo, seconds: m.seconds, asleep: m.asleep }); };
+  addEventListener('message', on); return ear;
 }
 function putHeard(s, r) { // 묻지 않고 넣는다. 사람이 이미 적은 값은 건드리지 않는다.
-  edit(() => { s.origKey = r.key; s.auto = true; s.doubt = r.doubt || []; s.key ||= r.key; if (r.bpm && !s.bpm) { s.bpm = String(r.bpm); if (s.meter === '4/4' && r.meter) s.meter = r.meter; } if (!s.title && r.title) s.title = r.title; }); return s;
+  edit(() => { if (!s.key || (s.auto && s.key === s.origKey)) s.key = r.key; s.origKey = r.key; s.auto = true; s.doubt = r.doubt || []; if (r.bpm && !s.bpm) { s.bpm = String(r.bpm); if (s.meter === '4/4' && r.meter) s.meter = r.meter; } if (!s.title && r.title) s.title = r.title; }); return s;
 }
 const wantsEar = (s) => !!ytId(s.link) && !s.origKey;
 const Auto = {
   on: false, list: [], i: 0, player: null, stop: false, bad: new Map(),
   async run(list) {
     if (Auto.on) { list.forEach((s) => { if (!Auto.list.includes(s.id)) Auto.list.push(s.id); }); return; }
-    if (!list.length) { toast('들을 영상이 없습니다.'); return; } if (!WEB) { howDialog(); return; } if (!await Cap.open(false)) return; Object.assign(Auto, { on: true, stop: false, list: list.map((s) => s.id), i: 0 }); Auto.bad.clear(); let done = 0; drawAuto();
-    for (; Auto.i < Auto.list.length && !Auto.stop && Cap.stream; Auto.i += 1) {
-      const s = songById(Auto.list[Auto.i]); if (!s || !wantsEar(s)) continue; drawAuto(); drawRail(); $('#auto .screen').innerHTML = ''; const p = Auto.player = ytFrame($('#auto .screen'), ytId(s.link), { auto: true, conti: !WEB });
-      const r = await hearOut(p, (ear, st) => { const el = $('#auto'); $('.bar i', el).style.width = `${Math.min(100, ear.seconds / 25 * 100)}%`; $('.say', el).textContent = st.playerState === 1 ? (ear.result ? `${ear.result.key}키로 들립니다` : '듣고 있습니다') : '영상을 기다립니다'; }, () => Auto.stop); p.end();
+    if (!list.length) { toast('들을 영상이 없습니다.'); return; } if (!WEB) { howDialog(); return; } const ext = extHears(); if (!ext && !await Cap.open(false)) return; Tube.web?.cmd('pauseVideo'); Object.assign(Auto, { on: true, stop: false, list: list.map((s) => s.id), i: 0 }); Auto.bad.clear(); let done = 0; drawAuto();
+    for (; Auto.i < Auto.list.length && !Auto.stop && (ext || Cap.stream); Auto.i += 1) {
+      const s = songById(Auto.list[Auto.i]); if (!s || !wantsEar(s)) continue; drawAuto(); drawRail(); $('#auto .screen').innerHTML = ''; const p = Auto.player = ytFrame($('#auto .screen'), ytId(s.link), { auto: true, conti: ext });
+      const r = await hearOut(p, (ear, st) => { const el = $('#auto'); $('.bar i', el).style.width = `${Math.min(100, ear.seconds / 25 * 100)}%`; $('.say', el).textContent = ear.asleep ? '영상 화면을 한 번 눌러 주세요' : st.playerState === 1 ? (ear.result ? `${ear.result.key}키로 들립니다` : '듣고 있습니다') : '영상을 기다립니다'; }, () => Auto.stop, ext); p.end();
       const now = songById(s.id); if (!r || !now) continue; if (r.bad) { Auto.bad.set(s.id, r.bad); drawRail(); continue; }
       const blank = !now.title; putHeard(now, r); done += 1; if (blank) await fillIn([now]);
     }
-    Auto.on = false; Auto.player = null; Cap.close(); $('#auto').hidden = true; drawRail(); if (done) toast(`${done}곡의 키와 템포를 채웠습니다.${Auto.bad.size ? ` ${Auto.bad.size}곡은 듣지 못했습니다.` : ''}`);
+    Auto.on = false; Auto.player = null; if (!ext) Cap.close(); $('#auto').hidden = true; drawRail(); if (done) toast(`${done}곡의 키와 템포를 채웠습니다.${Auto.bad.size ? ` ${Auto.bad.size}곡은 듣지 못했습니다.` : ''}`);
   },
 };
 function howDialog() { // 파일로 바로 열었을 때: 유튜브가 막으므로 여는 방법을 알려 준다
@@ -2343,8 +2353,8 @@ let deck = null; // 켜져 있는 소리 장치: {ctx, shift, el, stop}
 
 const spot = () => (deck?.el ? { t: deck.el.currentTime, total: deck.el.duration || 0, paused: deck.el.paused } : L.src === 'tube' || L.src === 'web' ? { t: L.t, total: L.total, paused: L.paused } : null);
 function takeHeard(s) { // 찾은 키와 템포는 바로 곡에 넣는다. 손으로 정한 값은 덮지 않는다.
-  const r = L.for === s?.id ? L.result : null; if (!r || (L.src !== 'file' && L.seconds < 25) || (s.origKey && (!s.auto || s.origKey === r.key))) return; const first = !s.origKey;
-  putHeard(s, { key: r.key, bpm: L.tempo?.bpm || 0, meter: L.tempo?.meter || '', doubt: r.sure ? [] : r.options.slice(1, 4) }); if (first) toast(`원곡 키 ${r.key}${L.tempo ? `, 템포 ${L.tempo.bpm}` : ''}을 넣었습니다.`, '되돌리기', A.undo);
+  const r = L.for === s?.id ? L.result : null; if (!r || (s.origKey && !s.auto)) return; const v = judge(r, L.tempo, L.src === 'tube' ? Tube.title : '', L.seconds, L.src === 'file'); if (!v || v.key === s.origKey) return; const first = !s.origKey;
+  putHeard(s, v); if (first) toast(`원곡 키 ${v.key}${v.bpm ? `, 템포 ${v.bpm}` : ''}을 넣었습니다.`, '되돌리기', A.undo);
 }
 function foundBox(s) {
   const r = L.for === s.id ? L.result : null; if (!r) return ''; const t = L.tempo;
@@ -2566,6 +2576,7 @@ function drawLineAdds(over, page, k) { // 이름표가 아직 없는 줄에만 �
 const Tube = { id: '', for: '', state: '', frame: null, web: null, ping: 0, limit: 0, title: '', missing: false, win: '' }; // web: 확장 없이 공개 명령으로 다루는 영상, win: 작은 유튜브 창을 열어 둔 곡
 const WEB = /^https?:$/.test(location.protocol), HOME = 'https://rams-kr.github.io/contibook/', // HOME: 웹에 올린 주소(아직 올리지 않았으면 빈칸)
    CAN_HEAR = !!navigator.mediaDevices?.getDisplayMedia; // 인터넷 주소로 열면 확장 없이도 유튜브가 화면 안에 뜬다. 파일로 열면 유튜브가 막는다(오류 153).
+const extHears = () => !!Tube.ext || !!document.documentElement.dataset.contiExt; // 확장이 깔려 있는가(웹 주소에서는 확장이 먼저 알리고, 켜기로 연 화면에서는 첫 대답으로 안다)
 const tubeSay = (m) => Tube.frame?.contentWindow?.postMessage({ conti: 'in', ...m }, m.type === 'hello' ? '*' : 'https://www.youtube.com'); // 첫 인사는 화면이 아직 안 열렸을 때도 보낸다
 function tubeClose() { clearInterval(Tube.ping); clearTimeout(Tube.limit); Tube.web?.end(); Tube.frame?.remove(); if (deck?.tube || deck?.web) { deck = null; L.src = null; L.chord = ''; L.a = L.b = null; L.rate = 1; } Object.assign(Tube, { id: '', for: '', state: '', frame: null, web: null, title: '' }); drawTube(); }
 function tubeOpen(s, again = false) {
@@ -2573,10 +2584,10 @@ function tubeOpen(s, again = false) {
   const missing = Tube.missing && !again; if (deck && !deck.web) deck.stop(true); tubeClose(); Tube.for = s.id; Tube.id = id; if (!id) { drawTube(); redrawListen(); return; }
   if (missing) { Tube.state = 'none'; drawTube(); return; }
   const p = ytFrame($('.vbox'), id, { conti: true, on: (q) => webTell(q, s.id), auto: !!Cap.win }); Tube.frame = p.frame; Tube.web = p; Tube.state = 'wait'; drawTube();
-  Tube.ping = setInterval(() => tubeSay({ type: 'hello' }), 300); Tube.limit = setTimeout(() => { if (Tube.state !== 'wait') return; clearInterval(Tube.ping); if (WEB && p.st.playerState !== undefined) { webStart(s.id); return; } if (WEB) { Tube.state = 'plain'; drawTube(); return; } Tube.missing = true; p.end(); Tube.frame = Tube.web = null; Tube.state = 'none'; drawTube(); redrawListen(); }, WEB ? (Tube.noext ? 0 : 1500) : 5000);
+  Tube.ping = setInterval(() => tubeSay({ type: 'hello' }), 300); Tube.limit = setTimeout(() => { if (Tube.state !== 'wait') return; const ping = Tube.ping; if (WEB && !extHears()) setTimeout(() => clearInterval(ping), 8000); else clearInterval(ping); if (WEB && p.st.playerState !== undefined) { webStart(s.id); return; } if (WEB) { Tube.state = 'plain'; drawTube(); return; } Tube.missing = true; p.end(); Tube.frame = Tube.web = null; Tube.state = 'none'; drawTube(); redrawListen(); }, WEB ? (extHears() ? 15000 : Tube.noext ? 0 : 1500) : 5000); // 확장이 있으면 유튜브가 늦게 열려도 기다린다. 없으면 바로 쓰되, 늦게 대답하는 확장도 잠시 더 부른다.
 }
 function webStart(id) { // 확장이 없으면 유튜브가 공개한 명령으로 재생·이동·빠르기를 다룬다
-  if (WEB) Tube.noext = true; Tube.state = 'web'; Object.assign(L, { src: 'web', for: id, semis: 0, cents: 0, a: null, b: null, rate: 1, check: null, now: '', chord: '', aim: true, loud: true, result: null, tempo: null });
+  if (WEB && !extHears()) Tube.noext = true; Tube.state = 'web'; Object.assign(L, { src: 'web', for: id, semis: 0, cents: 0, a: null, b: null, rate: 1, check: null, now: '', chord: '', aim: true, loud: true, result: null, tempo: null });
   deck = { web: true, shift: { tune: (n, c) => Cap.shift?.tune(n, c) }, stop() { tubeClose(); redrawListen(); } }; if (Cap.win) aimKey(songById(id)); webTell(Tube.web, id); drawTube(); redrawListen(); pipDraw();
 }
 function webTell(p, id) {
@@ -2587,7 +2598,7 @@ function webTell(p, id) {
 }
 addEventListener('message', (e) => {
   if (!Tube.frame || e.source !== Tube.frame.contentWindow || e.origin !== 'https://www.youtube.com' || e.data?.conti !== 'out') return; const m = e.data;
-  if (m.state === 'ready') { clearInterval(Tube.ping); Tube.missing = false; if (Tube.state === 'web' || Tube.state === 'plain') { deck = null; L.src = null; Tube.state = 'wait'; } if (Tube.state === 'wait') { Tube.state = 'load'; drawTube(); } return; }
+  if (m.state === 'ready') { clearInterval(Tube.ping); Tube.missing = false; Tube.ext = true; if (Tube.state === 'web' || Tube.state === 'plain') { deck = null; L.src = null; Tube.state = 'wait'; } if (Tube.state === 'wait') { Tube.state = 'load'; drawTube(); } return; }
   if (m.state === 'blocked' || m.state === 'nosound') { Tube.state = m.state; if (m.state === 'blocked') { Tube.web?.end(); Tube.frame = Tube.web = null; } drawTube(); redrawListen(); return; }
   if (m.state !== 'on') return; const s = songById(Tube.for); if (!s) { tubeClose(); return; }
   if (Tube.state !== 'on') { // 처음 연결된 순간
@@ -2875,8 +2886,8 @@ const GUIDE = [
     extra: () => `<button class="btn" data-g="copy">chrome://extensions 복사</button>${WEBHOST ? '<a class="btn" href="conti-key.zip" download>확장 파일 받기</a>' : ''}`, run: clipInstall },
   { name: '곡 넣기', title: '이번 주 곡을 아무렇게나 넣으세요', lead: '정해진 형식이 없습니다. 있는 그대로 넣으면 콘티북이 나눕니다.',
     steps: [['곡 이름만 적고 Enter', '쉼표로 여러 곡을 한 번에 적어도 됩니다.'], ['단톡방 글은 통째로 붙여 넣기', '날짜, 키, 유튜브 주소를 알아서 제자리에 넣습니다.'], ['순서는 끌어서 바꾸기', '잘못 들어가면 위쪽 되돌리기를 누르세요.']], run: clipSongs },
-  { name: '키와 템포', title: '영상을 듣고 키와 템포를 채웁니다', lead: '유튜브 주소가 있는 곡은 콘티북이 차례로 듣습니다. 한 곡에 15~25초쯤 걸리고 소리는 나지 않습니다.',
-    steps: [['‘모두 찾기’를 누릅니다', WEB ? '주소가 있는 곡이 모두 줄을 섭니다.' : '지금은 파일로 연 화면이라 영상이 막힙니다. 같은 폴더의 ‘콘티북 켜기’로 열어 주세요.'], ['확인 창에서 ‘허용’을 누릅니다', '이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.'], ['찾은 값이 표에 들어옵니다', '헷갈리는 곡은 다른 후보를 함께 보여 줍니다. 짐작이니 한 번 들어 보고 확인하세요.']], run: clipListen },
+  { name: '키와 템포', title: '영상을 듣고 키와 템포를 채웁니다', lead: '유튜브 주소가 있는 곡은 콘티북이 차례로 듣습니다. 한 곡에 15~25초쯤 걸리고, 그동안 노래가 그대로 들립니다.',
+    steps: [['‘모두 찾기’를 누릅니다', WEB ? '주소가 있는 곡이 모두 줄을 섭니다.' : '지금은 파일로 연 화면이라 영상이 막힙니다. 같은 폴더의 ‘콘티북 켜기’로 열어 주세요.'], ['확인 창에서 ‘허용’을 누릅니다', '확장을 설치했으면 이 창은 나오지 않습니다. 이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.'], ['찾은 값이 표에 들어옵니다', '헷갈리는 곡은 다른 후보를 함께 보여 줍니다. 짐작이니 한 번 들어 보고 확인하세요.']], run: clipListen },
   { name: '악보 넣기', title: '악보를 복사해 넣으면 새로 정리됩니다', lead: '작은 캡처도 키우고 또렷하게 다듬어 한 가지 양식으로 바꿉니다.',
     steps: [['‘악보 찾기’를 누릅니다', '옆에 검색 창이 열립니다. 이미 가진 악보 파일은 ‘파일’을 눌러 고르세요.'], ['마음에 드는 그림을 복사합니다', '그림을 오른쪽 클릭해 ‘이미지 복사’를 누른 뒤, 콘티북 화면에서 Ctrl+V를 누르세요.'], ['제목과 간격이 한 양식으로 정리됩니다', '노란 칸은 확실하지 않은 코드입니다. 눌러서 고치세요.']], run: clipSheet },
   { name: '키와 송폼', title: '부를 키를 바꾸면 악보도 바뀝니다', lead: '곡을 누르면 악보와 영상, 키가 한 화면에 나옵니다.',
