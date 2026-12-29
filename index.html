@@ -1467,6 +1467,12 @@ function findChords(gray, w, h, rgba) {
         groupWords(list, sp).forEach((q) => { const read = readWord(cut, w, q, sp); if (read && read.score > (read.text.length > 1 ? 0.6 : 0.78) && q.y1 > hh - cap * 0.6 && q.x0 > st.left + sp * 4) items.push({ ...q, y0: q.y0 + y0, y1: q.y1 + y0, read: { ...read, score: read.score - 0.02 }, li: 0 }); });
       }
     }
+    // 높은 음을 피해 같은 단에서 더 높거나 낮게 적은 코드. 글자 크기가 비슷하고, 같은 높이 바로 옆에 다른 글자가 없는 것만 받는다 (영어 가사 배제)
+    if (good.length) {
+      const caps = good.map((f) => tall(f)).sort((x, y) => x - y), cap = caps[caps.length >> 1], every = [...found, ...loose];
+      const beside = (f) => every.some((q) => q !== f && tall(q) > cap * 0.45 && Math.abs(q.y1 - f.y1) < cap * 0.5 && Math.max(q.x0 - f.x1, f.x0 - q.x1) < cap * 1.6);
+      found.filter((f) => !row.items.includes(f) && f.read.score > (f.read.text.length > 1 ? 0.68 : 0.78) && Math.abs(f.y1 - row.base) < sp * 5 && tall(f) > cap * 0.75 && tall(f) < cap * 1.35 && !row.items.some((q) => Math.min(q.x1, f.x1) - Math.max(q.x0, f.x0) > -sp * 0.3) && !beside(f)).forEach((f) => items.push(f));
+    }
     picked.push({ sp, left: st.left, items, loose: [...loose, ...found.filter((f) => f.read.score < 0.6)] });
   });
   // 확실히 읽은 코드로 악보의 키를 짐작한 뒤, 헷갈리는 곳은 그 키에서 흔한 코드 쪽으로 고른다
