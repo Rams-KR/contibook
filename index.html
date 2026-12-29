@@ -462,6 +462,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 @media(max-width:820px){.extdlg{padding:28px 20px 20px}.extgo{grid-template-columns:minmax(0,1fr);gap:18px}}
 .readbar small .btn.s{height:auto;min-height:0;padding:0 2px;font-size:inherit;color:var(--vio2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px),(max-height:640px){.extdlg{padding:28px 20px 20px}.extact{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:14px 20px 16px;background:#fff;border-top:1px solid #E8E8F2}}@media(max-width:820px){.extact label{margin-left:0}}
+.findv{justify-self:start;margin-top:4px;color:var(--vio2)}.linkrow .findv{margin:0}
 </style>
 </head>
 <body>
@@ -2587,9 +2588,10 @@ const putBox = () => `<form class="put" data-form="cand"><label for="cand">곡 �
 const addCard = () => `<div class="addcard"><button class="addgo" data-act="addtoggle" aria-expanded="false" aria-controls="addbody"><i>${icon('plus')}</i><b>곡 추가</b>${icon('dn')}</button><form class="put" id="addbody" data-form="cand" hidden><label for="cand">곡 이름이나 유튜브 주소</label><textarea id="cand" class="in" rows="2" spellcheck="false" placeholder="예: 은혜, 주님은 아시네">${esc($('#cand')?.value || '')}</textarea><div class="row"><small>여러 곡은 쉼표로 나눠 적으세요</small><button class="btn main">넣기</button></div></form></div>`;
 function paintAdd() { const c = $('.addcard'); if (!c) return; c.classList.toggle('open', !!S.adding); $('.addgo', c).setAttribute('aria-expanded', !!S.adding); $('form', c).hidden = !S.adding; }
 const chooseEmpty = () => `<div class="nosong"><h2>첫 곡을 넣으세요</h2>${putBox()}<ol><li><b>곡 넣기</b> 곡 이름만 적어도 됩니다. 유튜브 주소를 붙이면 영상이 바로 나옵니다.</li><li><b>키 정하기</b> 영상이 있으면 ‘판독하기’가 찾아 주고, 없으면 오른쪽에서 바로 고릅니다.</li><li><b>확정하기</b> 부르기로 한 곡만 콘티로 넘어갑니다.</li></ol></div>`;
+const findBtn = (s) => (s.title.trim() ? `<button type="button" class="btn text s findv" data-act="findvideo" data-id="${s.id}" title="주소를 복사하고 돌아오면 저절로 들어갑니다">유튜브에서 찾기</button>` : ''); // 곡 이름으로 검색 창을 연다. 복사해 돌아오면 grab()이 받는다
 function refBox(s) {
   const has = !!ytId(s.link);
-  return `<form class="put ref" data-form="ref"><div class="ph2"><label for="ref">${has ? '바꿀 유튜브 주소' : '참고 영상'}<small>${has ? '' : '없어도 됩니다'}</small></label>${has ? '<button type="button" class="btn text s" data-act="linkswap">바꾸지 않기</button>' : ''}</div><div class="row"><input id="ref" class="in" spellcheck="false" autocomplete="off" placeholder="유튜브 주소를 붙여 넣으면 키와 템포를 찾아 줍니다"><button class="btn">넣기</button></div></form>`;
+  return `<form class="put ref" data-form="ref"><div class="ph2"><label for="ref">${has ? '바꿀 유튜브 주소' : '참고 영상'}<small>${has ? '' : '없어도 됩니다'}</small></label>${has ? '<button type="button" class="btn text s" data-act="linkswap">바꾸지 않기</button>' : ''}</div><div class="row"><input id="ref" class="in" spellcheck="false" autocomplete="off" placeholder="유튜브 주소를 붙여 넣으면 키와 템포를 찾아 줍니다"><button class="btn">넣기</button></div>${findBtn(s)}</form>`;
 }
 function putRef(v) { const s = song(), id = ytId(v); if (!id) { toast('유튜브 주소가 아닙니다. youtube.com이나 youtu.be로 시작하는 주소를 넣어 주세요.'); return; } S.put = ''; setLink(s, `https://youtu.be/${id}`); drawPanel(); }
 async function putSong(v) { // 이름, 목록, 유튜브 주소 무엇이든 후보가 된다
@@ -2809,7 +2811,7 @@ function drawPanel(part) {
     <section class="sec"><h3>모든 쪽 아래</h3>${field('바닥글', 'c.foot', c.foot, 'placeholder="예: 올려 둔 음원 꼭 듣고 오기"')}<div class="row">${c.logo ? `<img class="logopic" src="${Assets.get(c.logo)?.url || ''}" alt="넣은 로고"><button class="btn s" data-act="logodel">로고 빼기</button>` : '<button class="btn s" data-act="logoadd">교회 로고 넣기</button>'}</div></section>`;
   } else {
     if (focus?.dataset?.bind !== 's.title') $('#phead').innerHTML = `${tile(s.key, 'lg')}<input class="titlein" data-bind="s.title" value="${esc(s.title)}" placeholder="곡 제목" aria-label="곡 제목">${S.at === 'choose' ? stateBadge(s) + songMenu(s) : ''}`; else $('#phead .k').outerHTML = tile(s.key, 'lg');
-    const video = `<section class="sec" id="sec-video"><div class="linkrow"><input class="in" value="${esc(s.link)}" id="link" placeholder="유튜브 주소" aria-label="유튜브 주소">${s.link ? '<button class="btn text s" data-act="openlink">유튜브에서 열기</button>' : ''}</div><div id="listen">${listenBox(s)}</div></section>`;
+    const video = `<section class="sec" id="sec-video"><div class="linkrow"><input class="in" value="${esc(s.link)}" id="link" placeholder="유튜브 주소" aria-label="유튜브 주소">${s.link ? '<button class="btn text s" data-act="openlink">유튜브에서 열기</button>' : findBtn(s)}</div><div id="listen">${listenBox(s)}</div></section>`;
     $('#side').innerHTML = S.at === 'choose' ? chooseMid(s, film) + chooseSide(s) : `${tabRow(s)}${pane('sheet', sheetTab(s))}${pane('key', keyTab(s) + moreTab(s))}${film ? video : ''}${pane('form', formTab(s))}`; if (S.at === 'work') glide($('.ptabs'), 'ptabs'); if (S.at === 'choose') paintInstead(s);
   }
   if (part && S.at === 'work') { const away = $(part)?.closest('.pane[hidden]'); if (away) setTab(away.dataset.k); }
@@ -3865,6 +3867,7 @@ document.addEventListener('change', (e) => {
 });
 function sizeSay() { const t = $('#say'); t.style.height = 'auto'; t.style.height = `${Math.min(260, Math.max(46, t.scrollHeight))}px`;
 }
+document.addEventListener('click', (e) => { const d = e.target.closest?.('summary')?.parentElement, id = d?.dataset.d; if (id) S.open[d.open ? 'delete' : 'add'](id); }, true); // 아래 알림은 늦게 온다. 그 사이 화면을 다시 그려도 접히지 않게 누를 때 적어 둔다
 document.addEventListener('toggle', (e) => { const id = e.target.dataset?.d; if (!id) return; if (e.target.open) S.open.add(id); else S.open.delete(id); }, true);
 document.addEventListener('keydown', (e) => {
   if (doorOn()) return; // 문이 떠 있는 동안에는 뒤 화면이 글쇠를 받지 않는다
@@ -3928,6 +3931,15 @@ addEventListener('drop', (e) => {
   importFiles(files, S.at === 'board' && files.length > 1 ? null : target);
 });
 document.addEventListener('pointerdown', cutDrag);
+/* 글을 적다가 바로 단추를 누르면, 적은 글이 들어가며 화면이 다시 그려져 누르던 단추가 사라진다. 그때는 새로 그려진 같은 단추를 이어서 누른다 */
+const pressName = (el) => (el.matches('summary') ? `접기 ${el.parentElement.dataset.d || el.textContent.trim()}` : JSON.stringify(Object.entries(el.dataset).sort()));
+let press = null;
+document.addEventListener('mousedown', (e) => { const el = e.button === 0 && document.activeElement?.matches('input,textarea') ? e.target.closest('[data-act],summary') : null; press = el && { el, name: pressName(el), x: e.clientX, y: e.clientY }; }, true);
+document.addEventListener('mouseup', (e) => {
+  const p = press; press = null; if (!p || p.el.isConnected || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 8) return;
+  const same = (el) => el && !el.disabled && pressName(el) === p.name, at = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-act],summary'), all = same(at) ? [at] : $$('[data-act],summary').filter((el) => same(el) && el.offsetParent);
+  if (all.length === 1) all[0].click();
+}, true);
 document.addEventListener('pointerdown', (e) => { if (e.target.closest('.pop')) return; if (S.started && e.target.closest('.over')) stagePointer(e); else if (!e.target.closest('#stage .tools')) closePop(); });
 let resizeWait; addEventListener('resize', () => { clearTimeout(resizeWait); resizeWait = setTimeout(() => { closePop(); if (S.at === 'work') drawStage(); }, 120); });
 addEventListener('pagehide', () => { if (S.started) save(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && S.started) save(); });
