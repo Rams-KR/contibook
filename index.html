@@ -2440,6 +2440,12 @@ let stageToken = 0;
 const canFilm = (s) => !!s && !!ytId(s.link) && innerWidth > 820 && Tube.state !== 'none' && Tube.state !== 'blocked';
 const filmOn = (s) => S.at === 'work' && canFilm(s) && showVid(s) && S.film === true; // 가운데는 악보 자리다. 영상은 사람이 옮겼을 때만 크게 나온다
 const showVid = (s) => (S.at === 'choose' ? !!ytId(s?.link) : false) || (S.at !== 'choose' && S.open.has('video')) || !!(deck && !deck.web && !deck.tube && L.for === s?.id); // 곡 화면에서는 영상이 접혀 있고, 듣는 중인 소리가 있으면 펼쳐 둔다
+// 화면의 실제 화소 수만큼 그린다. 손가락으로 확대하면 확대한 만큼 다시 그려 제목과 송폼, 악보가 함께 또렷하다. 너무 크면 휴대폰이 버거우므로 2400칸까지
+const sharpWidth = (w) => { const d = devicePixelRatio || 1; return Math.round(Math.max(w * d, Math.min(2400, w * d * Math.max(1, window.visualViewport?.scale || 1)))); };
+let sharpWait; window.visualViewport?.addEventListener('resize', () => { clearTimeout(sharpWait); sharpWait = setTimeout(() => {
+  const cv = $('#stage .paper > canvas:not(.turn)'), page = PAGES[S.page]; if (S.at !== 'work' || !cv || !page || !cv.clientWidth) return; const n = sharpWidth(cv.clientWidth); if (Math.abs(n - cv.width) < 3) return;
+  cv.width = n; cv.height = Math.round(n * PH / PW); drawPage(cv.getContext('2d'), S.conti, page, n / PW, view(), footOf(S.conti, S.page, PAGES.length));
+}, 200); });
 function drawStage(turn = 0) {
   const st = $('#stage'); if (S.at !== 'work') return;
   if (!$('.scroll', st)) st.innerHTML = '<div class="tools"></div><div class="body"><div class="pagelist" hidden></div><div class="scroll"><div class="stand"><div class="paper"><canvas></canvas><div class="over"></div></div></div></div><div class="nav"></div></div>';
@@ -2459,8 +2465,8 @@ function drawStage(turn = 0) {
     if (fwd) { old.getContext('2d').drawImage(cv, 0, 0); paper.append(old); old.onanimationend = () => old.remove(); }
     else { const keep = document.createElement('canvas'); keep.width = cv.width; keep.height = cv.height; keep.getContext('2d').drawImage(cv, 0, 0); keep.className = 'turn'; keep.style.animation = 'none'; keep.style.zIndex = 3; drawPage(old.getContext('2d'), S.conti, page, old.width / PW, view(), footOf(S.conti, S.page, PAGES.length)); paper.append(keep, old); old.onanimationend = () => { old.remove(); keep.remove(); }; }
   }
-  const dpr = Math.min(2.5, devicePixelRatio || 1); stand.style.width = `${w}px`; stand.style.height = `${h}px`; paper.style.width = `${w}px`; paper.style.height = `${h}px`;
-  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const n = sharpWidth(w); stand.style.width = `${w}px`; stand.style.height = `${h}px`; paper.style.width = `${w}px`; paper.style.height = `${h}px`;
+  if (cv.width !== n) { cv.width = n; cv.height = Math.round(n * h / w); }
   drawPage(cv.getContext('2d'), S.conti, page, cv.width / PW, view(), footOf(S.conti, S.page, PAGES.length));
   drawHits(w / PW); stageToken += 1;
 }
@@ -3001,7 +3007,7 @@ function showPeek() {
   const el = $('#fan .peek'), i = peekAt(), x = peekList[i], n = peekList.length; if (!el || !x) return; S.peek = x.k; const big = $('.big', el), name = x.p.song ? `${plainNo(songNumbers(S.conti).get(x.p.song.id) || '')}. ${(x.p.head || x.p.song).title || '제목 없는 곡'}` : '표지';
   $('.count', el).textContent = `${i + 1} / ${n}`; $$('[data-act=peekstep]', el).forEach((b) => { b.disabled = !peekList[i + +b.dataset.n]; }); $('.pname', el).textContent = name; big.dataset.id = x.p.song?.id || 'cover'; big.dataset.n = i; big.title = '누르면 이 쪽을 고치는 화면으로 갑니다'; big.setAttribute('aria-label', `${i + 1}쪽 ${name} 고치기`);
   $$('.fp', el).forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); const strip = $('.strip', el), t = $$('.fp', el)[i]; if (t) strip.scrollLeft = t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2;
-  const w = Math.round((big.clientWidth || 340) * Math.min(2, devicePixelRatio || 1)), sig = `${w}|${x.k}|${x.sig}`; if (big.sig === sig) return; big.sig = sig; $('canvas', big).replaceWith(pageCanvas(S.conti, peekList.map((q) => q.p), i, w, view()));
+  const w = Math.round((big.clientWidth || 340) * Math.min(4, devicePixelRatio || 1)), sig = `${w}|${x.k}|${x.sig}`; if (big.sig === sig) return; big.sig = sig; $('canvas', big).replaceWith(pageCanvas(S.conti, peekList.map((q) => q.p), i, w, view()));
 }
 Object.assign(S, { peek: 'cover:1' });
 
