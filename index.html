@@ -484,7 +484,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 .toolbox:not([hidden])~.scroll{left:76px}.pagelist:not([hidden])~.toolbox{left:116px}.pagelist:not([hidden])~.toolbox:not([hidden])~.scroll{left:178px}
 .picks{display:flex;gap:4px}.picks button{height:32px;min-width:34px;padding:0 10px;border-radius:9px;background:var(--now-tint);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}.picks button[aria-pressed=true]{background:var(--now);color:#fff}
 .carry,.draft{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:4px;white-space:nowrap;font-weight:700;color:var(--now)}.carry{pointer-events:none;padding:0 5px;font-size:12px;background:rgba(222,222,247,.85);box-shadow:0 0 0 1.5px var(--now)}.carry.form{padding:0;color:var(--ink)}
-.draft{z-index:3;cursor:grab;touch-action:none;user-select:none;font-family:"Conti Serif",serif;outline:1.5px solid var(--now);outline-offset:3px;background:#fff}.draft:active{cursor:grabbing}.draft.memo{padding:0 4px;font-family:var(--sans);font-weight:600;color:var(--ink);background:#FFE9A8}.draft.cuetag{border-radius:99px;font-family:var(--sans);color:#fff;background:#15161F}.carry.cuetag{padding:0;border-radius:99px;color:#fff;background:rgba(21,22,31,.82)}.draft.empty{opacity:.55}
+.draft{z-index:3;cursor:grab;touch-action:none;user-select:none;font-family:"Conti Serif",serif;outline:1.5px solid var(--now);outline-offset:3px;background:#fff}.draft:active{cursor:grabbing}.draft.memo{padding:0 4px;font-family:var(--sans);font-weight:600;color:var(--ink);background:#FFE9A8}.draft.cuetag,.carry.cuetag{border:0 solid #BC3A24;border-radius:0;font-family:var(--sans);color:#BC3A24;background:none}.carry.cuetag{box-shadow:none;outline:1.5px solid var(--now);outline-offset:3px}.draft.empty{opacity:.55}
 .picks .own{background:none;box-shadow:inset 0 0 0 1px var(--line)}.pop .picks{flex-wrap:wrap;margin:0 0 10px}.pop .picks button{height:28px;padding:0 8px;font-size:12px}.tools .picks{min-width:0;overflow-x:auto;scrollbar-width:none}
 @media(max-width:820px){.toolbox,.pagelist:not([hidden])~.toolbox{left:10px;right:10px;top:0;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px}.toolbox button{width:auto;height:44px}.toolbox:not([hidden])~.scroll,.pagelist:not([hidden])~.toolbox:not([hidden])~.scroll{left:0;top:56px}.picks{flex:none}}
 /* 고치는 중과 다 고친 순간 */
@@ -2135,10 +2135,28 @@ function markRect(block, m) {
   return { x: r.x + (m.x - c.x) / c.w * r.w, y: r.y + (m.y - c.y) / c.h * r.h, w: (m.w || 0) / c.w * r.w, h: (m.h || 0) / c.h * r.h };
 }
 const TAG = 11;
+/* 큐를 처음 놓을 때만 가까운 빈칸을 찾아 준다. 악보 그림과 표시를 작게 그려 보고 검은 점이 없는 칸을 고른다.
+   그 뒤로 끌어 옮기면 사람이 놓은 자리 그대로다. 가까이에 빈칸이 없으면 누른 자리에 놓는다 */
+const CueSpot = {
+  maps: new WeakMap(), K: 2, PAD: 6,
+  map(b, song, view) {
+    const r = b.rect, id = JSON.stringify([b.sheet.asset, b.sheet.clean, b.sheet.ink, b.sheet.crop, r, b.sheet.marks, song.sheetKey, shownKey(song, view?.up), [...HIDE]]), had = this.maps.get(b.sheet)?.get(id); if (had) return had;
+    const K = this.K, P = this.PAD, W = Math.ceil((r.w + P * 2) * K), H = Math.ceil((r.h + P * 2) * K), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.setTransform(K, 0, 0, K, (P - r.x) * K, (P - r.y) * K); g.textBaseline = 'alphabetic'; g.drawImage(sheetCanvas(b.sheet, false), r.x, r.y, r.w, r.h); drawMarks(g, b, song, view);
+    const px = g.getImageData(0, 0, W, H).data, sum = new Uint32Array((W + 1) * (H + 1)); for (let y = 0; y < H; y += 1) { let row = 0; for (let x = 0; x < W; x += 1) { const i = (y * W + x) * 4; if (px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11 < 200) row += 1; sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row; } }
+    const made = { W, H, sum }, all = this.maps.get(b.sheet) || new Map(); if (all.size > 3) all.clear(); all.set(id, made); this.maps.set(b.sheet, all); return made;
+  },
+  find(b, m, song, view) { // 빈칸의 왼쪽 위(pt)
+    const at = markBox(measure, b, m, song, view), { W, H, sum } = this.map(b, song, view), K = this.K, P = this.PAD, r = b.rect, bw = Math.ceil((at.w + 5) * K), bh = Math.ceil((at.h + 1) * K), x0 = Math.round((at.x - 2.5 - r.x + P) * K), y0 = Math.round((at.y - 0.5 - r.y + P) * K);
+    const ink = (x, y) => sum[(y + bh) * (W + 1) + x + bw] - sum[y * (W + 1) + x + bw] - sum[(y + bh) * (W + 1) + x] + sum[y * (W + 1) + x]; let best = null;
+    for (let dy = -28 * K; dy <= 28 * K; dy += 1) for (let dx = -16 * K; dx <= 16 * K; dx += 1) { const x = x0 + dx, y = y0 + dy, far = Math.abs(dy) + Math.abs(dx); if (x < 0 || y < 0 || x + bw > W || y + bh > H || (best && far >= best.far) || ink(x, y)) continue; best = { x: x / K + 2.5 + r.x - P, y: y / K + 0.5 + r.y - P, far }; }
+    return best;
+  },
+};
 function markBox(g, block, m, song, view) { // 화면에서 잡을 수 있는 자리
   const r = markRect(block, m);
   if (m.type === 'form') { useFont(g, TAG, 700); return { ...r, w: Math.max(TAG * 1.8, g.measureText(m.text).width + TAG), h: TAG * 1.65 }; }
-  if (m.type === 'cue') { useFont(g, 9, 700); return { ...r, w: g.measureText(m.text).width + 13, h: 15 }; }
+  if (m.type === 'cue') { useFont(g, 9, 700); return { ...r, w: g.measureText(m.text || '큐').width + 6.5, h: 11 }; }
   if (m.type === 'memo') { useFont(g, 10, 600); return { ...r, w: g.measureText(m.text).width + 8, h: 16 }; }
   if (m.type === 'chord' && r.h) { useFont(g, chordSize(block), 700); return { ...r, w: Math.max(r.w, chordShown(song, m, view, block.sheet.fresh).draw ? chordWidth(g, chordShown(song, m, view).text, chordSize(block)) : 0) }; }
   return r;
@@ -2168,7 +2186,7 @@ function drawMarks(g, block, song, view) {
   marks.forEach((m) => { if (HIDE.has(m.type)) return;
     const b = markBox(g, block, m, song, view);
     if (m.type === 'form') drawLabel(g, m.kind, m.text, b.x, b.y, b.w, b.h, TAG);
-    if (m.type === 'cue') { g.fillStyle = INK; g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, b.h / 2); g.fill(); g.fillStyle = '#fff'; useFont(g, 9, 700); g.fillText(m.text, b.x + 6.5, b.y + 10.7); }
+    if (m.type === 'cue') { g.fillStyle = song.mono ? INK : CUE; g.fillRect(b.x, b.y + 0.8, 1.6, b.h - 1.6); useFont(g, 9, 700); g.fillText(m.text, b.x + 4.5, b.y + 8.7); }
     if (m.type === 'memo') { g.fillStyle = MEMO; g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, 4); g.fill(); g.fillStyle = INK; useFont(g, 10, 600); g.fillText(m.text, b.x + 4, b.y + 11.6); }
   });
   g.restore();
@@ -2574,7 +2592,7 @@ function newMark(p, s) { // 누른 자리에 놓일 표시. 따라다니는 미�
   const c = cropOf(p.b.sheet), kx = c.w / p.b.rect.w, ky = c.h / p.b.rect.h, m = { id: uid(), type: S.tool.type, x: p.x, y: p.y };
   if (m.type === 'chord') { const hs = p.b.sheet.marks.filter((o) => o.type === 'chord').map((o) => o.h).sort((a, b) => a - b); m.h = hs[hs.length >> 1] || 8.5 * ky; m.w = 14 * kx; m.y -= m.h / 2; m.text = ''; m.added = true; m.sure = true; const near = p.b.sheet.marks.find((o) => o.type === 'chord' && Math.abs(o.y + o.h / 2 - p.y) < o.h * 1.2); if (near) m.y = near.y; }
   if (m.type === 'form') { const f = S.tool.f || s.form.find((q) => q.kind !== 'UP') || { kind: 'V', n: '1' }; m.kind = f.kind; m.text = formLabel(f); m.y -= TAG * 0.8 * ky; m.x -= TAG * 0.8 * kx; }
-  if (m.type === 'cue') { m.text = S.tool.text || ''; m.y -= 7.5 * ky; m.x -= 8 * kx; }
+  if (m.type === 'cue') { m.text = S.tool.text || ''; m.y -= 5.5 * ky; m.x -= 6 * kx; const to = CueSpot.find(p.b, m, s, viewFor(PAGES[S.page], view())); if (to) moveMark(p.b, m, to.x, to.y); }
   if (m.type === 'memo') { m.text = ''; m.y -= 8 * ky; }
   return m;
 }
@@ -2595,7 +2613,7 @@ function dragDraft(e) {
 function followTool(e) { // 고른 도구가 마우스를 따라다닌다
   let el = $('.carry'); const s = song(), t = S.tool?.type, p = t && t !== 'white' && !Draft && e.pointerType === 'mouse' && !e.buttons && e.target.closest?.('.over') && !e.target.closest('.hit') ? pointAt(e) : null; if (!p) { el?.remove(); return; }
   if (!el) { el = document.createElement('div'); $('.over').append(el); } const m = newMark(p, s), r = markBox(measure, p.b, m, s, viewFor(PAGES[S.page], view())), k = stageScale(); el.className = `carry ${t === 'cue' ? 'cuetag' : t}`; el.textContent = m.text || { chord: '코드', cue: '큐', memo: '메모' }[t];
-  el.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${Math.max(16, r.h * k)}px;${m.text ? `width:${r.w * k}px;` : ''}${t === 'cue' ? (m.text ? `height:${r.h * k}px;font-size:${9 * k}px` : 'padding:0 8px') : ''}`;
+  el.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${Math.max(16, r.h * k)}px;${m.text ? `width:${r.w * k}px;` : ''}${t === 'cue' ? `width:auto;height:${r.h * k}px;font-size:${9 * k}px;padding:0 ${2 * k}px 0 ${2.9 * k}px;border-left-width:${1.6 * k}px` : ''}`;
 }
 addEventListener('pointermove', followTool);
 function drawHits(k) {
@@ -2661,7 +2679,7 @@ function markPop(b, m, s, fresh) {
   const input = $('#popin', el); input?.focus({ preventScroll: true }); input?.select();
   if (fresh) { // 적는 글자가 놓일 자리에 바로 보인다
     const chip = document.createElement('div'); chip.className = `draft ${m.type === 'cue' ? 'cuetag' : m.type}`; chip.title = '끌어서 옮길 수 있습니다'; $('.over').append(chip);
-    const sync = () => { b = Draft.b; const r = markRect(b, m), size = (m.type === 'chord' ? chordSize({ ...b, sheet: { ...b.sheet, marks: [...b.sheet.marks, m] } }) : m.type === 'cue' ? 9 : 10) * k; chip.textContent = input.value || { chord: '코드', cue: '큐', memo: '메모' }[m.type]; chip.classList.toggle('empty', !input.value); chip.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${(m.type === 'chord' ? r.h : m.type === 'cue' ? 15 : 16) * k}px;font-size:${size}px${m.type === 'cue' ? `;padding:0 ${6.5 * k}px` : ''}`; };
+    const sync = () => { b = Draft.b; const r = markRect(b, m), size = (m.type === 'chord' ? chordSize({ ...b, sheet: { ...b.sheet, marks: [...b.sheet.marks, m] } }) : m.type === 'cue' ? 9 : 10) * k; chip.textContent = input.value || { chord: '코드', cue: '큐', memo: '메모' }[m.type]; chip.classList.toggle('empty', !input.value); chip.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${(m.type === 'chord' ? r.h : m.type === 'cue' ? 11 : 16) * k}px;font-size:${size}px${m.type === 'cue' ? `;padding:0 ${2 * k}px 0 ${2.9 * k}px;border-left-width:${1.6 * k}px` : ''}`; };
     Draft = { el: chip, pop: el, m, b, sync, seat }; sync(); input.oninput = sync;
   }
   const drop = () => edit(() => { b.sheet.marks = b.sheet.marks.filter((o) => o !== m); if (m.type === 'form') formFromMarks(s); if (m.type === 'chord' && !m.added) b.sheet.marks.push({ id: uid(), type: 'white', x: m.x - 0.002, y: m.y - 0.002, w: m.w + 0.004, h: m.h + 0.004 }); });
