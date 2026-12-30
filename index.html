@@ -477,6 +477,14 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 .cast button:before,#door:not([data-step=role]) .cast button:before{width:96%;height:9%;bottom:-1.2%;background:radial-gradient(46% 26% at 50% 50%,rgba(24,22,60,.5),transparent),radial-gradient(closest-side,rgba(60,56,130,.3),transparent);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .5s}.cast button[data-at=on]:before{width:104%;height:11%;background:radial-gradient(46% 26% at 50% 50%,rgba(24,22,60,.58),transparent),radial-gradient(closest-side,rgba(70,66,170,.36),transparent)}
 /* 첫 화면(PC): 세 사람을 허리 위로 크게. 아래는 화면 끝에서 잘린다 */
 @media(min-width:821px) and (min-height:640px){#door[data-step=home]{overflow:hidden}#door[data-step=home] .cast{--h:clamp(400px,calc((100dvh - max(84px,10dvh) - min(17.2dvh,152px) - 250px)*1.62),760px);margin-bottom:calc(var(--h)*-.42)}#door[data-step=home] .cast button{width:calc(var(--h)*.56)}}
+/* 악보 편집 도구 막대와 놓는 중인 표시 */
+.toolbox{position:absolute;left:14px;top:6px;z-index:5;display:grid;gap:3px;padding:5px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 26px -12px rgba(40,38,90,.28)}.toolbox[hidden]{display:none}
+.toolbox button{display:grid;justify-items:center;align-content:center;gap:3px;width:52px;height:52px;border-radius:12px;color:var(--sub);font-size:11.5px;font-weight:600}.toolbox button:hover{background:var(--soft);color:var(--ink)}.toolbox button[aria-pressed=true]{background:var(--now);color:#fff}.toolbox .ic{width:20px;height:20px}
+.toolbox:not([hidden])~.scroll{left:76px}.pagelist:not([hidden])~.toolbox{left:116px}.pagelist:not([hidden])~.toolbox:not([hidden])~.scroll{left:178px}
+.picks{display:flex;gap:4px}.picks button{height:32px;min-width:34px;padding:0 10px;border-radius:9px;background:var(--now-tint);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}.picks button[aria-pressed=true]{background:var(--now);color:#fff}
+.carry,.draft{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:4px;white-space:nowrap;font-weight:700;color:var(--now)}.carry{pointer-events:none;padding:0 5px;font-size:12px;background:rgba(222,222,247,.85);box-shadow:0 0 0 1.5px var(--now)}.carry.form{padding:0;color:var(--ink)}
+.draft{z-index:3;cursor:grab;touch-action:none;user-select:none;font-family:"Conti Serif",serif;outline:1.5px solid var(--now);outline-offset:3px;background:#fff}.draft:active{cursor:grabbing}.draft.memo{padding:0 4px;font-family:var(--sans);font-weight:600;color:var(--ink);background:#FFE9A8}.draft.empty{opacity:.55}
+@media(max-width:820px){.toolbox,.pagelist:not([hidden])~.toolbox{left:10px;right:10px;top:0;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px}.toolbox button{width:auto;height:44px}.toolbox:not([hidden])~.scroll,.pagelist:not([hidden])~.toolbox:not([hidden])~.scroll{left:0;top:56px}.picks{flex:none}}
 /* 고치는 중과 다 고친 순간 */
 .sweep,.scan{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:2px;z-index:2}.sweep canvas{display:block;width:100%;height:100%;animation:wipe 1.1s cubic-bezier(.45,.05,.4,1) forwards}
 .sweep i,.scan:before{content:"";position:absolute;left:0;right:0;top:-18%;height:18%;background:linear-gradient(to bottom,rgba(124,116,240,0),rgba(124,116,240,.24));border-bottom:2px solid rgba(110,102,232,.75);box-shadow:0 6px 18px rgba(124,116,240,.35)}
@@ -2308,7 +2316,7 @@ const ICONS = {
   grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>',
   down: '<path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/>', stage: '<path d="M4 5h16v10H4zM12 15v5M8 20h8"/>', undo: '<path d="M9 7L4 12l5 5M4 12h10a6 6 0 016 6"/>', trash: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', out: '<path d="M12 5v14m0 0l-5-5m5 5l5-5"/>', into: '<path d="M12 19V5m0 0L7 10m5-5l5 5"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3.4"/>', play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>', stop: '<path d="M7 7h10v10H7z" fill="currentColor"/>', book: '<path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12"/>', turn: '<path d="M19 12a7 7 0 11-2.2-5.1M19 4v4h-4"/>', crop: '<path d="M7 3v14h14M3 7h14v14"/>', up: '<path d="M6 15l6-6 6 6"/>', dn: '<path d="M6 9l6 6 6-6"/>',
 };
-Object.assign(ICONS, { loop: '<path d="M17 3.5l3 3-3 3M20 6.5H8a4 4 0 00-4 4V12M7 20.5l-3-3 3-3M4 17.5h12a4 4 0 004-4V12"/>', dots: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.8"/>', cal: '<path d="M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', film: '<path d="M4 6h16v12H4zM10 9.5l5 2.5-5 2.5z"/>', note: '<path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.3" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.6" cy="15.3" rx="2.7" ry="2.2" fill="currentColor"/>', pen: '<path d="M14 5l5 5L9 20H4v-5z"/>', paste: '<path d="M8 5H6v15h12V5h-2M9 3h6v4H9zM9 12h6M9 16h4"/>', pic: '<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', go: '<path d="M4 12h15M13.5 6l6 6-6 6"/>', tune: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>', cloud: '<path d="M7 18.5a4.5 4.5 0 01-.4-9 6 6 0 0111.5 1.6 3.8 3.8 0 01-.6 7.4H7z"/><path d="M9.5 13.6l2 2 3.6-3.8"/>', link: '<path d="M10 14a4 4 0 005.7 0l3-3A4 4 0 0013 5.300l-1 1M14 10a4 4 0 00-5.700 0l-3 3A4 4 0 0011 18.700l1-1"/>', print: '<path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/>' });
+Object.assign(ICONS, { loop: '<path d="M17 3.5l3 3-3 3M20 6.5H8a4 4 0 00-4 4V12M7 20.5l-3-3 3-3M4 17.5h12a4 4 0 004-4V12"/>', dots: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.8"/>', cal: '<path d="M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', point: '<path d="M6 4l12.5 7.2-5.600 1.500-2.900 5.100z"/>', label: '<path d="M4 6h10.500l5.500 6-5.500 6H4z"/>', memo: '<path d="M5 4.500h14v10L14.500 19.500H5zM14.500 19.500v-5H19M8.500 9h7"/>', erase: '<path d="M13.500 5l5.500 5.500-8.500 8.500H7l-3-3zM9 9.500l5.500 5.500M10.500 19H20"/>', film: '<path d="M4 6h16v12H4zM10 9.5l5 2.5-5 2.5z"/>', note: '<path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.3" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.6" cy="15.3" rx="2.7" ry="2.2" fill="currentColor"/>', pen: '<path d="M14 5l5 5L9 20H4v-5z"/>', paste: '<path d="M8 5H6v15h12V5h-2M9 3h6v4H9zM9 12h6M9 16h4"/>', pic: '<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', go: '<path d="M4 12h15M13.5 6l6 6-6 6"/>', tune: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>', cloud: '<path d="M7 18.5a4.5 4.5 0 01-.4-9 6 6 0 0111.5 1.6 3.8 3.8 0 01-.6 7.4H7z"/><path d="M9.5 13.6l2 2 3.6-3.8"/>', link: '<path d="M10 14a4 4 0 005.7 0l3-3A4 4 0 0013 5.300l-1 1M14 10a4 4 0 00-5.700 0l-3 3A4 4 0 0011 18.700l1-1"/>', print: '<path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/>' });
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
 const S = { conti: null, at: 'board', sel: 'cover', page: 0, tool: null, big: false, fit: 'page', scale: 1, tab: 'key', contis: [], undo: [], redo: [], started: false, active: null, view: 'stage', open: new Set() }; // at: 선곡 준비(choose), 콘티 표(board), 한 곡(work), PDF와 공유(send)
@@ -2515,13 +2523,12 @@ let sharpWait; window.visualViewport?.addEventListener('resize', () => { clearTi
 }, 200); });
 function drawStage(turn = 0) {
   const st = $('#stage'); if (S.at !== 'work') return;
-  if (!$('.scroll', st)) st.innerHTML = '<div class="tools"></div><div class="askbar" hidden></div><div class="body"><div class="pagelist" hidden></div><div class="scroll"><div class="stand"><div class="paper"><canvas></canvas><div class="over"></div></div></div></div><div class="nav"></div></div>';
+  if (!$('.scroll', st)) st.innerHTML = `<div class="tools"></div><div class="askbar" hidden></div><div class="body"><div class="pagelist" hidden></div>${toolBox()}<div class="scroll"><div class="stand"><div class="paper"><canvas></canvas><div class="over"></div></div></div></div><div class="nav"></div></div>`;
   const s = song(), page = PAGES[S.page], onSheet = page?.kind === 'song' && page.blocks?.length, scroll = $('.scroll', st);
-  const tool = (k, t) => `<button data-act="tool" data-k="${k}" aria-pressed="${S.tool?.type === k}">${t}</button>`, whole = !s || !hasSheet(s), fit = whole ? 'page' : S.fit, fitName = fit === 'page' ? '한 장 맞춤' : '너비 맞춤'; // 표지와 악보 없는 곡은 늘 한 장이 다 보인다. 키우면 안내와 단추가 밀려난다
+  const whole = !s || !hasSheet(s), fit = whole ? 'page' : S.fit, fitName = fit === 'page' ? '한 장 맞춤' : '너비 맞춤'; // 표지와 악보 없는 곡은 늘 한 장이 다 보인다. 키우면 안내와 단추가 밀려난다
   const film = filmOn(s); $('#app').classList.toggle('film', film);
-  const tips = { chord: '코드를 넣을 자리를 누르세요', form: '구간 이름을 붙일 자리를 누르세요', memo: '메모를 적을 자리를 누르세요', white: '지울 부분을 끌어서 덮으세요' };
-  $('.tools', st).innerHTML = film ? `<button class="btn s on" data-act="film">${hasSheet(s) ? '악보 보기' : '빈 악보 보기'}</button>${hasSheet(s) ? '' : '<button class="btn s" data-act="findsheet">악보 찾기</button><button class="btn s" data-act="files">악보 파일 고르기</button>'}<span class="sep"></span><span class="tip">← → 10초 이동, 스페이스 재생·멈춤</span>` : `${onSheet ? `<div class="segs" role="group" aria-label="보기와 편집 도구"><button data-act="look" aria-pressed="${!S.tool}">보기</button>${tool('form', '구간 이름')}${tool('chord', '코드 추가')}${tool('memo', '메모')}${tool('white', '지우개')}</div>${S.tool ? `<span class="tip">${tips[S.tool.type]}</span><button class="btn s endtool" data-act="look">끝내기</button>` : ''}<span class="sep"></span>${verSegs(s)}<button class="btn s ${s.mono ? 'on' : ''}" data-act="mono" aria-pressed="${!!s.mono}" title="${s.mono ? '원래 색으로 되돌립니다' : '이 곡 악보를 흰 바탕에 검은 글자와 음표로 바꿉니다. 원본은 그대로 있습니다'}">흑백</button>` : `<span class="sep"></span>${s?.other ? verSegs(s) : ''}`}${onSheet && s.sheets.length ? '<button class="btn s swapb" data-act="findsheet" title="이 곡의 악보를 다시 찾아 바꿉니다">악보 바꾸기</button>' : ''}${canFilm(s) ? '<button class="btn s" data-act="film">영상을 가운데로</button>' : ''}<div class="zoomer"><button data-act="scale" data-n="-1" aria-label="작게" title="작게">−</button><button data-act="fit" ${whole && S.scale === 1 ? 'disabled' : ''} title="${S.scale === 1 ? `누르면 ${S.fit === 'page' ? '너비' : '한 장'}에 맞춥니다` : '원래 크기로 되돌립니다'}">${S.scale === 1 ? fitName : `${Math.round(S.scale * 100)}%`}</button><button data-act="scale" data-n="1" aria-label="크게" title="크게">+</button></div><button class="btn s hidem ${S.big ? 'on' : ''}" data-act="zoom" aria-pressed="${S.big}" title="${S.big ? '조정판과 곡 줄을 다시 보입니다 (Esc)' : '조정판과 곡 줄을 접고 악보만 크게 봅니다'}">${S.big ? '돌아가기' : '크게 보기'}</button>${S.fold && !S.big ? `<button class="btn s hidem" data-act="fold">${icon('tune')}조정 열기</button>` : ''}`;
-  glide($('.segs:not(.vers)', st), 'segs'); drawAsk(s, film || (!onSheet && !page?.chart)); drawStrip(s);
+  $('.tools', st).innerHTML = film ? `<button class="btn s on" data-act="film">${hasSheet(s) ? '악보 보기' : '빈 악보 보기'}</button>${hasSheet(s) ? '' : '<button class="btn s" data-act="findsheet">악보 찾기</button><button class="btn s" data-act="files">악보 파일 고르기</button>'}<span class="sep"></span><span class="tip">← → 10초 이동, 스페이스 재생·멈춤</span>` : `${onSheet ? `${S.tool ? toolBar(s) : ''}<span class="sep"></span>${S.tool ? '' : verSegs(s)}<button class="btn s ${s.mono ? 'on' : ''}" data-act="mono" aria-pressed="${!!s.mono}" title="${s.mono ? '원래 색으로 되돌립니다' : '이 곡 악보를 흰 바탕에 검은 글자와 음표로 바꿉니다. 원본은 그대로 있습니다'}">흑백</button>` : `<span class="sep"></span>${s?.other ? verSegs(s) : ''}`}${onSheet && s.sheets.length ? '<button class="btn s swapb" data-act="findsheet" title="이 곡의 악보를 다시 찾아 바꿉니다">악보 바꾸기</button>' : ''}${canFilm(s) ? '<button class="btn s" data-act="film">영상을 가운데로</button>' : ''}<div class="zoomer"><button data-act="scale" data-n="-1" aria-label="작게" title="작게">−</button><button data-act="fit" ${whole && S.scale === 1 ? 'disabled' : ''} title="${S.scale === 1 ? `누르면 ${S.fit === 'page' ? '너비' : '한 장'}에 맞춥니다` : '원래 크기로 되돌립니다'}">${S.scale === 1 ? fitName : `${Math.round(S.scale * 100)}%`}</button><button data-act="scale" data-n="1" aria-label="크게" title="크게">+</button></div><button class="btn s hidem ${S.big ? 'on' : ''}" data-act="zoom" aria-pressed="${S.big}" title="${S.big ? '조정판과 곡 줄을 다시 보입니다 (Esc)' : '조정판과 곡 줄을 접고 악보만 크게 봅니다'}">${S.big ? '돌아가기' : '크게 보기'}</button>${S.fold && !S.big ? `<button class="btn s hidem" data-act="fold">${icon('tune')}조정 열기</button>` : ''}`;
+  const kit = $('.toolbox', st); kit.hidden = film || !onSheet; $$('button', kit).forEach((x) => x.setAttribute('aria-pressed', (x.dataset.k || '') === (S.tool?.type || ''))); drawAsk(s, film || (!onSheet && !page?.chart)); drawStrip(s);
   $('.nav', st).innerHTML = `<button class="icon" data-act="prev" aria-label="이전 쪽" ${S.page ? '' : 'disabled'}>${icon('prev')}</button><span>${S.page + 1} / ${PAGES.length}</span><button class="icon" data-act="next" aria-label="다음 쪽" ${S.page < PAGES.length - 1 ? '' : 'disabled'}>${icon('next')}</button>`;
   const stand = $('.stand', st), paper = $('.paper', st), cv = $('canvas', paper);
   const many = !$('.pagelist', st).hidden, pad = innerWidth < 820 ? 28 : many ? 150 : 56, fitW = Math.max(240, scroll.clientWidth - pad), fitH = Math.max(300, scroll.clientHeight - 70);
@@ -2542,6 +2549,40 @@ function drawStrip(s) {
   const el = $('.pagelist'), mine = s ? PAGES.map((p, i) => [p, i]).filter(([p]) => (p.group || [p.song]).some((x) => x?.id === s.id)) : []; el.hidden = mine.length < 2 || innerWidth < 1000; if (el.hidden) { el.innerHTML = ''; return; }
   el.replaceChildren(...mine.map(([, i], n) => { const b = document.createElement('button'); b.dataset.act = 'pageto'; b.dataset.n = i; b.setAttribute('aria-label', `${n + 1}쪽`); if (i === S.page) b.setAttribute('aria-current', 'page'); b.append(pageCanvas(S.conti, PAGES, i, 168, view()), `${n + 1}`); return b; }));
 }
+/* 악보 편집 도구: 그림판처럼 하나를 골라 쓴다. 고른 도구는 보라. 글쇠는 V C S M E */
+const KIT = [['', '선택', 'point', 'V', '표시를 눌러 고치고, 끌어서 옮깁니다'], ['chord', '코드', 'note', 'C', '코드를 넣습니다'], ['form', '구간', 'label', 'S', 'V1, C 같은 구간 이름을 붙입니다'], ['memo', '메모', 'memo', 'M', '메모를 적습니다'], ['white', '지우개', 'erase', 'E', '끌어서 덮은 자리를 지웁니다']];
+const toolBox = () => `<div class="toolbox" role="toolbar" aria-label="악보 편집 도구">${KIT.map(([k, t, i, key, tip]) => `<button data-act="${k ? 'tool' : 'look'}" data-k="${k}" title="${tip} (${key})">${icon(i)}<span>${t}</span></button>`).join('')}</div>`;
+function toolBar(s) { // 고른 도구로 무엇을 할지. 구간은 붙일 이름을 여기서 고른다
+  if (S.tool.type !== 'form') return `<span class="tip">${{ chord: '코드를 넣을 자리를 누르세요', memo: '메모를 적을 자리를 누르세요', white: '지울 부분을 끌어서 덮으세요' }[S.tool.type]}</span>`;
+  return `<span class="tip">붙일 이름</span><div class="picks" role="group" aria-label="붙일 구간 이름">${formChoices(s).map((f, i) => `<button data-act="toolname" data-i="${i}" aria-pressed="${formLabel(f) === formLabel(S.tool.f)}">${esc(formLabel(f))}</button>`).join('')}</div>`;
+}
+function newMark(p, s) { // 누른 자리에 놓일 표시. 따라다니는 미리 보기와 실제로 놓이는 자리가 같다
+  const c = cropOf(p.b.sheet), kx = c.w / p.b.rect.w, ky = c.h / p.b.rect.h, m = { id: uid(), type: S.tool.type, x: p.x, y: p.y };
+  if (m.type === 'chord') { const hs = p.b.sheet.marks.filter((o) => o.type === 'chord').map((o) => o.h).sort((a, b) => a - b); m.h = hs[hs.length >> 1] || 8.5 * ky; m.w = 14 * kx; m.y -= m.h / 2; m.text = ''; m.added = true; m.sure = true; const near = p.b.sheet.marks.find((o) => o.type === 'chord' && Math.abs(o.y + o.h / 2 - p.y) < o.h * 1.2); if (near) m.y = near.y; }
+  if (m.type === 'form') { const f = S.tool.f || s.form.find((q) => q.kind !== 'UP') || { kind: 'V', n: '1' }; m.kind = f.kind; m.text = formLabel(f); m.y -= TAG * 0.8 * ky; m.x -= TAG * 0.8 * kx; }
+  if (m.type === 'memo') { m.text = ''; m.y -= 8 * ky; }
+  return m;
+}
+function moveMark(b, m, X, Y) { // 종이 위 자리(pt)로 옮긴다. 다른 악보 조각 위로 가면 그 조각의 표시가 된다
+  const list = PAGES[S.page].blocks, to = list.find((q) => X >= q.rect.x - 6 && X <= q.rect.x + q.rect.w && Y >= q.rect.y - 6 && Y <= q.rect.y + q.rect.h) || b, r = to.rect, c = cropOf(to.sheet), o = cropOf(b.sheet);
+  if (to !== b) { if (m.w) m.w *= b.rect.w / o.w * c.w / r.w; if (m.h) m.h *= b.rect.h / o.h * c.h / r.h; }
+  m.x = c.x + (Math.max(r.x - 2, Math.min(r.x + r.w - 8, X)) - r.x) / r.w * c.w; m.y = c.y + (Math.max(r.y - 4, Math.min(r.y + r.h - 8, Y)) - r.y) / r.h * c.h; return to;
+}
+let Draft = null; // 적는 중인 표시: 다 적기 전에도 끌거나 다른 자리를 눌러 옮긴다
+function dragDraft(e) {
+  const d = Draft, k = stageScale(), box = $('.paper').getBoundingClientRect(), at = (ev) => [(ev.clientX - box.left) / k, (ev.clientY - box.top) / k]; let [x, y] = at(e), r = markRect(d.b, d.m);
+  if (!e.target.closest('.draft')) { d.b = moveMark(d.b, d.m, x, y - (d.m.type === 'chord' ? r.h / 2 : 8)); d.sync(); r = markRect(d.b, d.m); }
+  const ox = x - r.x, oy = y - r.y; let moved = false;
+  const move = (ev) => { if (Draft !== d) return; const [nx, ny] = at(ev); if (!moved && Math.hypot(nx - x, ny - y) * k < 3) return; moved = true; d.pop.style.visibility = 'hidden'; d.b = moveMark(d.b, d.m, nx - ox, ny - oy); d.sync(); };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (Draft !== d) return; d.pop.style.visibility = ''; d.seat(); $('input', d.pop)?.focus(); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+}
+function followTool(e) { // 고른 도구가 마우스를 따라다닌다
+  let el = $('.carry'); const s = song(), t = S.tool?.type, p = t && t !== 'white' && !Draft && e.pointerType === 'mouse' && !e.buttons && e.target.closest?.('.over') && !e.target.closest('.hit') ? pointAt(e) : null; if (!p) { el?.remove(); return; }
+  if (!el) { el = document.createElement('div'); $('.over').append(el); } const m = newMark(p, s), r = markBox(measure, p.b, m, s, viewFor(PAGES[S.page], view())), k = stageScale(); el.className = `carry ${t}`; el.textContent = t === 'form' ? m.text : t === 'chord' ? '코드' : '메모';
+  el.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${Math.max(16, r.h * k)}px;${t === 'form' ? `width:${r.w * k}px` : ''}`;
+}
+addEventListener('pointermove', followTool);
 function drawHits(k) {
   const over = $('.over'), page = PAGES[S.page]; if (!over) return; over.innerHTML = ''; over.className = `over ${S.tool ? 'place' : ''}`; over.style.cssText = 'position:absolute;inset:0'; if (page?.kind !== 'song') return;
   const g = measure;
@@ -2550,7 +2591,7 @@ function drawHits(k) {
     const r = markBox(g, b, m, page.song, viewFor(page, view())), el = document.createElement('button'); el.className = `hit ${m.sure === false ? 'unsure' : ''} ${S.active === m.id ? 'act' : ''}`; el.dataset.m = m.id; el.dataset.b = bi;
     const p = m.type === 'chord' ? 2.5 : 1; el.style.cssText = `left:${(r.x - p) * k}px;top:${(r.y - p) * k}px;width:${(r.w + p * 2) * k}px;height:${(r.h + p * 2) * k}px`;
     const names = { chord: '코드', form: '송폼', memo: '메모', white: '지운 자리' }; el.setAttribute('aria-label', `${names[m.type]} ${m.type === 'chord' ? chordShown(page.song, m, viewFor(page, view())).text : m.text || ''}`); el.title = m.type === 'white' ? '누르면 지우개 자국을 없앱니다' : '누르면 고치고, 끌면 옮깁니다';
-    if (S.tool) el.style.pointerEvents = 'none'; over.append(el);
+    if (S.tool && S.tool.type !== m.type) el.style.pointerEvents = 'none'; over.append(el); // 도구를 든 채로도 같은 종류는 잡아 옮긴다
   }));
   if (needsMove(page.song) && !S.tool) page.blocks.forEach((b, bi) => { const c = cropOf(b.sheet); leftBehind(b.sheet).forEach((q) => { const el = document.createElement('button'); el.className = 'hit missed'; el.dataset.act = 'fixmissed'; el.dataset.b = bi; el.dataset.i = b.sheet.missed.indexOf(q); el.title = '읽지 못해 옛 키로 남은 코드입니다. 눌러서 적으세요'; el.setAttribute('aria-label', '읽지 못한 코드 적기'); el.style.cssText = `left:${(b.rect.x + (q.x - c.x) / c.w * b.rect.w - 2.5) * k}px;top:${(b.rect.y + (q.y - c.y) / c.h * b.rect.h - 2.5) * k}px;width:${(q.w / c.w * b.rect.w + 5) * k}px;height:${(q.h / c.h * b.rect.h + 5) * k}px`; over.append(el); }); });
   drawLineAdds(over, page, k);
@@ -2563,7 +2604,7 @@ function pointAt(e) { // 화면 좌표 → 악보 이미지 안의 위치(0~1)
 }
 function stagePointer(e) {
   if (!e.target.closest('.over') || e.button) return;
-  const hit = e.target.closest('.hit'), page = PAGES[S.page]; if (hit?.classList.contains('missed')) return;
+  if (Draft) { e.preventDefault(); dragDraft(e); return; } const hit = e.target.closest('.hit'), page = PAGES[S.page]; if (hit?.classList.contains('missed')) return;
   if (S.tool && !hit) {
     const p = pointAt(e); if (!p) { if (!e.target.closest('.blank')) toast('종이의 빈 곳에는 붙일 수 없습니다. 악보 위를 눌러 주세요.'); return; } e.preventDefault(); closePop();
     const c = cropOf(p.b.sheet), kx = c.w / p.b.rect.w, ky = c.h / p.b.rect.h;
@@ -2573,10 +2614,7 @@ function stagePointer(e) {
       const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); ghost.remove(); const w = Math.abs(q.x - p.x), h = Math.abs(q.y - p.y); if (q.b === p.b && w > kx * 3 && h > ky * 3) edit(() => p.b.sheet.marks.push({ id: uid(), type: 'white', x: Math.min(p.x, q.x), y: Math.min(p.y, q.y), w, h })); };
       addEventListener('pointermove', move); addEventListener('pointerup', up); return;
     }
-    const m = { id: uid(), type: S.tool.type, x: p.x, y: p.y };
-    if (m.type === 'chord') { const hs = p.b.sheet.marks.filter((o) => o.type === 'chord').map((o) => o.h).sort((a, b) => a - b); m.h = hs[hs.length >> 1] || 8.5 * ky; m.w = 14 * kx; m.y -= m.h / 2; m.text = ''; m.added = true; m.sure = true; const near = p.b.sheet.marks.find((o) => o.type === 'chord' && Math.abs(o.y + o.h / 2 - p.y) < o.h * 1.2); if (near) m.y = near.y; }
-    if (m.type === 'form') { const f = S.tool.f || song()?.form.find((q) => q.kind !== 'UP') || { kind: 'V', n: '1' }; m.kind = f.kind; m.text = formLabel(f); m.y -= TAG * 0.8 * ky; m.x -= TAG * 0.8 * kx; }
-    if (m.type === 'memo') { m.text = ''; m.y -= 8 * ky; }
+    $('.carry')?.remove(); const m = newMark(p, page.song);
     if (m.type === 'form') { // 송폼은 순서대로 한 번에 찍을 수 있게 다음 이름으로 넘어간다
       const used = new Set([m.text, ...page.song.sheets.flatMap((x) => x.marks.filter((o) => o.type === 'form').map((o) => o.text))]);
       const nextF = page.song.form.find((f) => f.kind !== 'UP' && !used.has(formLabel(f))); edit(() => { p.b.sheet.marks.push(m); formFromMarks(page.song); }); if (nextF) S.tool.f = nextF; else S.tool = null; drawStage(); drawPanel(); return;
@@ -2584,25 +2622,31 @@ function stagePointer(e) {
     markPop(p.b, m, page.song, true); return;
   }
   if (!hit) { closePop(); return; }
-  e.preventDefault(); hit.focus?.(); const b = page.blocks[+hit.dataset.b], m = b.sheet.marks.find((o) => o.id === hit.dataset.m), c = cropOf(b.sheet), k = stageScale(), x0 = e.clientX, y0 = e.clientY, ox = m.x, oy = m.y; let moved = false;
-  const move = (ev) => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!moved && Math.hypot(dx, dy) < 5) return; if (!moved) { moved = true; closePop(); } hit.style.translate = `${dx}px ${dy}px`; m.nx = ox + dx / k / b.rect.w * c.w; m.ny = oy + dy / k / b.rect.h * c.h; };
+  e.preventDefault(); hit.focus?.(); const b = page.blocks[+hit.dataset.b], m = b.sheet.marks.find((o) => o.id === hit.dataset.m), k = stageScale(), x0 = e.clientX, y0 = e.clientY, r0 = markRect(b, m); let moved = false, sx = 0, sy = 0;
+  const move = (ev) => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!moved && Math.hypot(dx, dy) < 5) return; if (!moved) { moved = true; closePop(); } hit.style.translate = `${dx}px ${dy}px`; sx = dx / k; sy = dy / k; };
   const up = () => {
     removeEventListener('pointermove', move); removeEventListener('pointerup', up);
-    if (moved) { const { nx, ny } = m; delete m.nx; delete m.ny; edit(() => { if (m.type === 'chord' && !m.added) b.sheet.marks.push({ id: uid(), type: 'white', x: m.x - 0.002, y: m.y - 0.002, w: m.w + 0.004, h: m.h + 0.004 }); m.x = nx; m.y = ny; if (m.type === 'chord') m.added = true; if (m.type === 'form') formFromMarks(page.song); }); }
+    if (moved) { edit(() => { if (m.type === 'chord' && !m.added) b.sheet.marks.push({ id: uid(), type: 'white', x: m.x - 0.002, y: m.y - 0.002, w: m.w + 0.004, h: m.h + 0.004 }); const to = moveMark(b, m, r0.x + sx, r0.y + sy); if (to !== b) { b.sheet.marks = b.sheet.marks.filter((o) => o !== m); to.sheet.marks.push(m); } if (m.type === 'chord') m.added = true; if (m.type === 'form') formFromMarks(page.song); }); }
     else if (m.type === 'white') edit(() => { b.sheet.marks = b.sheet.marks.filter((o) => o !== m); }); else markPop(b, m, page.song, false);
   };
   addEventListener('pointermove', move); addEventListener('pointerup', up);
 }
-function closePop() { $('.pop')?.remove(); if (S.active) { S.active = null; $$('.hit.act').forEach((h) => h.classList.remove('act')); } }
+function closePop() { $('.pop')?.remove(); Draft?.el.remove(); Draft = null; if (S.active) { S.active = null; $$('.hit.act').forEach((h) => h.classList.remove('act')); } }
 function markPop(b, m, s, fresh) {
   closePop(); S.active = m.id; $(`.hit[data-m="${m.id}"]`)?.classList.add('act');
-  const v = viewFor(PAGES[S.page], view()), k = stageScale(), r = markBox(measure, b, m, s, v), el = document.createElement('form'), shown = m.type === 'chord' ? chordShown(s, m, v).text : m.text; el.className = 'pop';
+  const v = viewFor(PAGES[S.page], view()), k = stageScale(), el = document.createElement('form'), shown = m.type === 'chord' ? chordShown(s, m, v).text : m.text; el.className = 'pop';
   const same = m.type === 'chord' && !fresh ? s.sheets.reduce((n, x) => n + x.marks.filter((o) => o.type === 'chord' && o.text === m.text).length, 0) : 0, to = shownKey(s, v.up);
   el.innerHTML = m.type === 'form' ? `<div class="chips">${formChoices(s).map((f, i) => `<button type="button" class="chip" style="${chipLook(f.kind)}" data-f="${i}">${esc(formLabel(f))}</button>`).join('')}<button type="button" class="chip del" data-x="del" aria-label="이름표 지우기" title="지우기">${icon('trash')}</button></div>`
     : `<label class="lab" for="popin">${m.type === 'chord' ? `코드${to ? ` (${esc(to)}키 기준)` : ''}` : '메모'}</label><input class="in" id="popin" value="${esc(shown)}" autocomplete="off" spellcheck="false" placeholder="${m.type === 'chord' ? '예: G/B' : '예: 드럼만'}">${same > 1 ? `<label class="check" style="margin:0 0 10px"><input type="checkbox" id="popall"> 이 곡의 같은 코드 ${same}개 모두</label>` : ''}<div class="row"><button class="btn main s">${fresh ? '넣기' : '바꾸기'}</button><span class="grow"></span>${fresh ? '<button type="button" class="btn s" data-x="close">닫기</button>' : '<button type="button" class="btn s danger" data-x="del">지우기</button>'}</div>`;
-  const W = PW * k; el.style.left = `${Math.max(4, Math.min(W - 256, r.x * k - 10))}px`; const below = (r.y + Math.max(r.h, 10)) * k + 8; el.style.top = `${below}px`; if (m.type === 'form') { el.classList.add('names'); el.style.left = `${Math.min(W - 200, (r.x + r.w) * k + 8)}px`; el.style.maxWidth = `${W - Math.min(W - 200, (r.x + r.w) * k + 8)}px`; el.style.top = `${r.y * k - 8}px`; } $('.paper').append(el);
-  const sr = $('.scroll').getBoundingClientRect(), er = el.getBoundingClientRect(); if (er.bottom > sr.bottom - 50) el.style.top = `${Math.max(0, r.y * k - er.height - 8)}px`;
-  const input = $('#popin', el); input?.focus(); input?.select();
+  const W = PW * k; const seat = () => { const r = markBox(measure, b, m, s, v); el.style.left = `${Math.max(4, Math.min(W - 256, r.x * k - 10))}px`; const below = (r.y + Math.max(r.h, 10)) * k + 8; el.style.top = `${below}px`; if (m.type === 'form') { el.classList.add('names'); el.style.left = `${Math.min(W - 200, (r.x + r.w) * k + 8)}px`; el.style.maxWidth = `${W - Math.min(W - 200, (r.x + r.w) * k + 8)}px`; el.style.top = `${r.y * k - 8}px`; } if (!el.isConnected) $('.paper').append(el);
+    const sr = $('.scroll').getBoundingClientRect(), er = el.getBoundingClientRect(); if (er.bottom > sr.bottom - 50) el.style.top = `${Math.max(0, r.y * k - er.height - 8)}px`;
+  }; seat();
+  const input = $('#popin', el); input?.focus({ preventScroll: true }); input?.select();
+  if (fresh) { // 적는 글자가 놓일 자리에 바로 보인다
+    const chip = document.createElement('div'); chip.className = `draft ${m.type}`; chip.title = '끌어서 옮길 수 있습니다'; $('.over').append(chip);
+    const sync = () => { b = Draft.b; const r = markRect(b, m), size = (m.type === 'chord' ? chordSize({ ...b, sheet: { ...b.sheet, marks: [...b.sheet.marks, m] } }) : 10) * k; chip.textContent = input.value || (m.type === 'chord' ? '코드' : '메모'); chip.classList.toggle('empty', !input.value); chip.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${(m.type === 'chord' ? r.h : 16) * k}px;font-size:${size}px`; };
+    Draft = { el: chip, pop: el, m, b, sync, seat }; sync(); input.oninput = sync;
+  }
   const drop = () => edit(() => { b.sheet.marks = b.sheet.marks.filter((o) => o !== m); if (m.type === 'form') formFromMarks(s); if (m.type === 'chord' && !m.added) b.sheet.marks.push({ id: uid(), type: 'white', x: m.x - 0.002, y: m.y - 0.002, w: m.w + 0.004, h: m.h + 0.004 }); });
   el.onclick = (e) => {
     const t = e.target.closest('[data-x],[data-f]'); if (!t) return;
@@ -3124,7 +3168,7 @@ const keyDiff = (from, key) => { if (!key || !from) return ''; const d = keyDist
 const beatsOf = (meter) => { const n = +meter.split('/')[0]; return n === 6 ? 2 : n === 12 ? 4 : n; };
 function beatBars(bpm, meter) { const b = beatsOf(meter), v = Math.min(240, +bpm || 0); if (v < 20) return ''; const n = Math.max(2, Math.round(v / 6 / b)) * b; return Array.from({ length: n }, (_, i) => `<i${i % b ? '' : ' class="one"'}></i>`).join(''); }
 function keyMessage(s) {
-  const out = []; if (needsChords(s)) return `<p class="hint red">악보는 ${esc(s.sheetKey)}키인데 코드를 읽지 못해 바꾸지 못했습니다. 다시 읽어도 안 되면 악보 위 ‘코드 추가’로 직접 넣으세요. <button class="btn s" data-act="findchords">코드 다시 읽기</button></p>`;
+  const out = []; if (needsChords(s)) return `<p class="hint red">악보는 ${esc(s.sheetKey)}키인데 코드를 읽지 못해 바꾸지 못했습니다. 다시 읽어도 안 되면 악보 옆 ‘코드’ 도구로 직접 넣으세요. <button class="btn s" data-act="findchords">코드 다시 읽기</button></p>`;
   if (s.key && s.origKey) { const d = keyDistance(s.origKey, s.key); out.push(d === 0 ? '원곡과 같은 키입니다.' : `원곡보다 반음 ${Math.abs(d)}개 ${d > 0 ? '높게' : '낮게'} 부릅니다.`); }
   if (needsMove(s)) out.push(`코드 자동 변경: 악보 코드를 ${esc(majorOf(s.sheetKey))}에서 ${esc(majorOf(s.key))}로 바꿔 적었습니다. 음표는 그대로입니다.`); else if (s.sheets.length && !s.sheetKey) out.push('악보에 적힌 키를 고르면 코드가 부를 키로 저절로 바뀝니다.');
   return out.length ? `<p class="hint">${out.join(' ')}</p>` : '';
@@ -3231,7 +3275,7 @@ function verSegs(s) { // 악보 한 장의 세 모습. 단추는 여기 한 곳�
 const redoWhy = () => (!Cloud.me ? '로그인하면 다시 그릴 수도 있습니다.' : Redo.full() ? '오늘 다시 그리는 횟수를 다 썼습니다. 오후 5시쯤 다시 채워집니다.' : Redo.ready !== false ? '' : '다시 그리기는 아직 준비 중입니다.');
 // 악보를 새로 넣은 곡에만 한 번 묻는다. '이대로 좋아요'를 누르면 다시 나오지 않는다
 function drawAsk(s, off) {
-  const el = $('.askbar', $('#stage')), busy = s && Redo.busy === s.id; el.hidden = off || !s || S.tool || !(s.ask || busy) || !(s.sheets.length || s.other); if (el.hidden) return; const ok = '<button class="btn s" data-act="askok">이대로 좋아요</button>', why = redoWhy();
+  const el = $('.askbar', $('#stage')), busy = s && Redo.busy === s.id; el.hidden = off || !s || !(s.ask || busy) || !(s.sheets.length || s.other); if (el.hidden) return; const ok = '<button class="btn s" data-act="askok">이대로 좋아요</button>', why = redoWhy();
   const tick = `<span class="okmark ${Sweep.done === s.id ? 'okin' : ''}">${icon('check')}</span>`; if (Sweep.done === s.id) Sweep.done = '';
   el.innerHTML = Sweep.id === s.id ? `<p><b>${verOf(s) === 'redo' ? '다시 그린 악보로 바꾸고 있습니다.' : '악보를 선명하게 다듬고 있습니다.'}</b></p>` : busy ? '<p><span class="dots"><i></i><i></i><i></i></span><b>악보를 읽고 있습니다.</b> 1분쯤 걸릴 수 있습니다. 다른 곡을 먼저 보셔도 됩니다.</p>'
     : verOf(s) === 'redo' ? `<p>${tick}<b>다시 그렸습니다.</b> 틀린 글자가 있으면 고쳐 주세요.</p><button class="btn s go" data-act="chartopen">글자 고치기</button>${ok}`
@@ -3915,7 +3959,7 @@ async function importFiles(files, target, quiet = false, swap = false) { // quie
   });
   if (last && !quiet && S.at === 'work') select(target || last.id);
   if (failed.length) toast(`열지 못한 파일: ${failed.join(', ')}. 파일이 깨졌거나 암호가 걸렸을 수 있습니다. 화면을 캡처해 Ctrl+V로 넣어 보세요.`);
-  else if (last && !quiet) toast(target ? (count ? `악보를 넣고 코드 ${count}개를 읽었습니다${last.sheetKey ? `. ${last.sheetKey}키 악보로 보입니다` : ''}.` : '악보를 넣었지만 코드는 읽지 못했습니다. 키를 바꿔 부르려면 악보 위 ‘코드 추가’로 넣어 주세요.') : `악보 ${got.length - new Set(ask.map((q) => q.name)).size}개를 ${made ? '새 곡으로' : '곡 이름에 맞춰'} 넣었습니다.`, '되돌리기', A.undo);
+  else if (last && !quiet) toast(target ? (count ? `악보를 넣고 코드 ${count}개를 읽었습니다${last.sheetKey ? `. ${last.sheetKey}키 악보로 보입니다` : ''}.` : '악보를 넣었지만 코드는 읽지 못했습니다. 키를 바꿔 부르려면 악보 옆 ‘코드’ 도구로 넣어 주세요.') : `악보 ${got.length - new Set(ask.map((q) => q.name)).size}개를 ${made ? '새 곡으로' : '곡 이름에 맞춰'} 넣었습니다.`, '되돌리기', A.undo);
   if (ask.length) assignDialog(ask, put);
 }
 /* 어느 곡 악보인지 이름으로 알 수 없을 때: 그림을 보고 곡을 한 번 누르면 들어간다 */
@@ -3934,7 +3978,7 @@ function assignDialog(ask, put) {
 async function findAgain(s) {
   toast('악보에서 코드를 읽고 있습니다.'); await new Promise((r) => setTimeout(r, 40)); let n = 0; const found = new Map();
   s.sheets.forEach((x) => { const a = Assets.get(x.asset); if (!a) return; const look = (cv) => { const px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; return findChords(toGray(px), cv.width, cv.height, px); }; let r = look(readable(a.img)); if (a.w < 1200) { const raw = look(canvasOf(a.img, a.w, a.h)); if (raw.chords.length > r.chords.length * 1.1) r = raw; } found.set(x.id, r); n += r.chords.length; });
-  if (!n) { toast([...found.values()].some((r) => r.staves) ? '오선은 찾았지만 코드를 못 읽었습니다. 위쪽 ‘코드 추가’로 직접 넣어 주세요.' : '오선을 찾지 못했습니다. 위쪽 ‘코드 추가’로 직접 넣어 주세요.'); return; }
+  if (!n) { toast([...found.values()].some((r) => r.staves) ? '오선은 찾았지만 코드를 못 읽었습니다. 악보 옆 ‘코드’ 도구로 직접 넣어 주세요.' : '오선을 찾지 못했습니다. 악보 옆 ‘코드’ 도구로 직접 넣어 주세요.'); return; }
   edit(() => { s.sheets.forEach((x) => { const r = found.get(x.id); if (!r || !r.chords.length) return; x.missed = r.missed; const keep = x.marks.filter((m) => m.type !== 'chord' || m.added || m.edited); x.marks = [...keep, ...r.chords.filter((c) => !keep.some((m) => m.type === 'chord' && Math.abs(m.x - c.x) < c.w && Math.abs(m.y - c.y) < c.h)).map((c) => ({ id: uid(), type: 'chord', x: c.x, y: c.y, w: c.w, h: c.h, text: c.text, sure: c.sure }))]; }); if (!s.sheetKey) { const g = guessKey(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'chord').map((m) => m.text))); if (g) { s.sheetKey = g.key; s.key ||= g.key; } } });
   toast(`코드 ${n}개를 읽었습니다.`);
 }
@@ -4350,7 +4394,7 @@ const A = {
     edit(() => { if (k === 'redo' ? s.sheets.length : now === 'redo') Redo.swap(s); if (k !== 'redo') { s.sheets.forEach((x) => { x.clean = k === 'crisp'; }); if (k === 'raw') s.mono = false; } }); S.page = pageOf(song().id); drawStage(); if (old) Sweep.play(old); },
   redo: () => Redo.start(song()), redotake: () => Redo.take(), askok: () => edit(() => { song().ask = false; }), redoleft: (el) => { $('.redocmp', dlg()).dataset.left = el.dataset.k; $$('.redocmp figcaption button', dlg()).forEach((b) => b.setAttribute('aria-pressed', b === el)); },
   mono: () => edit(() => { const s = song(); s.mono = !s.mono; if (s.mono) s.sheets.forEach((x) => { x.clean = true; }); }), // 악보 원본은 두고 보이는 모양만 바꾼다
-  tool: (el) => { const k = el.dataset.k, s = song(); closePop(); if (S.conti.hide.includes(k)) { edit((c) => { c.hide = c.hide.filter((x) => x !== k); }); toast('PDF에서 빼 두었던 표시를 다시 켰습니다.'); } if (S.tool?.type === k) S.tool = null; else { S.tool = { type: k }; if (k === 'form') { const used = new Set(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'form').map((m) => m.text))); if (!s.form.length) { goSec('form'); toast('붙일 구간 이름이 없습니다. 오른쪽 ‘송폼’에서 구간 단추를 먼저 눌러 주세요.'); } else S.tool.f = s.form.find((f) => f.kind !== 'UP' && !used.has(formLabel(f))) || s.form.find((f) => f.kind !== 'UP') || { kind: 'V', n: '1' }; } } if (innerWidth < 821) { S.view = 'stage'; drawHeader(); } drawStage(); if (S.tool?.f) $('.tools .tip').textContent = `${formLabel(S.tool.f)} 자리를 누르세요`; },
+  tool: (el) => { const k = el.dataset.k, s = song(); closePop(); if (S.conti.hide.includes(k)) { edit((c) => { c.hide = c.hide.filter((x) => x !== k); }); toast('PDF에서 빼 두었던 표시를 다시 켰습니다.'); } if (S.tool?.type === k) S.tool = null; else { S.tool = { type: k }; if (k === 'form') { const used = new Set(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'form').map((m) => m.text))), list = formChoices(s); S.tool.f = list.find((f) => !used.has(formLabel(f))) || list[0]; } } if (innerWidth < 821) { S.view = 'stage'; drawHeader(); } drawStage(); }, toolname: (el) => { S.tool.f = formChoices(song())[+el.dataset.i]; closePop(); drawStage(); },
   formadd: (el) => { const list = song().form, f = parseFormToken(el.dataset.k); if (BAR_KINDS.includes(f.kind)) f.bars = list.findLast((x) => x.kind === f.kind && x.bars)?.bars || 4; pickForm(list.length); edit(() => song().form.push(f)); }, // 마디 수는 4마디에서 시작하고, 같은 구간을 또 넣으면 앞에서 적은 수를 따른다
   formdel: (el) => { const i = +el.dataset.i, name = formLabel(song().form[i]); S.fsel = null; edit(() => song().form.splice(i, 1)); toast(`${name} 구간을 뺐습니다.`, '되돌리기', A.undo); }, formcustom: () => { pickForm(song().form.length); edit(() => song().form.push({ kind: 'X', n: '', name: '기도', times: 1, memo: '' })); openDialog('직접 이름 짓기', '<form data-form="custom"><input class="in" id="customname" value="기도" maxlength="12" aria-label="이름"><button class="btn main" style="margin-top:12px">정하기</button></form>'); $('#customname').select(); },
   times: (el) => edit(() => { const f = song().form[+el.dataset.i], n = +el.dataset.n; if (f.kind === 'UP') f.semis = Math.max(-11, Math.min(11, f.semis + n || n)); else if (BAR_KINDS.includes(f.kind)) f.bars = Math.max(0, Math.min(64, (f.bars || 0) + n)); else f.times = Math.max(1, Math.min(9, f.times + n)); }),
@@ -4428,7 +4472,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('.menu[open]')) { $('.menu[open]').open = false; return; }
   const typing = /TEXTAREA|SELECT/.test(e.target.tagName) || (e.target.tagName === 'INPUT' && !/range|checkbox/.test(e.target.type));
   if (e.key === 'Enter' && e.target.id === 'formtext') { e.preventDefault(); e.target.blur(); return; }
-  if (e.key === 'Escape' && !dlg().open) { if ($('.pop') || S.tool || typing) { closePop(); if (S.tool) { S.tool = null; drawStage(); } if (typing) e.target.blur(); return; } }
+  if (e.key === 'Escape' && !dlg().open) { if ($('.pop') || S.tool || typing) { const wrote = !!$('.pop'); closePop(); if (S.tool && !wrote) { S.tool = null; drawStage(); } if (typing) e.target.blur(); return; } }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing && S.started) { e.preventDefault(); e.shiftKey ? A.redo() : A.undo(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && S.started) { e.preventDefault(); save(); toast(Store.ok ? '저장했습니다. 고칠 때마다 자동으로도 저장됩니다.' : '이 브라우저에는 저장할 수 없습니다. 편집 파일로 내려받으세요.'); return; }
   if (typing || dlg().open || !S.started) return;
@@ -4436,6 +4480,7 @@ document.addEventListener('keydown', (e) => {
   const el = e.target.closest?.('[data-act]'); if ((e.key === 'Enter' || e.key === ' ') && el && !/^(BUTTON|A)$/.test(el.tagName)) { e.preventDefault(); A[el.dataset.act](el); return; }
   if (!onSong()) return; if (e.key === 'Escape') { if (S.big) A.zoom(); else goBoard(); return; }
   if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyN' || e.code === 'KeyP')) { e.preventDefault(); const to = song() ? turnTo(song(), e.code === 'KeyN' ? 1 : -1) : null; if (to) A.pick({ dataset: { id: to.id } }); return; } // 유튜브의 다음·이전 영상과 같은 글쇠. ← →는 영상 10초 이동이라 쓰지 않는다
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !$('.toolbox')?.hidden && S.at === 'work') { const kit = { KeyV: '', KeyC: 'chord', KeyS: 'form', KeyM: 'memo', KeyE: 'white' }[e.code]; if (kit !== undefined) { e.preventDefault(); if ((S.tool?.type || '') !== kit) $(`.toolbox [data-k="${kit}"]`).click(); return; } }
   if (e.key === ' ' && spot() && e.target.tagName !== 'BUTTON') { e.preventDefault(); playPause(); return; }
   const hit = e.target.closest?.('.hit'); if (hit && e.key === 'Enter') { e.preventDefault(); const b = PAGES[S.page].blocks[+hit.dataset.b]; markPop(b, b.sheet.marks.find((m) => m.id === hit.dataset.m), song(), false); return; }
   // 영상이나 음원이 있으면 유튜브와 같은 글쇠로 옮긴다: ← → 와 J L은 10초(2026-12-26에 유튜브에서 재어 봄), K와 스페이스는 재생. 한글 입력 상태에서도 되게 글쇠 자리로 본다. 쪽은 PageUp·PageDown으로 넘긴다
