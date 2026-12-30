@@ -578,6 +578,17 @@ header{flex-wrap:nowrap;padding:8px 16px}#steps{order:0;flex:0 1 auto;margin:0 a
 @media(min-width:841px) and (max-width:1100px){header :is([data-act=guide],[data-act=lib]).hidem,#saved:not(.bad){display:none!important}}
 @media(max-width:1180px){#turns.adj [data-act=pick]{font-size:0;gap:0;min-width:40px;justify-content:center}#turns.adj span{white-space:nowrap}}
 @media(max-height:500px) and (min-width:841px){#app[data-at=choose],#app[data-at=choose]:has(#compare:empty){grid-template-rows:48px minmax(430px,max-content) max-content}#app[data-at=choose] .pickside,#app[data-at=choose]:has(#compare:empty) .pickside{position:static;max-height:none}}
+/* ───── 예배 모드: 쪽만 남긴다 ───── */
+#worship{position:fixed;inset:0;z-index:3000;background:#0E0F16;color:#fff;outline:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}body.living{overflow:hidden}body.living #toast{display:none!important}
+.lvview{position:absolute;inset:0;overflow:hidden}.lvpages{display:flex;justify-content:center;align-items:center;gap:2px;height:100%}.lvpages img{display:block;max-width:100%;max-height:100%;height:auto;width:auto;background:#fff;pointer-events:none}#worship[data-lay=one] img{width:100%;height:100%;object-fit:contain;background:none}#worship[data-lay=two] img{max-width:calc(50% - 1px);height:100%;object-fit:contain;background:none}
+#worship[data-lay=big],#worship[data-lay=big] .lvview{touch-action:pan-y}#worship[data-lay=big] .lvview{overflow-y:auto;scrollbar-width:none}#worship[data-lay=big] .lvpages{height:auto;align-items:flex-start}#worship[data-lay=big] img{width:min(100%,1400px);max-height:none}
+.lvtop,.lvlow{position:absolute;left:0;right:0;background:rgba(20,21,31,.94);transition:transform .22s var(--ease),visibility .22s;visibility:hidden}.lvtop{top:0;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;transform:translateY(-100%)}.lvlow{bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));transform:translateY(100%)}#worship.lvbars :is(.lvtop,.lvlow){transform:none;visibility:visible}
+.lvtop b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.lvn{color:#B9BACB;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}#worship .btn:not(.main){height:46px;padding:0 18px;background:rgba(255,255,255,.12);color:#fff;box-shadow:none;white-space:nowrap}
+.lvlow p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#B9BACB;text-align:center;word-break:keep-all}.lvlow nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}.lvlow nav button{flex:none;display:flex;align-items:center;gap:8px;height:50px;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:600;white-space:nowrap}.lvlow nav button:first-child{margin-left:auto}.lvlow nav button:last-child{margin-right:auto}.lvlow nav button.on{background:var(--now)}.lvlow nav i{font-style:normal;font-weight:700;color:#C9C9FF}.lvlow nav .on i{color:#fff}
+.lvsay{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}.lvsay h2{margin:0;font-size:24px;letter-spacing:-.03em}.lvsay p{margin:0 0 14px;max-width:440px;color:#B9BACB;font-size:16px;line-height:1.6;word-break:keep-all}.lvsay .row{justify-content:center}.lvsay .btn.main{height:46px;padding:0 22px;background:#fff!important;color:#15161F!important}.lvnote{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);padding:12px 20px;border-radius:14px;background:rgba(20,21,31,.92);font-size:15px;font-weight:600;white-space:nowrap}
+.golive .btn{gap:8px;height:48px;justify-content:center;background:var(--now-soft);color:var(--now);font-weight:700}.golive .hint{margin:0 0 10px}.wk .go{flex-wrap:wrap}.wk .go .btn:not(.main){background:var(--soft)}
+@media(max-width:599px){.lvtop{gap:10px;padding-inline:10px}.lvlow p{font-size:13px}.lvnote{max-width:calc(100vw - 32px);white-space:normal;text-align:center;width:max-content}}
+@media(prefers-reduced-motion:reduce){.lvtop,.lvlow{transition:none}}
 /* 눕힌 휴대폰: 높이가 거의 없어 줄마다 낮춘다 */
 @media(max-height:500px) and (min-width:600px) and (max-width:960px){
 #app[data-at=work]{grid-template-rows:48px 44px minmax(0,1fr)}header{padding-block:4px}header .hidem,header .title,#saved,.logo span{display:none!important}#tabs{padding-block:2px}.tools{height:46px}
@@ -1745,8 +1756,8 @@ const Store = {
   async sweep(contis) { // 어느 콘티에도 쓰이지 않는 악보 이미지 정리
     if (!this.ok) return;
     const used = new Set([...contis.flatMap((c) => [...assetIds(c)]), ...Lib.all().flatMap((r) => [...Lib.assets(r)])]);
-    const ids = await this.run('assets', 'readonly', (s) => s.getAllKeys());
-    for (const id of ids) if (!used.has(id) && id !== 'dir' && !id.startsWith('song:')) await this.del('assets', id);
+    const ids = await this.run('assets', 'readonly', (s) => s.getAllKeys()), old = isoDay(new Date(Date.now() - 14 * 864e5)), live = (id) => /^livep?:/.test(id) && contis.some((c) => c.id === id.split(':')[1] && (!c.date || c.date >= old)); // 예배 모드로 받아 둔 쪽은 예배가 지나고 2주 뒤에 지운다
+    for (const id of ids) if (!used.has(id) && id !== 'dir' && !id.startsWith('song:') && !live(id)) await this.del('assets', id);
   },
 };
 
@@ -2497,6 +2508,7 @@ async function wayGo(w) {
   if (w.at !== 'work') goStage(w.at); else if (w.sel === 'cover' || songById(w.sel)) select(w.sel); else goStage('board');
 }
 addEventListener('popstate', async (e) => {
+  if (Live.on) { if (Date.now() - Live.back < 3000) { Live.close(true); Way.n = e.state?.n || 0; return; } Live.back = Date.now(); history.pushState({ live: 1, n: Way.n + 1 }, ''); if ($('.lvview', Live.el)) { Live.bars(5000); Live.note('닫으려면 한 번 더 뒤로 가거나 ‘닫기’를 누르세요'); } return; } // 화면 가장자리를 쓸어 뒤로 가도 예배 모드가 꺼지지 않는다
   if (Way.skip) { Way.skip = false; return; } const w = e.state?.way, n = e.state?.n || 0; if (!w || !S.started) return;
   const d = $$('dialog[open]').at(-1); if (d && !Way.busy) { if (n !== Way.n) { Way.skip = true; history.go(Way.n - n); } if (d.dispatchEvent(new Event('cancel', { cancelable: true })) && d.open) d.close(); return; }
   Way.n = n; Way.next = w; if (Way.busy) return; Way.busy = true;
@@ -3968,7 +3980,7 @@ function drawSend() {
   <section style="--n:${Math.max(1, at('cover').length)}"><div class="ph"><h2>표지</h2><span>${esc([shortDay(c.date), c.service || '예배 이름 없음'].join(' '))}</span><span>${c.ment.trim() ? '시작 멘트 있음' : '시작 멘트 없음'}</span><button class="btn s" data-act="pick" data-id="cover">표지 고치기</button></div>${shots('cover')}</section>
   ${ins.filter((s) => at(s.id).length).map((s) => { const set = at(s.id)[0][0].group || [s]; return `<section style="--n:${Math.max(1, at(s.id).length)}"><div class="ph ${set.length > 1 ? 'many' : ''}"><h2>${esc(nums.get(s.id) || '')}${esc(set.map(nameOf).join(' + '))}</h2>${set.length > 1 ? '' : stateChip(s)}<span>${set.length > 1 ? '한 쪽에 이어 부릅니다' : esc([s.key ? `부를 키 ${s.key}` : '', s.bpm ? `${s.bpm} BPM` : ''].filter(Boolean).join(', ') || '키와 템포 없음')}</span>${set.length < 2 && joined(c, s) ? `<span>${[s, ins[ins.indexOf(s) - 1]].some((x) => x.chart.trim()) ? '글로 적은 악보는 앞 곡과 한 쪽에 묶이지 않습니다' : '앞 곡과 한 쪽에 다 들어가지 않아 따로 나갑니다. 악보를 부르는 부분만 남기면 묶입니다'}</span>` : ''}${set.map((x, n) => `<button class="btn s" data-act="pick" data-id="${x.id}">${set.length > 1 ? `${n + 1}번째 곡` : '악보'} 고치기</button>`).join('')}</div>${shots(s.id)}</section>`; }).join('')}</div>
   <aside class="give"><section class="sec"><h3>보내기 전 점검</h3>${!ins.length ? '<p class="msg warn">아직 콘티에 넣은 곡이 없어 표지만 나갑니다.</p><div class="pick"><button class="btn s" data-act="board">곡 넣으러 가기</button><button class="btn s" data-act="choose">들어 보고 고르기</button></div>' : todo.length ? `<div class="todo"><p class="hint">아래 ${todo.length}가지가 남았습니다. 누르면 그 자리로 갑니다. 그대로 보내도 됩니다.</p><ul>${todo.map(([s, t]) => `<li><button data-act="fix" data-id="${s.id}" data-t="${/진행/.test(t) ? 'form' : /적힌 키/.test(t) ? 'key' : /악보|코드/.test(t) ? 'sheet' : 'key'}"><b>${esc(s.title || '제목 없는 곡')}</b> ${t}</button></li>`).join('')}</ul></div>` : `<p class="good">${ins.length}곡 모두 악보, 부를 키, 진행 순서가 있습니다.</p>`}</section>
-  <section class="sec"><button class="btn main fill first" data-act="outboth">PDF 받고 단톡방 글 복사</button><p class="hint">PDF ${pages.length}쪽이 ‘다운로드’ 폴더에 들어갑니다. 글은 단톡방에서 Ctrl+V를 누르면 붙습니다.</p><pre class="talk">${esc(contiText(false))}</pre>
+  ${ins.length ? `<section class="sec golive"><h3>예배 모드</h3><p class="hint">악보만 화면 가득 보며 넘깁니다. ${Live.word(c) || '한 번 켜면 이 기기에 저장되어, 예배 중에 인터넷이 끊겨도 넘어갑니다'}.</p><button class="btn fill" data-act="live">${icon('book')}예배 모드로 보기</button></section>` : ''}<section class="sec"><button class="btn main fill first" data-act="outboth">PDF 받고 단톡방 글 복사</button><p class="hint">PDF ${pages.length}쪽이 ‘다운로드’ 폴더에 들어갑니다. 글은 단톡방에서 Ctrl+V를 누르면 붙습니다.</p><pre class="talk">${esc(contiText(false))}</pre>
   ${more('out', '다른 방법으로', `<div class="exp"><button data-act="outpdf"><b>PDF만</b><small>표지부터 마지막 곡까지</small></button><button data-act="outtext"><b>글만 복사</b><small>순번, 키, 곡 이름, 유튜브 주소</small></button><button data-act="outtext" data-full="1"><b>자세한 글 복사</b><small>템포, 진행 순서, 전할 말까지</small></button><button data-act="outzip"><b>이미지로 받기</b><small>쪽마다 PNG</small></button><button data-act="outprint"><b>인쇄하기</b><small>A4 세로</small></button><button data-act="handoff"><b>편집 파일로 넘기기</b><small>받은 사람이 고쳐 돌려주면 그 곡만 합칩니다</small></button></div>`)}</section>${showBox()}</aside>`;
   paintSend(pages);
 }
@@ -4520,7 +4532,7 @@ function weekCard(c) {
   const ins = setSongs(c), n = ins.filter(hasSheet).length, d = daysTo(c.date), ready = ins.length && ins.every((s) => songState(s).ok), nums = songNumbers(c);
   return `<article class="week"><button class="cov" data-act="open" data-id="${c.id}" tabindex="-1" aria-hidden="true"><canvas></canvas></button><div class="wk"><p class="when">${d ? `${d}일 남았어요` : '오늘이에요'}</p><h2>${esc(dayFull(c.date))} <span>${esc(shelfName(c))}</span></h2>
   ${ins.length ? `<ol>${ins.slice(0, 6).map((s) => `<li>${tile(s.key)}<span>${esc(nums.get(s.id) || '')}${esc(s.title || '제목 없는 곡')}</span></li>`).join('')}</ol>${ins.length > 6 ? `<p class="hint">외 ${ins.length - 6}곡</p>` : ''}` : `<p class="none">${c.songs.length ? `후보 ${c.songs.length}곡이 있습니다. 부를 곡을 정해 보세요.` : '아직 곡이 없습니다. 첫 곡을 넣어 보세요.'}</p>`}
-  <div class="go"><button class="btn main" data-act="open" data-id="${c.id}">${ready ? '콘티 열기' : '이어서 만들기'}${icon('go')}</button>${ins.length ? `<small>${ready ? '준비를 마쳤습니다' : n < ins.length ? `악보 ${n}/${ins.length}` : '키와 진행 순서를 확인하세요'}</small>` : ''}<span class="grow"></span><button class="icon" data-act="delconti" data-id="${c.id}" title="지우기" aria-label="${esc(dayFull(c.date))} 콘티 지우기">${icon('trash')}</button></div></div></article>`;
+  <div class="go">${n && !d ? `<button class="btn main" data-act="live" data-id="${c.id}">${icon('book')}예배 모드</button>` : ''}<button class="btn ${n && !d ? '' : 'main'}" data-act="open" data-id="${c.id}">${ready ? '콘티 열기' : '이어서 만들기'}${n && !d ? '' : icon('go')}</button>${n && d ? `<button class="btn" data-act="live" data-id="${c.id}">${icon('book')}예배 모드</button>` : ''}${ins.length ? `<small>${n && Live.kept(c) ? Live.word(c) : ready ? '준비를 마쳤습니다' : n < ins.length ? `악보 ${n}/${ins.length}` : '키와 진행 순서를 확인하세요'}</small>` : ''}<span class="grow"></span><button class="icon" data-act="delconti" data-id="${c.id}" title="지우기" aria-label="${esc(dayFull(c.date))} 콘티 지우기">${icon('trash')}</button></div></div></article>`;
 }
 function drawHome() {
   const el = $('#home'); if (!el.firstElementChild) {
@@ -4770,8 +4782,95 @@ document.addEventListener('pointerdown', (e) => { if (e.target.closest('.pop') |
 let resizeWait; addEventListener('resize', () => { clearTimeout(resizeWait); resizeWait = setTimeout(() => { closePop(); if (S.at === 'work') drawStage(); }, 120); });
 addEventListener('pagehide', () => { if (S.started) save(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && S.started) save(); });
 
+/* ───────── 예배 모드(2026-12-30, 이름은 임시) ─────────
+   예배 때는 쪽만 화면 가득 보고 넘긴다. 누를 때만 받아서 모든 쪽을 그림으로 이 기기에 두고, 그 뒤로는 인터넷을 쓰지 않는다.
+   보관: assets 칸에 live:콘티 id(목록)와 livep:콘티 id:고친 때:쪽(그림). 앱 화면은 sw.js가 맡는다. */
+const Live = {
+  on: false, el: null, id: '', at: 0, pages: [], imgs: new Map(), have: new Map(), shell: false, lock: null, hide: 0, turn: 0, wide: null, back: 0, ended: null, end: null,
+  async load() { try { const l = Store.ok ? await Store.run('assets', 'readonly', (s) => s.getAll(IDBKeyRange.bound('live:', 'live;'))) : []; this.have = new Map(l.map((r) => [r.cid, r])); if (WEBHOST && window.caches) this.shell = !!await caches.match(new URL('./', location.href).href); } catch (e) { console.warn(e); } },
+  conti: (id) => (S.conti?.id === id ? S.conti : S.contis.find((c) => c.id === id)),
+  kept(c) { const r = this.have.get(c.id); return !!r && r.updated === c.updated; },
+  word(c) { return this.kept(c) ? (this.shell ? '이 기기에 받아 두어 인터넷 없이도 열립니다' : '이 기기에 받아 두었습니다') : ''; },
+  frame() {
+    if (this.el) return; const el = this.el = document.createElement('div'); el.id = 'worship'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '예배 모드'); el.tabIndex = -1; document.body.append(el); document.body.classList.add('living'); $('#app').inert = true; this.on = true; this.ended = new Promise((ok) => { this.end = ok; });
+    el.addEventListener('pointerdown', (e) => this.touch(e)); el.addEventListener('click', (e) => { const b = e.target.closest('[data-lv]'); if (b) this.act(b.dataset.lv, b); }); el.addEventListener('contextmenu', (e) => e.preventDefault()); el.focus({ preventScroll: true });
+    try { if (!history.state?.live) history.pushState({ live: 1, n: Way.n + 1 }, ''); } catch { /* 기록을 남길 수 없는 곳 */ }
+  },
+  say(title, text, buttons = '') { this.el.className = 'lvwait'; this.el.innerHTML = `<div class="lvsay"><h2>${title}</h2><p>${text}</p><div class="row wrap">${buttons}<button class="btn" data-lv="close">닫기</button></div></div>`; },
+  async open(id, old = false) {
+    if (S.started && S.conti?.id === id) await save(); const c = this.conti(id); if (!c && !this.have.has(id)) return; const turn = this.turn += 1; $$('dialog[open]').forEach((d) => d.close()); if (deck && !L.paused) playPause();
+    const root = document.documentElement; if (!old && matchMedia('(pointer:coarse)').matches) try { (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root)?.catch?.(() => {}); } catch { /* 전체 화면이 없는 기기(아이폰) */ }
+    this.frame(); this.id = id; const had = this.have.get(id); this.keepShell(c);
+    try { if (!old && (!had || had.updated !== c.updated)) await this.make(c, turn); if (turn !== this.turn || !this.on) return; if (!this.fresh) this.pages = await this.read(id); this.fresh = false; } catch (e) {
+      console.error(e); this.fresh = false; if (turn !== this.turn || !this.on) return; const off = navigator.onLine === false || e.net;
+      this.say(off ? '악보를 다 받지 못했습니다' : '예배 모드를 열지 못했습니다', `${off ? '인터넷 연결을 확인하고 다시 받아 주세요.' : '다시 한 번 눌러 주세요.'}${had && !old ? ` 전에 받아 둔 것(${had.pages.length}쪽)으로도 열 수 있습니다. 그 뒤에 고친 내용은 들어 있지 않습니다.` : ''}`, `<button class="btn main" data-lv="again">다시 받기</button>${had && !old ? '<button class="btn" data-lv="old">받아 둔 것으로 열기</button>' : ''}`); return;
+    }
+    this.start(this.resumeAt || 0); this.resumeAt = 0;
+  },
+  async make(c, turn) { // 악보를 모두 받은 것을 확인한 뒤에만 저장한다. 한 장이라도 빠지면 예전에 받아 둔 것을 지우지 않는다
+    this.say('예배 모드를 준비하고 있습니다', '악보를 받고 있습니다.'); const stop = (net, why) => Object.assign(new Error(why), { net });
+    await needAssets(c).catch((e) => { throw Object.assign(e, { net: true }); }); if ([...assetIds(c)].some((x) => !Assets.has(x)) || !await Backs.ready(c)) throw stop(true, '빠진 악보나 표지 그림이 있습니다'); navigator.storage?.persist?.().catch(() => {}); await Promise.all([500, 700].map((w) => document.fonts.load(`${w} 16px "Pretendard Variable"`, '가A')).concat(document.fonts.load('500 16px "Conti Serif"', '가A'), loadSea()));
+    const copy = JSON.parse(JSON.stringify(c)), list = buildPages(copy, {}), nums = songNumbers(copy), out = [], saved = []; let ok = Store.ok;
+    for (let i = 0; i < list.length; i += 1) {
+      if (turn !== this.turn || !this.on) throw stop(false, '닫음'); this.say('예배 모드를 준비하고 있습니다', `${i + 1} / ${list.length}쪽`); await new Promise((r) => setTimeout(r)); const p = list[i]; let cv; try { cv = pageCanvas(copy, list, i, 2200, {}); } finally { hideFor(S.conti); }
+      const s = p.head || p.song, buf = (await canvasBytes(cv)).buffer; cv.width = cv.height = 0; out.push({ buf, song: p.song?.id || 'cover', name: p.song ? `${nums.get(p.song.id) || ''}${s.title || '제목 없는 곡'}` : '표지', key: p.song?.key || '' });
+      if (ok) try { const pid = `livep:${c.id}:${copy.updated}:${i}`; await Store.put('assets', { id: pid, buf }); saved.push(pid); } catch (e) { console.warn(e); ok = false; }
+    }
+    this.pages = out; this.fresh = true; this.unsaved = !ok; if (!ok) { for (const x of saved) await Store.del('assets', x).catch(() => {}); return; }
+    const old = this.have.get(c.id), r = { id: `live:${c.id}`, cid: c.id, updated: copy.updated, title: `${shortDay(c.date)} ${shelfName(c)}`, pages: out.map(({ song, name, key }) => ({ song, name, key })) }; await Store.put('assets', r); this.have.set(c.id, r); if (old && old.updated !== r.updated) for (let i = 0; i < old.pages.length; i += 1) await Store.del('assets', `livep:${c.id}:${old.updated}:${i}`).catch(() => {});
+  },
+  async read(id) { const r = this.have.get(id), out = []; for (let i = 0; i < r.pages.length; i += 1) { const p = await Store.get('assets', `livep:${id}:${r.updated}:${i}`); if (!p?.buf) { this.have.delete(id); throw new Error('받아 둔 쪽이 사라졌습니다'); } out.push({ ...r.pages[i], buf: p.buf }); } this.unsaved = false; return out; },
+  keepShell(c) { if (!WEBHOST || !navigator.serviceWorker) return; navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(async () => { this.shell = true; const b = c && Backs.of(c), url = b && new URL(Backs.url(b.id), location.href).href; if (url && !await caches.match(url)) await (await caches.open('worship-note-1')).add(url); }).catch((e) => console.warn('앱 화면을 저장하지 못했습니다', e)); },
+  start(at) {
+    const el = this.el, c = this.conti(this.id), songs = []; this.pages.forEach((p, i) => { if (songs.at(-1)?.song !== p.song) songs.push({ ...p, i }); }); this.imgs.forEach((x) => URL.revokeObjectURL(x.src)); this.imgs.clear(); el.className = 'lvbars';
+    if (this.wide === null) this.wide = localStorage.getItem('conti-live-wide') === '1';
+    el.innerHTML = `<div class="lvview"><div class="lvpages"></div></div><div class="lvtop"><button class="btn" data-lv="close">${icon('x')}닫기</button><b>${esc(c ? `${shortDay(c.date)} ${shelfName(c)}` : this.have.get(this.id)?.title || '')}</b><span class="lvn"></span><button class="btn" data-lv="wide"></button></div><div class="lvlow"><p>${this.unsaved ? '이 기기에 자리가 모자라 저장하지 못했습니다. 이 화면을 닫지 않으면 계속 볼 수 있습니다.' : '오른쪽을 누르면 다음 쪽, 왼쪽은 앞 쪽, 가운데를 누르면 이 메뉴가 나옵니다.'}<span class="lvlock"></span></p><nav>${songs.map((s) => `<button data-lv="go" data-n="${s.i}" data-song="${s.song}">${s.key ? `<i>${esc(s.key)}</i>` : ''}${esc(s.name)}</button>`).join('')}</nav></div>`;
+    this.at = Math.min(at, this.pages.length - 1); this.show(); this.bars(5000); this.awake();
+  },
+  two() { return !this.wide && innerWidth / innerHeight > 1.2 && innerHeight > 500 && this.pages.length > 1; },
+  big() { return innerWidth / innerHeight > 0.85 && !this.two(); },
+  img(i) { let m = this.imgs.get(i); if (!m) { m = new Image(); m.alt = `${i + 1}쪽 ${this.pages[i].name}`; m.draggable = false; m.src = URL.createObjectURL(new Blob([this.pages[i].buf], { type: 'image/jpeg' })); m.decode?.().catch(() => {}); this.imgs.set(i, m); } return m; },
+  show(end = false) {
+    const el = this.el, two = this.two(), big = this.big(), n = this.pages.length; if (two) this.at -= this.at % 2; const seen = [this.at, two && this.at + 1 < n ? this.at + 1 : -1].filter((i) => i >= 0), view = $('.lvview', el);
+    el.dataset.lay = two ? 'two' : big ? 'big' : 'one'; $('.lvpages', el).replaceChildren(...seen.map((i) => this.img(i))); view.scrollTop = end ? view.scrollHeight : 0;
+    for (let i = this.at - 2; i < this.at + 4; i += 1) if (i >= 0 && i < n) this.img(i); this.imgs.forEach((m, i) => { if (i < this.at - 2 || i > this.at + 3) { URL.revokeObjectURL(m.src); this.imgs.delete(i); } });
+    $('.lvn', el).textContent = `${seen.map((i) => i + 1).join('-')} / ${n}`; const t = $('[data-lv=wide]', el); t.hidden = innerWidth / innerHeight <= 1.2 || innerHeight <= 500; t.textContent = this.wide ? '두 쪽씩 보기' : '한 쪽 크게 보기'; const songs = seen.map((i) => this.pages[i].song); $$('nav button', el).forEach((b) => { const on = songs.includes(b.dataset.song); b.classList.toggle('on', on); if (on && b.dataset.song === songs[0]) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    try { localStorage.setItem('conti-live', JSON.stringify({ id: this.id, at: this.at, t: Date.now() })); } catch { /* 이어 열기만 못 한다 */ }
+  },
+  step(d) {
+    const v = $('.lvview', this.el); if (!v) return; if (this.big()) { const left = d > 0 ? v.scrollHeight - v.clientHeight - v.scrollTop : v.scrollTop; if (left > 8) { v.scrollBy({ top: d * v.clientHeight * 0.8, behavior: calm() ? 'auto' : 'smooth' }); return; } }
+    const to = this.at + d * (this.two() ? 2 : 1); if (to < 0 || to >= this.pages.length) { this.note(d > 0 ? '마지막 쪽입니다' : '첫 쪽입니다'); return; } this.at = to; this.show(d < 0 && this.big());
+  },
+  note(t) { let n = $('.lvnote', this.el); if (!n) { n = document.createElement('div'); n.className = 'lvnote'; n.setAttribute('role', 'status'); this.el.append(n); } n.textContent = t; clearTimeout(this.noteT); this.noteT = setTimeout(() => n.remove(), 1400); },
+  bars(ms) { this.el.classList.add('lvbars'); clearTimeout(this.hide); this.hide = setTimeout(() => this.el?.classList.remove('lvbars'), ms); },
+  touch(e) { // 누르기와 옆으로 밀기만 본다. 두 손가락이나 손바닥은 넘기지 않는다
+    this.awake();
+    if (this.fingers) { this.fingers.off(); return; } if (e.button || !$('.lvview', this.el) || Pen.palm(e)) return; if (e.target.closest('button,.lvtop,.lvlow')) { this.bars(8000); return; }
+    const x = e.clientX, y = e.clientY, t = Date.now(), pages = $('.lvpages', this.el), off = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', off); pages.style.translate = ''; this.fingers = null; }, move = (v) => { if (v.pointerId === e.pointerId && Math.abs(v.clientX - x) > 14 && Math.abs(v.clientX - x) > Math.abs(v.clientY - y)) pages.style.translate = `${(v.clientX - x) * 0.4}px 0`; };
+    const up = (v) => { if (v.pointerId !== e.pointerId) return; off(); const dx = v.clientX - x, dy = v.clientY - y; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) { this.step(dx < 0 ? 1 : -1); return; } if (Math.hypot(dx, dy) > 14 || Date.now() - t > 700) return; const at = x / innerWidth; if (at < 0.3) this.step(-1); else if (at > 0.7) this.step(1); else if (this.el.classList.contains('lvbars')) this.el.classList.remove('lvbars'); else this.bars(8000); };
+    this.fingers = { off }; addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', off);
+  },
+  act(k, b) { if (k === 'close') this.close(); if (k === 'go') { this.at = +b.dataset.n; this.show(); this.bars(2500); } if (k === 'wide') { this.wide = !this.wide; try { localStorage.setItem('conti-live-wide', this.wide ? '1' : ''); } catch { /* 다음에 다시 고른다 */ } this.show(); } if (k === 'again') this.open(this.id); if (k === 'old') this.open(this.id, true); },
+  async awake() { // 예배 중에 화면이 꺼지지 않게. 다른 앱에 다녀오면 풀리므로 다시 건다
+    if (!this.on || document.hidden || this.lock) return; let bad = !navigator.wakeLock; if (!bad) try { const l = await navigator.wakeLock.request('screen'); if (!this.on) { l.release(); return; } this.lock = l; l.addEventListener('release', () => { if (this.lock === l) this.lock = null; }); } catch { bad = true; }
+    const w = this.el && $('.lvlock', this.el); if (w) w.textContent = bad ? ' 화면이 저절로 꺼질 수 있으니 기기 설정에서 자동 잠금을 꺼 두세요.' : '';
+  },
+  close(gone = false) {
+    this.turn += 1; this.on = false; this.fresh = false; this.fingers?.off(); this.lock?.release().catch(() => {}); this.lock = null; this.imgs.forEach((x) => URL.revokeObjectURL(x.src)); this.imgs.clear(); this.pages = []; this.el?.remove(); this.el = null; clearTimeout(this.hide); document.body.classList.remove('living'); $('#app').inert = false; try { localStorage.removeItem('conti-live'); } catch { /* 저장을 막은 곳 */ }
+    if (document.fullscreenElement || document.webkitFullscreenElement) try { (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {}); } catch { /* 이미 나옴 */ } if (!gone && history.state?.live) { Way.skip = true; history.back(); } this.end?.(); if (S.at === 'home' || S.at === 'send') drawRail();
+  },
+  resume() { // 예배 중에 화면이 새로 열렸으면 보던 쪽으로 바로 돌아간다
+    try { const r = JSON.parse(localStorage.getItem('conti-live') || 'null'); if (!r || Date.now() - r.t > 6 * 36e5 || !this.have.has(r.id)) return false; this.resumeAt = r.at; this.open(r.id, true); return true; } catch { return false; }
+  },
+};
+addEventListener('keydown', (e) => { // 블루투스 페달은 화살표나 PageUp, PageDown을 보낸다
+  if (!Live.on) return; e.stopImmediatePropagation(); if (e.key === 'Tab' || ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('button'))) return; const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, Enter: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1, Backspace: -1 }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey) return; if (d) { e.preventDefault(); if (!e.repeat) Live.step(d); } else if (e.key === 'Escape') Live.close();
+}, true);
+addEventListener('resize', () => { if (Live.on && Live.pages.length && $('.lvview', Live.el)) Live.show(); }); document.addEventListener('visibilitychange', () => Live.awake());
+A.live = (el) => Live.open(el.dataset.id || S.conti.id);
+
 (async function boot() {
-  Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (!doorSeen() && location.hash !== '#start' && !$('#embed').textContent.trim()) doorOpen(Cloud.me ? 'role' : 'home'); /* 넘겨받은 파일과 사용법 주소는 바로 연다 */ if (location.hash === '#start') document.fonts.ready.then(() => openGuide()); await Store.open(); try { S.contis = (await Store.all('contis')).map(fixConti); if (Cloud.me) for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); await Lib.load(); [...S.contis].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach((c) => Lib.learn(c)); } catch (e) { console.error(e); }
+  Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (!doorSeen() && location.hash !== '#start' && !$('#embed').textContent.trim()) doorOpen(Cloud.me ? 'role' : 'home'); /* 넘겨받은 파일과 사용법 주소는 바로 연다 */ if (location.hash === '#start') document.fonts.ready.then(() => openGuide()); await Store.open(); await Live.load(); if (Live.resume()) await Live.ended; try { S.contis = (await Store.all('contis')).map(fixConti); if (Cloud.me) for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); await Lib.load(); [...S.contis].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach((c) => Lib.learn(c)); } catch (e) { console.error(e); }
   await Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px "Pretendard Variable"`, '가A')).concat(document.fonts.load('500 16px "Conti Serif"', '가A'), loadSea()));
   const embed = $('#embed').textContent.trim();
   if (embed) { // 넘겨받은 편집 파일: 이 브라우저에서 이어 고친 것이 더 새것이면 그것을 연다
