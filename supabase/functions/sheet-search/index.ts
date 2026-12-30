@@ -11,7 +11,7 @@ const PAGE = 50, MAX = 15 * 1024 * 1024, HOUR = 3600_000;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const say = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
-type Item = { title: string; link: string; thumb: string; w: number; h: number; t?: string };
+type Item = { title: string; link: string; thumb: string; w: number; h: number; t?: string; cut?: boolean };
 async function search(q: string, start: number) {
   const u = new URL('https://naverapihub.apigw.ntruss.com/search/v1/image');
   for (const [k, v] of Object.entries({ query: q, display: PAGE, start, sort: 'sim', filter: 'all', format: 'json' })) u.searchParams.set(k, String(v));
@@ -20,13 +20,20 @@ async function search(q: string, start: number) {
   const d = await r.json(), items: Item[] = (d.items || []).map((x: Record<string, string>) => ({ title: plain(x.title), link: x.link, thumb: x.thumbnail, w: +x.sizewidth || 0, h: +x.sizeheight || 0 }));
   return { items, more: start + PAGE <= Math.min(1000, d.total || 0) };
 }
-// 한 검색어로는 절반쯤 놓친다. '곡 이름 악보'면 ccm과 찬양을 붙인 검색어로도 찾아 번갈아 합치고, 제목에 곡 이름이 있는 것을 앞에 둔다
+// 판매 사이트의 맛보기(흐리거나 앞부분만 있다)는 cut으로 표시한다. 음원·책·쇼핑·영상 사이트의 표지는 뺀다
+const CUT = /(^|\.)(mapianist|akbotong|akbobada|musicday|musicscore|musicfive|ukulscore|musescore|scribdassets)\./;
+const COVER = /(^|\.)(bugsm|genie|melon|maniadb|scdn|sndcdn|ytimg|ggpht|aladin|yes24|ypbooks|kyobobook|coupangcdn|imgnews|godpeople|soomgo|studych)\.|^yt3\.|^(shop|shopping|ldb)[\w-]*[.-]phinf\./;
+const MUSIC = /악보|찬양|콘티|코드|ccm|ppt|score|sheet|chord/i;
+const LESS = '-마피아 -악보통 -악보바다 -MUSICDAY -벅스 -멜론 -genie -앨범';
+// '곡 이름 악보'면 ccm을 붙인 것과 판매·음원 사이트를 뺀 것까지 세 번 찾아 번갈아 합치고, 제목에 곡 이름이 있는 것을 앞에 둔다
 async function searchAll(q: string, start: number) {
-  const name = q.replace(/\s*악보$/, '').trim(), wide = name && name !== q && !/ccm|찬양|찬송/i.test(q), done = await Promise.allSettled((wide ? [q, `${name} ccm 악보`, `${name} 찬양 악보`] : [q]).map((x) => search(x, start)));
+  const name = q.replace(/\s*악보$/, '').trim(), wide = name && name !== q && !/ccm|찬양|찬송/i.test(q), done = await Promise.allSettled((wide ? [q, `${name} ccm 악보`, `${q} ${LESS}`] : [q]).map((x) => search(x, start)));
   if (done[0].status === 'rejected') throw done[0].reason; const got = done.flatMap((d) => (d.status === 'fulfilled' ? [d.value] : [])), seen = new Set<string>(), items: Item[] = [];
   for (let i = 0; i < PAGE; i += 1) for (const g of got) { const x = g.items[i]; if (x && !seen.has(x.link)) { seen.add(x.link); items.push(x); } }
   const tight = (t: string) => t.toLowerCase().replace(/\s+/g, ''), words = name.split(/\s+/).map(tight).filter(Boolean), hit = (x: Item) => words.every((w) => tight(x.title).includes(w));
-  return { items: [...items.filter(hit), ...items.filter((x) => !hit(x))], more: got.some((g) => g.more), next: start + PAGE };
+  const host = (x: Item) => { try { return new URL(x.link).hostname; } catch { return ''; } }, square = (x: Item) => x.w > 0 && Math.abs(x.w / x.h - 1) < 0.08 && !/악보/.test(x.title);
+  const kept = items.filter((x) => { const h = host(x); if (!h || COVER.test(h) || square(x) || (!hit(x) && !MUSIC.test(x.title))) return false; if (CUT.test(h)) x.cut = true; return true; });
+  return { items: [0, 1, 2].flatMap((n) => kept.filter((x) => (!MUSIC.test(x.title) ? 2 : hit(x) ? 0 : 1) === n)), more: got.some((g) => g.more), next: start + PAGE };
 }
 const plain = (t = '') => t.replace(/<[^>]*>/g, '').replace(/&(lt|gt|quot|#39|amp);/g, (_, k) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' } as Record<string, string>)[k]);
 
