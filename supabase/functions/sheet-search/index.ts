@@ -5,7 +5,7 @@
 //
 // POST { q, start }   -> 검색 결과. 그림마다 표(t)를 붙인다. 이어서 볼 때는 돌려준 next를 start로 보낸다.
 // POST { q, posts }   -> 블로그 글 목록 { posts: [{ title, text, link, from, kind, date, rank, t }] }. 네이버 블로그 글에만 표(t)를 붙인다.
-// POST { post, t }    -> 사람이 누른 글 하나만 열어 악보로 보이는 그림 { items: [{ link, thumb, w, h, t }] }. 여러 글을 미리 열지 않는다. 못 열면 422 { error: 'post' }.
+// POST { post, t }    -> 블로그 글 하나를 열어 악보로 보이는 그림 { items: [{ link, thumb, w, h, t, tt }] }. 여러 글은 앱이 몇 개씩 나누어 부른다. 못 열면 422 { error: 'post' }.
 // POST { pics }       -> 작은 그림들 { pics: [base64 또는 ''] }. 앱이 악보인지 사진인지 가려 볼 때 쓴다. [주소, 표]로 받는다.
 // POST { link, t }    -> 고른 그림 한 장. 이 함수가 찾아 준 그림만(표가 맞을 때만) 대신 받아 온다.
 
@@ -103,7 +103,7 @@ Deno.serve(async (req: Request) => {
     const uid = await who(req); if (!uid) return say(401, { error: 'login' }); if (!env('NAVER_KEY_ID') || !env('NAVER_KEY')) return say(503, { error: 'setup' });
     const b = await req.json().catch(() => ({}));
     if (Array.isArray(b.pics)) {
-      const one = async (p: unknown) => { try { const [u, t] = p as string[], till = parseInt(t, 10); if (!(till > Date.now()) || t !== await stamp(uid, u, till)) return ''; const a = new Uint8Array(await (await picture(u, 5000)).arrayBuffer()); if (a.length > 200000) return ''; let s = ''; for (const c of a) s += String.fromCharCode(c); return btoa(s); } catch { return ''; } };
+      const one = async (p: unknown) => { try { const [u, t] = p as string[], till = parseInt(t, 10); if (!(till > Date.now()) || t !== await stamp(uid, u, till)) return ''; const a = new Uint8Array(await (await picture(u, 5000)).arrayBuffer()); if (a.length > (PIC.test(new URL(u).hostname) ? 600000 : 200000)) return ''; let s = ''; for (const c of a) s += String.fromCharCode(c); return btoa(s); } catch { return ''; } };
       return say(200, { pics: await Promise.all(b.pics.slice(0, 60).map(one)) });
     }
     if (typeof b.link === 'string') {
@@ -112,7 +112,7 @@ Deno.serve(async (req: Request) => {
     }
     if (typeof b.post === 'string') {
       const till = parseInt(b.t, 10); if (!(till > Date.now()) || b.t !== await stamp(uid, b.post, till) || !mobile(b.post)) return say(403, { error: 'old' });
-      try { const items = await article(b.post), till = Date.now() + 2 * HOUR; for (const x of items) x.t = await stamp(uid, x.link, till); return say(200, { items }); } catch (e) { console.error(String(e)); return say(422, { error: 'post' }); }
+      try { const items = await article(b.post), till = Date.now() + 2 * HOUR; for (const x of items) x.t = x.tt = await stamp(uid, x.link, till); return say(200, { items }); } catch (e) { console.error(String(e)); return say(422, { error: 'post' }); }
     }
     const q = String(b.q || '').trim().slice(0, 100), start = Math.min(1000, Math.max(1, Math.floor(+b.start) || 1)); if (!q) return say(400, { error: 'empty' });
     if (b.posts) { const list = await posts(q), till = Date.now() + 2 * HOUR; return say(200, { posts: await Promise.all(list.map(async (x) => (mobile(x.link) ? { ...x, t: await stamp(uid, x.link, till) } : x))) }); }
