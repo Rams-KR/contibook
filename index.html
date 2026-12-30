@@ -1846,7 +1846,7 @@ const upcoming = () => { const today = isoDay(new Date()); return S.contis.filte
 
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function nextSunday() { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return isoDay(d); }
-const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', back: '', pale: false, begun: false, hide: [], photos: [], songs: [], made: Date.now(), updated: 0 });
+const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', back: 'cover-01', pale: false, begun: false, hide: [], photos: [], songs: [], made: Date.now(), updated: 0 });
 const newSong = (title = '') => ({ id: uid(), title, artist: '', link: '', origKey: '', sheetKey: '', key: '', origBpm: '', bpm: '', meter: '4/4', form: [], note: '', memo: '', sheets: [], chart: '', chartKey: '', slot: '', cues: [], upSheet: false, mono: false, out: false, doubt: [], auto: false, join: '', part: '' });
 const assetIds = (c) => new Set([...c.songs.flatMap((s) => [...s.sheets, ...(s.other?.sheets || [])].flatMap((x) => [x.asset, x.alt?.asset])), c.logo, ...(c.photos || [])].filter(Boolean));
 // 곡 앞에 붙는 순번. ‘예배부름’처럼 순서 이름을 붙인 곡은 번호를 세지 않는다.
@@ -1857,7 +1857,7 @@ function songNumbers(c) { let n = 0; return new Map(inSet(c).map((s) => [s.id, j
 // 예전 파일이나 손으로 고친 파일도 열리도록 빠진 칸을 채운다
 function fixConti(c) {
   if (!c || !Array.isArray(c.songs)) throw new Error('콘티 파일이 아닙니다');
-  const out = { ...newConti(), ...c, photos: Array.isArray(c.photos) ? c.photos : [], hide: Array.isArray(c.hide) ? c.hide : [], begun: c.begun ?? c.songs.length > 0 }; // 예전 콘티에는 begun이 없다. 곡이 있으면 이미 시작한 콘티다
+  const out = { ...newConti(), ...c, photos: Array.isArray(c.photos) ? c.photos : [], hide: Array.isArray(c.hide) ? c.hide : [], back: c.back || '', begun: c.begun ?? c.songs.length > 0 }; // 표지 배경은 새 콘티에만 처음부터 넣는다. 예전 콘티에는 begun이 없다. 곡이 있으면 이미 시작한 콘티다
   out.songs = c.songs.map((s) => ({ ...newSong(), ...s, origBpm: s.origBpm ?? (s.auto ? s.bpm || '' : ''), form: Array.isArray(s.form) ? s.form.filter((f) => FORM_KINDS[f.kind]).map((f) => (BAR_KINDS.includes(f.kind) && f.n ? { ...f, n: '', bars: +f.n } : f)) : [], cues: (Array.isArray(s.cues) ? s.cues : []).filter((q) => Number.isFinite(q?.t)), sheets: (Array.isArray(s.sheets) ? s.sheets : []).map((x) => ({ crop: { x: 0, y: 0, w: 1, h: 1 }, clean: true, ink: 50, marks: [], ...x })) }));
   return out;
 }
@@ -1915,7 +1915,7 @@ function seaOf(key) {
 const BACKS = [{ id: 'cover-01', name: '새벽 하늘' }];
 const Backs = {
   got: new Map(), url: (id) => `assets/covers/${id}.webp`, of: (c) => BACKS.find((b) => b.id === c.back) || null,
-  load(id) { if (!this.got.has(id)) { const one = { img: null }; one.done = loadImage(this.url(id)).then((img) => { one.img = img; }).catch((e) => { console.error(e); this.got.delete(id); }); this.got.set(id, one); } return this.got.get(id).done; },
+  load(id) { if (!this.got.has(id)) { const one = { img: null }; one.done = loadImage(this.url(id)).then((img) => { one.img = img; if (S.conti?.back === id && S.at === 'work') drawStage(); }).catch((e) => { console.error(e); this.got.delete(id); }); this.got.set(id, one); } return this.got.get(id).done; },
   async ready(c) { const b = this.of(c); if (b) await this.load(b.id); return !b || !!this.got.get(b.id)?.img; },
   img(c) { return this.got.get(c.back)?.img || null; },
 };
@@ -2782,7 +2782,7 @@ async function paintFan() {
 let demoPics = null, seenTimer = 0, seenTurn = 0, fanFrom = []; const demoSheets = () => (demoPics ||= JSON.parse($('#demo').textContent));
 const previewBox = () => { const el = document.createElement('div'); el.className = 'preview'; el.innerHTML = `<div class="book" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div><p>${icon('eye')}<span aria-live="polite"></span></p>`; return el; };
 async function previewConti(plain0 = false) { // plain0: 적은 것과 상관없는 예시
-  const now = S.conti, c = plain0 ? newConti() : { ...newConti(), ...now, id: uid(), songs: setSongs(now) }; if (c.songs.length) return { c, mine: true };
+  const now = S.conti, c = plain0 ? newConti() : { ...newConti(), ...now, id: uid(), songs: setSongs(now) }; await Backs.ready(c); if (c.songs.length) return { c, mine: true };
   for (const [id, pic] of [['sample', 'amazing'], ['sample2', 'holy']]) if (!Assets.has(id)) { const img = await loadImage(demoSheets()[pic]); Assets.set(id, { id, url: img.src, w: img.naturalWidth, h: img.naturalHeight, img }); } // 저장하지 않는 예시 그림
   const one = (t, key, bpm, form, o = {}) => ({ ...newSong(t), key, bpm, form: parseForm(form), ...o }), tag = (text, y) => ({ id: text + y, type: 'form', kind: text[0], text, x: 0.012, y });
   c.service ||= '주일 2부 예배'; if (plain0 || !now.service) c.title = '찬양 콘티';
@@ -4442,7 +4442,7 @@ function drawLib() {
   if (hasSheet(s)) libPaper($('.lbsheet', one), s, 1240);
 }
 async function libPaper(box, s, w, only) { // PDF에 나가는 모양 그대로, 그때 부른 키로 그린다
-  const c = { ...newConti(), songs: [s] }; await needAssets(c).catch(console.error); if (!box.isConnected) return; try { const pages = buildPages(c, { cover: false }), n = only ? 1 : pages.length; box.replaceChildren(...Array.from({ length: n }, (x, i) => pageCanvas(c, pages, i, w, {}))); } finally { hideFor(S.conti); }
+  const c = { ...newConti(), back: '', songs: [s] }; await needAssets(c).catch(console.error); if (!box.isConnected) return; try { const pages = buildPages(c, { cover: false }), n = only ? 1 : pages.length; box.replaceChildren(...Array.from({ length: n }, (x, i) => pageCanvas(c, pages, i, w, {}))); } finally { hideFor(S.conti); }
 }
 function libRename(v) {
   const r = Lib.list.get(Lib.sel), t = plain(v); if (!r || !t || v.trim() === r.title) { Lib.shown = ''; drawLib(); return; } const same = Lib.all().find((x) => x !== r && x.names.includes(t)); if (same) { libMerge(same, r, v.trim()); return; }
