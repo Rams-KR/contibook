@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <title>워십 노트 Worship Note</title>
 <!--
-  워십 노트: 매주 찬양 콘티를 만드는 도구. 이 파일 하나가 전부이고 인터넷이 필요 없다.
+  워십 노트: 매주 찬양 콘티를 만드는 도구. 이 파일이 화면 전부다. 로그인해야 쓸 수 있고, 한 번 로그인한 기기는 인터넷이 끊겨도 열린다.
   고치고 싶으면 함께 받은 src 폴더를 고친 뒤 `node build.mjs`를 실행한다.
   포함된 라이브러리: PDF.js (Apache-2.0, Mozilla), OpenJPEG (BSD-2), JBIG2 디코더 (BSD-3, PDFium), Pretendard (OFL-1.1, 길형진), Noto Serif KR (OFL-1.1, Adobe)
 -->
@@ -306,23 +306,10 @@ dialog{border-radius:14px}.hello{width:min(500px,calc(100vw - 28px));padding:44p
 .jpart{padding:16px;border-radius:12px;background:var(--soft)}.jpart .row{gap:12px;align-items:center}.jpart .row b{font-size:17px}.jpart label{display:block;margin-top:12px}.jpart label span{display:block;margin-bottom:6px;font-size:13px;color:var(--sub)}.jpart .pick .btn{background:var(--white)}.jlink{display:flex;align-items:center;gap:8px;margin:10px 0 10px 24px;font-weight:600;color:var(--vio2)}[data-form=join] .check{margin-top:14px}
 .after{display:grid;gap:8px;margin:10px 0 6px}.refline{display:flex;gap:2px;margin:-8px 0 10px -10px}.put label small{margin-left:8px;font-size:13px;font-weight:500;color:var(--sub)}.put .in#ref{flex:1;min-width:0;height:48px;font-size:15px;padding:0 16px}.put.ref{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 /* 악보 넣는 법. 칸 너비에 맞춰 커지고 작아진다(cqw) */
-.blank{padding:18px 16px;gap:12px;align-content:start}.sguide{width:100%;min-width:0;text-align:center;container-type:inline-size}.sguide>b{font-size:17px}.sguide>p{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--sub)}.sg{position:relative;height:54cqw;margin:12px 0;overflow:hidden;border-radius:10px;background:#FFFFFF;text-align:left}.sg p{display:flex;align-items:center;gap:1cqw;margin:0;height:5.6cqw;padding:0 1.8cqw;font-size:max(9px,2.6cqw);line-height:1;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden}
-.sgn{position:absolute;left:3cqw;top:5cqw;width:42cqw;height:44cqw;border-radius:1.6cqw;background:#F0F0F7;overflow:hidden}.sgp{position:absolute;left:8cqw;top:6.6cqw;width:26cqw;height:35cqw;background:#fff;border-radius:.4cqw;overflow:hidden}.sgp small{display:block;padding:1.6cqw 1.6cqw 0;font-size:max(8px,2.300cqw);font-weight:700;color:#17181A;white-space:nowrap;overflow:hidden}.sgp img{display:block;width:92%;margin:1cqw auto;animation:sgin 10s infinite}
-.sgw{position:absolute;right:2cqw;top:3cqw;width:49cqw;height:48cqw;border-radius:1.6cqw;background:#fff;overflow:hidden;box-shadow:0 2cqw 5cqw rgba(40,38,90,0.17);animation:sgopen 10s infinite}.sgw p{background:#E8E9EF;color:#3C3E4C}.sgw p i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#B9BBC8}.sgw p span{flex:1;margin-left:1cqw;padding:.8cqw 1.4cqw;border-radius:2cqw;background:#fff}.sgw div{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding:2cqw}.sgw div span{height:18.4cqw;overflow:hidden;border-radius:.8cqw;box-shadow:0 0 0 1px #565869}.sgw img{display:block;width:100%}.sgw div span:first-child{animation:sgpick 10s infinite}
-.sgm{position:absolute;left:62cqw;top:19cqw;width:30cqw;padding:1cqw;border-radius:1.4cqw;background:#fff;color:#F0F0F7;font-size:max(9px,2.500cqw);line-height:1.2;box-shadow:0 1cqw 5cqw rgba(40,38,90,0.153);animation:sgmenu 10s infinite}.sgm span{display:block;padding:1.300cqw 1.600cqw;border-radius:1cqw;white-space:nowrap}.sgm .c{background:var(--vio);color:#fff;font-weight:700}
-.sgk{position:absolute;left:11cqw;top:33cqw;display:flex;gap:1.400cqw;animation:sgkeys 10s infinite}.sgk kbd{padding:1.600cqw 2.600cqw;border-radius:1.400cqw;background:#fff;color:var(--ink);font:700 max(10px,3.200cqw)/1.2 var(--sans);box-shadow:0 0 0 1px #DCDCE8,0 .8cqw 0 #C9C9DA}
-.sgh{position:absolute;left:0;top:0;width:5.400cqw;animation:sgmove 10s infinite cubic-bezier(.45,.05,.2,1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.sgf{position:absolute;left:51cqw;top:11cqw;width:20cqw;box-shadow:0 1cqw 4cqw rgba(40,38,90,0.17);animation:sgfly 10s infinite cubic-bezier(.45,.05,.2,1)}
+.blank{padding:18px 16px;gap:12px;align-content:start}.sguide{width:100%;min-width:0;text-align:center;container-type:inline-size}.sguide>b{font-size:17px}.sguide>p{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--sub)}
 .sguide ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}.sguide li{counter-increment:s;padding:8px 6px;border-radius:10px;font-size:12px;line-height:1.45;color:var(--sub);word-break:keep-all;animation:sgstep 10s infinite}.sguide li b{display:block;font-size:12px;color:inherit}.sguide li:before{content:counter(s);display:grid;place-items:center;width:20px;height:20px;margin:0 auto 4px;border-radius:6px;background:var(--white);font-size:12px;font-weight:700}.sguide li:nth-child(2){animation-name:sgstep2}.sguide li:nth-child(3){animation-name:sgstep3}
-@keyframes sgopen{0%,2%{transform:translateX(56cqw);opacity:0}11%,96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
-@keyframes sgpick{0%,24%{box-shadow:0 0 0 1px #565869}26%,44%{box-shadow:0 0 0 .7cqw #5B5BD6}48%,100%{box-shadow:0 0 0 1px #565869}}
-@keyframes sgmenu{0%,25%{opacity:0;transform:scale(.9);transform-origin:0 0}27%,42%{opacity:1;transform:none}44%,100%{opacity:0;transform:none}}
-@keyframes sgmove{0%,8%{transform:translate(80cqw,46cqw)}22%,28%{transform:translate(61cqw,18cqw)}36%,43%{transform:translate(72cqw,25cqw)}55%,96%{transform:translate(24cqw,26cqw)}100%{transform:translate(24cqw,26cqw)}}
-@keyframes sgkeys{0%,55%{opacity:0;transform:translateY(2cqw)}58%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:none}}
-@keyframes sgin{0%,61%{opacity:0;transform:translateY(-3cqw) scale(1.120)}67%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@keyframes sgfly{0%,27%{opacity:0;transform:none}29%{opacity:.9;transform:none}58%{opacity:.9;transform:translate(-39cqw,4cqw)}63%,100%{opacity:0;transform:translate(-39cqw,4cqw)}}
-.bydrag .sgh{animation-name:sgdrag}@keyframes sgdrag{0%,8%{transform:translate(80cqw,46cqw)}22%,29%{transform:translate(61cqw,18cqw)}58%,100%{transform:translate(22cqw,22cqw)}}
 @keyframes sgstep{0%,20%{background:#DADAF0;color:var(--ink)}24%,97%{background:transparent;color:var(--sub)}100%{background:#DADAF0;color:var(--ink)}}@keyframes sgstep2{0%,20%{background:transparent;color:var(--sub)}24%,44%{background:#DADAF0;color:var(--ink)}48%,100%{background:transparent;color:var(--sub)}}@keyframes sgstep3{0%,44%{background:transparent;color:var(--sub)}48%,96%{background:#DADAF0;color:var(--ink)}100%{background:transparent;color:var(--sub)}}
-@media(prefers-reduced-motion:reduce){.sg *,.sguide li{animation:none!important}.sgm,.sgk,.sgf{opacity:0}.sgh{display:none}}
+@media(prefers-reduced-motion:reduce){.sguide li{animation:none!important}}
 @media(max-width:900px){#rows .song .t{padding-right:4px}.move.on{padding-left:46px}.move.on:before{left:22px}.cols{display:none}}
 #toast button{color:var(--vio2)}[data-form=join] .hint{margin:12px 0 16px}.sguide li b{font-size:13px}
 /* 종이가 작게 보일 때: 덧붙인 말과 셋째 단추를 접는다(코드와 가사로 적기는 옆 칸에도 있다) */
@@ -342,7 +329,7 @@ dialog{border-radius:14px}.hello{width:min(500px,calc(100vw - 28px));padding:44p
 .cast button:before{content:"";position:absolute;left:50%;bottom:0;width:62%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,38,90,.24),transparent);transform:translateX(-50%) scale(.85);transition:transform .6s var(--ease)}#door:not([data-step=role]) .cast button:before{width:88%;bottom:1%;background:radial-gradient(closest-side,rgba(40,38,90,.42),transparent)}.cast button[data-at=on]:before{width:78%;height:9%;bottom:-1.5%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,38,90,.5) 24%,rgba(91,91,214,.34) 62%,transparent)}
 .cast span{position:absolute;left:0;right:0;bottom:-38px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--sub);transition:color .2s}.cast button[data-at=on] span{color:var(--ink);font-weight:700}#door:not([data-step=role]) .cast span{opacity:0}.cast button:focus-visible span{text-decoration:underline;text-decoration-color:var(--focus);text-decoration-thickness:3px;text-underline-offset:7px}
 .cast q{position:absolute;z-index:3;left:50%;bottom:101%;quotes:none;padding:9px 15px;border-radius:14px;background:#fff;color:var(--d-ink);font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;box-shadow:0 0 0 1px #E4E4EF,0 12px 24px -12px rgba(40,38,90,.4);opacity:0;transform:translate(-50%,8px) scale(.94);transform-origin:50% 100%;transition:opacity .25s,transform .35s var(--ease)}.cast q:after{content:"";position:absolute;left:50%;bottom:-5px;width:11px;height:11px;margin-left:-5px;background:#fff;box-shadow:1px 1px 0 #E4E4EF;transform:rotate(45deg)}[data-step=home] .cast q.on{opacity:1;transform:translate(-50%,0)}[data-role=master] q{left:44%;bottom:97%}[data-role=leader] q{left:50%}[data-role=session] q{left:58%}
-.door-gate{position:relative;z-index:4;width:min(420px,100%);margin-top:-25dvh;padding:34px 30px 24px;border-radius:20px;background:#fff;color:var(--d-ink);display:grid;justify-items:center;text-align:center;box-shadow:0 0 0 1px #E4E4EF,0 40px 80px -30px rgba(40,38,90,.5);animation:rise .45s var(--ease)}#door[data-step=login] .cast{--h:min(56dvh,540px,50vw)}.door-gate h2{margin:0 0 20px;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.04em}.door-gate .btn{width:100%;height:52px;font-size:16px}.door-gate .btn svg{width:20px;height:20px}.door-gate .kakao,.door-gate .kakao:hover{background:#FEE500;color:#191600}.door-gate .google{margin-top:10px;background:#fff;color:#1D1E28;box-shadow:inset 0 0 0 1px #D5D6E2}.door-gate .google:hover{background:#F5F5FA}.door-gate .btn.text{width:auto;height:40px;margin-top:8px;font-size:14px;color:var(--d-sub)}.door-gate .btn.text:hover{background:#F1F1F8;color:var(--d-ink)}.door-gate small{margin-top:2px;font-size:13px;color:var(--d-sub)}.door-gate form{display:grid;gap:10px;width:100%}.door-gate input{height:52px;width:100%;padding:0 16px;border:0;border-radius:10px;background:#F5F5FA;box-shadow:inset 0 0 0 1px #D5D6E2;font:inherit;font-size:16px;color:var(--d-ink);outline:0}.door-gate input:focus{box-shadow:inset 0 0 0 2px var(--vio)}.door-gate input::placeholder{color:#74768A}.door-err{margin:0;font-size:14px;line-height:1.45;color:var(--red)}.door-err:empty{display:none}.door-gate .btn.text+.btn.text{margin-top:0}.door-gate .mail,.door-gate .mail:hover{background:var(--d-ink);color:#fff}.door-x{position:absolute;right:12px;top:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--d-sub)}.door-x:hover{background:#F1F1F8;color:var(--d-ink)}
+.door-gate{position:relative;z-index:4;width:min(420px,100%);margin-top:-25dvh;padding:34px 30px 24px;border-radius:20px;background:#fff;color:var(--d-ink);display:grid;justify-items:center;text-align:center;box-shadow:0 0 0 1px #E4E4EF,0 40px 80px -30px rgba(40,38,90,.5);animation:rise .45s var(--ease)}#door[data-step=login] .cast{--h:min(56dvh,540px,50vw)}.door-gate h2{margin:0 0 20px;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.04em}.door-gate .btn{width:100%;height:52px;font-size:16px}.door-gate .btn svg{width:20px;height:20px}.door-or{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0;font-size:13px;color:var(--d-sub)}.door-or:before,.door-or:after{content:'';flex:1;height:1px;background:#E4E4EF}.door-gate .google{background:#fff;color:#1D1E28;box-shadow:inset 0 0 0 1px #D5D6E2}.door-gate .google:hover{background:#F5F5FA}.door-gate .btn.text{width:auto;height:40px;margin-top:8px;font-size:14px;color:var(--d-sub)}.door-gate .btn.text:hover{background:#F1F1F8;color:var(--d-ink)}.door-gate small{margin-top:2px;font-size:13px;color:var(--d-sub)}.door-gate form{display:grid;gap:10px;width:100%}.door-gate input{height:52px;width:100%;padding:0 16px;border:0;border-radius:10px;background:#F5F5FA;box-shadow:inset 0 0 0 1px #D5D6E2;font:inherit;font-size:16px;color:var(--d-ink);outline:0}.door-gate input:focus{box-shadow:inset 0 0 0 2px var(--vio)}.door-gate input::placeholder{color:#74768A}.door-err{margin:0;font-size:14px;line-height:1.45;color:var(--red)}.door-err:empty{display:none}.door-gate .mail,.door-gate .mail:hover{background:var(--d-ink);color:#fff}.door-x{position:absolute;right:12px;top:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--d-sub)}.door-x:hover{background:#F1F1F8;color:var(--d-ink)}
 .cast-say{margin-top:54px;min-height:150px;width:min(360px,100%);display:grid;justify-items:center;align-content:start;text-align:center}.cast-say h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cast-say p{margin:0 -40px 18px;font-size:15px;color:var(--sub)}.cast-say .btn{height:52px;min-width:232px;padding:0 28px;font-size:16px}.cast-say .btn.text{height:40px;min-width:0;margin-top:8px;font-size:14px}
 @media(max-width:700px){.door-logo{left:20px;top:18px}#door main{padding:72px 16px 24px}#door[data-step=home] main{padding:96px 20px 0}#door h1{font-size:24px}.door-hero h2{font-size:clamp(36px,11.4vw,48px)}.door-hero p{font-size:16px}.door-hero .row{gap:8px}.door-go{height:52px;padding:0 22px;font-size:16px}.cast,#door:not([data-step=role]) .cast{--h:min(43dvh,62vw)}.cast{margin-top:32px}.cast button{width:30vw}.cast span{font-size:15px;bottom:-32px}#door[data-step=home] .cast{margin:64px 0 7dvh}.cast q{font-size:14px;padding:8px 12px}[data-role=master] q{left:70%}[data-role=session] q{left:26%}.door-gate{margin-top:-15dvh;padding:30px 20px 20px}.door-gate h2{font-size:20px}.cast-say p{margin-inline:0}}
 @media(min-width:701px) and (max-height:760px){#door[data-step=home] main{padding-top:64px}.door-hero p{max-width:none;margin-top:12px}.door-hero .row{margin-top:18px}#door[data-step=home] .cast{--h:clamp(160px,calc(79dvh - 272px),340px)}}
@@ -538,7 +525,7 @@ dialog.fdlg{width:min(1120px,calc(100vw - 28px))}.fd{display:flex;flex-direction
 /* ───── 쓰기 쉽게 고친 8가지(2026-12-30) ───── */
 .undo{gap:5px;padding-inline:10px}.undo .ic{width:18px;height:18px}.k.none i{font:700 10px/1.2 var(--sans);font-style:normal;letter-spacing:-.03em;color:var(--sub);text-align:center}.k.lg.none i{font-size:13px}.stab .k.none i{all:unset;font:700 9px/1.1 var(--sans);letter-spacing:-.05em;color:var(--sub)}
 .kstep b.yet{font-size:17px!important;color:var(--sub)}#steps .skip:not([aria-current]){color:#8E90A2}#steps .skip:not([aria-current]) i{color:#8E90A2}
-.sgin{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:var(--now-soft)}.sgin b{font-size:15px}.sguide.gate>b{display:block;margin-bottom:10px;font-size:14px;color:var(--sub)}.sguide.gate .sg{display:none}
+
 /* ───── 휴대폰과 태블릿(2026-12-30) ─────
    크기는 화면 너비로, 누르는 자리는 손가락으로 쓰는 기기인지(pointer:coarse)로 나눈다. 마우스로 쓰는 PC에는 걸리지 않는다 */
 @media(max-width:900px){#rows .song>.k{grid-column:1}#rows .song.set .grip{display:grid;grid-column:1;grid-row:2;height:40px;color:#A9AAC0}}
@@ -1737,7 +1724,7 @@ function drawQR(g, text, x, y, size) { const q = makeQR(text); if (!q) return fa
 const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 const Store = {
   db: null, ok: false, mem: { contis: new Map(), assets: new Map(), sync: new Map() },
-  name: () => (Cloud.me ? `contibook-${Cloud.me.uid}` : 'contibook'), // 로그인하지 않으면 예전부터 쓰던 보관함
+  name: () => `contibook-${Cloud.me.uid}`, // 로그인 없이 쓰던 때의 보관함 contibook은 Cloud.old가 읽는다
   link(name) {
     return new Promise((done, fail) => {
       const r = indexedDB.open(name, 1);
@@ -1767,7 +1754,7 @@ const Store = {
    저장할 때 받은 판 번호가 서버와 다르면 덮어쓰지 않고, 서버 것은 그대로 받고 내 것은 사본으로 남긴다.
    여기 적는 키는 공개해도 되는 키(publishable)다. 관리자 키(secret, service_role)는 절대 넣지 않는다. 표와 권한은 supabase/01_my_space.sql */
 const CLOUD = { url: 'https://ztbcfguuesuufkxfnelm.supabase.co', key: 'sb_publishable_KDnh-Xt6ww6fJyHKAKSy1g_w19slsL1' };
-const CLOUD_KEY = 'conti-cloud';
+const CLOUD_KEY = 'conti-cloud', PROOF_KEY = 'conti-proof'; // PROOF: 구글에 다녀오는 동안만 두는 확인 값
 const Cloud = {
   can: /^https?:$/.test(location.protocol) && !!CLOUD.url, me: null, meta: new Map(), state: '', busy: null, again: false, timer: 0,
   read() { try { return JSON.parse(localStorage.getItem(CLOUD_KEY)); } catch { return null; } },
@@ -1781,8 +1768,25 @@ const Cloud = {
     let r; try { r = await this.auth(mode === 'signup' ? 'signup' : 'token?grant_type=password', { email, password }); } catch { return '인터넷 연결을 확인해 주세요.'; }
     if (!r.ok) { const k = r.data.error_code || r.data.code; return { invalid_credentials: '이메일이나 비밀번호가 맞지 않습니다.', user_already_exists: '이미 가입한 이메일입니다. 로그인해 주세요.', email_exists: '이미 가입한 이메일입니다. 로그인해 주세요.', weak_password: '비밀번호를 더 길고 어렵게 정해 주세요.', email_address_invalid: '쓸 수 없는 이메일 주소입니다.', validation_failed: '이메일 주소를 확인해 주세요.', signup_disabled: '지금은 가입을 받지 않습니다.', email_not_confirmed: '이메일 확인이 끝나지 않은 계정입니다.' }[k] || (r.status === 429 ? '잠시 뒤에 다시 해 주세요.' : '로그인하지 못했습니다. 잠시 뒤에 다시 해 주세요.'); }
     if (!r.data.access_token) return '메일로 받은 확인 링크를 누른 뒤 로그인해 주세요.';
-    try { const t = await fetch(`${CLOUD.url}/rest/v1/teams?select=id&personal=eq.true&created_by=eq.${r.data.user.id}&limit=1`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${r.data.access_token}` } }), team = t.ok && (await t.json())[0]?.id; if (!team) return '내 공간을 찾지 못했습니다. 잠시 뒤에 다시 해 주세요.'; if (S.started) await save(); this.keep(r.data, team); if (mode !== 'signup') { const w = await fetch(`${CLOUD.url}/rest/v1/profiles?select=last_role&id=eq.${r.data.user.id}`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${r.data.access_token}` } }).catch(() => null), role = w?.ok && (await w.json())[0]?.last_role; if (role) localStorage.setItem(DOOR_KEY, role); } } catch (e) { console.error(e); return '로그인을 마치지 못했습니다. 잠시 뒤에 다시 해 주세요.'; }
+    return this.admit(r.data, mode !== 'signup');
+  },
+  async admit(data, known) { // 받은 로그인을 이 기기에 두고 앱을 새로 연다
+    const get = (path) => fetch(`${CLOUD.url}/rest/v1/${path}`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${data.access_token}` } });
+    try { const t = await get(`teams?select=id&personal=eq.true&created_by=eq.${data.user.id}&limit=1`), team = t.ok && (await t.json())[0]?.id; if (!team) return '내 공간을 찾지 못했습니다. 잠시 뒤에 다시 해 주세요.'; if (S.started) await save(); this.keep(data, team); if (known) { const w = await get(`profiles?select=last_role&id=eq.${data.user.id}`).catch(() => null), role = w?.ok && (await w.json())[0]?.last_role; if (role) localStorage.setItem(DOOR_KEY, role); } } catch (e) { console.error(e); return '로그인을 마치지 못했습니다. 잠시 뒤에 다시 해 주세요.'; }
     S.started = false; location.reload(); return '';
+  },
+  async google() { // 구글 화면으로 보낸다. 같은 이메일로 가입한 계정이 있으면 서버가 그 계정에 묶는다
+    try { const r = await fetch(`${CLOUD.url}/auth/v1/settings`, { headers: { apikey: CLOUD.key } }); if (r.ok && !(await r.json()).external?.google) return '구글 로그인은 아직 준비 중입니다. 이메일로 로그인해 주세요.'; } catch { return '인터넷 연결을 확인해 주세요.'; }
+    const text = (b) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), proof = text(crypto.getRandomValues(new Uint8Array(48))), sum = text(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(proof))));
+    if (S.started) await save(); try { localStorage.setItem(PROOF_KEY, proof); } catch { return '이 브라우저가 저장을 막고 있어 로그인할 수 없습니다.'; }
+    location.assign(`${CLOUD.url}/auth/v1/authorize?${new URLSearchParams({ provider: 'google', redirect_to: new URL('./', location.href).href, code_challenge: sum, code_challenge_method: 's256', prompt: 'select_account' })}`); return '';
+  },
+  came: () => /[?&#](code|error)=/.test(location.search + location.hash),
+  async back() { // 구글에서 돌아왔다. 주소에 붙어 온 값은 바로 지운다
+    const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), code = q.get('code'), no = q.get('error') || h.get('error'), why = q.get('error_code') || h.get('error_code'); history.replaceState(history.state, '', location.pathname);
+    let proof = ''; try { proof = localStorage.getItem(PROOF_KEY); localStorage.removeItem(PROOF_KEY); } catch { /* 저장을 막은 화면 */ }
+    if (why === 'signup_disabled') return '지금은 가입을 받지 않습니다.'; if (no === 'access_denied') return '구글 로그인을 그만두었습니다.'; if (no || !proof) return '구글로 로그인하지 못했습니다. 다시 눌러 주세요.';
+    let r; try { r = await this.auth('token?grant_type=pkce', { auth_code: code, code_verifier: proof }); } catch { return '인터넷 연결을 확인하고 다시 눌러 주세요.'; } return r.ok && r.data.access_token ? this.admit(r.data, true) : '구글로 로그인하지 못했습니다. 다시 눌러 주세요.';
   },
   async token(force) {
     const s = this.read(), gone = () => Object.assign(new Error('login'), { login: true }); if (!s || s.uid !== this.me.uid) throw gone(); if (!force && s.exp - Date.now() > 60000) return s.access;
@@ -1798,8 +1802,8 @@ const Cloud = {
   async rows(path, opt = {}) { const r = await this.call(`rest/v1/${path}`, { ...opt, headers: opt.method ? { Prefer: 'return=representation' } : {} }); if (!r.ok) throw Object.assign(new Error(`${r.status} ${await r.text()}`), { status: r.status }); return r.json(); },
   mark(id, v) { const m = { id, ...v }; this.meta.set(id, m); return Store.put('sync', m); },
   dirty(c) { return !!c?.updated && this.meta.get(c.id)?.sent !== c.updated; },
-  word() { if (!this.me) return '저장됨'; if (this.state === 'login') return '다시 로그인 필요'; return !this.dirty(S.conti) ? '저장됨' : this.state === 'off' ? '저장 대기 중' : this.state === 'err' ? '올리지 못함' : '올리는 중'; },
-  paint() { const el = $('#saved'); if (!el || !this.me || !S.conti?.updated) return; el.innerHTML = savedAt(S.conti.updated); el.className = this.state === 'login' || (this.state === 'err' && this.dirty(S.conti)) ? 'bad' : ''; },
+  word() { if (this.state === 'login') return '다시 로그인 필요'; return !this.dirty(S.conti) ? '저장됨' : this.state === 'off' ? '저장 대기 중' : this.state === 'err' ? '올리지 못함' : '올리는 중'; },
+  paint() { const el = $('#saved'); if (!el || !S.conti?.updated) return; el.innerHTML = savedAt(S.conti.updated); el.className = this.state === 'login' || (this.state === 'err' && this.dirty(S.conti)) ? 'bad' : ''; },
   touch(wait = 2000) { if (!this.me) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.sync(), wait); },
   sync() {
     if (!this.me || !Store.ok) return Promise.resolve(); if (this.busy) { this.again = true; return this.busy; } clearTimeout(this.timer);
@@ -1862,30 +1866,30 @@ const Cloud = {
     if (r.deleted_at) { await Store.del('contis', c.id); await this.mark(c.id, { v: r.version }); } else await this.take(c.id);
     this.again = true; toast(r.deleted_at ? '다른 기기에서 지운 콘티입니다. 여기서 고친 것은 사본으로 남겼습니다.' : '다른 기기에서 먼저 고친 콘티입니다. 여기서 고친 것은 사본으로 남겼습니다.');
   },
-  drop(id) { if (!this.me) return; const m = this.meta.get(id); if (m?.v || m?.trying) this.mark(id, { ...m, del: true }).then(() => this.touch(300)); },
+  drop(id) { const m = this.meta.get(id); if (m?.v || m?.trying) this.mark(id, { ...m, del: true }).then(() => this.touch(300)); },
   async sendAsset(id) {
     const key = `a:${id}`; if (this.meta.has(key)) return; const a = await Store.get('assets', id); if (!a?.url) return;
     let blob = await (await fetch(a.url)).blob(); if (blob.size > 4e5) { const im = await loadImage(a.url), cv = document.createElement('canvas'); cv.width = a.w; cv.height = a.h; cv.getContext('2d').drawImage(im, 0, 0, a.w, a.h); const small = await new Promise((ok) => cv.toBlob(ok, 'image/webp', 0.9)); if (small?.type === 'image/webp' && small.size < blob.size) blob = small; } // 1GB를 아끼려고 큰 것만 줄여 올린다. 이 컴퓨터의 원본은 그대로다
     const r = await this.call(`storage/v1/object/sheets/${this.me.team}/${id}`, { method: 'POST', blob }), t = r.ok ? '' : await r.text(); if (!r.ok && r.status !== 409 && !/Duplicate|already exists/i.test(t)) throw new Error(`악보 ${r.status} ${t}`); await this.mark(key, {});
   },
   async asset(id) { // 보관함에 없으면 서버에서 받아 둔다
-    const a = await Store.get('assets', id); if (a || !this.me) return a;
+    const a = await Store.get('assets', id); if (a) return a;
     try { const r = await this.call(`storage/v1/object/authenticated/sheets/${this.me.team}/${id}`); if (!r.ok) return null; const url = await urlOf(await r.blob()), im = await loadImage(url), got = { id, url, w: im.naturalWidth, h: im.naturalHeight }; await Store.put('assets', got); await this.mark(`a:${id}`, {}); return got; } catch (e) { console.error(e); return null; }
   },
   async start() { // 켤 때: 서버와 맞추고, 빈 화면이면 다가오는 예배를 연다
-    if (!this.me) return; await this.sync(); this.home();
+    await this.sync(); this.home();
     addEventListener('online', () => this.sync()); document.addEventListener('visibilitychange', () => { if (!document.hidden) this.touch(200); }); if (!doorOn()) this.offer();
   },
   async home() { // 새 컴퓨터에서 처음 받은 콘티가 있으면 내 콘티를 보여 준다. 이미 만들기 시작했으면 그대로 둔다
     if (S.conti.updated || S.conti.songs.length || !realContis().length) { if (inPlace()) drawRail(); return; } const next = upcoming(), at = S.at === 'lib' ? 'lib' : 'home'; if (next) await openConti(next, at); else goStage(at);
   },
-  async old() { // 로그인하기 전에 이 컴퓨터에 만들어 둔 콘티
+  async old() { // 로그인 없이 쓰던 때에 이 컴퓨터에 만들어 둔 콘티
     const db = await Store.link('contibook'), get = (s, f) => new Promise((ok, no) => { const r = f(db.transaction(s, 'readonly').objectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), seen = new Set(this.meta.get('_moved')?.ids || []);
     return { get, list: (await get('contis', (s) => s.getAll())).map(fixConti).filter((c) => (c.songs.length || c.begun) && !seen.has(c.id) && !S.contis.some((x) => x.id === c.id)) };
   },
   async offer() {
-    if (!this.me || dlg().open) return false; let o; try { o = await this.old(); } catch (e) { console.error(e); return false; } if (!o.list.length) return false;
-    openDialog('이 컴퓨터의 콘티를 올릴까요?', `<p>로그인하기 전에 이 컴퓨터에 만든 콘티가 <b>${o.list.length}개</b> 있습니다. 내 계정에 올리면 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><p class="hint">이 컴퓨터에 있던 것도 지우지 않고 남겨 둡니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="moveup">${o.list.length}개 올리기</button><button class="btn text" data-act="moveno">올리지 않기</button></div>`); return true;
+    if (dlg().open) return false; let o; try { o = await this.old(); } catch (e) { console.error(e); return false; } if (!o.list.length) return false;
+    openDialog('이 컴퓨터의 콘티를 올릴까요?', `<p>로그인 없이 이 컴퓨터에 만든 콘티가 <b>${o.list.length}개</b> 있습니다. 내 계정에 올리면 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><p class="hint">이 컴퓨터에 있던 것도 지우지 않고 남겨 둡니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="moveup">${o.list.length}개 올리기</button><button class="btn text" data-act="moveno">올리지 않기</button></div>`); return true;
   },
   async move(yes) {
     dlg().close(); const o = await this.old(), ids = [...(this.meta.get('_moved')?.ids || []), ...o.list.map((c) => c.id)];
@@ -1900,7 +1904,6 @@ const Cloud = {
     try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(DOOR_KEY); } catch { /* 저장을 막은 화면 */ } this.me = null; location.reload();
   },
   dialog() {
-    if (!this.me) { openDialog('내 계정', '<p>로그인하면 콘티와 악보가 내 계정에 저장되어 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="login">로그인 또는 가입</button><button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button><button class="btn" data-act="role">역할 다시 고르기</button></div>'); if (!this.can) { $('#dlg .db>p').remove(); $('#dlg [data-act=login]').remove(); } return; }
     const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : '콘티와 악보가 이 계정에 저장됩니다.'}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}<button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button><button class="btn" data-act="role">역할 다시 고르기</button><button class="btn text" data-act="logout">로그아웃</button></div>`);
   },
 };
@@ -2474,7 +2477,7 @@ function pinKey(s, was) {
 }
 const askKey = (s) => !!(s.key && !s.sheetKey && chordsOf(s).length && !chordsOf(s).every((m) => m.added)); // 코드는 있는데 무슨 키로 적혔는지 모른다
 function save() {
-  clearTimeout(saveTimer); const c = S.conti, copy = JSON.parse(JSON.stringify(c)); if (!copy.updated) return saving; if (WEB && !S.kept) { S.kept = true; navigator.storage?.persist?.().catch(() => {}); } // 공간이 모자라도 브라우저가 콘티를 먼저 지우지 않게 부탁한다
+  clearTimeout(saveTimer); const c = S.conti, copy = JSON.parse(JSON.stringify(c)); if (!copy.updated) return saving; if (!S.kept) { S.kept = true; navigator.storage?.persist?.().catch(() => {}); } // 공간이 모자라도 브라우저가 콘티를 먼저 지우지 않게 부탁한다
   const i = S.contis.findIndex((x) => x.id === c.id); if (i >= 0) S.contis[i] = copy; else S.contis.push(copy); Lib.later(copy);
   saving = Store.put('contis', copy).then(() => { Cloud.touch(); const el = $('#saved'); if (el) { el.innerHTML = Store.ok ? savedAt(copy.updated) : '저장 안 됨: 편집 파일로 보관하세요'; el.className = Store.ok ? '' : 'bad'; } }, () => { const el = $('#saved'); if (el) { el.textContent = '저장 공간이 부족합니다'; el.className = 'bad'; } toast('저장하지 못했습니다. 편집 파일로 내려받아 보관하세요.', '내려받기', saveHandoff); });
   return saving;
@@ -2501,7 +2504,7 @@ function wayPut() {
   if (first) Way.n = history.state?.n || 0; if (push) Way.n += 1; Way.key = k; try { history[push ? 'pushState' : 'replaceState']({ way: w, n: Way.n }, ''); } catch { /* 기록을 남길 수 없는 곳에서는 전처럼 쓴다 */ }
 }
 async function wayGo(w) {
-  await save(); if (deck && !L.paused) playPause();
+  if (!Cloud.me && (!w.door || w.door === 'role')) w = { door: 'home' }; await save(); if (deck && !L.paused) playPause(); // 로그아웃한 뒤 뒤로 가도 앱으로 들어가지 않는다
   if (w.door) { const step = w.door === 'login' && Cloud.me ? 'home' : w.door; if (doorOn()) doorStep(step); else doorOpen(step); return; }
   if (doorOn()) { $('#door').remove(); $('#app').inert = false; }
   if (w.id && w.id !== S.conti.id) { const c = await Store.get('contis', w.id); if (!c) { toast('지운 콘티라 내 콘티로 왔습니다.'); goStage('home'); return; } await openConti(fixConti(c), w.at === 'work' ? 'board' : w.at); }
@@ -2593,8 +2596,8 @@ function nextJob() {
   if (!list.length) return null; const look = Seek.id && songById(Seek.id);
   if (look) return { text: `‘${look.title}’ 악보를 ${canDrag() ? '골라 이쪽으로 끌어오세요' : '복사해 오세요'}`, sub: `${canDrag() ? '옆 창의 그림을 끌어다 놓거나, 복사해서 Ctrl+V를 누르세요.' : seekHow()}${Seek.list.length ? ` 남은 ${Seek.list.length}곡도 이어서 찾습니다.` : ''}`, act: 'seekskip', label: '건너뛰기', more: [['sheethow', '넣는 법 보기'], Seek.prev && ['seekback', '앞 곡에 한 장 더'], ['seekfront', '찾는 창 보기'], ['seekstop', '그만 찾기']].filter(Boolean) }; if (Auto.on) return { text: '영상을 차례로 듣고 있습니다', sub: '찾는 대로 표에 들어갑니다. 그동안 다른 칸을 채워도 됩니다.' };
   const ear = list.filter((s) => wantsEar(s) && !(s.key && s.bpm) && !Auto.bad.has(s.id)), code = list.filter((s) => hasSheet(s) && (needsChords(s) || unsure(s) + stale(s))), key = list.filter((s) => !s.key), sheet = list.filter((s) => !hasSheet(s)), form = list.filter((s) => !s.form.length);
-  if (ear.length && CAN_HEAR) return { text: `영상 ${ear.length}개에서 키와 템포 찾기`, sub: WEB ? extHears() ? '누르면 곡을 차례로 틀어 듣습니다. 확장이 있어 허용할 것이 없습니다.' : '확인 창에서 ‘허용’만 누르면 곡을 차례로 틀어 듣습니다.' : HOME ? '웹 주소로 열면 한 번에 찾습니다.' : '같은 폴더의 ‘콘티북 켜기’로 열면 한 번에 찾습니다.', act: 'auto', label: WEB ? '모두 찾기' : '여는 방법' };
-  if (sheet.length) return { text: `악보가 없는 곡: ${names(sheet)}`, sub: Cloud.me ? '곡 이름으로 찾은 악보를 보여 줍니다. 마음에 드는 한 장을 고르세요.' : WEB ? '로그인하면 여기서 바로 골라 넣을 수 있어요. 로그인하지 않으면 검색 창에서 그림을 복사해 옵니다.' : `검색 창이 옆에 열립니다. ${seekHow()}`, act: 'findsheet', label: '악보 찾기', more: [WEB && !Cloud.me && ['login', '로그인'], ['files', '가진 파일 넣기']].filter(Boolean) };
+  if (ear.length && CAN_HEAR) return { text: `영상 ${ear.length}개에서 키와 템포 찾기`, sub: extHears() ? '누르면 곡을 차례로 틀어 듣습니다. 확장이 있어 허용할 것이 없습니다.' : '확인 창에서 ‘허용’만 누르면 곡을 차례로 틀어 듣습니다.', act: 'auto', label: '모두 찾기' };
+  if (sheet.length) return { text: `악보가 없는 곡: ${names(sheet)}`, sub: canFind() ? '곡 이름으로 찾은 악보를 보여 줍니다. 마음에 드는 한 장을 고르세요.' : `검색 창이 옆에 열립니다. ${seekHow()}`, act: 'findsheet', label: '악보 찾기', more: [['files', '가진 파일 넣기']] };
   if (code.length) return { text: `코드를 확인할 곡: ${names(code)}`, sub: '악보에서 읽은 코드 가운데 확실하지 않은 것이 있습니다. 그림과 견주어 맞는지 봐 주세요.', act: 'checkchords', id: code[0].id, label: '코드 확인' };
   if (key.length) return { text: `부를 키가 없는 곡: ${names(key)}`, sub: '우리 팀이 부를 높이를 고릅니다.', act: 'gokey', id: key[0].id, label: '키 정하기' };
   if (form.length) return { text: `진행 순서(송폼)가 빈 곡: ${names(form)}`, sub: '곡 화면에서 어떤 구간을 몇 번 부를지 적습니다. 비워 둔 채 보내도 됩니다.', act: 'goform', id: form[0].id, label: '적으러 가기' };
@@ -2966,7 +2969,7 @@ const Auto = {
   on: false, list: [], i: 0, player: null, stop: false, bad: new Map(),
   async run(list, one = false) {
     if (Auto.on) { list.forEach((s) => { if (!Auto.list.includes(s.id)) Auto.list.push(s.id); }); return; }
-    if (!list.length) { toast('새로 들을 영상이 없습니다. 곡에 유튜브 주소를 넣으면 들을 수 있습니다.'); return; } if (!WEB) { howDialog(); return; } const ext = extHears(); if (!ext && !await Cap.open(false)) return; Tube.web?.cmd('pauseVideo'); Object.assign(Auto, { on: true, stop: false, list: list.map((s) => s.id), i: 0 }); Auto.bad.clear(); let done = 0; drawAuto();
+    if (!list.length) { toast('새로 들을 영상이 없습니다. 곡에 유튜브 주소를 넣으면 들을 수 있습니다.'); return; } const ext = extHears(); if (!ext && !await Cap.open(false)) return; Tube.web?.cmd('pauseVideo'); Object.assign(Auto, { on: true, stop: false, list: list.map((s) => s.id), i: 0 }); Auto.bad.clear(); let done = 0; drawAuto();
     for (; Auto.i < Auto.list.length && !Auto.stop && (ext || Cap.stream); Auto.i += 1) {
       const s = songById(Auto.list[Auto.i]); if (!s || !wantsEar(s)) continue; drawAuto(); drawRail(); $('#auto .screen').innerHTML = ''; const p = Auto.player = ytFrame($('#auto .screen'), ytId(s.link), { auto: true, conti: ext });
       const r = await hearOut(p, (ear, st) => { const el = $('#auto'); $('.bar i', el).style.width = `${Math.min(100, ear.seconds / 25 * 100)}%`; $('.say', el).textContent = ear.asleep ? '영상 화면을 한 번 눌러 주세요' : st.playerState === 1 ? (ear.result ? `${ear.result.key}키로 들립니다` : '듣고 있습니다') : '영상을 기다립니다'; }, () => Auto.stop, ext); p.end();
@@ -2976,10 +2979,6 @@ const Auto = {
     Auto.on = false; Auto.player = null; if (!ext) Cap.close(); $('#auto').close(); drawRail(); if (done) toast(one ? '판독이 끝났습니다. 들리는 키와 템포를 채웠습니다.' : `${done}곡의 키와 템포를 채웠습니다.${Auto.bad.size ? ` ${Auto.bad.size}곡은 듣지 못했습니다. 다른 영상으로 바꾸거나 키를 직접 골라 주세요.` : ''}`);
   },
 };
-function howDialog() { // 파일로 바로 열었을 때: 유튜브가 막으므로 여는 방법을 알려 준다
-  if (HOME) { const n = S.contis.filter((c) => c.songs.length).length; openDialog('영상은 웹 주소로 열면 나옵니다', `<p>파일로 연 화면에는 유튜브가 영상을 내주지 않습니다. 설치할 것 없이 아래 주소로 여세요.</p>${n ? '<p>여기서 만든 콘티는 파일로 받은 뒤, 새로 연 곳의 오른쪽 위 사람 모양 단추에서 ‘받은 파일 열기’로 옮깁니다.</p>' : ''}<div class="row wrap"><a class="btn main" href="${HOME}" target="_blank" rel="noopener">웹 워십 노트 열기</a>${n ? '<button class="btn" data-act="backup">만든 콘티 파일로 받기</button>' : ''}</div>`); return; }
-  const n = S.contis.filter((c) => c.songs.length).length; openDialog('영상은 ‘콘티북 켜기’로 열면 나옵니다', `<p>콘티북.html을 바로 열면 유튜브가 영상을 막습니다. 악보와 키 바꾸기, 보내기는 이대로도 됩니다.</p><ol class="how"><li>같은 폴더의 <b>콘티북 켜기</b>를 두 번 누릅니다. 설치나 가입은 없습니다.</li><li>새로 열린 워십 노트에서 이어서 만듭니다.</li></ol>${n ? `<p>지금까지 만든 콘티 ${n}개는 파일로 받아 옮길 수 있습니다. 새로 연 곳의 오른쪽 위 사람 모양 단추에서 ‘받은 파일 열기’로 여세요.</p>` : ''}<div class="row wrap"><a class="btn main" href="http://localhost:4747/" target="_blank" rel="noopener">이미 켰으면 여기로</a>${n ? '<button class="btn" data-act="backup">만든 콘티 파일로 받기</button>' : ''}</div>`);
-}
 function drawAuto() { const el = $('#auto'), s = songById(Auto.list[Auto.i]); if (!$('.screen', el)) el.innerHTML = '<h2>판독 중입니다</h2><p>영상을 듣고 키와 템포를 찾고 있습니다. 25초쯤 걸립니다.</p><div class="screen"></div><div class="cap"><b></b><span class="say"></span><button class="btn s" data-act="autostop">그만</button></div><div class="bar"><i></i></div>'; $('b', el).textContent = `${Auto.list.length > 1 ? `${Auto.i + 1} / ${Auto.list.length}  ` : ''}${s?.title || '새 영상'}`;
   if (!el.open) { const mid = S.at === 'choose'; el.classList.toggle('mid', mid); $('.bar i', el).style.width = '0'; $('.say', el).textContent = '영상을 여는 중입니다'; if (mid) el.showModal(); else el.show(); } }
 
@@ -3139,16 +3138,16 @@ function drawCompare() {
 }
 function softChoose(s) { const el = $('#bpmdiff'); if (el) el.textContent = bpmDiff(s); }
 
-/* ───────── 들어오는 문: 시작 페이지 → 로그인 창 → 역할 고르기 (처음 한 번) ─────────
+/* ───────── 들어오는 문: 시작 페이지 → 로그인 창 → 역할 고르기 ─────────
    같은 무대에 세 사람이 서 있고 둘레만 바뀐다. 시작 페이지와 로그인 창은 흰 바탕, 역할 고르기부터 앱과 같은 어두운 바탕이다.
    그림은 art/roles의 webp 세 장(900×1340, 배경 투명)이고, 한 장을 살짝 휘어 노래하고 말하고 눈을 깜빡인다.
-   로그인은 아직 모양만 있다. 진짜로 붙일 때는 doorLogin 안에서 확인하고, 끝나면 doorStep('role')을 부른다. */
+   로그인해야 앱이 열린다. 로그인하지 않으면 boot가 첫 화면에서 멈춘다. 한 번 로그인한 기기는 인터넷이 끊겨도 그 계정으로 열린다. */
 const DOOR_KEY = 'conti-door';
 const ROLES = [ // 화면에 서는 순서. neck·hand: 휘는 자리(그림 안 좌표), low: 이 아래는 움직이지 않음, side: 이 왼쪽은 움직이지 않음
   { k: 'master', t: '밴드 마스터', d: '악보를 보며 편곡과 밴드 연습을 챙깁니다', soon: true, neck: [470, 352], hand: [726, 500, 774, 440, 105], tap: [450, 690, 70], low: 700, side: 0, beat: 0.9, eyes: [473, 233.5, 22, 16, 542.5, 237.5, 17.5, 14], lips: [504, 308, 46, 30], says: ['진행 순서는 제가 챙길게요', '전조는 마지막 코러스에서!'] },
   { k: 'leader', t: '찬양 인도자', d: '곡을 고르고 키를 정해 이번 주 콘티를 만듭니다', neck: [466, 290], hand: [195, 465, 178, 372, 125], tap: [0, 0, 1], low: 1290, side: 0, beat: 0.8, eyes: [394.5, 172.5, 16, 10.8, 455.5, 172.5, 20, 10.8], lips: [425, 252, 54, 34], says: ['이번 주 콘티, 같이 만들까요?', '이 곡은 G키로 불러요'] },
   { k: 'session', t: '세션', d: '내가 연주할 악보와 진행 순서를 봅니다', soon: true, neck: [496, 296], hand: [0, 0, -500, -500, 1], tap: [352, 592, 85], low: 1290, side: 330, beat: 1.1, eyes: [412.5, 196.5, 16, 11, 476, 189.5, 21, 11.5], lips: [455, 256, 46, 26], says: ['악보가 한 권에 다 있네요', '코드도 키에 맞게 바뀌었어요'] }]; // eyes·lips: 눈 둘과 입의 가운데와 크기
-const KAKAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191600" d="M12 4C6.9 4 2.8 7.2 2.8 11.2c0 2.6 1.7 4.8 4.3 6.1l-.9 3.3c-.1.3.2.5.5.3l3.9-2.6c.5.1.9.1 1.4.1 5.1 0 9.2-3.2 9.2-7.2S17.1 4 12 4z"/></svg>', GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
+const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
 const doorSeen = () => { try { return ROLES.some((r) => !r.soon && r.k === localStorage.getItem(DOOR_KEY)); } catch { return false; } };
 const doorOn = () => !!$('#door');
 const Door = { step: 'home', pick: 'leader', shown: '', quiet: 0, over: false, tour: 0, amp: {} }; // pick: 사람이 고른 역할, shown: 지금 앞에 나온 역할
@@ -3161,8 +3160,8 @@ async function doorOpen(step = 'home') {
   el.addEventListener('pointerleave', () => { Door.over = false; if (Door.look) Door.look.next = 0; });
   el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const L = Door.look ||= { x: 0, y: 0, vx: 0, vy: 0, ex: 0, ey: 0, evx: 0, evy: 0, tx: 0, ty: 0, next: 0 }; L.tx = e.clientX / innerWidth * 2 - 1; L.ty = e.clientY / innerHeight * 2 - 1; L.next = performance.now() + 2400; } });
   el.addEventListener('focusin', (e) => { const b = e.target.closest('[data-role]'); if (b) Door.pick = b.dataset.role; if (b) { awake(); doorShow(Door.pick); } });
-  el.addEventListener('click', (e) => { const b = e.target.closest('[data-role]'), go = e.target.closest('[data-enter]'), l = e.target.closest('[data-login]'), s = e.target.closest('[data-step]:not(#door)'); if (s) doorStep(s.dataset.step); else if (e.target.closest('[data-tour]')) openGuide(); else if (l) { e.preventDefault(); doorLogin(l.dataset.login); } else if (go) doorEnter(Door.pick); else if (b) { Door.pick = b.dataset.role; awake(); doorShow(Door.pick); } });
-  el.addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; if (!Cloud.can) { doorStep('role'); return; } const b = $('.mail', f), out = $('.door-err', f); if (b.disabled) return; b.disabled = true; out.textContent = ''; const why = await Cloud.enter(f.dataset.mode, f.email.value.trim(), f.password.value); if (why) { b.disabled = false; out.textContent = why; f.password.focus(); } });
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-role]'), go = e.target.closest('[data-enter]'), l = e.target.closest('[data-login]'), g = e.target.closest('[data-google]'), s = e.target.closest('[data-step]:not(#door)'); if (s) doorStep(s.dataset.step); else if (e.target.closest('[data-tour]')) openGuide(); else if (l) doorLogin(l.dataset.login); else if (g) doorGoogle(g); else if (e.target.closest('[data-oldsave]')) oldSave(); else if (go) doorEnter(Door.pick); else if (b) { Door.pick = b.dataset.role; awake(); doorShow(Door.pick); } });
+  el.addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target, b = $('.mail', f), out = $('.door-err', f); if (b.disabled) return; b.disabled = true; out.textContent = ''; const why = await Cloud.enter(f.dataset.mode, f.email.value.trim(), f.password.value); if (why) { b.disabled = false; out.textContent = why; f.password.focus(); } });
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && Door.step === 'login') { doorStep('home'); return; } if (Door.step !== 'role') return; awake(); const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], b = e.target.closest('[data-role]'); if (d) { e.preventDefault(); const i = ROLES.findIndex((r) => r.k === Door.pick); btns[(i + d + 3) % 3].focus(); } else if (e.key === 'Enter' && b && !ROLES.find((r) => r.k === Door.pick).soon) { e.preventDefault(); doorEnter(Door.pick); } });
   doorStep(step); const pics = {}; await Promise.all(ROLES.map(async (r) => { pics[r.k] = await loadImage(demoSheets().roles[r.k]); })); if (!el.isConnected) return; const bend = still ? null : doorBend(pics); el.classList.add('ready');
   const touch = matchMedia('(hover:none)').matches; let last = 0, rounds = 0, chat = 0, turn = 0; const lids = ROLES.map((x, i) => 1.2 + i * 0.9), talk = (now) => { // 말풍선은 한 번에 하나, 셋이 돌아가며
@@ -3198,27 +3197,33 @@ o=texture(s,q/vec2(900.,1340.),-.6);o.rgb*=mix(1.05,.9,smoothstep(200.,1300.,p.y
     g.viewport(0, 0, cv.width, cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.bindTexture(g.TEXTURE_2D, tex[r.k]); g.uniform4f(U.body, wave(0) * 8 * k + eye.x * 3, dip(0.2) * 3 * k - breath * 4 + hop * 20, r.low, r.side); g.uniform4f(U.head, r.neck[0], r.neck[1], (wave(0.55) * 0.034 + slow * 0.01) * k + eye.x * 0.012, dip(0.45) * 3.5 * k); g.uniform4f(U.hand, ...r.hand.slice(0, 4)); g.uniform1f(U.lag, (wave(0.95) * 8 + slow * 2) * k); g.uniform2f(U.look, eye.x * 7 + slow * 2.4 + wave(0.7) * 2 * k, eye.y * 4 + breath * 0.8); g.uniform2f(U.gaze, eye.ex * 4.2, eye.ey * 2.2); g.uniform1f(U.reach, r.hand[4]); g.uniform3f(U.tap, ...r.tap); g.uniform1f(U.tapy, (hit - 0.4) * 8 * amp); g.uniform1f(U.shut, shut); g.uniform1f(U.talk, talk); g.uniform4fv(U.eyes, r.eyes); g.uniform4f(U.lips, ...r.lips); g.drawArrays(g.TRIANGLES, 0, 3);
     const c = to.getContext('2d'); c.clearRect(0, 0, to.width, to.height); c.drawImage(cv, 0, 0); } };
 }
-const doorHero = () => `<section class="door-hero"><h2 tabindex="-1">이번 주 콘티,<br><em>한 권으로 끝내요</em></h2><p>곡을 고르고, 부를 키에 맞춰 코드를 바꾸고, 악보와 진행 순서를 한 권에 담아 팀에 보내세요.</p><div class="row">${doorSeen() ? `<button class="door-go" data-enter>이어서 하기${icon('next')}</button>` : `<button class="door-go" data-step="login">시작하기${icon('next')}</button>`}<button class="door-go line" data-tour>사용법 보기</button></div></section>`;
+const doorHero = () => { // 내려받은 파일로 열면 로그인할 수 없으므로 웹 주소로 안내한다
+  const got = !Cloud.can && $('#embed').textContent.trim(), say = Cloud.can ? '곡을 고르고, 부를 키에 맞춰 코드를 바꾸고, 악보와 진행 순서를 한 권에 담아 팀에 보내세요.' : got ? '받은 콘티 파일입니다. 웹 워십 노트에 로그인한 뒤, 오른쪽 위 사람 모양 단추의 ‘받은 파일 열기’로 이 파일을 여세요.' : '워십 노트는 웹 주소에서 로그인해서 씁니다. 내려받은 파일로는 콘티를 만들 수 없습니다.';
+  const go = !Cloud.can ? `<a class="door-go" href="${HOME}">웹 워십 노트 열기${icon('next')}</a>` : Cloud.me && doorSeen() ? `<button class="door-go" data-enter>이어서 하기${icon('next')}</button>` : `<button class="door-go" data-step="${Cloud.me ? 'role' : 'login'}">${Cloud.me ? '시작하기' : '로그인하고 시작하기'}${icon('next')}</button>`;
+  return `<section class="door-hero"><h2 tabindex="-1">이번 주 콘티,<br><em>한 권으로 끝내요</em></h2><p>${say}</p><div class="row">${go}<button class="door-go line" data-tour>사용법 보기</button></div></section>`;
+};
+async function oldFile() { // 파일로 열어 쓰던 때에 만든 콘티가 있으면 가져갈 수 있게 한다
+  try { const n = (await Cloud.old()).list.length; if (n) $('#door .door-hero .row').insertAdjacentHTML('beforeend', `<button class="door-go line" data-oldsave>여기서 만든 콘티 ${n}개 받기</button>`); } catch (e) { console.warn(e); }
+}
+async function oldSave() { const o = await Cloud.old(), all = []; for (const c of o.list) { for (const id of assetIds(c)) { const a = await o.get('assets', (s) => s.get(id)); if (a) Assets.set(id, a); } all.push(packConti(c)); } download(JSON.stringify({ app: 'contibook', version: 1, all }), `워십 노트 보관함 ${isoDay(new Date())}.json`, 'application/json'); }
 function doorStep(step) { // 세 사람은 자리만 옮기고, 제목·로그인 창·역할 설명이 갈린다
-  const el = $('#door'), cast = $('.cast', el), from = el.dataset.step && cast.getBoundingClientRect(); Door.step = el.dataset.step = step; wayMark(); Door.quiet = performance.now(); Door.tour = 0; cast.inert = step !== 'role'; const h = $('h1', el), gate = $('.door-gate', el);
+  if (step === 'role' && !Cloud.me) step = 'login'; const el = $('#door'), cast = $('.cast', el), from = el.dataset.step && cast.getBoundingClientRect(); Door.step = el.dataset.step = step; wayMark(); Door.quiet = performance.now(); Door.tour = 0; cast.inert = step !== 'role'; const h = $('h1', el), gate = $('.door-gate', el);
   gate.hidden = step !== 'login'; $('.door-hero', el).hidden = step !== 'home'; h.hidden = $('.cast-say', el).hidden = step !== 'role'; el.scrollTop = 0; Door.shown = '';
   if (step === 'role') { doorShow(Door.pick); h.focus({ preventScroll: true }); } else { $$('.cast button', el).forEach((b) => { b.setAttribute('aria-checked', false); delete b.dataset.at; }); if (step === 'login') { doorLogin('back'); gate.focus({ preventScroll: true }); } else $('.door-hero h2', el).focus({ preventScroll: true }); }
   if (from && from.height && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const to = cast.getBoundingClientRect(), k = from.height / to.height; cast.animate([{ transform: `translateY(${from.bottom - to.bottom}px) scale(${k})` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
 }
-function doorLogin(how) { // 아직 어디에도 보내지 않는다. 적은 이메일도 읽거나 저장하지 않는다
-  const gate = $('#door .door-gate'), shut = `<button class="door-x" data-step="home" aria-label="닫기">${icon('x')}</button>`; gate.tabIndex = -1;
-  if (Cloud.can && how !== 'skip') { const join = how === 'signup'; gate.innerHTML = `${shut}<h2>${join ? '처음 오셨네요, 반갑습니다' : '우리 팀 콘티, 여기서 함께 준비해요'}</h2><form data-mode="${join ? 'signup' : 'login'}"><input type="email" name="email" placeholder="이메일" aria-label="이메일" autocomplete="username" required><input type="password" name="password" placeholder="${join ? '비밀번호 (8자 이상)' : '비밀번호'}" aria-label="비밀번호" autocomplete="${join ? 'new-password' : 'current-password'}" ${join ? 'minlength="8"' : ''} required><p class="door-err" role="alert"></p><button class="btn mail">${join ? '가입하고 시작하기' : '로그인'}</button></form><button class="btn text" data-login="${join ? 'back' : 'signup'}">${join ? '이미 계정이 있어요' : '처음이에요, 가입할게요'}</button><button class="btn text skip1" data-login="skip">로그인 없이 이 컴퓨터에만 저장</button>`; if (how !== 'back') $('input', gate).focus({ preventScroll: true }); return; }
-  if (how === 'back') gate.innerHTML = `${shut}<h2>우리 팀 콘티, 여기서 함께 준비해요</h2><button class="btn kakao" data-login="kakao">${KAKAO}카카오로 계속하기</button><button class="btn google" data-login="google">${GOOGLE}구글로 계속하기</button><button class="btn text" data-login="mail">이메일로 계속하기</button><small>아직 계정 연결 전이라, 누르면 바로 들어갑니다</small>`;
-  else if (how === 'mail') { gate.innerHTML = `${shut}<h2>이메일로 계속하기</h2><form><input type="email" placeholder="name@example.com" aria-label="이메일" autocomplete="off"><button class="btn mail">계속</button></form><button class="btn text" data-login="back">다른 방법으로</button><small>아직 계정 연결 전이라, 적은 내용은 저장되지 않습니다</small>`; $('input', gate).focus({ preventScroll: true }); }
-  else doorStep('role');
+function doorLogin(how) { // back: 로그인, signup: 가입, wait: 구글에서 돌아와 확인하는 동안
+  const gate = $('#door .door-gate'), join = how === 'signup'; gate.tabIndex = -1; if (how === 'wait') { gate.innerHTML = '<h2>구글 계정으로 들어가고 있습니다</h2><small>잠시만 기다려 주세요</small>'; return; }
+  gate.innerHTML = `<button class="door-x" data-step="home" aria-label="닫기">${icon('x')}</button><h2>${join ? '처음 오셨네요, 반갑습니다' : '우리 팀 콘티, 여기서 함께 준비해요'}</h2><form data-mode="${join ? 'signup' : 'login'}"><input type="email" name="email" placeholder="이메일" aria-label="이메일" autocomplete="username" required><input type="password" name="password" placeholder="${join ? '비밀번호 (8자 이상)' : '비밀번호'}" aria-label="비밀번호" autocomplete="${join ? 'new-password' : 'current-password'}" ${join ? 'minlength="8"' : ''} required><p class="door-err" role="alert"></p><button class="btn mail">${join ? '가입하고 시작하기' : '로그인'}</button></form><p class="door-or">또는</p><button class="btn google" data-google>${GOOGLE}${join ? '구글로 시작하기' : '구글로 로그인'}</button><button class="btn text" data-login="${join ? 'back' : 'signup'}">${join ? '이미 계정이 있어요' : '처음이에요, 가입할게요'}</button>`; if (how !== 'back') $('input', gate).focus({ preventScroll: true });
 }
+async function doorGoogle(b) { const out = $('.door-err', b.closest('.door-gate')); b.disabled = true; out.textContent = ''; out.textContent = await Cloud.google(); b.disabled = false; }
 function doorShow(k) { // 한 사람만 앞으로. 설명과 단추는 아래 한 곳에만 둔다
   if (k === Door.shown) return; Door.shown = k; (Door.hop ||= [])[ROLES.findIndex((x) => x.k === k)] = performance.now() / 1000; const el = $('#door'), i = ROLES.findIndex((x) => x.k === k), r = ROLES[i], say = $('.cast-say', el); $$('.cast button', el).forEach((b, n) => { const on = n === i; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; b.dataset.at = on ? 'on' : 'off'; });
   if (Door.tour) say.removeAttribute('aria-live'); else say.setAttribute('aria-live', 'polite');
   say.innerHTML = `<h2>${r.t}</h2><p>${r.d}</p>${r.soon ? '<button class="btn" disabled>준비 중입니다</button>' : `<button class="btn main" data-enter>${r.t}로 시작</button>`}<button class="btn text s" data-step="home">시작 화면으로</button>`;
 }
 function doorEnter(role) { // 고른 역할은 기억한다. 다음에 열 때는 바로 작업 화면이 나온다
-  try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; wayMark(); if (Cloud.me) Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) helloFirst(); });
+  if (!Cloud.me) { doorStep('login'); return; } try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; wayMark(); Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) helloFirst(); });
 }
 
 /* ───────── 크롬 확장 안내 ─────────
@@ -3378,7 +3383,7 @@ const Redo = {
   paint() { if (S.at === 'work' && song()) drawStage(); },
   call: (json) => Cloud.call('functions/v1/sheet-read', { method: 'POST', json }),
   async check() { // 키를 넣었는지. 넣은 뒤에는 악보를 다시 열면 바로 켜진다
-    if (!REDO_ON || !Cloud.me || this.ready || Date.now() - this.seen < 30000) return; this.seen = Date.now();
+    if (!REDO_ON || this.ready || Date.now() - this.seen < 30000) return; this.seen = Date.now();
     const was = this.ready; try { const r = await this.call({ ping: true }); const d = await r.json(); this.ready = r.ok && !!d.ready; this.score = !!d.score; } catch { this.ready = false; } if (this.ready !== was) this.paint();
   },
   swap(s) { const now = { sheets: s.sheets, sheetKey: s.sheetKey, chart: s.chart, chartKey: s.chartKey }; Object.assign(s, s.other); s.other = now; },
@@ -3479,11 +3484,11 @@ const Sweep = {
 };
 const verOf = (s) => (s.other && (!s.sheets.length || s.sheets[0].score) ? 'redo' : crisp(s) ? 'crisp' : 'raw');
 function verSegs(s) { // 악보 한 장의 세 모습. 단추는 여기 한 곳에만 둔다
-  if (!s.sheets.length && !s.other) return ''; Redo.check(); const now = verOf(s), busy = Redo.busy === s.id, can = s.other || (Cloud.me && Redo.ready && !Redo.busy && !Redo.full());
+  if (!s.sheets.length && !s.other) return ''; Redo.check(); const now = verOf(s), busy = Redo.busy === s.id, can = s.other || (Redo.ready && !Redo.busy && !Redo.full());
   const one = (k, t, tip, off) => `<button data-act="ver" data-k="${k}" aria-pressed="${k === now}" title="${tip}" ${off ? 'disabled' : ''}>${t}</button>`;
   return `<div class="segs vers" role="group" aria-label="악보 모습">${one('raw', '원본', '받은 그림 그대로 봅니다')}${one('crisp', '선명하게', '종이는 희게, 흐린 음표와 글씨는 또렷하게 다듬습니다')}${!REDO_ON && !s.other ? '' : one('redo', busy ? '읽는 중' : s.other ? '다시 그린 것' : '다시 그리기', can || busy ? (Redo.score ? '음표와 가사, 코드를 읽어 오선보를 새로 그립니다' : '가사와 코드만 깨끗하게 다시 그립니다. 음표는 빠집니다') : redoWhy(), !can)}</div>`;
 }
-const redoWhy = () => (!REDO_ON ? '' : !Cloud.me ? '로그인하면 다시 그릴 수도 있습니다.' : Redo.full() ? '오늘 다시 그리는 횟수를 다 썼습니다. 오후 5시쯤 다시 채워집니다.' : Redo.ready !== false ? '' : '다시 그리기는 아직 준비 중입니다.');
+const redoWhy = () => (!REDO_ON ? '' : Redo.full() ? '오늘 다시 그리는 횟수를 다 썼습니다. 오후 5시쯤 다시 채워집니다.' : Redo.ready !== false ? '' : '다시 그리기는 아직 준비 중입니다.');
 // 악보를 새로 넣은 곡에만 한 번 묻는다. '이대로 좋아요'를 누르면 다시 나오지 않는다
 function drawAsk(s, off) {
   const el = $('.askbar', $('#stage')), busy = s && Redo.busy === s.id; el.hidden = off || !s || !(s.ask || busy) || !(s.sheets.length || s.other); if (el.hidden) return; const ok = '<button class="btn s" data-act="askok">이대로 좋아요</button>', why = redoWhy();
@@ -3731,15 +3736,10 @@ function seekNext(done) { // done: 악보가 들어갔을 때만 참
   const was = Seek.id; let id = ''; while (Seek.list.length && !id) { const s = songById(Seek.list.shift()); if (s && !s.out && !hasSheet(s)) id = s.id; } if (!id) { seekStop(); return; } Seek.prev = done ? was : ''; seekGo(id);
 }
 function seekBack() { const id = Seek.prev; if (!id) return; Seek.list.unshift(Seek.id); Seek.prev = ''; seekGo(id); }
-/* 악보 넣는 법: 찾은 그림이 어떻게 이 자리로 들어오는지 10초쯤 되풀이해 보여 준다. 그림은 저작권이 끝난 찬송 두 곡이다 */
+/* 악보 넣는 법 */
 function sheetGuide(s) {
-  const d = demoSheets(), drag = canDrag(), name = esc(s?.title || '곡 이름'), pic = (n) => `<span><img src="${n % 2 ? d.holy : d.amazing}" alt=""></span>`;
-  const door = WEB && !Cloud.me ? '<div class="sgin"><b>로그인하면 여기서 바로 골라 넣을 수 있어요</b><button class="btn main" data-act="login">로그인</button></div>' : '';
-  if (!isPC() || Cloud.me) { const to = Cloud.me ? [['악보 찾기', '곡 이름으로 찾아 보여 줍니다'], ['고르기', '마음에 드는 한 장을 누릅니다'], ['넣기', '‘이 악보 넣기’를 누릅니다']] : [['악보 찾기', '새 창에서 찾습니다'], ['사진에 저장', '악보를 길게 누릅니다'], ['파일 고르기', '저장한 그림을 고릅니다']]; // 휴대폰과 태블릿에는 오른쪽 클릭도 Ctrl+V도 없다
-    return `<div class="sguide">${door}<b>${name} 악보, 이렇게 넣으세요</b><ol>${to.map(([x, y]) => `<li><b>${x}</b>${y}</li>`).join('')}</ol><p>${isPC() ? '가진 악보는 여기로 끌어다 놓거나 ‘파일 고르기’로 넣습니다.' : '찍어 둔 사진이나 받은 악보는 ‘파일 고르기’로 넣습니다.'}</p></div>`; }
-  const steps = [['악보 찾기', '옆에 검색 창이 열립니다'], drag ? ['끌어오기', '악보를 이쪽으로 끕니다'] : ['이미지 복사', '악보를 오른쪽 클릭합니다'], drag ? ['놓기', '악보가 들어갑니다'] : ['Ctrl+V', '여기로 돌아와 누릅니다']];
-  return `<div class="sguide ${drag ? 'bydrag' : ''} ${door ? 'gate' : ''}">${door}<b>${door ? '로그인 없이 넣기' : `${name} 악보, 이렇게 넣으세요`}</b><div class="sg" aria-hidden="true"><div class="sgn"><p>워십 노트</p><div class="sgp"><small>${name}</small><img src="${d.amazing}" alt=""></div></div><div class="sgw"><p><i></i><i></i><i></i><span>${name} 악보</span></p><div>${[0, 1, 2, 3].map(pic).join('')}</div></div>${drag ? `<img class="sgf" src="${d.amazing}" alt="">` : '<div class="sgm"><span>새 탭에서 열기</span><span class="c">이미지 복사</span><span>이미지 주소 복사</span></div><div class="sgk"><kbd>Ctrl</kbd><kbd>V</kbd></div>'}<svg class="sgh" viewBox="0 0 24 24"><path d="M5 3l14 9-6.200 1.200L9.600 19z" fill="#fff" stroke="#0B0C16" stroke-width="1.600" stroke-linejoin="round"/></svg></div>
-  <ol>${steps.map(([x, y]) => `<li><b>${x}</b>${y}</li>`).join('')}</ol><p>가진 파일은 여기로 끌어다 놓아도 됩니다.</p></div>`;
+  const to = canFind() && !Seek.id ? [['악보 찾기', '곡 이름으로 찾아 보여 줍니다'], ['고르기', '마음에 드는 한 장을 누릅니다'], ['넣기', '‘이 악보 넣기’를 누릅니다']] : canDrag() ? [['악보 찾기', '옆에 검색 창이 열립니다'], ['끌어오기', '악보를 이쪽으로 끕니다'], ['놓기', '악보가 들어갑니다']] : isPC() ? [['악보 찾기', '옆에 검색 창이 열립니다'], ['이미지 복사', '악보를 오른쪽 클릭합니다'], ['Ctrl+V', '여기로 돌아와 누릅니다']] : [['악보 찾기', '새 창에서 찾습니다'], ['사진에 저장', '악보를 길게 누릅니다'], ['파일 고르기', '저장한 그림을 고릅니다']]; // 검색을 쓸 수 없을 때만 옆 창에서 찾는다
+  return `<div class="sguide"><b>${esc(s?.title || '곡 이름')} 악보, 이렇게 넣으세요</b><ol>${to.map(([x, y]) => `<li><b>${x}</b>${y}</li>`).join('')}</ol><p>${isPC() ? '가진 악보는 여기로 끌어다 놓거나 ‘파일 고르기’로 넣습니다.' : '찍어 둔 사진이나 받은 악보는 ‘파일 고르기’로 넣습니다.'}</p></div>`;
 }
 /* 복사해 온 그림 받기: 이 화면으로 돌아오는 순간 클립보드를 본다. 같은 그림이 두 번 들어가지 않게 마지막 그림을 기억한다 */
 async function picTag(f) { const b = await createImageBitmap(f), d = canvasOf(b, 16, 16).getContext('2d').getImageData(0, 0, 16, 16).data; return `${b.width}x${b.height}:${toGray(d).map((v) => v >> 4).join('')}`; }
@@ -3788,10 +3788,10 @@ async function webPicture(url) {
 }
 
 /* 앱 안에서 악보 찾기: 네이버 이미지 검색 결과를 보여 주고, 사람이 고른 한 장만 곡에 넣는다. 이미 악보가 있는 곡이면 고른 것으로 바꾼다(swap).
-   로그인했을 때만 된다. 검색을 쓸 수 없으면 옆 창에서 찾는 길(seekStart)로 간다. 서버 쪽은 supabase/functions/sheet-search */
+   검색을 쓸 수 없으면 옆 창에서 찾는 길(seekStart)로 간다. 서버 쪽은 supabase/functions/sheet-search */
 const Find = { id: '', list: [], total: 0, q: '', items: [], at: 0, more: false, next: 1, cuts: [], tab: 'pic', posts: null, open: null, dig: false, out: false, clip: '', swap: false, busy: '', say: '', sure: false, run: 0, off: false };
 const findSrc = () => (Find.tab === 'post' && Find.open) || Find, findNow = () => { const v = findSrc(); return v.items[v.at]; }; // 지금 고르고 있는 묶음: 검색한 그림, 또는 열어 본 블로그 글의 그림
-const canFind = () => !!Cloud.me && !Find.off, findOpen = () => !!$('#dlg[open] .fd');
+const canFind = () => !Find.off, findOpen = () => !!$('#dlg[open] .fd');
 const findCall = (json) => Cloud.call('functions/v1/sheet-search', { method: 'POST', json });
 function findStart(id) {
   if (!canFind()) { seekStart(id); return; } let list = seekList(id); if (!list.length) return; if (list[0].sheets.length) list = list.slice(0, 1);
@@ -3960,13 +3960,13 @@ function joinSongs(f) {
 }
 /* 판독 줄: 영상이 있는 곡에서 ‘키와 템포’ 맨 위에 있다. 결과는 바로 아래 칸에 들어가고, 채워진 뒤에는 제목 줄의 ‘다시 판독’만 남는다 */
 function readBar(s) {
-  const bad = Auto.bad.get(s.id); if (!ytId(s.link) || s.origKey) return ''; const ask = WEB && !extHears() ? '누른 뒤 크롬이 물으면 ‘허용’을 누르세요. 25초쯤 듣습니다.' : '25초쯤 듣고 아래에 채워 줍니다.';
+  const bad = Auto.bad.get(s.id); if (!ytId(s.link) || s.origKey) return ''; const ask = !extHears() ? '누른 뒤 크롬이 물으면 ‘허용’을 누르세요. 25초쯤 듣습니다.' : '25초쯤 듣고 아래에 채워 줍니다.';
   return `<div class="readbar"><span><b>${bad ? '판독하지 못했습니다' : '영상을 듣고 키와 템포를 찾을까요?'}</b><small>${bad ? `${esc(bad)}. 다른 영상으로 바꾸거나 아래에서 직접 고르세요.` : ask}${WEBHOST && isPC() && !extHears() ? ' <button class="btn text s" data-act="exthow">확장 설치하기</button>' : ''}</small></span><button class="btn ${s.out ? 'main' : ''}" data-act="read">${bad ? '다시 판독' : '판독하기'}</button></div>`;
 }
 async function readSong(s) { // 다시 판독할 때는 먼저 비우고, 끝까지 듣지 못하면 있던 값을 돌려놓는다
   const was = { key: s.key, origKey: s.origKey, origBpm: s.origBpm, bpm: s.bpm, meter: s.meter, auto: s.auto, doubt: s.doubt }, id = s.id; if (Auto.on) return; Auto.bad.delete(id);
-  if (WEB && was.origKey) edit(() => { if (was.auto && s.bpm === s.origBpm) s.bpm = ''; if (was.auto) s.origBpm = ''; if (was.auto && s.key === s.origKey) s.key = ''; s.origKey = ''; s.auto = false; s.doubt = []; });
-  await Auto.run([s], true); const now = songById(id); if (!now) return; if (WEB && was.origKey && !now.origKey) edit(() => Object.assign(now, was)); else drawPanel();
+  if (was.origKey) edit(() => { if (was.auto && s.bpm === s.origBpm) s.bpm = ''; if (was.auto) s.origBpm = ''; if (was.auto && s.key === s.origKey) s.key = ''; s.origKey = ''; s.auto = false; s.doubt = []; });
+  await Auto.run([s], true); const now = songById(id); if (!now) return; if (was.origKey && !now.origKey) edit(() => Object.assign(now, was)); else drawPanel();
   if (now.origKey && !Auto.bad.has(id)) { const el = $('#sec-key'); el?.classList.add('got'); setTimeout(() => el?.classList.remove('got'), 1800); }
 }
 function swapSong(id) { const s = song(), was = songById(id); if (!s || !was) return; edit((c) => { const i = c.songs.indexOf(was), rest = c.songs.filter((x) => x !== s && x !== was); s.out = false; was.out = true; rest.splice(i, 0, s); c.songs = [...rest.filter((x) => !x.out), was, ...rest.filter((x) => x.out)]; }); toast(`‘${was.title || '제목 없는 곡'}’ 자리에 ‘${s.title || '제목 없는 곡'}’을 넣었습니다. 바꾼 곡은 후보에 남아 있습니다.`, '되돌리기', A.undo); }
@@ -3981,32 +3981,29 @@ function drawSend() {
   ${ins.filter((s) => at(s.id).length).map((s) => { const set = at(s.id)[0][0].group || [s]; return `<section style="--n:${Math.max(1, at(s.id).length)}"><div class="ph ${set.length > 1 ? 'many' : ''}"><h2>${esc(nums.get(s.id) || '')}${esc(set.map(nameOf).join(' + '))}</h2>${set.length > 1 ? '' : stateChip(s)}<span>${set.length > 1 ? '한 쪽에 이어 부릅니다' : esc([s.key ? `부를 키 ${s.key}` : '', s.bpm ? `${s.bpm} BPM` : ''].filter(Boolean).join(', ') || '키와 템포 없음')}</span>${set.length < 2 && joined(c, s) ? `<span>${[s, ins[ins.indexOf(s) - 1]].some((x) => x.chart.trim()) ? '글로 적은 악보는 앞 곡과 한 쪽에 묶이지 않습니다' : '앞 곡과 한 쪽에 다 들어가지 않아 따로 나갑니다. 악보를 부르는 부분만 남기면 묶입니다'}</span>` : ''}${set.map((x, n) => `<button class="btn s" data-act="pick" data-id="${x.id}">${set.length > 1 ? `${n + 1}번째 곡` : '악보'} 고치기</button>`).join('')}</div>${shots(s.id)}</section>`; }).join('')}</div>
   <aside class="give"><section class="sec"><h3>보내기 전 점검</h3>${!ins.length ? '<p class="msg warn">아직 콘티에 넣은 곡이 없어 표지만 나갑니다.</p><div class="pick"><button class="btn s" data-act="board">곡 넣으러 가기</button><button class="btn s" data-act="choose">들어 보고 고르기</button></div>' : todo.length ? `<div class="todo"><p class="hint">아래 ${todo.length}가지가 남았습니다. 누르면 그 자리로 갑니다. 그대로 보내도 됩니다.</p><ul>${todo.map(([s, t]) => `<li><button data-act="fix" data-id="${s.id}" data-t="${/진행/.test(t) ? 'form' : /적힌 키/.test(t) ? 'key' : /악보|코드/.test(t) ? 'sheet' : 'key'}"><b>${esc(s.title || '제목 없는 곡')}</b> ${t}</button></li>`).join('')}</ul></div>` : `<p class="good">${ins.length}곡 모두 악보, 부를 키, 진행 순서가 있습니다.</p>`}</section>
   ${ins.length ? `<section class="sec golive"><h3>예배 모드</h3><p class="hint">악보만 화면 가득 보며 넘깁니다. ${Live.word(c) || '한 번 켜면 이 기기에 저장되어, 예배 중에 인터넷이 끊겨도 넘어갑니다'}.</p><button class="btn fill" data-act="live">${icon('book')}예배 모드로 보기</button></section>` : ''}<section class="sec"><button class="btn main fill first" data-act="outboth">PDF 받고 단톡방 글 복사</button><p class="hint">PDF ${pages.length}쪽이 ‘다운로드’ 폴더에 들어갑니다. 글은 단톡방에서 Ctrl+V를 누르면 붙습니다.</p><pre class="talk">${esc(contiText(false))}</pre>
-  ${more('out', '다른 방법으로', `<div class="exp"><button data-act="outpdf"><b>PDF만</b><small>표지부터 마지막 곡까지</small></button><button data-act="outtext"><b>글만 복사</b><small>순번, 키, 곡 이름, 유튜브 주소</small></button><button data-act="outtext" data-full="1"><b>자세한 글 복사</b><small>템포, 진행 순서, 전할 말까지</small></button><button data-act="outzip"><b>이미지로 받기</b><small>쪽마다 PNG</small></button><button data-act="outprint"><b>인쇄하기</b><small>A4 세로</small></button><button data-act="handoff"><b>편집 파일로 넘기기</b><small>받은 사람이 고쳐 돌려주면 그 곡만 합칩니다</small></button></div>`)}</section>${showBox()}</aside>`;
+  ${more('out', '다른 방법으로', `<div class="exp"><button data-act="outpdf"><b>PDF만</b><small>표지부터 마지막 곡까지</small></button><button data-act="outtext"><b>글만 복사</b><small>순번, 키, 곡 이름, 유튜브 주소</small></button><button data-act="outtext" data-full="1"><b>자세한 글 복사</b><small>템포, 진행 순서, 전할 말까지</small></button><button data-act="outzip"><b>이미지로 받기</b><small>쪽마다 PNG</small></button><button data-act="outprint"><b>인쇄하기</b><small>A4 세로</small></button><button data-act="handoff"><b>편집 파일로 넘기기</b><small>받은 사람도 로그인해서 열고, 고쳐 돌려주면 그 곡만 합칩니다</small></button></div>`)}</section>${showBox()}</aside>`;
   paintSend(pages);
 }
 async function paintSend(pages) { const turn = sendTurn += 1, w = Math.round(320 * Math.min(2, devicePixelRatio || 1)); for (const cv of $$('#send canvas')) { await new Promise((r) => setTimeout(r, 0)); if (turn !== sendTurn || S.at !== 'send') return; const i = +cv.dataset.n, done = pageCanvas(S.conti, pages, i, w, {}); cv.replaceWith(done); } $('#send').dataset.ready = '1'; }
 function bigPage(i) { // 한 쪽을 크게. 옆 쪽으로도 넘긴다
   const pages = buildPages(S.conti, {}), p = pages[i]; if (!p) return; const d = openDialog(`${i + 1}쪽 / ${pages.length}쪽`, `<div class="bigpage"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="bigpage" data-n="${i - 1}" ${i ? '' : 'disabled'}>${icon('prev')}앞 쪽</button><button class="btn" data-act="bigpage" data-n="${i + 1}" ${i < pages.length - 1 ? '' : 'disabled'}>뒤 쪽${icon('next')}</button></div>`, true); $('.bigpage', d).append(pageCanvas(S.conti, pages, i, 1500, {}));
 }
-/* 어디에 저장되는지: 서버가 없다는 것을 숨기지 않는다 */
-const whereDialog = () => Cloud.me ? Cloud.dialog() : openDialog('콘티는 어디에 저장되나요?', `<p>고칠 때마다 <b>이 컴퓨터의 이 브라우저</b>에 저절로 저장됩니다. 화면을 옮기거나 창을 닫아도 남습니다.</p><ul class="how"><li>다른 컴퓨터, 휴대폰, 다른 브라우저에서는 보이지 않습니다.</li><li>시크릿 창에서 만든 콘티는 창을 닫으면 사라집니다.</li><li>‘인터넷 사용 기록 삭제’에서 사이트 데이터를 지우면 콘티도 지워집니다.</li></ul><p>옮기거나 보관하려면 파일로 받아 두세요. 새로 연 곳의 오른쪽 위 사람 모양 단추에서 ‘받은 파일 열기’로 엽니다.</p><div class="row wrap"><button class="btn main" data-act="backup">모든 콘티 파일로 받기</button></div>`);
 
 /* ───────── 가운데 영상: 확장 ‘콘티 키맞춤’이 유튜브 화면 안에서 소리를 맡고, 여기서는 명령을 보내고 상태를 받는다 ───────── */
-const Tube = { id: '', for: '', state: '', frame: null, web: null, ping: 0, limit: 0, title: '', missing: false, win: '' }; // web: 확장 없이 공개 명령으로 다루는 영상, win: 작은 유튜브 창을 열어 둔 곡
-const WEB = /^https?:$/.test(location.protocol), HOME = 'https://rams-kr.github.io/contibook/', // HOME: 웹에 올린 주소(아직 올리지 않았으면 빈칸)
-   CAN_HEAR = !!navigator.mediaDevices?.getDisplayMedia; // 인터넷 주소로 열면 확장 없이도 유튜브가 화면 안에 뜬다. 파일로 열면 유튜브가 막는다(오류 153).
+const Tube = { id: '', for: '', state: '', frame: null, web: null, ping: 0, limit: 0, title: '' }; // web: 확장 없이 공개 명령으로 다루는 영상
+const WEB = /^https?:$/.test(location.protocol), HOME = 'https://rams-kr.github.io/contibook/', // HOME: 웹에 올린 주소. 내려받은 파일로 열면 첫 화면이 이리로 안내한다
+   CAN_HEAR = !!navigator.mediaDevices?.getDisplayMedia; // 확장 없이도 유튜브가 화면 안에 뜬다
 const extHears = () => !!Tube.ext || !!document.documentElement.dataset.contiExt; // 확장이 깔려 있는가(웹 주소에서는 확장이 먼저 알리고, 켜기로 연 화면에서는 첫 대답으로 안다)
 const tubeSay = (m) => Tube.frame?.contentWindow?.postMessage({ conti: 'in', ...m }, m.type === 'hello' ? '*' : 'https://www.youtube.com'); // 첫 인사는 화면이 아직 안 열렸을 때도 보낸다
 function tubeClose() { clearInterval(Tube.ping); clearTimeout(Tube.limit); Tube.web?.end(); Tube.frame?.remove(); if (deck?.tube || deck?.web) { deck = null; L.src = null; L.chord = ''; L.a = L.b = null; L.rate = 1; } Object.assign(Tube, { id: '', for: '', state: '', frame: null, web: null, title: '' }); drawTube(); }
 function tubeOpen(s, again = false) {
   const id = ytId(s.link); if (Tube.for === s.id && Tube.id === id && !again) { drawTube(); return; }
-  const missing = Tube.missing && !again; if (deck && !deck.web) deck.stop(true); tubeClose(); Tube.for = s.id; Tube.id = id; if (!id) { drawTube(); redrawListen(); return; }
-  if (missing) { Tube.state = 'none'; drawTube(); return; }
+  if (deck && !deck.web) deck.stop(true); tubeClose(); Tube.for = s.id; Tube.id = id; if (!id) { drawTube(); redrawListen(); return; }
   const p = ytFrame($('.vbox'), id, { conti: true, on: (q) => webTell(q, s.id), auto: !!Cap.win }); Tube.frame = p.frame; Tube.web = p; Tube.state = 'wait'; drawTube();
-  Tube.ping = setInterval(() => tubeSay({ type: 'hello' }), 300); Tube.limit = setTimeout(() => { if (Tube.state !== 'wait') return; const ping = Tube.ping; if (WEB && !extHears()) setTimeout(() => clearInterval(ping), 8000); else clearInterval(ping); if (WEB && p.st.playerState !== undefined) { webStart(s.id); return; } if (WEB) { Tube.state = 'plain'; drawTube(); return; } Tube.missing = true; p.end(); Tube.frame = Tube.web = null; Tube.state = 'none'; drawTube(); redrawListen(); }, WEB ? (extHears() ? 15000 : Tube.noext ? 0 : 1500) : 5000); // 확장이 있으면 유튜브가 늦게 열려도 기다린다. 없으면 바로 쓰되, 늦게 대답하는 확장도 잠시 더 부른다.
+  Tube.ping = setInterval(() => tubeSay({ type: 'hello' }), 300); Tube.limit = setTimeout(() => { if (Tube.state !== 'wait') return; const ping = Tube.ping; if (!extHears()) setTimeout(() => clearInterval(ping), 8000); else clearInterval(ping); if (p.st.playerState !== undefined) { webStart(s.id); return; } Tube.state = 'plain'; drawTube(); }, extHears() ? 15000 : Tube.noext ? 0 : 1500); // 확장이 있으면 유튜브가 늦게 열려도 기다린다. 없으면 바로 쓰되, 늦게 대답하는 확장도 잠시 더 부른다.
 }
 function webStart(id) { // 확장이 없으면 유튜브가 공개한 명령으로 재생·이동·빠르기를 다룬다
-  if (WEB && !extHears()) Tube.noext = true; Tube.state = 'web'; Object.assign(L, { src: 'web', for: id, semis: 0, cents: 0, a: null, b: null, rate: 1, check: null, now: '', chord: '', aim: S.at !== 'choose', loud: true, result: null, tempo: null });
+  if (!extHears()) Tube.noext = true; Tube.state = 'web'; Object.assign(L, { src: 'web', for: id, semis: 0, cents: 0, a: null, b: null, rate: 1, check: null, now: '', chord: '', aim: S.at !== 'choose', loud: true, result: null, tempo: null });
   deck = { web: true, shift: { tune: (n, c) => Cap.shift?.tune(n, c) }, stop() { tubeClose(); redrawListen(); } }; if (Cap.win) aimKey(songById(id)); webTell(Tube.web, id); drawTube(); redrawListen(); pipDraw();
 }
 function webTell(p, id) {
@@ -4017,7 +4014,7 @@ function webTell(p, id) {
 }
 addEventListener('message', (e) => {
   if (!Tube.frame || e.source !== Tube.frame.contentWindow || e.origin !== 'https://www.youtube.com' || e.data?.conti !== 'out') return; const m = e.data;
-  if (m.state === 'ready') { clearInterval(Tube.ping); Tube.missing = false; Tube.ext = true; if (Tube.state === 'web' || Tube.state === 'plain') { deck = null; L.src = null; Tube.state = 'wait'; } if (Tube.state === 'wait') { Tube.state = 'load'; drawTube(); } return; }
+  if (m.state === 'ready') { clearInterval(Tube.ping); Tube.ext = true; if (Tube.state === 'web' || Tube.state === 'plain') { deck = null; L.src = null; Tube.state = 'wait'; } if (Tube.state === 'wait') { Tube.state = 'load'; drawTube(); } return; }
   if (m.state === 'blocked' || m.state === 'nosound') { Tube.state = m.state; if (m.state === 'blocked') { Tube.web?.end(); Tube.frame = Tube.web = null; } drawTube(); redrawListen(); return; }
   if (m.state !== 'on') return; const s = songById(Tube.for); if (!s) { tubeClose(); return; }
   if (Tube.state !== 'on') { // 처음 연결된 순간
@@ -4036,8 +4033,7 @@ function drawTube() {
   const win = CAN_HEAR ? '<button class="btn" data-act="tubewin">작은 유튜브 창 열기</button>' : '';
   const say = !s ? null : deck && !deck.tube && !deck.web && L.for === s.id ? [L.src === 'file' ? '음원 파일을 듣고 있습니다' : '유튜브 창의 소리를 듣고 있습니다', '', '']
     : !ytId(s.link) ? ['참고 영상', '바로 아래 칸에 유튜브 주소를 붙여 넣으면 여기에 나옵니다.', '']
-      : !mine || Tube.state === 'wait' ? ['영상을 여는 중입니다', '', ''] : Tube.state === 'none' ? (Tube.win === s.id ? ['유튜브 창이 열렸습니다', '공유 창에서 유튜브를 고르고 ‘탭 오디오도 공유’를 켜세요.', '<button class="btn main" data-act="listen">이 자리로 가져오기</button>'] : [HOME ? '웹 주소로 열면 여기서 바로 나옵니다' : '‘콘티북 켜기’로 열면 여기서 바로 나옵니다', '파일을 그대로 열면 유튜브가 영상을 막습니다.', `<button class="btn main" data-act="how">여는 방법</button>${win}`])
-        : Tube.state === 'blocked' ? ['유튜브 밖에서는 못 트는 영상입니다', '올린 사람이 막아 두었습니다. 작은 창으로 열면 들을 수 있습니다.', win] : null;
+      : !mine || Tube.state === 'wait' ? ['영상을 여는 중입니다', '', ''] : Tube.state === 'blocked' ? ['유튜브 밖에서는 못 트는 영상입니다', '올린 사람이 막아 두었습니다. 작은 창으로 열면 들을 수 있습니다.', win] : null;
   box.hidden = !say || on; if (say) box.innerHTML = `<b>${say[0]}</b>${say[1] ? `<p>${say[1]}</p>` : ''}<div class="row wrap">${say[2]}</div>`;
 }
 /* 코드 흐름: 얇은 선 위로 코드 이름이 지나간다. 지금 코드는 크고 진하게, 지나온 것과 올 것은 작게. 누르면 그 자리로 간다 */
@@ -4071,7 +4067,7 @@ function tubeWindow() { // 워십 노트 오른쪽 위에 작은 유튜브 창�
   const id = ytId(song()?.link); if (!id) { toast('이 곡에는 유튜브 주소가 없습니다. 주소 칸에 붙여 넣으세요.'); return; } const w = 640, h = 560;
   if (!window.open(`https://www.youtube.com/watch?v=${id}`, 'conti-youtube', `popup,width=${w},height=${h},left=${Math.max(0, screenX + outerWidth - w - 20)},top=${screenY + 80}`)) { toast('브라우저가 새 창을 막았습니다. 주소창 오른쪽에서 팝업을 허용해 주세요.'); return; }
   if (deck?.web) Tube.web.cmd('pauseVideo'); // 두 소리가 겹치지 않게 한다
-  Tube.win = song().id; drawTube();
+  drawTube();
 }
 function syncTube(s) { if (s && deck && !deck.tube && !deck.web && L.for === s.id) { drawTube(); return; } // 창이나 파일의 소리를 듣는 동안에는 영상을 새로 열지 않는다
   if (Tube.for && Tube.for !== s?.id) tubeClose(); if (s && onSong()) tubeOpen(s); else drawTube(); } // 고른 곡과 영상이 어긋나지 않게 한다
@@ -4098,15 +4094,15 @@ const HELLO = [
     [pic(`<path d="M22 56v-6a26 26 0 0152 0v6" fill="none" stroke="#CFCDF8" stroke-width="7" stroke-linecap="round"/><rect x="16" y="50" width="16" height="26" rx="7" ${HG}/><rect x="64" y="50" width="16" height="26" rx="7" ${HG}/>`), '선곡 준비', '부를 곡을 못 정했을 때 들어 보고 고릅니다. 정했다면 건너뜁니다.'],
     [pic(`<g fill="#CFCDF8"><rect x="16" y="32" width="64" height="3" rx="1.5"/><rect x="16" y="44" width="64" height="3" rx="1.5"/><rect x="16" y="56" width="64" height="3" rx="1.5"/><rect x="16" y="68" width="64" height="3" rx="1.5"/></g><path d="M41 27l25-6v33h-6V34l-13 3v26h-6z" ${HG}/><ellipse cx="38" cy="64" rx="9" ry="7" ${HG}/><ellipse cx="57" cy="55" rx="9" ry="7" ${HG}/>`), '콘티 제작', '곡마다 악보, 부를 키, 진행 순서를 채웁니다.'],
     [pic(`<path d="M20 26h56a8 8 0 018 8v26a8 8 0 01-8 8H46L32 80V68H20a8 8 0 01-8-8V34a8 8 0 018-8z" ${HG}/><g fill="#fff"><rect x="26" y="38" width="42" height="4" rx="2"/><rect x="26" y="50" width="28" height="4" rx="2" opacity=".7"/></g>`), 'PDF와 공유', '나갈 쪽을 미리 보고, PDF와 단톡방 글을 받습니다.']] },
-  { t: '알아 두면 좋은 두 가지', d: '가입도 결제도 없습니다.', rows: [
-    [pic(`<rect x="14" y="22" width="68" height="44" rx="7" ${HG}/><rect x="36" y="66" width="24" height="7" ${PALE}/><rect x="28" y="73" width="40" height="5" rx="2.5" ${PALE}/><path d="M39 44l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`), '이 브라우저에만 저장됩니다', '로그인하면 다른 컴퓨터에서도 이어서 할 수 있습니다.'],
+  { t: '알아 두면 좋은 두 가지', d: '결제는 없습니다.', rows: [
+    [pic(`<rect x="14" y="22" width="68" height="44" rx="7" ${HG}/><rect x="36" y="66" width="24" height="7" ${PALE}/><rect x="28" y="73" width="40" height="5" rx="2.5" ${PALE}/><path d="M39 44l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`), '내 계정에 저장됩니다', '다른 컴퓨터나 태블릿에서 로그인해도 이어서 할 수 있습니다.'],
     [pic(`<path d="M24 34h14a9 9 0 1117 0h15a5 5 0 015 5v12a9 9 0 100 17v7a5 5 0 01-5 5H24a5 5 0 01-5-5V39a5 5 0 015-5z" ${HG}/>`), '크롬 확장은 없어도 됩니다', '설치하면 허용 창 없이 키를 찾고 바꿔 듣습니다. 방법은 사용법에 있습니다.']] }];
 function helloDialog(n = 0) {
   const p = HELLO[n], end = n === HELLO.length - 1, d = dlg(); d.className = 'hello'; d.setAttribute('aria-label', p.t);
   d.innerHTML = `<button class="icon" data-act="helloend" aria-label="안내 닫기">${icon('x')}</button><h2 tabindex="-1">${p.t}</h2><p>${p.d}</p><ul>${p.rows.map(([g, b, t]) => `<li><i>${g}</i><span><b>${b}</b>${t}</span></li>`).join('')}</ul>${end ? '<button class="btn main" data-act="helloend">시작하기</button><button class="btn text" data-act="helloguide">움직이는 사용법 보기</button>' : `<button class="btn main" data-act="hello" data-n="${n + 1}">다음</button>`}<nav aria-label="안내 쪽">${HELLO.map((x, i) => `<button data-act="hello" data-n="${i}" aria-label="${i + 1}번째 안내, ${x.t}" ${i === n ? 'aria-current="true"' : ''}></button>`).join('')}</nav>`;
   if (!d.open) d.showModal(); $('h2', d).focus({ preventScroll: true });
 }
-function helloFirst() { // 이 브라우저에서 만든 콘티가 없고, 본 적도 없을 때만
+function helloFirst() { // 만든 콘티가 없고, 본 적도 없을 때만
   if (doorOn() || S.conti.songs.length || S.contis.length || dlg().open || $('#guide') || location.hash === '#start') return; try { if (localStorage.getItem('conti-hello')) return; localStorage.setItem('conti-hello', '1'); } catch { return; } helloDialog(0);
 }
 
@@ -4247,7 +4243,7 @@ const dlg = () => $('#dlg');
 function openDialog(title, body, wide = false) {
   const d = dlg(); d.className = wide ? 'wide' : ''; d.removeAttribute('aria-label'); d.innerHTML = `<div class="dh"><h2>${title}</h2><button class="icon" data-act="closedlg" aria-label="닫기">${icon('x')}</button></div><div class="db">${body}</div>`; if (!d.open) d.showModal(); return d;
 }
-async function backup() { // 다른 컴퓨터나 ‘콘티북 켜기’ 쪽으로 옮길 때 쓰는 보관 파일
+async function backup() { // 통째로 보관하거나 다른 계정으로 옮길 때 쓰는 파일
   await save(); const packs = []; for (const c of S.contis) { await needAssets(c); packs.push(packConti(c)); } download(JSON.stringify({ app: 'contibook', version: 1, all: packs }), `워십 노트 보관함 ${isoDay(new Date())}.json`, 'application/json'); toast(`콘티 ${packs.length}개를 담았습니다. 옮길 곳에서 ‘받은 파일 열기’로 여세요.`);
 }
 const fileBase = () => `${S.conti.date} ${shelfName(S.conti)}`.replace(/[\\/:*?"<>|]+/g, ' ').trim();
@@ -4266,7 +4262,7 @@ function handoffHtml() { // 지금 열린 문서에서 화면만 비우고 콘�
   ['#app', '#dlg', '#toast', '#print'].forEach((s) => { q(s).innerHTML = ''; }); q('#dlg').removeAttribute('open'); q('#toast').className = ''; q('body').removeAttribute('class');
   q('title').textContent = `${shelfName(S.conti)} 워십 노트`; q('#embed').textContent = JSON.stringify(packConti(S.conti)).replace(/</g, '\\u003c'); return `<!doctype html>\n${doc.outerHTML}`;
 }
-async function saveHandoff() { await save(); download(handoffHtml(), `${fileBase()} (편집 파일).html`, 'text/html'); toast('편집 파일을 내려받았습니다. 이 파일만 보내면 됩니다.'); }
+async function saveHandoff() { await save(); download(handoffHtml(), `${fileBase()} (편집 파일).html`, 'text/html'); toast('편집 파일을 내려받았습니다. 받은 사람은 로그인한 뒤 ‘받은 파일 열기’로 엽니다.'); }
 async function readHandoff(file) {
   const text = await file.text(); let pack;
   try { pack = JSON.parse(text.trimStart()[0] === '{' ? text : new DOMParser().parseFromString(text, 'text/html').querySelector('#embed').textContent); } catch { throw new Error('콘티 파일이 아닙니다'); }
@@ -4328,7 +4324,7 @@ const GUIDE = [
   { name: '곡 넣기', title: '예배 이름을 적고 곡을 넣으세요', lead: '첫 화면에서 예배 이름을 적고 ‘콘티 만들기’를 누르면 곡을 넣는 화면이 나옵니다. 정해진 형식은 없습니다.',
     steps: [['예배 이름을 적고 ‘콘티 만들기’', '날짜는 다가오는 주일로 들어 있습니다. 선곡 준비에서 고른 곡이 있으면 이때 함께 들어옵니다.'], ['곡 이름을 적고 Enter', '쉼표로 여러 곡을 한 번에 적거나, 적어 둔 목록을 통째로 붙여 넣어도 됩니다.'], ['순서는 끌어서 바꾸기', '잘못 들어가면 위쪽 되돌리기를 누르세요.']], run: clipSongs },
   { name: '선곡 준비', title: '아직 못 정했다면 들어 보고 고르세요', lead: '건너뛰어도 되는 단계입니다. 곡 이름만 넣어도 되고, 유튜브 주소를 넣으면 ‘판독하기’가 키와 템포를 찾아 줍니다.',
-    steps: [['유튜브 주소를 붙여 넣고 ‘판독하기’를 누릅니다', WEB ? '다음 곡은 선곡 목록 위 칸에 이어서 넣습니다. 확장이 없으면 크롬이 묻는 창에서 ‘허용’을 누르세요. 이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.' : '지금은 파일로 연 화면이라 영상이 막힙니다. 같은 폴더의 ‘콘티북 켜기’로 열어 주세요.'], ['들리는 키와 템포가 들어옵니다', '한 곡에 15~25초쯤 걸립니다. 짐작이니 한 번 들어 보고 확인하세요. 우리 팀이 부를 키는 따로 정합니다.'], ['마음에 드는 곡을 확정합니다', '‘콘티 만들기’를 누르면 키와 템포가 그대로 넘어갑니다. 고르지 않은 곡은 후보로 남습니다.']], run: clipListen },
+    steps: [['유튜브 주소를 붙여 넣고 ‘판독하기’를 누릅니다', '다음 곡은 선곡 목록 위 칸에 이어서 넣습니다. 확장이 없으면 크롬이 묻는 창에서 ‘허용’을 누르세요. 이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.'], ['들리는 키와 템포가 들어옵니다', '한 곡에 15~25초쯤 걸립니다. 짐작이니 한 번 들어 보고 확인하세요. 우리 팀이 부를 키는 따로 정합니다.'], ['마음에 드는 곡을 확정합니다', '‘콘티 만들기’를 누르면 키와 템포가 그대로 넘어갑니다. 고르지 않은 곡은 후보로 남습니다.']], run: clipListen },
   { name: '악보 넣기', title: '악보를 복사해 넣으면 새로 정리됩니다', lead: '작은 캡처도 키우고 또렷하게 다듬어 한 가지 양식으로 바꿉니다.',
     steps: [['‘악보 찾기’를 누릅니다', '옆에 검색 창이 열립니다. 이미 가진 악보 파일은 ‘파일’을 눌러 고르세요.'], ['마음에 드는 그림을 복사합니다', '그림을 오른쪽 클릭해 ‘이미지 복사’를 누른 뒤, 워십 노트 화면에서 Ctrl+V를 누르세요.'], ['제목과 간격이 한 양식으로 정리됩니다', '노란 칸은 확실하지 않은 코드입니다. 눌러서 고치세요.']], run: clipSheet },
   { name: '키와 진행 순서', title: '부를 키를 바꾸면 악보도 바뀝니다', lead: '곡을 누르면 악보가 가운데에 나오고, 오른쪽에서 부를 키와 진행 순서를 정합니다.',
@@ -4601,10 +4597,10 @@ async function smallAssets(files, max) { // 표지 사진과 로고: 투명 배�
   return ids;
 }
 const A = {
-  pick: (el) => { select(el.dataset.id); if (innerWidth < 841) A.view({ dataset: { k: S.at === 'choose' || el.dataset.id === 'cover' || !hasSheet(song()) ? 'panel' : 'stage' } }); }, board: goBoard, choose: () => { if (dlg().open) dlg().close(); goStage('choose'); }, where: whereDialog, bigpage: (el) => bigPage(+el.dataset.n),
+  pick: (el) => { select(el.dataset.id); if (innerWidth < 841) A.view({ dataset: { k: S.at === 'choose' || el.dataset.id === 'cover' || !hasSheet(song()) ? 'panel' : 'stage' } }); }, board: goBoard, choose: () => { if (dlg().open) dlg().close(); goStage('choose'); }, where: () => Cloud.dialog(), bigpage: (el) => bigPage(+el.dataset.n),
   blank: startConti, load: loadDialog, peek: (el) => { S.peek = el.dataset.key; showPeek(); }, peekstep: (el) => { S.peek = peekList[peekAt() + +el.dataset.n]?.k || S.peek; showPeek(); }, peekon: () => { const has = (p) => (S.sel === 'cover' ? !p.song : (p.group || [p.song]).some((x) => x?.id === S.sel)), all = buildPages(S.conti, {}), i = Math.max(0, all.findIndex(has)), j = i + S.page - pageOf(S.sel); bigPage(all[j] && has(all[j]) ? j : i); }, // 이어 부르는 곡은 PDF에서 한 쪽이라 고치는 화면과 쪽 번호가 다르다. 곡으로 찾는다
   sayfocus: () => $('#say').focus(), video: () => { if (S.open.has('video')) { S.open.delete('video'); if (deck) deck.stop(true); S.film = false; } else S.open.add('video'); drawStage(); drawPanel(); $('#panel').scrollTop = 0; },
-  checkchords: (el) => { S.open.add('reads'); select(el.dataset.id); goSec('sheet'); $('[data-d=reads]')?.scrollIntoView({ block: 'center' }); }, gokey: (el) => { select(el.dataset.id); goSec('key'); }, guide: () => openGuide(), fanpage: (el) => { select(el.dataset.id, +el.dataset.n); if (innerWidth < 841) A.view({ dataset: { k: 'stage' } }); }, how: howDialog, exthow: () => extDialog(), extreload: extReload, extcopy: async (el) => { await copyText(el.dataset.v); toast('복사했습니다. 새 탭의 주소창에 붙여 넣으세요.'); }, auto: (el) => { const id = el.dataset.id; if (id && !WEB) { select(id); return; } Auto.bad.clear(); Auto.run(id ? [songById(id)] : (S.at === 'choose' ? S.conti.songs : setSongs(S.conti)).filter(wantsEar)); if (S.at === 'board') drawNext(); else drawRail(); }, autostop: () => { Auto.stop = true; Auto.player?.end(); },
+  checkchords: (el) => { S.open.add('reads'); select(el.dataset.id); goSec('sheet'); $('[data-d=reads]')?.scrollIntoView({ block: 'center' }); }, gokey: (el) => { select(el.dataset.id); goSec('key'); }, guide: () => openGuide(), fanpage: (el) => { select(el.dataset.id, +el.dataset.n); if (innerWidth < 841) A.view({ dataset: { k: 'stage' } }); }, exthow: () => extDialog(), extreload: extReload, extcopy: async (el) => { await copyText(el.dataset.v); toast('복사했습니다. 새 탭의 주소창에 붙여 넣으세요.'); }, auto: (el) => { const id = el.dataset.id; Auto.bad.clear(); Auto.run(id ? [songById(id)] : (S.at === 'choose' ? S.conti.songs : setSongs(S.conti)).filter(wantsEar)); if (S.at === 'board') drawNext(); else drawRail(); }, autostop: () => { Auto.stop = true; Auto.player?.end(); },
   findvideo: (el) => goFind(el.dataset.id ? songById(el.dataset.id) : song(), 'link'), findsheet: (el) => findStart(el.dataset.id || (S.at === 'board' ? '' : song()?.id)), findpick: (el) => { if (Find.busy === 'take') return; findSrc().at = +el.dataset.n; Object.assign(Find, { say: '', sure: false }); findDraw(true); $('.fdlist [aria-pressed=true]').focus({ preventScroll: true }); }, findtab: (el) => { if (Find.busy === 'take') return; Object.assign(Find, { tab: el.dataset.k, open: null, say: Find.items.length ? '' : Find.say, sure: false }); findDraw(true); }, findpost: (el) => findPost(+el.dataset.n), findback: () => { if (Find.busy === 'take') return; const i = Find.posts.indexOf(Find.open); Object.assign(Find, { open: null, say: Find.items.length ? '' : Find.say, sure: false }); findDraw(true); $(`[data-act=findpost][data-n="${i}"]`)?.focus(); }, findpaste: () => findPaste(false), findfile: () => pickFiles('image/*,.pdf,application/pdf', true, (f) => { if (findOpen()) findPut([...f], Find.swap); }), findout: findOut, findmore: findMore, findtake: findTake, findskip: findNext, findside: () => { const id = Find.id; Find.run += 1; dlg().close(); seekStart(id); }, findcopy: () => { const x = findSrc() === Find ? findNow() : Find.open; Want.id = Find.id; Want.kind = 'sheet'; Want.swap = Find.swap; Find.run += 1; dlg().close(); window.open(x.link, '_blank', 'noopener'); toast('열린 그림을 오른쪽 클릭해 ‘이미지 복사’를 누르고 돌아오면 저절로 들어갑니다.'); }, seekskip: () => seekNext(false), seekback: seekBack, seekstop: seekStop, seekfront: () => Seek.win?.focus(), linelabel: lineLabel, fixmissed: (el) => { const b = PAGES[S.page].blocks[+el.dataset.b], q = b.sheet.missed[+el.dataset.i]; markPop(b, { id: uid(), type: 'chord', ...q, text: '', sure: true }, song(), true); }, dir: dirPick, dirtake: async (el) => { const s = song(), f = Dir.files[+el.dataset.n]; await importFiles([await f.get()], s.id); }, goform: (el) => { select(el.dataset.id); goSec('form'); },
   fixkey: (el) => { const s = songById(el.dataset.id), k = el.dataset.k; edit(() => { if (s.key === s.origKey) s.key = k; s.origKey = k; s.auto = false; s.doubt = []; }); if (L.src) aimKey(s); }, listenself: listenSelf, read: () => { const s = song(); if (s) readSong(s); }, candnew: () => { S.put = ''; putOpen('#cand'); }, linkswap: () => { S.put = S.put === 'this' ? '' : 'this'; putOpen(S.put ? '#ref' : '#cand'); }, linkoff: () => { edit(() => { song().link = ''; }); toast('참고 영상을 뺐습니다. 키와 템포는 그대로 둡니다.', '되돌리기', A.undo); }, make: makeConti, join: (el) => joinDialog(el.dataset.id), partpick: (el) => { $(`[name=${el.dataset.k}]`, dlg()).value = el.dataset.v; }, unjoin: (el) => { dlg().close(); edit(() => { songById(el.dataset.id).join = ''; }); toast('따로 부르는 곡으로 나눴습니다.', '되돌리기', A.undo); }, sheethow: () => openDialog('악보 넣는 법', sheetGuide(songById(Seek.id) || song())), tuned, film: () => { const s = song(); S.film = !filmOn(s); if (S.film) { S.fold = false; $('#app').dataset.fold = ''; S.open.add('video'); } drawPanel(); drawStage(); drawTube(); }, skipback: () => jump(-10), skipon: () => jump(10), slower: () => setRate(Math.max(0.25, Math.round((L.rate - 0.05) * 100) / 100)), faster: () => setRate(Math.min(2, Math.round((L.rate + 0.05) * 100) / 100)), backup,
   cmpmore: () => { S.open.has('cmpmore') ? S.open.delete('cmpmore') : S.open.add('cmpmore'); drawCompare(); const a = $('#app'); if (S.open.has('cmpmore') && a.scrollTop < 60) a.scrollTo({ top: a.scrollHeight, behavior: calm() ? 'auto' : 'smooth' }); }, cmpgo: () => { const a = $('#app'); a.scrollTo({ top: a.scrollTop > 60 ? 0 : a.scrollHeight, behavior: calm() ? 'auto' : 'smooth' }); },
@@ -4732,6 +4728,7 @@ document.addEventListener('keydown', (e) => {
   if (e.target.type === 'range' || S.at !== 'work') return; if (e.key === 'ArrowRight' || e.key === 'PageDown') flip(1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') flip(-1);
 });
 document.addEventListener('paste', (e) => {
+  if (doorOn()) return;
   if (doorOn()) return;
   const sent = /^콘티북 곡 (\{.*\})$/s.exec((e.clipboardData?.getData('text') || '').trim()); if (sent) { e.preventDefault(); takeSong(sent[1]); return; }
   if (e.target.id === 'say' && /\n/.test((e.clipboardData?.getData('text') || '').trim())) { e.preventDefault(); takeText(e.clipboardData.getData('text')); return; } // 여러 줄은 붙여 넣는 순간 곡이 된다
@@ -4870,12 +4867,12 @@ addEventListener('resize', () => { if (Live.on && Live.pages.length && $('.lvvie
 A.live = (el) => Live.open(el.dataset.id || S.conti.id);
 
 (async function boot() {
-  Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (!doorSeen() && location.hash !== '#start' && !$('#embed').textContent.trim()) doorOpen(Cloud.me ? 'role' : 'home'); /* 넘겨받은 파일과 사용법 주소는 바로 연다 */ if (location.hash === '#start') document.fonts.ready.then(() => openGuide()); await Store.open(); await Live.load(); if (Live.resume()) await Live.ended; try { S.contis = (await Store.all('contis')).map(fixConti); if (Cloud.me) for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); await Lib.load(); [...S.contis].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach((c) => Lib.learn(c)); } catch (e) { console.error(e); }
+  Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (location.hash === '#start') document.fonts.ready.then(() => openGuide());
+  if (Cloud.can && Cloud.came()) { doorOpen('login'); doorLogin('wait'); const why = await Cloud.back(); if (!why) return; doorLogin('back'); $('#door .door-err').textContent = why; }
+  if (!Cloud.me) { if (!doorOn()) doorOpen('home'); if (!Cloud.can) oldFile(); return; } // 로그인해야 쓴다. 첫 화면에서 멈춘다
+  if (!doorSeen() && !doorOn() && location.hash !== '#start') doorOpen('role');
+  await Store.open(); await Live.load(); if (Live.resume()) await Live.ended; try { S.contis = (await Store.all('contis')).map(fixConti); for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); await Lib.load(); [...S.contis].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach((c) => Lib.learn(c)); } catch (e) { console.error(e); }
   await Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px "Pretendard Variable"`, '가A')).concat(document.fonts.load('500 16px "Conti Serif"', '가A'), loadSea()));
-  const embed = $('#embed').textContent.trim();
-  if (embed) { // 넘겨받은 편집 파일: 이 브라우저에서 이어 고친 것이 더 새것이면 그것을 연다
-    try { const pack = JSON.parse(embed), mine = S.contis.find((c) => c.id === pack.conti.id); if (mine && mine.updated > pack.conti.updated) { await openConti(mine); toast('이 컴퓨터에서 마지막으로 고친 내용으로 열었습니다.', '받은 그대로 열기', async () => { const c = await unpackConti(pack); c.id = uid(); c.title += ' (받은 그대로)'; await openConti(c); await save(); }); } else { await openConti(await unpackConti(pack)); await save(); } return; } catch (e) { console.error(e); toast('파일이 끝까지 받아지지 않아 콘티를 읽지 못했습니다. 보낸 사람에게 다시 받아 주세요.'); }
-  }
   const now = upcoming();
   land(); if (now) await openConti(now, S.at); else refreshAll(); Store.sweep(S.contis); await dirWake(); const synced = Cloud.start(); if (extBack()) return; if (!doorOn() && S.at === 'board') firstBox(); await synced; helloFirst();
 }());
