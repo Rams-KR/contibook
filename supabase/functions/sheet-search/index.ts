@@ -4,7 +4,7 @@
 // 검색 회사를 바꿀 때는 search 하나만 고치면 된다. 돌려주는 모양은 { items: [{ title, link, thumb, w, h }], more }.
 //
 // POST { q, start }   -> 검색 결과. 그림마다 표(t)를 붙인다. 이어서 볼 때는 돌려준 next를 start로 보낸다.
-// POST { q, posts }   -> 블로그와 카페 글 목록 { posts: [{ title, link, from, kind, date }] }. 글 안의 그림은 꺼내 오지 않는다.
+// POST { q, posts }   -> 블로그 글 목록 { posts: [{ title, link, from, kind, date }] }. 글 안의 그림은 꺼내 오지 않는다.
 // POST { pics }       -> 작은 그림들 { pics: [base64 또는 ''] }. 앱이 악보인지 사진인지 가려 볼 때 쓴다. [주소, 표]로 받는다.
 // POST { link, t }    -> 고른 그림 한 장. 이 함수가 찾아 준 그림만(표가 맞을 때만) 대신 받아 온다.
 
@@ -37,7 +37,7 @@ async function searchAll(q: string, start: number) {
   const kept = items.filter((x) => { const h = host(x); if (!h || COVER.test(h) || square(x) || (!hit(x) && !MUSIC.test(x.title))) return false; if (CUT.test(h)) x.cut = true; return true; });
   return { items: [0, 1, 2].flatMap((n) => kept.filter((x) => (!MUSIC.test(x.title) ? 2 : hit(x) ? 0 : 1) === n)), more: got.some((g) => g.more), next: start + PAGE };
 }
-// 블로그와 카페 글: 이미지 검색에 거의 나오지 않는 악보를 글로 찾는다. 하나가 안 되면 다른 하나만 돌려준다
+// 블로그 글: 이미지 검색에 거의 나오지 않는 악보를 글로 찾는다
 async function posts(q: string) {
   const name = q.replace(/\s*악보$/, '').trim(), tight = (t: string) => t.toLowerCase().replace(/\s+/g, ''), words = name.split(/\s+/).map(tight).filter(Boolean), has = (t: string) => words.every((w) => tight(t).includes(w));
   const one = async (kind: string) => {
@@ -45,7 +45,7 @@ async function posts(q: string) {
     const r = await fetch(u, { headers: { 'X-NCP-APIGW-API-KEY-ID': env('NAVER_KEY_ID'), 'X-NCP-APIGW-API-KEY': env('NAVER_KEY') }, signal: AbortSignal.timeout(10000) }); if (!r.ok) { console.error('naver', kind, r.status, (await r.text()).slice(0, 300)); throw Object.assign(new Error('posts'), { code: r.status === 429 ? 'limit' : r.status === 401 || r.status === 403 ? 'key' : 'search' }); }
     return ((await r.json()).items || []).map((x: Record<string, string>) => ({ title: plain(x.title), text: plain(x.description), link: x.link, from: plain(x.bloggername || x.cafename), kind: kind === 'blog' ? '블로그' : '카페', date: x.postdate || '' }));
   };
-  const done = await Promise.allSettled([one('blog'), one('cafearticle')]); if (done.every((d) => d.status === 'rejected')) throw (done[0] as PromiseRejectedResult).reason;
+  const done = await Promise.allSettled([one('blog')]); if (done.every((d) => d.status === 'rejected')) throw (done[0] as PromiseRejectedResult).reason;
   const all = done.flatMap((d) => (d.status === 'fulfilled' ? d.value : [])).filter((x) => /^https?:/.test(x.link) && has(`${x.title} ${x.text}`)), rank = (x: { title: string }) => (has(x.title) ? 0 : 2) + (MUSIC.test(x.title) ? 0 : 1);
   return [0, 1, 2, 3].flatMap((n) => all.filter((x) => rank(x) === n)).slice(0, 30).map(({ text: _, ...x }) => x);
 }
