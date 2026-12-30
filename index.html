@@ -1754,7 +1754,7 @@ const Store = {
    저장할 때 받은 판 번호가 서버와 다르면 덮어쓰지 않고, 서버 것은 그대로 받고 내 것은 사본으로 남긴다.
    여기 적는 키는 공개해도 되는 키(publishable)다. 관리자 키(secret, service_role)는 절대 넣지 않는다. 표와 권한은 supabase/01_my_space.sql */
 const CLOUD = { url: 'https://ztbcfguuesuufkxfnelm.supabase.co', key: 'sb_publishable_KDnh-Xt6ww6fJyHKAKSy1g_w19slsL1' };
-const CLOUD_KEY = 'conti-cloud', PROOF_KEY = 'conti-proof'; // PROOF: 구글에 다녀오는 동안만 두는 확인 값
+const CLOUD_KEY = 'conti-cloud', PROOF_KEY = 'conti-proof', ASKED_KEY = 'conti-asked'; // PROOF: 구글에 다녀오는 동안만 두는 확인 값
 const Cloud = {
   can: /^https?:$/.test(location.protocol) && !!CLOUD.url, me: null, meta: new Map(), state: '', busy: null, again: false, timer: 0,
   read() { try { return JSON.parse(localStorage.getItem(CLOUD_KEY)); } catch { return null; } },
@@ -1887,14 +1887,18 @@ const Cloud = {
     const db = await Store.link('contibook'), get = (s, f) => new Promise((ok, no) => { const r = f(db.transaction(s, 'readonly').objectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), seen = new Set(this.meta.get('_moved')?.ids || []);
     return { get, list: (await get('contis', (s) => s.getAll())).map(fixConti).filter((c) => (c.songs.length || c.begun) && !seen.has(c.id) && !S.contis.some((x) => x.id === c.id)) };
   },
+  asked(add = []) { // 올릴지 이미 답한 옛 콘티. 계정이 아니라 이 기기에 적어 두어서, 로그아웃하거나 다른 계정으로 들어와도 다시 묻지 않는다
+    let l = []; try { l = JSON.parse(localStorage.getItem(ASKED_KEY)) || []; if (add.some((id) => !l.includes(id))) localStorage.setItem(ASKED_KEY, JSON.stringify(l = [...new Set([...l, ...add])])); } catch { /* 저장을 막은 화면 */ } return l;
+  },
   async offer() {
-    if (dlg().open) return false; let o; try { o = await this.old(); } catch (e) { console.error(e); return false; } if (!o.list.length) return false;
-    openDialog('이 컴퓨터의 콘티를 올릴까요?', `<p>로그인 없이 이 컴퓨터에 만든 콘티가 <b>${o.list.length}개</b> 있습니다. 내 계정에 올리면 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><p class="hint">이 컴퓨터에 있던 것도 지우지 않고 남겨 둡니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="moveup">${o.list.length}개 올리기</button><button class="btn text" data-act="moveno">올리지 않기</button></div>`); return true;
+    const done = this.asked(this.meta.get('_moved')?.ids || []); if (dlg().open) return false; let o; try { o = await this.old(); } catch (e) { console.error(e); return false; } o.list = o.list.filter((c) => !done.includes(c.id)); if (!o.list.length || dlg().open) return false;
+    this.offered = o.list.map((c) => c.id); dlg().addEventListener('close', () => { if (this.offered) this.asked(this.offered); this.offered = null; }, { once: true }); // X나 Esc로 닫은 것도 답한 것이다
+    openDialog('예전 콘티를 내 계정에 올릴까요?', `<p>로그인하기 전에 이 컴퓨터에서 만들어 둔 예전 콘티가 <b>${o.list.length}개</b> 있습니다. 내 계정에 올리면 다른 기기에서도 볼 수 있습니다.</p><p class="hint">올리지 않아도 지우지 않습니다. 이 안내는 한 번만 나옵니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="moveup">${o.list.length}개 올리기</button><button class="btn text" data-act="moveno">올리지 않기</button></div>`); return true;
   },
   async move(yes) {
-    dlg().close(); const o = await this.old(), ids = [...(this.meta.get('_moved')?.ids || []), ...o.list.map((c) => c.id)];
+    const want = this.offered; this.offered = null; dlg().close(); const o = await this.old(); if (want) o.list = o.list.filter((c) => want.includes(c.id)); const ids = [...(this.meta.get('_moved')?.ids || []), ...o.list.map((c) => c.id)];
     if (yes) { for (const c of o.list) { for (const id of assetIds(c)) { const a = await o.get('assets', (s) => s.get(id)); if (a) await Store.put('assets', a); } c.updated ||= Date.now(); await Store.put('contis', c); S.contis.push(c); } const dir = await o.get('assets', (s) => s.get('dir')); if (dir && !(await Store.get('assets', 'dir'))) { await Store.put('assets', dir); await dirWake(); } }
-    await this.mark('_moved', { ids }); if (!yes) return; toast(`콘티 ${o.list.length}개를 올리고 있습니다.`); await this.home(); await this.sync(); if (this.state === 'ok') toast(`콘티 ${o.list.length}개를 내 계정에 올렸습니다.`);
+    this.asked(ids); await this.mark('_moved', { ids }); if (!yes) return; toast(`콘티 ${o.list.length}개를 올리고 있습니다.`); await this.home(); await this.sync(); if (this.state === 'ok') toast(`콘티 ${o.list.length}개를 내 계정에 올렸습니다.`);
   },
   async leave(sure) { // 로그아웃. 다 올렸으면 이 컴퓨터의 사본을 지우고, 못 올린 것이 있으면 남겨 둔다
     await save(); await this.sync(); const left = S.contis.filter((c) => this.dirty(c)).length + [...this.meta.values()].filter((m) => m.del).length;
