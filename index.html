@@ -468,7 +468,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 #steps [aria-current] i,.stab.sel .k:not(.none),.seg[aria-pressed=true],.keys12 .seg[aria-pressed=true],.btn.on,.btn.on:hover,.tools .btn.on,.tools .btn.on:hover,.gnav .on i,.gsteps .on button:before,.check input[type=checkbox]:checked,.sw.on{background:var(--now);color:#fff}
 :is(#steps,.shelf-top,.hear2,.segs,.ptabs) :is([aria-current],[aria-selected=true],[aria-pressed=true]),.stab.sel b{color:var(--now)!important}
 .singkey,.twokeys .now{box-shadow:inset 0 0 0 1.5px var(--now)}.pagelist [aria-current] canvas,.fp[aria-current]{box-shadow:0 0 0 2px var(--now)}.cmpgo h3:before{background:var(--now)}.hit:hover,.hit:focus-visible,.hit.act,.ghost{box-shadow:0 0 0 1.5px var(--now)}
-.fitem{background:var(--now-tint);color:var(--ink)}.fitem.play{background:var(--soft);color:var(--ink)}.fitem.up{background:#fff}.fitem.sel,.fitem.up.sel{background:var(--now);color:#fff;outline:0}
+.fitem{background:var(--now-tint);color:var(--ink)}.fitem.play{background:var(--soft);color:var(--ink)}.fitem.up{background:#fff}.fitem.up .fb b{font-size:12px}.fitem.up .fb small{font-size:13px;font-weight:700}.fitem.sel,.fitem.up.sel{background:var(--now);color:#fff;outline:0}
 .cand.sel,.cand.sel:hover{background:var(--now-soft)}.cand.sel .k:not(.none){background:var(--now);color:#fff}.cand.sel b{color:var(--now)}
 #app:after{background:none}
 
@@ -649,16 +649,16 @@ function keyMove(from, to) {
 
 /* 송폼 */
 const FORM_KINDS = { // look: 바탕, 글자, 테두리
-  I: { ko: '전주', label: 'I', look: ['#F1F3F9', '#17336B', '#C3CADB'] },
-  V: { ko: '벌스', label: 'V', look: ['#FFFFFF', '#17336B', '#17336B'] },
-  PC: { ko: '프리코러스', label: 'PC', look: ['#E9EDF5', '#17336B', '#17336B'] },
-  C: { ko: '코러스', label: 'C', look: ['#17336B', '#FFF8EC', ''] },
-  B: { ko: '브릿지', label: 'B', look: ['#F1DDB3', '#17336B', '#A9793A'] },
-  INT: { ko: '간주', label: 'Int', look: ['#F1F3F9', '#17336B', '#C3CADB'] },
-  TAG: { ko: '태그', label: 'Tag', look: ['#F1F3F9', '#17336B', '#C3CADB'] },
-  O: { ko: '후주', label: 'O', look: ['#F1F3F9', '#17336B', '#C3CADB'] },
-  X: { ko: '직접 입력', label: '', look: ['#FFFFFF', '#181A20', '#A79F8F'] },
-  UP: { ko: '전조', label: '', look: ['#FFFFFF', '#A8321E', '#A8321E'] }, // 여기부터 키가 바뀐다 (semis 반음)
+  I: { ko: '전주', label: 'I', look: ['#F0F0F7', '#15161F', '#D5D6E2'] },
+  V: { ko: '벌스', label: 'V', look: ['#DEDEF7', '#15161F', ''] },
+  PC: { ko: '프리코러스', label: 'PC', look: ['#DEDEF7', '#15161F', ''] },
+  C: { ko: '코러스', label: 'C', look: ['#DEDEF7', '#15161F', ''] },
+  B: { ko: '브릿지', label: 'B', look: ['#DEDEF7', '#15161F', ''] },
+  INT: { ko: '간주', label: 'Int', look: ['#F0F0F7', '#15161F', '#D5D6E2'] },
+  TAG: { ko: '태그', label: 'Tag', look: ['#DEDEF7', '#15161F', ''] },
+  O: { ko: '후주', label: 'O', look: ['#F0F0F7', '#15161F', '#D5D6E2'] },
+  X: { ko: '직접 입력', label: '', look: ['#DEDEF7', '#15161F', ''] },
+  UP: { ko: '전조', label: '', look: ['#FFFFFF', '#5B5BD6', '#5B5BD6'] }, // 여기부터 키가 바뀐다 (semis 반음)
 };
 const FORM_WORDS = [
   [/^(intro|i|전주|인트로)$/i, 'I'], [/^(verse|v|벌스|절)$/i, 'V'], [/^(pre-?chorus|pre|pc|p|프리코러스|프리)$/i, 'PC'],
@@ -1980,8 +1980,8 @@ function drawLogo(g, conti, right, bottom, h) { const a = conti.logo && Assets.g
 
 /* ───────── 종이 그리기: 미리보기·PDF·이미지가 모두 이 코드로 나온다 (A4, 단위 pt) ───────── */
 const PW = 595.28, PH = 841.89, MX = 31, FONT = '"Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
-// 종이에 쓰는 색: 먹, 짙은 남색, 금선, 송폼 띠의 옅은 회청색, 챙길 말의 붉은 갈색
-const INK = '#181A20', SUB = '#6D675B', NAVY = '#17336B', GOLD = '#A9793A', BAND = '#F4F5FA', BANDLINE = '#DADEEA', CREAM = '#FDFAF3';
+// 종이에 쓰는 색. 악보 쪽은 앱과 같은 색을 쓴다: 검정은 글자, 보라는 키와 코드, 붉은색은 챙길 말. GOLD와 CREAM은 표지에만 쓴다
+const INK = '#15161F', SUB = '#565869', NOW = '#5B5BD6', TINT = '#DEDEF7', SOFT_BG = '#F0F0F7', RULE = '#D5D6E2', GOLD = '#A9793A', CREAM = '#FDFAF3';
 let PAPER = CREAM; // 지금 그리는 종이의 색. 표지만 미색이고 악보 쪽은 늘 흰색
 // 쪽에 넣지 않기로 한 것: band(진행 순서 띠), form(구간 이름표), memo(악보 위 메모), note(전할 말), next(다음 곡 안내). 콘티 하나에 똑같이 적용한다
 let HIDE = new Set(); const hideFor = (c) => { HIDE = new Set(c.hide || []); };
@@ -2013,7 +2013,7 @@ function wrapText(g, text, width) {
 const measure = document.createElement('canvas').getContext('2d');
 function fitText(g, text, width) { if (g.measureText(text).width <= width) return text; let n = text.length; while (n > 1 && g.measureText(`${text.slice(0, n)}…`).width > width) n -= 1; return `${text.slice(0, n)}…`; }
 
-const CUEBG = '#F1DDB3', CUE = '#A8321E';
+const MEMO = '#FFE9A8', HOT = '#F2C14E', CUE = '#BC3A24';
 const linkRect = (page, x, y, w, h, link) => { const url = shortLink(link); if (url) (page.links ||= []).push({ x, y, w, h, url }); return url; };
 
 /* 쪽 나누기 */
@@ -2030,7 +2030,7 @@ function chartLayout(song, view, top1) {
         const chord = transposeChord(s.chord, from, to), pieces = s.text.split(/(?<=\s)/);
         if (!s.text) pieces.splice(0, pieces.length, '');
         pieces.forEach((t, i) => {
-          const c = i === 0 ? chord : ''; useSerif(g, size, 500); const tw = g.measureText(t).width; const cw = c ? chordWidth(g, c, size * 0.96) + size * 0.45 : 0;
+          const c = i === 0 ? chord : ''; useSerif(g, size, 500); const tw = g.measureText(t).width; const cw = c ? sansWidth(g, c, size * 0.96) + size * 0.45 : 0;
           useSerif(g, size, 500); if (c) x = Math.max(x, chordEnd); if (x && x + Math.max(g.measureText(t.trimEnd()).width, cw - size * 0.45) > colW) flush();
           cells.push({ x, chord: c, text: t }); if (c) chordEnd = x + cw; x += tw;
         });
@@ -2094,9 +2094,9 @@ function medleyPage(set) {
   items.forEach((q) => { if (q.label) { page.labels.push({ song: q.label, up: q.up, y }); y += LABEL; } else { page.blocks.push({ sheet: q.sheet, song: q.song, up: q.up, rect: { x: (PW - W * k) / 2, y, w: W * k, h: q.h * k } }); y += q.h * k + 8; } }); return page;
 }
 const drawJoint = sans((g, { song, y, up }) => { // 두 악보 사이: 여기부터 어느 곡을 무슨 키로 부르는지
-  const base = y + 15; g.fillStyle = BANDLINE; g.fillRect(MX, y + 1, PW - MX * 2, 0.7); g.fillStyle = CUE; useFont(g, 9.5, 700); const tag = up ? (up > 0 ? 'KEY UP' : 'KEY DOWN') : '이어서'; g.fillText(tag, MX, base); let x = MX + g.measureText(tag).width + 8;
-  if (up) { g.fillStyle = NAVY; drawChord(g, shownKey(song, up), x, base + 0.5, 13); return; }
-  useSerif(g, 13, 600); g.fillStyle = INK; const t = fitText(g, nameOf(song), 360); g.fillText(t, x, base + 0.5); x += g.measureText(t).width + 10; if (song.key) { g.fillStyle = NAVY; keyRun(g, song, song.key, 13, x, base + 0.5); }
+  const base = y + 15; g.fillStyle = RULE; g.fillRect(MX, y + 1, PW - MX * 2, 0.7); g.fillStyle = NOW; useFont(g, 9.5, 700); const tag = up ? (up > 0 ? 'Key Up' : 'Key Down') : '이어서'; g.fillText(tag, MX, base); let x = MX + g.measureText(tag).width + 8;
+  if (up) { g.fillStyle = NOW; drawChord(g, shownKey(song, up), x, base + 0.5, 13); return; }
+  useSerif(g, 13, 600); g.fillStyle = INK; const t = fitText(g, nameOf(song), 360); g.fillText(t, x, base + 0.5); x += g.measureText(t).width + 10; if (song.key) { g.fillStyle = NOW; keyRun(g, song, song.key, 13, x, base + 0.5); }
 });
 function buildPages(conti, view = {}) {
   hideFor(conti);
@@ -2152,21 +2152,21 @@ function drawMarks(g, block, song, view) {
     const next = chords.filter((o) => o !== m && Math.abs(o.y + o.h / 2 - m.y - m.h / 2) < m.h && o.x > m.x).map((o) => markRect(block, o).x).sort((a, b) => a - b)[0] ?? PW;
     let fs = size; const w = chordWidth(g, s.text, fs), room = next - r.x - 2;
     if (w > room && room > 0) fs = Math.max(size * 0.62, size * room / w);
-    g.textAlign = 'left'; g.fillStyle = !song.mono && (s.moved || m.edited || m.added) ? NAVY : INK; drawChord(g, s.text, r.x, mid + cap / 2, fs);
+    g.textAlign = 'left'; g.fillStyle = !song.mono && (s.moved || m.edited || m.added) ? NOW : INK; drawChord(g, s.text, r.x, mid + cap / 2, fs);
   });
   marks.forEach((m) => { if (HIDE.has(m.type)) return;
     const b = markBox(g, block, m, song, view);
     if (m.type === 'form') drawLabel(g, m.kind, m.text, b.x, b.y, b.w, b.h, TAG);
-    if (m.type === 'memo') { g.fillStyle = CUEBG; g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, 3); g.fill(); g.fillStyle = INK; useFont(g, 10, 600); g.fillText(m.text, b.x + 4, b.y + 11.6); }
+    if (m.type === 'memo') { g.fillStyle = MEMO; g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, 4); g.fill(); g.fillStyle = INK; useFont(g, 10, 600); g.fillText(m.text, b.x + 4, b.y + 11.6); }
   });
   g.restore();
 }
 function drawChart(g, chart, top) {
   chart.columns.forEach((rows, ci) => rows.forEach((r) => {
     const x = MX + ci * (chart.colW + 24), y = top + r.y, s = chart.size;
-    if (r.head) { g.fillStyle = NAVY; useFont(g, s * 0.92, 700); g.fillText(r.head, x, y + s * 1.6); }
+    if (r.head) { const t = s * 0.86; useFont(g, t, 700); drawLabel(g, 'V', r.head, x, y + s * 0.3, g.measureText(r.head).width + t * 1.3, t * 1.7, t); }
     (r.cells || []).forEach((c) => {
-      if (c.chord) { g.fillStyle = NAVY; drawChord(g, c.chord, x + c.x, y + s * 0.95, s * 0.96); }
+      if (c.chord) { g.fillStyle = NOW; sansChord(g, c.chord, x + c.x, y + s * 0.95, s * 0.96); }
       g.fillStyle = INK; useSerif(g, s, 500); g.fillText(c.text, x + c.x, y + s * (r.hasChord ? 2.1 : 1.15));
     });
   }));
@@ -2203,8 +2203,9 @@ function chordRuns(text) {
 }
 let chordMax = 700; // 표지의 곡 순서에서는 코드 글자도 가늘게 짠다
 function eachRun(g, text, size, fn) { let x = 0; for (const [t, k, up, weight] of chordRuns(text)) { useSerif(g, size * k, Math.min(weight, chordMax)); if (fn) fn(t, x, size * up, size * k); x += t === '♯' ? size * k * 0.72 : t === '♭' ? size * k * 0.5 : g.measureText(t).width + (k < 1 ? size * 0.015 : 0); } return x; }
-const chordWidth = (g, text, size) => eachRun(g, text, size);
+const chordWidth = (g, text, size) => eachRun(g, text, size), sansWidth = sans(chordWidth);
 const drawChord = (g, text, x, y, size) => eachRun(g, text, size, (t, dx, up, s) => (t === '♯' ? drawSharp(g, x + dx, y - up, s) : t === '♭' ? drawFlat(g, x + dx, y - up, s) : g.fillText(t, x + dx, y - up)));
+const sansChord = sans(drawChord); // 다시 그린 악보의 코드. 가사는 명조로 둔다
 // 글꼴에 올림표와 내림표가 없어 직접 그린다
 function drawSharp(g, x, y, s) { g.strokeStyle = g.fillStyle; g.lineCap = 'butt'; const l = (w, ...p) => { g.lineWidth = s * w; g.beginPath(); g.moveTo(x + p[0] * s, y - p[1] * s); g.lineTo(x + p[2] * s, y - p[3] * s); g.stroke(); }; l(0.06, 0.23, -0.06, 0.23, 0.76); l(0.06, 0.45, 0, 0.45, 0.82); l(0.12, 0.08, 0.16, 0.6, 0.29); l(0.12, 0.08, 0.47, 0.6, 0.6); }
 function drawFlat(g, x, y, s) { g.strokeStyle = g.fillStyle; g.lineCap = 'butt'; g.lineJoin = 'miter'; g.lineWidth = s * 0.07; g.beginPath(); g.moveTo(x + 0.1 * s, y - 0.92 * s); g.lineTo(x + 0.1 * s, y + 0.02 * s); g.stroke(); g.beginPath(); g.moveTo(x + 0.1 * s, y - 0.36 * s); g.bezierCurveTo(x + 0.22 * s, y - 0.56 * s, x + 0.48 * s, y - 0.5 * s, x + 0.44 * s, y - 0.3 * s); g.bezierCurveTo(x + 0.41 * s, y - 0.15 * s, x + 0.25 * s, y - 0.06 * s, x + 0.06 * s, y + 0.04 * s); g.lineTo(x + 0.13 * s, y - 0.06 * s); g.bezierCurveTo(x + 0.24 * s, y - 0.14 * s, x + 0.31 * s, y - 0.22 * s, x + 0.32 * s, y - 0.31 * s); g.bezierCurveTo(x + 0.33 * s, y - 0.42 * s, x + 0.2 * s, y - 0.42 * s, x + 0.13 * s, y - 0.31 * s); g.closePath(); g.fill(); }
@@ -2213,87 +2214,88 @@ function drawArrow(g, x, y, w) { g.strokeStyle = g.fillStyle; g.lineWidth = Math
 function keyRun(g, song, key, size, x, y, fake) { const last = endKey(song), a = chordWidth(g, key, size); if (!fake) drawChord(g, key, x, y, size); if (!last || last === key) return a; const w = size * 0.95, gap = size * 0.28; if (!fake) { drawArrow(g, x + a + gap, y - size * 0.32, w); drawChord(g, last, x + a + gap * 2 + w, y, size); } return a + gap * 2 + w + chordWidth(g, last, size); }
 function drawNote(g, x, y, s) { g.save(); g.translate(x + s * 0.3, y - s * 0.14); g.rotate(-0.35); g.beginPath(); g.ellipse(0, 0, s * 0.27, s * 0.19, 0, 0, 7); g.fill(); g.restore(); g.fillRect(x + s * 0.49, y - s * 1.02, s * 0.07, s * 0.86); return s * 0.62; }
 
-/* 송폼 한 줄: 글자를 가는 줄표로 잇는다. 후렴은 굵게, 힘줄 곳은 금빛 바탕, 전조는 붉은 화살표 */
+/* 송폼 한 줄: 앱의 송폼 칸과 같은 모양이다. 부르는 구간은 연보라, 연주는 회색, 강조는 금빛 밑줄.
+   키가 바뀌는 자리는 Key Up과 올라간 키를 보라 테두리 하나로 묶는다. 칸 하나가 통째로 줄을 바꾸므로 묶음은 쪼개지지 않는다 */
 const formSide = (f) => [f.bars ? `${f.bars}마디` : '', f.times > 1 ? `×${f.times}` : ''].filter(Boolean).join(' ');
-const DASH = 1.5;
+const upName = (f) => (f.semis < 0 ? 'Key Down' : 'Key Up');
+const CHIP = { pad: 8, gap: 4.5, min: 30 };
 const formRows = sans((form, width, size, key) => {
   const rows = [[]], steps = formSteps(form); let x = 0;
   form.forEach((f, i) => {
-    const up = f.kind === 'UP', to = up && key ? shiftKey(key, steps[i]) : '', label = up ? to || signed(f.semis) : formLabel(f), side = up ? '' : formSide(f), weight = f.kind === 'C' || f.hot ? 700 : 500;
-    useSerif(measure, size, weight); const lw = up ? size * 0.8 + chordWidth(measure, label, size) : measure.measureText(label).width; useFont(measure, size * 0.68, 550); const tw = side ? measure.measureText(side).width + size * 0.26 : 0, memo = f.memo ? fitText(measure, f.memo, width) : '', mw = memo ? measure.measureText(memo).width : 0;
-    const w = lw + tw, total = Math.max(w, mw); if (x && x + total > width) { rows.push([]); x = 0; }
-    rows[rows.length - 1].push({ f, i, x: x + (total - w) / 2, w, lw, total, at: x, label, side, memo, mw, up, weight }); x += total + size * DASH;
+    const up = f.kind === 'UP', to = up && key ? shiftKey(key, steps[i]) : '', label = up ? to || signed(f.semis) : formLabel(f), side = up ? '' : formSide(f);
+    useSerif(measure, size, 700); const lw = up ? chordWidth(measure, label, size) : measure.measureText(label).width; useFont(measure, size * 0.68, 600); const tw = side ? measure.measureText(side).width + size * 0.26 : 0, memo = f.memo ? fitText(measure, f.memo, width - CHIP.pad * 2) : '', mw = memo ? measure.measureText(memo).width : 0, nw = up ? measure.measureText(upName(f)).width : 0;
+    const w = Math.max(CHIP.min, Math.max(lw + tw, mw, nw) + CHIP.pad * 2); if (x && x + w > width) { rows.push([]); x = 0; }
+    rows[rows.length - 1].push({ f, x, w, lw, tw, label, side, memo, mw, nw, up }); x += w + CHIP.gap;
   });
   return rows.filter((r) => r.length);
 });
-const formRowHeight = (row, size) => size * 1.55 + (row.some((c) => c.memo) ? size * 0.8 : 0);
-const formHeight = (form, width, size, key) => formRows(form, width, size, key).reduce((s, r) => s + formRowHeight(r, size), 0);
+const chipHeight = (row, size) => size * (row.some((c) => c.up && c.memo) ? 3.3 : row.some((c) => c.up || c.memo) ? 2.55 : 1.6);
+const formHeight = (form, width, size, key) => formRows(form, width, size, key).reduce((s, r) => s + chipHeight(r, size) + CHIP.gap, -CHIP.gap);
 const drawForm = sans((g, form, x, y, width, size, key) => {
   g.textAlign = 'left';
   for (const row of formRows(form, width, size, key)) {
-    const end = row[row.length - 1], x0 = x + (width - end.at - end.total) / 2, line = y + size * 1.12;
-    row.forEach((c, n) => {
-      const cx = x0 + c.x, next = row[n + 1];
-      if (next) { const a = cx + c.w, b = x0 + next.x, w = size * 0.5; g.fillStyle = '#8E9AB4'; g.fillRect((a + b) / 2 - w / 2, line - size * 0.32, w, 0.8); }
-      if (c.f.hot) { g.fillStyle = CUEBG; g.beginPath(); g.roundRect(cx - size * 0.3, y + size * 0.12, c.w + size * 0.6, size * 1.36, 3); g.fill(); }
-      if (c.up) { g.fillStyle = CUE; g.save(); g.translate(cx + size * 0.32, line - size * 0.36); g.rotate(-Math.PI / 2); drawArrow(g, -size * 0.36, 0, size * 0.72); g.restore(); drawChord(g, c.label, cx + size * 0.8, line, size); }
-      else { g.fillStyle = NAVY; useSerif(g, size, c.weight); g.fillText(c.label, cx, line); if (c.side) { useFont(g, size * 0.68, 550); g.fillStyle = SUB; g.fillText(c.side, cx + c.lw + size * 0.26, line); } }
-      if (c.memo) { g.fillStyle = CUE; useFont(g, size * 0.68, 600); g.fillText(c.memo, x0 + c.at + (c.total - c.mw) / 2, line + size * 1.02); }
+    const h = chipHeight(row, size);
+    row.forEach((c) => {
+      const cx = x + c.x, mid = cx + c.w / 2, [bg, fg, edge] = FORM_KINDS[c.f.kind].look, lines = 1 + (c.up ? 1 : 0) + (c.memo ? 1 : 0), small = size * 0.68; let base = y + h / 2 + size * 0.36 - (lines - 1) * size * 0.42;
+      g.beginPath(); g.roundRect(cx + 0.5, y + 0.5, c.w - 1, h - 1, 5); g.fillStyle = bg; g.fill(); if (edge) { g.strokeStyle = edge; g.lineWidth = c.up ? 1.2 : 0.6; g.stroke(); }
+      if (c.up) { g.fillStyle = fg; useFont(g, small, 700); g.fillText(upName(c.f), mid - c.nw / 2, base - size * 0.06); base += size * 0.94; drawChord(g, c.label, mid - c.lw / 2, base, size); }
+      else { const lx = mid - (c.lw + c.tw) / 2; g.fillStyle = fg; useSerif(g, size, 700); g.fillText(c.label, lx, base); if (c.side) { useFont(g, small, 600); g.fillStyle = SUB; g.fillText(c.side, lx + c.lw + size * 0.26, base); } }
+      if (c.memo) { g.fillStyle = CUE; useFont(g, small, 600); g.fillText(c.memo, mid - c.mw / 2, base + size * 0.86); }
+      if (c.f.hot) { g.fillStyle = HOT; g.beginPath(); g.roundRect(cx + 5, y + h - 3.6, c.w - 10, 1.8, 0.9); g.fill(); }
     });
-    y += formRowHeight(row, size);
+    y += h + CHIP.gap;
   }
   return y;
 });
 // 악보 줄 앞에 붙는 이름표. 종이색 테를 둘러 오선이나 음자리표와 겹쳐도 또렷하다
 const drawLabel = sans((g, kind, text, x, y, w, h, size) => {
-  const [bg, fg, edge] = (FORM_KINDS[kind] || FORM_KINDS.X).look; g.beginPath(); g.roundRect(x - 1.8, y - 1.8, w + 3.6, h + 3.6, 3.6); g.fillStyle = PAPER; g.fill(); g.beginPath(); g.roundRect(x, y, w, h, 2.2); g.fillStyle = bg; g.fill(); if (edge) { g.strokeStyle = edge; g.lineWidth = 0.8; g.stroke(); }
-  g.fillStyle = fg; useSerif(g, size, 600); g.textAlign = 'center'; g.fillText(text, x + w / 2, y + h / 2 + size * 0.35); g.textAlign = 'left';
+  const [bg, fg, edge] = (FORM_KINDS[kind] || FORM_KINDS.X).look; g.beginPath(); g.roundRect(x - 1.6, y - 1.6, w + 3.2, h + 3.2, 5.6); g.fillStyle = PAPER; g.fill(); g.beginPath(); g.roundRect(x, y, w, h, 4); g.fillStyle = bg; g.fill(); if (edge) { g.strokeStyle = edge; g.lineWidth = 0.6; g.stroke(); }
+  g.fillStyle = fg; useSerif(g, size, 700); g.textAlign = 'center'; g.fillText(text, x + w / 2, y + h / 2 + size * 0.35); g.textAlign = 'left';
 });
 
-/* 곡 쪽의 머리: 큰 제목, 오른쪽에 키·템포·박자, 그 아래 송폼 띠 */
-const HEAD_FORM = 13, BAND_X = 78;
+/* 곡 쪽의 머리: 큰 제목, 오른쪽에 키·템포·박자, 그 아래 송폼 칸 */
+const HEAD_FORM = 13, BAND_X = 62;
 const plainNo = (num) => (num || '').trim().replace(/\.$/, '');
-const bandRoom = PW - MX * 2 - BAND_X - 14;
+const bandRoom = PW - MX * 2 - BAND_X;
 const moveNote = (song) => (song.sheets.length && song.sheetKey && song.key && majorOf(song.sheetKey) !== majorOf(song.key) ? `코드만 ${majorOf(song.sheetKey)}에서 ${majorOf(song.key)}로 옮김, 음표는 ${majorOf(song.sheetKey)}키` : '');
 const hasMeta = (song) => !!(shortLink(song.link) || moveNote(song));
 const hasBand = (song) => song.form.length > 0 && !HIDE.has('band');
 const noteLines = (song) => { if (!song.note || HIDE.has('note')) return []; useFont(measure, 10, 600); return wrapText(measure, song.note, PW - MX * 2).slice(0, 3); };
 function headHeight(song, first) {
   if (!first) return 46;
-  return 75 + (hasBand(song) ? formHeight(song.form, bandRoom, HEAD_FORM, song.key) + 15 : 0) + noteLines(song).length * 14 + (hasMeta(song) ? 14 : 0) + 8;
+  return 75 + (hasBand(song) ? formHeight(song.form, bandRoom, HEAD_FORM, song.key) + 10 : 0) + noteLines(song).length * 14 + (hasMeta(song) ? 14 : 0) + 8;
 }
 const drawHead = sans((g, page, num, view, conti) => {
   const { first, up = 0 } = page, song = page.head || page.song, key = up ? shiftKey(song.key, up) : song.key, name = nameOf(song), no = plainNo(num), right = PW - MX;
   g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   if (!first) {
-    useSerif(g, 13, 600); g.fillStyle = INK; const t = fitText(g, name, 330); g.fillText(t, MX, 30); let x = MX + g.measureText(t).width + 10; if (up) { useFont(g, 9.5, 600); g.fillStyle = CUE; g.fillText(`전조 ${signed(up)} 뒤`, x, 29.5); }
-    useFont(g, 9.5, 500); g.fillStyle = SUB; const pt = `${page.part} / ${page.parts}`; g.textAlign = 'right'; g.fillText(pt, right, 30); x = right - g.measureText(pt).width - 14; g.textAlign = 'left'; g.fillStyle = NAVY; if (key) drawChord(g, key, x - chordWidth(g, key, 14), 30, 14); g.fillStyle = BANDLINE; g.fillRect(MX, 38, right - MX, 0.7); return;
+    useSerif(g, 13, 600); g.fillStyle = INK; const t = fitText(g, name, 330); g.fillText(t, MX, 30); let x = MX + g.measureText(t).width + 10; if (up) { useFont(g, 9.5, 700); g.fillStyle = NOW; g.fillText(up > 0 ? 'Key Up' : 'Key Down', x, 29.5); }
+    useFont(g, 9.5, 500); g.fillStyle = SUB; const pt = `${page.part} / ${page.parts}`; g.textAlign = 'right'; g.fillText(pt, right, 30); x = right - g.measureText(pt).width - 14; g.textAlign = 'left'; g.fillStyle = NOW; if (key) drawChord(g, key, x - chordWidth(g, key, 14), 30, 14); g.fillStyle = RULE; g.fillRect(MX, 38, right - MX, 0.7); return;
   }
   // 오른쪽: 참고 영상 QR, 박자, 템포, 키 순서로 안쪽을 향해 놓는다
   const url = shortLink(song.link); let edge = right; if (url && url.length < 33 && drawQR(g, url, right - 37, 22, 37)) edge -= 37 + 17;
-  const cols = [['TIME', (x) => { useSerif(g, 12.5, 500); g.fillStyle = INK; g.fillText(song.meter, x - g.measureText(song.meter).width / 2, 54); }, 32]];
-  if (song.bpm) cols.push(['TEMPO', (x) => { useSerif(g, 12.5, 500); const t = ` = ${song.bpm}`, w = g.measureText(t).width + 8; g.fillStyle = INK; drawNote(g, x - w / 2, 54, 12.5); g.fillText(t, x - w / 2 + 8, 54); }, 44]);
-  if (key) cols.push(['KEY', (x) => { const w = keyRun(g, song, key, 16.5, 0, 0, true); g.fillStyle = NAVY; keyRun(g, song, key, 16.5, x - w / 2, 55); }, Math.max(32, keyRun(g, song, key, 16.5, 0, 0, true))]);
-  cols.forEach(([t, fn, w], i) => { const x = edge - w / 2; g.textAlign = 'center'; g.fillStyle = NAVY; drawCaps(g, t, x, 35, 7.8, 0.5); g.textAlign = 'left'; fn(x); edge -= w + 13; if (i === cols.length - 2 && key) { g.fillStyle = BANDLINE; g.fillRect(edge, 26, 0.8, 32); } edge -= i === cols.length - 2 && key ? 13 : 4; });
-  const room = edge - MX - 8; if (no) { g.fillStyle = GOLD; drawCaps(g, /^\d+$/.test(no) ? `NO. ${no}` : no === '+' ? '앞 곡에서 바로 이어서' : no, MX, 19.5, 7.8, 0.9); }
+  const cols = [['TIME', (x) => { useSerif(g, 13, 600); g.fillStyle = INK; g.fillText(song.meter, x - g.measureText(song.meter).width / 2, 54); }, 32]];
+  if (song.bpm) cols.push(['TEMPO', (x) => { useSerif(g, 13, 600); const t = ` = ${song.bpm}`, w = g.measureText(t).width + 8; g.fillStyle = INK; drawNote(g, x - w / 2, 54, 12.5); g.fillText(t, x - w / 2 + 8, 54); }, 44]);
+  if (key) cols.push(['KEY', (x) => { const w = keyRun(g, song, key, 16.5, 0, 0, true); g.fillStyle = NOW; keyRun(g, song, key, 16.5, x - w / 2, 55); }, Math.max(32, keyRun(g, song, key, 16.5, 0, 0, true))]);
+  cols.forEach(([t, fn, w], i) => { const x = edge - w / 2; g.textAlign = 'center'; g.fillStyle = SUB; drawCaps(g, t, x, 35, 7.5, 0.4); g.textAlign = 'left'; fn(x); edge -= w + 13; if (i === cols.length - 2 && key) { g.fillStyle = RULE; g.fillRect(edge, 26, 0.8, 32); } edge -= i === cols.length - 2 && key ? 13 : 4; });
+  const room = edge - MX - 8; if (no) { g.fillStyle = NOW; drawCaps(g, /^\d+$/.test(no) ? `NO. ${no}` : no === '+' ? '앞 곡에서 바로 이어서' : no, MX, 19.5, 7.8, 0.9); }
   let size = 23.5; g.letterSpacing = '-0.4px'; useSerif(g, size, 700); while (size > 14 && g.measureText(name).width > room) { size -= 0.5; useSerif(g, size, 700); } g.fillStyle = INK; g.fillText(fitText(g, name, room), MX, 46); g.letterSpacing = '0px';
-  if (song.artist) { useSerif(g, 11.5, 500); g.fillStyle = '#3B3F48'; g.fillText(fitText(g, song.artist, room), MX, 63); }
+  if (song.artist) { useSerif(g, 11.5, 500); g.fillStyle = SUB; g.fillText(fitText(g, song.artist, room), MX, 63); }
   let y = 75;
   if (hasBand(song)) {
-    const h = formHeight(song.form, bandRoom, HEAD_FORM, song.key) + 7; g.beginPath(); g.roundRect(MX, y, right - MX, h, 3.5); g.fillStyle = BAND; g.fill(); g.strokeStyle = BANDLINE; g.lineWidth = 0.7; g.stroke();
-    g.fillStyle = NAVY; drawCaps(g, 'SONG FORM', MX + 10, y + 3.5 + HEAD_FORM * 1.02, 8, 0.4); drawForm(g, song.form, MX + BAND_X, y + 3.5, bandRoom, HEAD_FORM, song.key); y += h + 8;
+    g.fillStyle = SUB; drawCaps(g, 'SONG FORM', MX, y + chipHeight(formRows(song.form, bandRoom, HEAD_FORM, song.key)[0], HEAD_FORM) / 2 + 2.7, 7.5, 0.4); y = drawForm(g, song.form, MX + BAND_X, y, bandRoom, HEAD_FORM, song.key) - CHIP.gap + 10;
   }
   noteLines(song).forEach((l) => { g.fillStyle = CUE; useFont(g, 10, 600); g.fillText(l, MX, y + 9); y += 14; });
   if (hasMeta(song)) {
-    let at = MX; useFont(g, 9.2, 500); const put = (t, color) => { if (!t) return 0; if (at > MX) { g.fillStyle = '#A79F8F'; g.fillText('·', at, y + 9); at += 9; } g.fillStyle = color; const s = fitText(g, t, right - at); g.fillText(s, at, y + 9); const w = g.measureText(s).width; at += w + 6; return w; };
-    put(moveNote(song), SUB); if (url) { const w = put(`참고 영상 ${url.replace(/^https?:\/\/(www\.)?/, '')}`, NAVY); linkRect(page, at - w - 6, y, w, 13, song.link); }
+    let at = MX; useFont(g, 9.2, 500); const put = (t, color) => { if (!t) return 0; if (at > MX) { g.fillStyle = RULE; g.fillText('·', at, y + 9); at += 9; } g.fillStyle = color; const s = fitText(g, t, right - at); g.fillText(s, at, y + 9); const w = g.measureText(s).width; at += w + 6; return w; };
+    put(moveNote(song), SUB); if (url) { const w = put(`참고 영상 ${url.replace(/^https?:\/\/(www\.)?/, '')}`, NOW); linkRect(page, at - w - 6, y, w, 13, song.link); }
   }
 });
 /* 쪽 아래: 다음 곡과 이어 주는 코드 */
 const drawNext1 = sans((g, page, conti, right) => {
   const list = setSongs(conti), from = page.group?.at(-1) || page.song, i = list.indexOf(from), n = list[i + 1]; if (i < 0 || !n || page.part !== page.parts) return; const m = keyMove(endKey(from), n.key); let x = right;
-  const put = (w, fn) => { x -= w; fn(x); }; if (m?.bridge) { useFont(g, 8, 500); const t = '로 연결', tw = g.measureText(t).width; put(tw, (q) => { g.fillStyle = SUB; useFont(g, 8, 500); g.fillText(t, q, PH - 11); }); put(chordWidth(g, m.bridge, 9.5) + 1, (q) => { g.fillStyle = NAVY; drawChord(g, m.bridge, q, PH - 11, 9.5); }); x -= 9; }
-  if (n.key) { put(chordWidth(g, n.key, 9.5), (q) => { g.fillStyle = NAVY; drawChord(g, n.key, q, PH - 11, 9.5); }); x -= 6; } useFont(g, 8, 550); const t = fitText(g, `${joined(conti, n) ? '바로 이어서' : '다음 곡'}  ${nameOf(n)}`, 120); put(g.measureText(t).width, (q) => { g.fillStyle = SUB; useFont(g, 8, 550); g.fillText(t, q, PH - 11); });
+  const put = (w, fn) => { x -= w; fn(x); }; if (m?.bridge) { useFont(g, 8, 500); const t = '로 연결', tw = g.measureText(t).width; put(tw, (q) => { g.fillStyle = SUB; useFont(g, 8, 500); g.fillText(t, q, PH - 11); }); put(chordWidth(g, m.bridge, 9.5) + 1, (q) => { g.fillStyle = NOW; drawChord(g, m.bridge, q, PH - 11, 9.5); }); x -= 9; }
+  if (n.key) { put(chordWidth(g, n.key, 9.5), (q) => { g.fillStyle = NOW; drawChord(g, n.key, q, PH - 11, 9.5); }); x -= 6; } useFont(g, 8, 550); const t = fitText(g, `${joined(conti, n) ? '바로 이어서' : '다음 곡'}  ${nameOf(n)}`, 120); put(g.measureText(t).width, (q) => { g.fillStyle = SUB; useFont(g, 8, 550); g.fillText(t, q, PH - 11); });
 });
 
 /* ───────── 앱 상태와 공통 도구 ───────── */
@@ -3252,13 +3254,13 @@ function sheetTab(s) {
 const FORM_PAD = ['I', 'V1', 'V2', 'V3', 'PC', 'C', 'B', 'INT', 'TAG', 'O', '+1'], formName = (f) => (f.kind === 'X' ? '직접' : FORM_KINDS[f.kind].ko + (f.kind === 'UP' || !f.n ? '' : ` ${f.n}`));
 const formAt = (s) => (S.fsel?.id === s.id && s.form[S.fsel.i] ? S.fsel.i : -1), pickForm = (i) => { S.fsel = { id: song().id, i }; };
 function formTab(s) {
-  const placed = s.sheets.some((x) => x.marks.some((m) => m.type === 'form')), steps = formSteps(s.form), ups = upSteps(s), at = formAt(s), up = (f, i) => (s.key ? `여기부터 ${shiftKey(s.key, steps[i])}` : '전조');
-  const block = (f, i) => { const bars = BAR_KINDS.includes(f.kind), name = f.kind === 'UP' ? up(f, i) : formName(f); return `<div class="fitem ${bars ? 'play' : ''} ${f.kind === 'UP' ? 'up' : ''} ${f.hot ? 'hot' : ''} ${i === at ? 'sel' : ''}" style="--w:${Math.min(3, f.times || 1)}"><button class="fb" data-act="formpick" data-i="${i}" aria-pressed="${i === at}" title="누르면 고치고, 끌면 옮깁니다"><b>${esc(formLabel(f))}${bars && f.bars ? ` <i>${f.bars}마디</i>` : f.times > 1 ? ` <i>×${f.times}</i>` : ''}</b><small>${esc(f.memo || name)}</small></button><button class="fx" data-act="formdel" data-i="${i}" aria-label="${esc(formLabel(f))} 빼기" title="빼기">${icon('x')}</button></div>`; };
+  const placed = s.sheets.some((x) => x.marks.some((m) => m.type === 'form')), steps = formSteps(s.form), ups = upSteps(s), at = formAt(s), up = (f, i) => (s.key ? shiftKey(s.key, steps[i]) : signed(f.semis)), tag = (f) => (f.kind === 'UP' ? upName(f) : formLabel(f));
+  const block = (f, i) => { const bars = BAR_KINDS.includes(f.kind), name = f.kind === 'UP' ? up(f, i) : formName(f); return `<div class="fitem ${bars ? 'play' : ''} ${f.kind === 'UP' ? 'up' : ''} ${f.hot ? 'hot' : ''} ${i === at ? 'sel' : ''}" style="--w:${Math.min(3, f.times || 1)}"><button class="fb" data-act="formpick" data-i="${i}" aria-pressed="${i === at}" title="누르면 고치고, 끌면 옮깁니다"><b>${esc(tag(f))}${bars && f.bars ? ` <i>${f.bars}마디</i>` : f.times > 1 ? ` <i>×${f.times}</i>` : ''}</b><small>${esc(f.memo || name)}</small></button><button class="fx" data-act="formdel" data-i="${i}" aria-label="${esc(formLabel(f))} 빼기" title="빼기">${icon('x')}</button></div>`; };
   const card = (f, i) => { const bars = BAR_KINDS.includes(f.kind), isUp = f.kind === 'UP', what = isUp ? '올리는 폭' : bars ? '마디 수' : '부르는 횟수', now = isUp ? signed(f.semis) : bars ? (f.bars ? `${f.bars}마디` : '안 적음') : `${f.times}번`;
-    return `<div class="fcard"><div class="row"><b class="grow">${esc(formLabel(f))} <small>${esc(isUp ? up(f, i) : formName(f))}</small></b><button class="icon" data-act="formmove" data-n="-1" aria-label="앞으로 옮기기" title="앞으로" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="icon next" data-act="formmove" data-n="1" aria-label="뒤로 옮기기" title="뒤로" ${i < s.form.length - 1 ? '' : 'disabled'}>${icon('up')}</button><button class="btn s danger" data-act="formdel" data-i="${i}">빼기</button></div>
-    <div class="row"><span class="grow">${what}</span><span class="step"><button data-act="times" data-i="${i}" data-n="-1" aria-label="${what} 줄이기">−</button><span>${now}</span><button data-act="times" data-i="${i}" data-n="1" aria-label="${what} 늘리기">+</button></span>${isUp ? '' : `<button class="btn s ${f.hot ? 'on' : ''}" data-act="hot" data-i="${i}" aria-pressed="${!!f.hot}" title="PDF에서 이 구간을 금빛 바탕으로 강조합니다">강조</button>`}</div>
+    return `<div class="fcard"><div class="row"><b class="grow">${esc(tag(f))} <small>${esc(isUp ? up(f, i) : formName(f))}</small></b><button class="icon" data-act="formmove" data-n="-1" aria-label="앞으로 옮기기" title="앞으로" ${i ? '' : 'disabled'}>${icon('up')}</button><button class="icon next" data-act="formmove" data-n="1" aria-label="뒤로 옮기기" title="뒤로" ${i < s.form.length - 1 ? '' : 'disabled'}>${icon('up')}</button><button class="btn s danger" data-act="formdel" data-i="${i}">빼기</button></div>
+    <div class="row"><span class="grow">${what}</span><span class="step"><button data-act="times" data-i="${i}" data-n="-1" aria-label="${what} 줄이기">−</button><span>${now}</span><button data-act="times" data-i="${i}" data-n="1" aria-label="${what} 늘리기">+</button></span>${isUp ? '' : `<button class="btn s ${f.hot ? 'on' : ''}" data-act="hot" data-i="${i}" aria-pressed="${!!f.hot}" title="PDF에서 이 구간에 금빛 밑줄을 긋습니다">강조</button>`}</div>
     <input class="in" data-memo="${i}" value="${esc(f.memo)}" placeholder="전할 말 (없어도 됩니다). 예: 건반만" aria-label="${esc(formLabel(f))} 전할 말"></div>`; };
-  const pad = FORM_PAD.map((t) => { const f = parseFormToken(t), isUp = f.kind === 'UP'; return `<button class="${BAR_KINDS.includes(f.kind) ? 'play' : ''} ${isUp ? 'up' : ''}" data-act="formadd" data-k="${t}" aria-label="${formName(f)} 넣기"><b>${esc(formLabel(f))}</b><small>${formName(f)}</small></button>`; }).join('');
+  const pad = FORM_PAD.map((t) => { const f = parseFormToken(t), isUp = f.kind === 'UP'; return `<button class="${BAR_KINDS.includes(f.kind) ? 'play' : ''} ${isUp ? 'up' : ''}" data-act="formadd" data-k="${t}" aria-label="${formName(f)} 넣기"><b>${esc(tag(f))}</b><small>${formName(f)}</small></button>`; }).join('');
   return `<section class="sec" id="sec-form"><h3>곡 진행 순서(송폼)</h3>
   ${s.form.length ? `<div class="blocks" role="group" aria-label="진행 순서">${s.form.map(block).join('')}</div>` : `<div class="fempty"><div class="fghost" aria-hidden="true"><i>I</i><i>V1</i><i>C</i></div><p>아래 단추를 부르는 순서대로 누르세요.<br>누를 때마다 여기에 한 칸씩 쌓입니다.</p></div>`}
   ${at >= 0 ? card(s.form[at], at) : s.form.length ? '<div class="fcard none"><p><b>칸을 누르면</b> 횟수와 마디를 고치거나 뺍니다.<br><b>칸을 끌면</b> 순서가 바뀝니다.</p></div>' : ''}
@@ -4274,7 +4276,7 @@ function drawLib() {
   one.innerHTML = `<div class="lbhead"><input class="titlein" id="lb-name" value="${esc(r.title)}" aria-label="곡 이름" title="눌러서 이름을 고칩니다" spellcheck="false"><button class="btn main" data-act="libput" ${have ? 'disabled' : ''}>${have ? '이번 콘티에 있는 곡입니다' : c.begun ? `${esc(shelfDay(c.date))} 콘티에 넣기` : '이 곡으로 새 콘티 시작'}</button></div>
   <p class="lbsum">${Lib.sung(r).length ? `지금까지 ${Lib.sung(r).length}번 불렀고, 마지막은 ${esc(shelfDay(Lib.sung(r).map((u) => u.d).sort().pop()))}입니다.` : `${esc(shelfDay(Lib.last(r)))}에 처음 부를 곡입니다.`}</p>
   ${keys.length ? `<div class="lbkeys" role="group" aria-label="부른 키">${keys.map(({ k, c: n }) => `<button data-act="libkey" data-k="${esc(k)}" aria-pressed="${k === Lib.key}">${tile(k)}<span>${n ? `${n}번` : '이번에'}</span></button>`).join('')}</div>` : ''}
-  ${s.form.length ? `<div class="lbform"><h3>송폼</h3><div class="chips">${s.form.map((f) => `<span class="chip" style="${f.kind === 'UP' ? '--b:#F0F0F7;--f:#15161F;--l:transparent' : chipLook(f.kind)}">${esc(formLabel(f))}${f.times > 1 ? ` ×${f.times}` : ''}</span>`).join('')}</div></div>` : ''}
+  ${s.form.length ? `<div class="lbform"><h3>송폼</h3><div class="chips">${s.form.map((f, i) => `<span class="chip" style="${f.kind === 'UP' ? chipLook('UP') : chipLook(f.kind)}">${esc(f.kind === 'UP' ? `${upName(f)} ${s.key ? shiftKey(s.key, formSteps(s.form)[i]) : signed(f.semis)}` : formLabel(f))}${f.times > 1 ? ` ×${f.times}` : ''}</span>`).join('')}</div></div>` : ''}
   <div class="lbsheet">${hasSheet(s) ? '' : '<p class="hint">아직 악보가 없습니다. 콘티에서 악보를 넣으면 여기에도 모입니다.</p>'}</div><div class="lbend"><button class="btn text s" data-act="libsame">같은 곡 합치기</button><button class="btn text s" data-act="libcut">악보함에서 지우기</button></div>`; one.scrollTop = 0;
   if (hasSheet(s)) libPaper($('.lbsheet', one), s, 1240);
 }
@@ -4391,7 +4393,7 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('input', (e) => {
   const t = e.target, bind = t.dataset.bind;
   if (bind) { const [o, k] = bind.split('.'), s = song(); if (k === 'bpm' || k === 'origBpm') t.value = t.value.replace(/\D/g, ''); edit((c) => { (o === 'c' ? c : s)[k] = t.value; }, { soft: true }); if (o === 'c' && k !== 'ment') drawHeader(); if (o === 'c' && !S.conti.begun) previewSoon(); if (k === 'title' && o === 's') $('#phead .k').title = ''; }
-  if (t.dataset.memo) { edit(() => { song().form[+t.dataset.memo].memo = t.value; }, { soft: true }); const f = song().form[+t.dataset.memo], tag = $('.fitem.sel small'); if (tag) tag.textContent = t.value || (f.kind === 'UP' ? '전조' : formName(f)); }
+  if (t.dataset.memo) { edit(() => { song().form[+t.dataset.memo].memo = t.value; }, { soft: true }); const f = song().form[+t.dataset.memo], tag = $('.fitem.sel small'); if (tag) tag.textContent = t.value || (f.kind === 'UP' ? (song().key ? shiftKey(song().key, formSteps(song().form)[+t.dataset.memo]) : signed(f.semis)) : formName(f)); }
   if (t.dataset.sheet === 'ink') { clearTimeout(t.wait); t.wait = setTimeout(() => { edit(() => { song().sheets[+t.dataset.i].ink = +t.value; }, { soft: true }); paintPanel(song()); }, 120); }
   if (t.id === 'seek') seekTo(t.value / 1000 * (spot()?.total || 0), true), tickListen(); // 끄는 동안에는 받아 둔 데까지만 보여 주고, 손을 떼면 정말 옮긴다(유튜브 안내)
   if (t.id === 'say') { sizeSay(); drawHints(t.value); } if (t.id === 'cand') drawHints(t.value, $('.hints', t.form));
