@@ -2315,6 +2315,29 @@ function select(id, page) { // 곡(또는 표지)을 펼친다
   drawRail(); drawStage(fresh || wasOut || song()?.out ? 0 : Math.sign(S.page - before)); drawPanel(); if (other || fresh) $('#panel').scrollTop = 0;
 }
 const goBoard = () => goStage('board');
+/* 뒤로 가기: 마우스와 휴대폰의 뒤로 가기가 앱 안의 바로 전 화면으로 간다. 화면이 바뀔 때마다 브라우저 기록에 남긴다.
+   한 곡 화면에서 곡을 넘긴 것은 한 화면으로 친다. 창이 떠 있으면 창만 닫는다 */
+const Way = { key: '', n: 0, busy: false, skip: false, next: null, timer: 0 };
+const wayNow = () => (doorOn() ? { door: Door.step } : { at: S.at, id: inPlace() ? '' : S.conti.id, sel: S.at === 'work' ? S.sel : '' });
+const wayKey = (w) => (w.door ? `door:${w.door}` : `${w.at}:${w.id}`);
+function wayMark() { clearTimeout(Way.timer); Way.timer = setTimeout(wayPut); } // 이어서 바뀌는 화면은 마지막 것만 남긴다
+function wayPut() {
+  if (Way.busy || !S.conti) return; const w = wayNow(), k = wayKey(w), first = !Way.key, push = !first && k !== Way.key && navigator.userActivation?.hasBeenActive !== false;
+  if (first) Way.n = history.state?.n || 0; if (push) Way.n += 1; Way.key = k; try { history[push ? 'pushState' : 'replaceState']({ way: w, n: Way.n }, ''); } catch { /* 기록을 남길 수 없는 곳에서는 전처럼 쓴다 */ }
+}
+async function wayGo(w) {
+  await save(); if (deck && !L.paused) playPause();
+  if (w.door) { const step = w.door === 'login' && Cloud.me ? 'home' : w.door; if (doorOn()) doorStep(step); else doorOpen(step); return; }
+  if (doorOn()) { $('#door').remove(); $('#app').inert = false; }
+  if (w.id && w.id !== S.conti.id) { const c = await Store.get('contis', w.id); if (!c) { toast('지운 콘티라 내 콘티로 왔습니다.'); goStage('home'); return; } await openConti(fixConti(c), w.at === 'work' ? 'board' : w.at); }
+  if (w.at !== 'work') goStage(w.at); else if (w.sel === 'cover' || songById(w.sel)) select(w.sel); else goStage('board');
+}
+addEventListener('popstate', async (e) => {
+  if (Way.skip) { Way.skip = false; return; } const w = e.state?.way, n = e.state?.n || 0; if (!w || !S.started) return;
+  const d = $$('dialog[open]').at(-1); if (d && !Way.busy) { if (n !== Way.n) { Way.skip = true; history.go(Way.n - n); } if (d.dispatchEvent(new Event('cancel', { cancelable: true })) && d.open) d.close(); return; }
+  Way.n = n; Way.next = w; if (Way.busy) return; Way.busy = true;
+  try { while (Way.next) { const to = Way.next; Way.next = null; await wayGo(to); } } catch (err) { console.error(err); } finally { clearTimeout(Way.timer); Way.busy = false; const now = wayNow(); Way.key = wayKey(now); history.replaceState({ way: now, n: Way.n }, ''); }
+});
 function goSec(id) { // 그 곡에서 비어 있는 칸으로 바로 데려간다
   if (S.fold || S.big) A.unfold(); setTab(TAB_OF[id] || S.tab); const el = $(`#sec-${id}`); if (!el) return; if (innerWidth < 821) A.view({ dataset: { k: 'panel' } }); el.scrollIntoView({ block: 'center' }); $('input:not([type=range]):not([type=checkbox]),textarea,button', el)?.focus({ preventScroll: true });
 }
@@ -2371,7 +2394,7 @@ function drawHeader() { // 진한 단추는 한 화면에 하나, 지금 할 일
   ${work ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}${inPlace() ? '' : `<button class="btn text" data-act="contis">내 콘티</button>${work ? '' : '<button class="btn text hidem" data-act="lib">내 악보함</button>'}`}${work && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}PDF 미리 보기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="내 계정" aria-label="내 계정">${icon('user')}</button>`}`;
   glide($('#steps'), 'steps'); glide($('.places'), 'places');
   $('.mob').innerHTML = (S.at === 'choose' ? [['stage', '곡 목록'], ...(S.conti.songs.length ? [['panel', '영상'], ['tune', '키와 확정']] : [['panel', '첫 곡 넣기']])] : [['stage', S.sel === 'cover' ? '표지 보기' : '악보 보기'], ['panel', S.sel === 'cover' ? '내용 적기' : '키·순서 정하기']]).map(([k, t]) => `<button data-act="view" data-k="${k}" class="${S.view === k ? 'on' : ''}">${t}</button>`).join('');
-  $('#app').dataset.view = S.view; $('#app').dataset.at = S.at; $('#app').dataset.fold = S.at === 'work' && (S.fold || S.big) ? '1' : ''; $('#app').dataset.big = S.at === 'work' && S.big ? '1' : ''; $('#app').dataset.tab = S.tab;
+  $('#app').dataset.view = S.view; $('#app').dataset.at = S.at; $('#app').dataset.fold = S.at === 'work' && (S.fold || S.big) ? '1' : ''; $('#app').dataset.big = S.at === 'work' && S.big ? '1' : ''; $('#app').dataset.tab = S.tab; wayMark();
 }
 function songLacks(s) {
   const out = [];
@@ -2929,7 +2952,7 @@ o=texture(s,q/vec2(900.,1340.),-.6);o.rgb*=mix(1.05,.9,smoothstep(200.,1300.,p.y
 }
 const doorHero = () => `<section class="door-hero"><h2 tabindex="-1">이번 주 콘티,<br><em>한 권으로 끝내요</em></h2><p>곡을 고르고, 부를 키에 맞춰 코드를 바꾸고, 악보와 진행 순서를 한 권에 담아 팀에 보내세요.</p><div class="row">${doorSeen() ? `<button class="door-go" data-enter>이어서 하기${icon('next')}</button>` : `<button class="door-go" data-step="login">시작하기${icon('next')}</button>`}<button class="door-go line" data-tour>사용법 보기</button></div></section>`;
 function doorStep(step) { // 세 사람은 자리만 옮기고, 제목·로그인 창·역할 설명이 갈린다
-  const el = $('#door'), cast = $('.cast', el), from = el.dataset.step && cast.getBoundingClientRect(); Door.step = el.dataset.step = step; Door.quiet = performance.now(); Door.tour = 0; cast.inert = step !== 'role'; const h = $('h1', el), gate = $('.door-gate', el);
+  const el = $('#door'), cast = $('.cast', el), from = el.dataset.step && cast.getBoundingClientRect(); Door.step = el.dataset.step = step; wayMark(); Door.quiet = performance.now(); Door.tour = 0; cast.inert = step !== 'role'; const h = $('h1', el), gate = $('.door-gate', el);
   gate.hidden = step !== 'login'; $('.door-hero', el).hidden = step !== 'home'; h.hidden = $('.cast-say', el).hidden = step !== 'role'; el.scrollTop = 0; Door.shown = '';
   if (step === 'role') { doorShow(Door.pick); h.focus({ preventScroll: true }); } else { $$('.cast button', el).forEach((b) => { b.setAttribute('aria-checked', false); delete b.dataset.at; }); if (step === 'login') { doorLogin('back'); gate.focus({ preventScroll: true }); } else $('.door-hero h2', el).focus({ preventScroll: true }); }
   if (from && from.height && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const to = cast.getBoundingClientRect(), k = from.height / to.height; cast.animate([{ transform: `translateY(${from.bottom - to.bottom}px) scale(${k})` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
@@ -2947,7 +2970,7 @@ function doorShow(k) { // 한 사람만 앞으로. 설명과 단추는 아래 �
   say.innerHTML = `<h2>${r.t}</h2><p>${r.d}</p>${r.soon ? '<button class="btn" disabled>준비 중입니다</button>' : `<button class="btn main" data-enter>${r.t}로 시작</button>`}<button class="btn text s" data-step="home">시작 화면으로</button>`;
 }
 function doorEnter(role) { // 고른 역할은 기억한다. 다음에 열 때는 바로 작업 화면이 나온다
-  try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; if (Cloud.me) Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) helloFirst(); });
+  try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; wayMark(); if (Cloud.me) Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) helloFirst(); });
 }
 
 /* ───────── 크롬 확장 안내 ─────────
@@ -3985,7 +4008,7 @@ function openGuide(i = 0) {
   el.addEventListener('close', () => closeGuide()); el.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) guideAct(b.dataset.g, +b.dataset.n); });
   el.showModal(); guideDemo().catch(() => { Guide.demo = null; }); guideStep(i);
 }
-function closeGuide() { const el = Guide.el; if (!el) return; Guide.el = null; Guide.turn += 1; Guide.paused = false; Guide.watch?.disconnect(); el.remove(); if (location.hash === '#start') history.replaceState(null, '', location.pathname + location.search); if (S.at === 'board' && !S.conti.songs.length) firstBox(); }
+function closeGuide() { const el = Guide.el; if (!el) return; Guide.el = null; Guide.turn += 1; Guide.paused = false; Guide.watch?.disconnect(); el.remove(); if (location.hash === '#start') history.replaceState(history.state, '', location.pathname + location.search); if (S.at === 'board' && !S.conti.songs.length) firstBox(); }
 function guideAct(k, n) {
   if (k === 'close') closeGuide(); else if (k === 'at') guideStep(n); else if (k === 'next') { if (Guide.i < GUIDE.length - 1) guideStep(Guide.i + 1); } else if (k === 'prev') { if (Guide.i) guideStep(Guide.i - 1); } else if (k === 'jump') guidePlay(n); else if (k === 'again') guidePlay(0);
   else if (k === 'pause') { Guide.paused = !Guide.paused; $('[data-g=pause]', Guide.el).textContent = Guide.paused ? '이어 보기' : '잠시 멈춤'; $('.gbox', Guide.el).classList.toggle('still', Guide.paused); } else if (k === 'copy') copyFromGuide(); else if (k === 'demo') { closeGuide(); A.demo(); }
