@@ -51,7 +51,7 @@ header .title{margin-left:8px;min-width:0;color:var(--sub)}header .title b{font-
 .svc{border:0;background:none;font:500 24px/1.4 var(--sans);color:var(--ink);padding:5px 10px;width:260px;border-radius:8px;align-self:flex-end}.svc::placeholder{color:var(--sub)}.svc:hover{background:rgba(24,25,60,0.045)}.svc:focus{outline:2px solid var(--ink)}#bhead .btn{margin-left:auto}
 #sayform{position:relative;display:flex;gap:8px;align-items:flex-end;padding:8px;border-radius:14px;box-shadow:0 0 0 1px var(--edge);background:var(--white);transition:box-shadow .2s;z-index:6}#sayform:focus-within{box-shadow:0 0 0 1.5px var(--ink)}.saycard{flex:1;min-width:0;position:relative}
 #say{display:block;width:100%;border:0;background:none;resize:none;outline:0;font-size:17px;line-height:28px;padding:9px 12px;height:46px;min-width:0}#sayform .btn{height:46px;padding:0 24px;font-size:15px}
-#hints{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--white);border-radius:14px;box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(40,38,90,0.088);z-index:6;overflow:hidden}#hints:empty{display:none}#hints button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:9px 16px}#hints button:hover,#hints button:focus-visible{background:var(--soft)}#hints .k{width:34px;height:34px;font-size:15px;border-radius:9px}#hints small{color:var(--sub);margin-left:auto}
+.hints{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--white);border-radius:14px;box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(40,38,90,0.088);z-index:6;overflow:hidden}.hints:empty{display:none}.hints button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:9px 16px}.hints button:hover,.hints button:focus-visible{background:var(--soft)}.hints .k{width:34px;height:34px;font-size:15px;border-radius:9px}.hints small{color:var(--sub);margin-left:auto}
 #next{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:14px 14px 14px 20px;background:var(--pick);color:var(--on);border-radius:14px}#next .btn.main{background:var(--white);color:var(--ink)}#next .btn.main:hover{background:#F0F0F7}#next .btn.text{color:#565869}#next .btn.text:hover{background:rgba(24,25,60,0.06);color:var(--ink)}#next :focus-visible{outline-color:var(--focus)}#next div{flex:1;min-width:0}#next b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em}#next small{display:block;color:#565869;font-size:15px}
 .cols,.song{display:grid;grid-template-columns:16px 48px minmax(130px,1fr) 190px 32px;gap:14px;align-items:center;padding-inline:14px 12px}
 .cols{margin-bottom:8px;font-size:13px;font-weight:600;color:var(--sub)}.cols em{font-style:normal;margin-left:6px;color:var(--ink);font-weight:700}.cols em.done{color:var(--ok)}.cols span:first-child{grid-column:2/4}.cols span{white-space:nowrap;display:flex;align-items:center;min-width:0}.cols .btn{height:24px;padding:0 8px;overflow:hidden;text-overflow:ellipsis;font-size:13px}
@@ -489,6 +489,21 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 @media(min-width:1440px){.sheets section{--w:284px}}
 /* 시작 화면 글만 조금 아래로. 세 사람 자리는 그대로 */
 @media(min-width:821px) and (min-height:640px){#door[data-step=home] .door-hero{top:2.6dvh}}
+/* ───── 내 콘티, 내 악보함 ───── */
+#app:not([data-at=home])>#home,#app:not([data-at=lib])>#lib{display:none}#app:is([data-at=home],[data-at=lib]){grid-template:68px minmax(0,1fr)/minmax(0,1fr)}#app[data-at=home]>:not(header,#home),#app[data-at=lib]>:not(header,#lib){display:none}
+.places{width:264px;margin:0 auto}#saved[hidden],header .icon[hidden]{display:none}
+.hints>p{margin:0;padding:10px 16px 4px;font-size:13px;font-weight:700;color:var(--now)}.hints span:not(.k){min-width:0;flex:1}.hints b,.hints small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hints img{flex:none;width:34px;height:44px;object-fit:cover;object-position:top;border-radius:4px;box-shadow:0 0 0 1px var(--line)}.put .hints{position:static;margin-top:8px;box-shadow:0 0 0 1px var(--line);text-align:left}.put .hints button{padding:9px 12px}
+#home{overflow:auto;scrollbar-gutter:stable}.hm{padding:34px max(40px,calc((100% - 1240px)/2)) 80px}.hmtop,.hmbar{display:flex;align-items:center;gap:10px}#app .hm [hidden]{display:none}.hm h1,.lblist h1{margin:0;font-size:32px;line-height:1.3;font-weight:700;letter-spacing:-.04em}.hmtop .btn{margin-left:auto;height:44px;padding:0 18px;background:var(--white);box-shadow:0 0 0 1px var(--edge)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:18px;margin-top:20px}.week{display:flex;gap:32px;padding:26px;border-radius:22px;background:var(--white);box-shadow:var(--lift)}.week .cov{flex:none;width:204px;align-self:flex-start;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(24,25,60,.06),0 22px 34px -20px rgba(30,28,80,.5)}.week canvas{display:block;width:100%;aspect-ratio:595/842;background:#F0F0F7}
+.wk{flex:1;min-width:0;display:flex;flex-direction:column}.wk .when{margin:2px 0 4px;font-size:15px;font-weight:700;color:var(--now)}.wk h2{margin:0;font-size:26px;line-height:1.35;font-weight:700;letter-spacing:-.04em}.wk h2 span{font-weight:500;color:var(--sub)}.wk ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,300px));gap:10px 20px}.wk li{display:flex;align-items:center;gap:12px;min-width:0;font-weight:600}.wk li span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wk li .k{width:34px;height:34px;font-size:15px;border-radius:9px}.wk .none{margin:8px 0 0;color:var(--sub);font-size:16px}
+.wk .go{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:22px}.wk .go .btn{height:48px;padding:0 22px}.wk .go small{color:var(--sub);font-size:14px}.week.empty{padding:36px}.week.empty .btn:not(.main){background:var(--soft)}
+.hmbar{margin-top:46px}.hmtop[hidden]~.hmbar{margin-top:0}.hmbar h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.04em}.hmbar .shelf-find,.lblist .shelf-find{margin:0;background:var(--white)}.hmbar .shelf-find{width:320px;height:44px}
+.hm .shelf-grid{overflow:visible;margin-top:20px;padding:0;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:30px 24px}.book{min-width:0}.book>button{display:block;width:100%}.book>div{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.book>div .btn{background:var(--soft)}.book>div .btn:hover{background:#E6E6F1}
+#lib{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:0}.lblist{display:flex;flex-direction:column;min-height:0;padding:28px 12px 0 24px}.lblist .shelf-find{width:auto;height:44px;margin:16px 0 12px}.lbrows{flex:1;min-height:0;overflow:auto;padding:2px 4px 24px 2px}.lbrows button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:14px;text-align:left}.lbrows button+button{margin-top:2px}.lbrows button:hover{background:rgba(24,25,60,.045)}.lbrows [aria-current]{background:var(--white)!important;box-shadow:var(--lift)}.lbrows [aria-current] b{color:var(--now)}.lbrows .k{width:40px;height:40px;font-size:17px}.lbrows span{min-width:0}.lbrows b,.lbrows small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbrows small{font-size:13px;color:var(--sub)}.lbrows.same{max-height:min(420px,60dvh);margin-top:12px}
+.lbone{overflow:auto;scrollbar-gutter:stable;padding:28px max(28px,calc((100% - 860px)/2)) 40px}.lbhead{display:flex;align-items:center;gap:16px}.lbhead .titlein{font-size:28px;font-weight:700;margin-left:-8px}.lbhead .btn{height:46px;padding:0 20px;flex:none}.lbsum{margin:2px 0 18px;color:var(--sub)}.lbkeys{display:flex;flex-wrap:wrap;gap:8px}.lbkeys button{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:14px;background:var(--white);box-shadow:0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--sub)}.lbkeys .k{width:36px;height:36px;font-size:16px}.lbkeys [aria-pressed=true]{box-shadow:0 0 0 2px var(--now);color:var(--now)}
+.lbform{margin-top:20px}.lbform h3{margin:0 0 8px;font-size:15px}.lbsheet{margin-top:22px;display:grid;gap:14px}.lbsheet canvas{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 36px -24px rgba(40,38,90,.35)}.lbend{display:flex;justify-content:flex-end;gap:4px;margin-top:18px}
+#lib.none{grid-template-columns:minmax(0,1fr)}#lib.none .lblist{display:none}#lib.none .lbone{padding-top:12dvh}.lbpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin-top:14px}.lbpick button{text-align:left}.lbpick button>div{aspect-ratio:595/842;border-radius:8px;overflow:hidden;background:#F0F0F7;box-shadow:0 0 0 1px var(--line);margin-bottom:8px}.lbpick button:hover>div{box-shadow:0 0 0 3px var(--now)}.lbpick canvas{display:block;width:100%;height:auto}.lbpick b,.lbpick small{display:block}.lbpick small{font-size:13px;color:var(--sub)}
+@media(max-width:820px){.hm{padding:20px 16px 60px}.weeks{grid-template-columns:minmax(0,1fr)}.week{gap:16px;padding:16px}.week .cov{width:96px}.wk ol{grid-template-columns:minmax(0,1fr)}.wk .go{flex-wrap:wrap}.hmbar{flex-wrap:wrap}.hmbar .shelf-find{width:100%}.hm .shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.places{order:9;flex:1 1 100%;width:auto}#lib{display:block;overflow:auto}#app:not([data-at=lib])>#lib{display:none}.lblist{padding:20px 16px 0}.lbrows{max-height:38dvh}.lbone{padding:20px 16px 60px;overflow:visible}.lbhead{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1619,9 +1634,9 @@ const Store = {
   del(store, id) { return this.ok ? this.run(store, 'readwrite', (s) => s.delete(id)) : Promise.resolve(this.mem[store].delete(id)); },
   async sweep(contis) { // 어느 콘티에도 쓰이지 않는 악보 이미지 정리
     if (!this.ok) return;
-    const used = new Set(contis.flatMap((c) => [...assetIds(c)]));
+    const used = new Set([...contis.flatMap((c) => [...assetIds(c)]), ...Lib.all().flatMap((r) => [...Lib.assets(r)])]);
     const ids = await this.run('assets', 'readonly', (s) => s.getAllKeys());
-    for (const id of ids) if (!used.has(id) && id !== 'dir') await this.del('assets', id);
+    for (const id of ids) if (!used.has(id) && id !== 'dir' && !id.startsWith('song:')) await this.del('assets', id);
   },
 };
 
@@ -1645,7 +1660,7 @@ const Cloud = {
     let r; try { r = await this.auth(mode === 'signup' ? 'signup' : 'token?grant_type=password', { email, password }); } catch { return '인터넷 연결을 확인해 주세요.'; }
     if (!r.ok) { const k = r.data.error_code || r.data.code; return { invalid_credentials: '이메일이나 비밀번호가 맞지 않습니다.', user_already_exists: '이미 가입한 이메일입니다. 로그인해 주세요.', email_exists: '이미 가입한 이메일입니다. 로그인해 주세요.', weak_password: '비밀번호를 더 길고 어렵게 정해 주세요.', email_address_invalid: '쓸 수 없는 이메일 주소입니다.', validation_failed: '이메일 주소를 확인해 주세요.', signup_disabled: '지금은 가입을 받지 않습니다.', email_not_confirmed: '이메일 확인이 끝나지 않은 계정입니다.' }[k] || (r.status === 429 ? '잠시 뒤에 다시 해 주세요.' : '로그인하지 못했습니다. 잠시 뒤에 다시 해 주세요.'); }
     if (!r.data.access_token) return '메일로 받은 확인 링크를 누른 뒤 로그인해 주세요.';
-    try { const t = await fetch(`${CLOUD.url}/rest/v1/teams?select=id&personal=eq.true&created_by=eq.${r.data.user.id}&limit=1`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${r.data.access_token}` } }), team = t.ok && (await t.json())[0]?.id; if (!team) return '내 공간을 찾지 못했습니다. 잠시 뒤에 다시 해 주세요.'; if (S.started) await save(); this.keep(r.data, team); } catch (e) { console.error(e); return '로그인을 마치지 못했습니다. 잠시 뒤에 다시 해 주세요.'; }
+    try { const t = await fetch(`${CLOUD.url}/rest/v1/teams?select=id&personal=eq.true&created_by=eq.${r.data.user.id}&limit=1`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${r.data.access_token}` } }), team = t.ok && (await t.json())[0]?.id; if (!team) return '내 공간을 찾지 못했습니다. 잠시 뒤에 다시 해 주세요.'; if (S.started) await save(); this.keep(r.data, team); if (mode !== 'signup') { const w = await fetch(`${CLOUD.url}/rest/v1/profiles?select=last_role&id=eq.${r.data.user.id}`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${r.data.access_token}` } }).catch(() => null), role = w?.ok && (await w.json())[0]?.last_role; if (role) localStorage.setItem(DOOR_KEY, role); } } catch (e) { console.error(e); return '로그인을 마치지 못했습니다. 잠시 뒤에 다시 해 주세요.'; }
     S.started = false; location.reload(); return '';
   },
   async token(force) {
@@ -1668,10 +1683,29 @@ const Cloud = {
   sync() {
     if (!this.me || !Store.ok) return Promise.resolve(); if (this.busy) { this.again = true; return this.busy; } clearTimeout(this.timer);
     this.busy = (async () => {
-      try { do { this.again = false; await this.pull(); await this.push(); } while (this.again); this.state = 'ok'; }
+      try { do { this.again = false; await this.pull(); await this.pullSongs(); S.contis.forEach((c) => Lib.learn(c)); await this.push(); await this.pushSongs(); } while (this.again); this.state = 'ok'; }
       catch (e) { this.state = e.login ? 'login' : e instanceof TypeError ? 'off' : 'err'; if (this.state === 'err') console.error(e); if (!e.login) this.touch(30000); }
       finally { this.busy = null; this.paint(); }
     })(); return this.busy;
+  },
+  async songs(path, opt) { // 악보함 표를 아직 만들지 않은 서버면 콘티만 맞춘다
+    if (this.noSongs) return []; try { return await this.rows(`songs?${path}`, opt); } catch (e) { if (e.status !== 404) throw e; this.noSongs = true; return []; }
+  },
+  async pullSongs() {
+    const T = this.me.team, need = (await this.songs(`select=id,version&team_id=eq.${T}`)).filter((r) => { const m = this.meta.get(`song:${r.id}`), mine = Lib.list.get(r.id); return (m?.v || 0) < r.version && !(mine && m && m.sent !== mine.updated); }).map((r) => r.id); if (!need.length) return;
+    for (let i = 0; i < need.length; i += 40) for (const r of await this.songs(`select=id,version,body&team_id=eq.${T}&id=in.(${need.slice(i, i + 40).join(',')})`)) { const mine = Lib.list.get(r.id), both = mine && !this.meta.get(`song:${r.id}`) ? Lib.join(r.body, mine) : r.body; await Lib.put(both); await this.mark(`song:${r.id}`, { v: r.version, sent: r.body.updated }); if (both !== r.body && flat({ ...both, updated: 0 }) !== flat({ ...r.body, updated: 0 })) Lib.keep(both); }
+    if (S.at === 'lib') drawLib();
+  },
+  async pushSongs() {
+    const T = this.me.team; for (const r of [...Lib.list.values()]) {
+      const key = `song:${r.id}`, m = this.meta.get(key) || {}, sent = r.updated; if (this.noSongs) return; if (m.sent === sent || (r.gone && !m.v)) continue; for (const a of Lib.assets(r)) await this.sendAsset(a);
+      const row = { title: r.title, body: r, deleted_at: r.gone ? new Date().toISOString() : null }; let got;
+      if (m.v) [got] = await this.songs(`team_id=eq.${T}&id=eq.${r.id}&version=eq.${m.v}&select=version`, { method: 'PATCH', json: row });
+      else { try { [got] = await this.songs('select=version', { method: 'POST', json: { team_id: T, id: r.id, ...row } }); } catch (e) { if (e.status !== 409) throw e; } }
+      if (got) { await this.mark(key, { v: got.version, sent }); continue; } if (this.noSongs) return;
+      const [now] = await this.songs(`select=version,body&team_id=eq.${T}&id=eq.${r.id}`); if (!now) throw new Error('곡을 찾지 못했습니다'); // 다른 기기에서 먼저 고쳤다. 부른 기록은 둘을 합친다
+      await this.mark(key, { v: now.version, sent: now.body.updated }); Lib.keep(Lib.join(now.body, Lib.list.get(r.id))); this.again = true;
+    }
   },
   async pull() { // 다른 기기에서 바뀐 콘티만 받는다. 내가 아직 못 올린 것은 push에서 맞춰 본다
     const T = this.me.team, list = await this.rows(`contis?select=id,version,deleted_at&team_id=eq.${T}&order=updated_at.desc`); let drew = false;
@@ -1718,8 +1752,11 @@ const Cloud = {
     try { const r = await this.call(`storage/v1/object/authenticated/sheets/${this.me.team}/${id}`); if (!r.ok) return null; const url = await urlOf(await r.blob()), im = await loadImage(url), got = { id, url, w: im.naturalWidth, h: im.naturalHeight }; await Store.put('assets', got); await this.mark(`a:${id}`, {}); return got; } catch (e) { console.error(e); return null; }
   },
   async start() { // 켤 때: 서버와 맞추고, 빈 화면이면 다가오는 예배를 연다
-    if (!this.me) return; await this.sync(); const next = upcoming(); if (!S.conti.updated && !S.conti.songs.length && next && next.id !== S.conti.id) await openConti(next);
+    if (!this.me) return; await this.sync(); this.home();
     addEventListener('online', () => this.sync()); document.addEventListener('visibilitychange', () => { if (!document.hidden) this.touch(200); }); if (!doorOn()) this.offer();
+  },
+  async home() { // 새 컴퓨터에서 처음 받은 콘티가 있으면 내 콘티를 보여 준다. 이미 만들기 시작했으면 그대로 둔다
+    if (S.conti.updated || S.conti.songs.length || !realContis().length) { if (inPlace()) drawRail(); return; } const next = upcoming(), at = S.at === 'lib' ? 'lib' : 'home'; if (next) await openConti(next, at); else goStage(at);
   },
   async old() { // 로그인하기 전에 이 컴퓨터에 만들어 둔 콘티
     const db = await Store.link('contibook'), get = (s, f) => new Promise((ok, no) => { const r = f(db.transaction(s, 'readonly').objectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), seen = new Set(this.meta.get('_moved')?.ids || []);
@@ -1732,18 +1769,18 @@ const Cloud = {
   async move(yes) {
     dlg().close(); const o = await this.old(), ids = [...(this.meta.get('_moved')?.ids || []), ...o.list.map((c) => c.id)];
     if (yes) { for (const c of o.list) { for (const id of assetIds(c)) { const a = await o.get('assets', (s) => s.get(id)); if (a) await Store.put('assets', a); } c.updated ||= Date.now(); await Store.put('contis', c); S.contis.push(c); } const dir = await o.get('assets', (s) => s.get('dir')); if (dir && !(await Store.get('assets', 'dir'))) { await Store.put('assets', dir); await dirWake(); } }
-    await this.mark('_moved', { ids }); if (!yes) return; toast(`콘티 ${o.list.length}개를 올리고 있습니다.`); const next = upcoming(); if (!S.conti.updated && next) await openConti(next); else drawRail(); await this.sync(); if (this.state === 'ok') toast(`콘티 ${o.list.length}개를 내 계정에 올렸습니다.`);
+    await this.mark('_moved', { ids }); if (!yes) return; toast(`콘티 ${o.list.length}개를 올리고 있습니다.`); await this.home(); await this.sync(); if (this.state === 'ok') toast(`콘티 ${o.list.length}개를 내 계정에 올렸습니다.`);
   },
   async leave(sure) { // 로그아웃. 다 올렸으면 이 컴퓨터의 사본을 지우고, 못 올린 것이 있으면 남겨 둔다
     await save(); await this.sync(); const left = S.contis.filter((c) => this.dirty(c)).length + [...this.meta.values()].filter((m) => m.del).length;
     if (left && !sure) { openDialog('아직 올리지 못한 것이 있습니다', `<p>올리지 못한 변경이 <b>${left}개</b> 있습니다. 지금 로그아웃해도 이 컴퓨터에 남아 있다가, 같은 계정으로 다시 로그인하면 올라갑니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="logout" data-sure="1">그래도 로그아웃</button><button class="btn text" data-act="account">돌아가기</button></div>`); return; }
     S.started = false; try { const s = this.read(); if (s) await this.auth('logout?scope=local', {}, s.access); } catch { /* 끊겨 있어도 이 컴퓨터에서는 나간다 */ }
-    const name = Store.name(); Store.db?.close(); if (!left) await new Promise((ok) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = ok; });
+    clearTimeout(Lib.timer); const name = Store.name(); Store.db?.close(); if (!left) await new Promise((ok) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = ok; });
     try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(DOOR_KEY); } catch { /* 저장을 막은 화면 */ } this.me = null; location.reload();
   },
   dialog() {
-    if (!this.me) { openDialog('내 계정', '<p>로그인하면 콘티와 악보가 내 계정에 저장되어 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="login">로그인 또는 가입</button><button class="btn" data-act="role">역할 다시 고르기</button></div>'); return; }
-    const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : '콘티와 악보가 이 계정에 저장됩니다.'}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}<button class="btn" data-act="role">역할 다시 고르기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button><button class="btn text" data-act="logout">로그아웃</button></div>`);
+    if (!this.me) { openDialog('내 계정', '<p>로그인하면 콘티와 악보가 내 계정에 저장되어 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="login">로그인 또는 가입</button><button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button><button class="btn" data-act="role">역할 다시 고르기</button></div>'); if (!this.can) { $('#dlg .db>p').remove(); $('#dlg [data-act=login]').remove(); } return; }
+    const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : '콘티와 악보가 이 계정에 저장됩니다.'}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}<button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button><button class="btn" data-act="role">역할 다시 고르기</button><button class="btn text" data-act="logout">로그아웃</button></div>`);
   },
 };
 addEventListener('storage', (e) => { if (e.key === CLOUD_KEY && Cloud.can && (Cloud.read()?.uid || '') !== (Cloud.me?.uid || '')) location.reload(); }); // 다른 창에서 로그인하거나 나갔다
@@ -2257,7 +2294,7 @@ function edit(fn, { soft = false, part } = {}) {
 const savedAt = (t) => { const d = new Date(t); const w = Cloud.word(); return !t ? '' : w !== '저장됨' ? `${icon('cloud')}${w}` : `${icon('cloud')}저장됨 ${isoDay(d) === isoDay(new Date()) ? `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : ''}`; };
 function save() {
   clearTimeout(saveTimer); const c = S.conti, copy = JSON.parse(JSON.stringify(c)); if (!copy.updated) return saving; if (WEB && !S.kept) { S.kept = true; navigator.storage?.persist?.().catch(() => {}); } // 공간이 모자라도 브라우저가 콘티를 먼저 지우지 않게 부탁한다
-  const i = S.contis.findIndex((x) => x.id === c.id); if (i >= 0) S.contis[i] = copy; else S.contis.push(copy);
+  const i = S.contis.findIndex((x) => x.id === c.id); if (i >= 0) S.contis[i] = copy; else S.contis.push(copy); Lib.later(copy);
   saving = Store.put('contis', copy).then(() => { Cloud.touch(); const el = $('#saved'); if (el) { el.innerHTML = Store.ok ? savedAt(copy.updated) : '저장 안 됨: 편집 파일로 보관하세요'; el.className = Store.ok ? '' : 'bad'; } }, () => { const el = $('#saved'); if (el) { el.textContent = '저장 공간이 부족합니다'; el.className = 'bad'; } toast('저장하지 못했습니다. 편집 파일로 내려받아 보관하세요.', '내려받기', saveHandoff); });
   return saving;
 }
@@ -2275,9 +2312,9 @@ const goBoard = () => goStage('board');
 function goSec(id) { // 그 곡에서 비어 있는 칸으로 바로 데려간다
   if (S.fold || S.big) A.unfold(); setTab(TAB_OF[id] || S.tab); const el = $(`#sec-${id}`); if (!el) return; if (innerWidth < 821) A.view({ dataset: { k: 'panel' } }); el.scrollIntoView({ block: 'center' }); $('input:not([type=range]):not([type=checkbox]),textarea,button', el)?.focus({ preventScroll: true });
 }
-async function openConti(c) {
+async function openConti(c, at = 'board') {
   if (S.conti && S.started) await save();
-  await needAssets(c); S.conti = c; S.sel = 'cover'; S.at = 'board'; S.page = 0; S.undo = []; S.redo = []; S.started = true; deck?.stop(true); syncTube(null); refreshAll();
+  await needAssets(c); S.conti = c; S.sel = 'cover'; S.at = at; S.page = 0; S.undo = []; S.redo = []; S.started = true; deck?.stop(true); syncTube(null); refreshAll();
 }
 
 /* 끌어서 순서 바꾸기 (마우스·터치 공통) */
@@ -2304,9 +2341,9 @@ const hasSheet = (s) => !!(s.sheets.length || s.chart.trim());
 function shell() {
   $('#app').innerHTML = `<header></header>
   <main id="board"><div class="wrap"><div class="hero"><div class="lead"><p class="say1">어떤 예배의<br><em>콘티를</em> 만들까요?</p><p class="sub2">예배 이름만 적고 시작하세요. 곡과 악보는 다음 화면에서 넣습니다.</p><div id="bhead"></div><div id="start"></div>
-    <form id="sayform" data-form="say"><div class="saycard"><textarea id="say" rows="1" spellcheck="false" aria-label="곡 넣기" placeholder="곡 이름을 적으세요. 여러 곡은 쉼표로"></textarea><div id="hints"></div></div><button class="btn main">넣기</button><button type="button" class="btn text" id="load" data-act="load">불러오기</button></form>
+    <form id="sayform" data-form="say"><div class="saycard"><textarea id="say" rows="1" spellcheck="false" aria-label="곡 넣기" placeholder="곡 이름을 적으세요. 여러 곡은 쉼표로"></textarea><div id="hints" class="hints"></div></div><button class="btn main">넣기</button><button type="button" class="btn text" id="load" data-act="load">불러오기</button></form>
     <div id="next"></div></div><div id="fan"></div></div><div id="rows"></div></div></main>
-  <section id="choose" aria-label="선곡 준비"><h1>선곡 목록</h1><div id="adder"></div><div id="cands"></div><div id="chosen"></div></section><section id="send" aria-label="PDF와 공유"></section>
+  <section id="choose" aria-label="선곡 준비"><h1>선곡 목록</h1><div id="adder"></div><div id="cands"></div><div id="chosen"></div></section><section id="send" aria-label="PDF와 공유"></section><section id="home" aria-label="내 콘티"></section><section id="lib" aria-label="내 악보함"></section>
   <nav id="tabs" aria-label="곡 옮겨 가기"></nav><section id="stage"></section>
   <aside id="panel" aria-label="곡 설정"><div id="turns" hidden></div><div id="phead"></div><button id="vbar" data-act="video" hidden></button><div class="vid" data-video="off"><div class="vbox"></div><div class="vmsg"></div><canvas class="lane" hidden></canvas></div><div id="side"></div></aside>
   <section id="compare" aria-label="이번 주 선곡 비교"></section><div class="mob"></div><dialog id="auto" aria-label="영상 판독"></dialog><div class="drop"><div><b>여기에 놓으세요</b><small></small></div></div>`;
@@ -2323,10 +2360,10 @@ function glide(box, key) {
 }
 function drawHeader() { // 진한 단추는 한 화면에 하나, 지금 할 일에만 쓴다: 키가 없으면 영상, 키가 있으면 악보, 다 채웠으면 보내기
   const c = S.conti, work = S.at === 'work'; if (S.view === 'tune' && S.at !== 'choose') S.view = 'panel';
-  $('header').innerHTML = `${work ? `<button class="btn text back" data-act="board">${icon('prev')}<span>곡 목록</span></button>` : `<button class="logo" data-act="home" title="맨 처음 페이지로"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11"/><g transform="translate(8 8)">${ICONS.note}</g></svg><span><b lang="en">Worship Note</b><small>찬양 인도자를 위한 개인 콘티북</small></span></button>`}${work ? `<div class="title"><b>${esc(shortDay(c.date))} ${esc(c.service || c.title)}</b></div>` : ''}${stepNav()}<button id="saved" data-act="where" title="어디에 저장되는지 보기">${savedAt(c.updated)}</button>
-  <button class="icon hidem" data-act="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기" ${S.undo.length ? '' : ''}>${icon('undo')}</button>
-  ${work ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}<button class="btn text" data-act="contis">지난 콘티</button>${work && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}PDF 미리 보기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="${Cloud.can ? '내 계정' : '역할 다시 고르기'}" aria-label="${Cloud.can ? '내 계정' : '역할 다시 고르기'}">${icon('user')}</button>`}`;
-  glide($('#steps'), 'steps');
+  $('header').innerHTML = `${work ? `<button class="btn text back" data-act="board">${icon('prev')}<span>곡 목록</span></button>` : `<button class="logo" data-act="home" title="맨 처음 페이지로"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11"/><g transform="translate(8 8)">${ICONS.note}</g></svg><span><b lang="en">Worship Note</b><small>찬양 인도자를 위한 개인 콘티북</small></span></button>`}${work ? `<div class="title"><b>${esc(shortDay(c.date))} ${esc(c.service || c.title)}</b></div>` : ''}${inPlace() ? `<nav class="shelf-top places" aria-label="내 콘티와 내 악보함">${[['home', 'contis', '내 콘티'], ['lib', 'lib', '내 악보함']].map(([k, a, t]) => `<button data-act="${a}" ${S.at === k ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>` : stepNav()}<button id="saved" ${inPlace() ? 'hidden' : ''} data-act="where" title="어디에 저장되는지 보기">${savedAt(c.updated)}</button>
+  <button class="icon hidem" ${inPlace() ? 'hidden' : ''} data-act="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기" ${S.undo.length ? '' : ''}>${icon('undo')}</button>
+  ${work ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}${inPlace() ? '' : `<button class="btn text" data-act="contis">내 콘티</button>${work ? '' : '<button class="btn text hidem" data-act="lib">내 악보함</button>'}`}${work && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}PDF 미리 보기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="내 계정" aria-label="내 계정">${icon('user')}</button>`}`;
+  glide($('#steps'), 'steps'); glide($('.places'), 'places');
   $('.mob').innerHTML = (S.at === 'choose' ? [['stage', '곡 목록'], ...(S.conti.songs.length ? [['panel', '영상'], ['tune', '키와 확정']] : [['panel', '첫 곡 넣기']])] : [['stage', S.sel === 'cover' ? '표지 보기' : '악보 보기'], ['panel', S.sel === 'cover' ? '내용 적기' : '키·순서 정하기']]).map(([k, t]) => `<button data-act="view" data-k="${k}" class="${S.view === k ? 'on' : ''}">${t}</button>`).join('');
   $('#app').dataset.view = S.view; $('#app').dataset.at = S.at; $('#app').dataset.fold = S.at === 'work' && (S.fold || S.big) ? '1' : ''; $('#app').dataset.big = S.at === 'work' && S.big ? '1' : ''; $('#app').dataset.tab = S.tab;
 }
@@ -2358,7 +2395,7 @@ function nextJob() {
 }
 
 /* ───────── 이번 주 곡 한눈에 보기 ───────── */
-function drawRail() { if (S.at === 'board') drawBoard(); else if (S.at === 'choose') drawChoose(); else if (S.at === 'send') drawSend(); else drawTabs(); }
+function drawRail() { if (S.at === 'home') drawHome(); else if (S.at === 'lib') drawLib(); else if (S.at === 'board') drawBoard(); else if (S.at === 'choose') drawChoose(); else if (S.at === 'send') drawSend(); else drawTabs(); }
 function drawTabs() {
   const nums = songNumbers(S.conti), tab = (s) => `<button class="stab ${S.sel === s.id ? 'sel' : ''} ${s.out ? 'out' : ''}" data-act="pick" data-id="${s.id}" ${S.sel === s.id ? 'aria-current="true"' : ''}>${tile(s.key)}<b>${esc(nums.get(s.id) || '')}${esc(s.title || '제목 없는 곡')}</b>${!s.out && songLacks(s).length ? `<i title="${esc(songLacks(s).join(', '))}"></i>` : ''}</button>`;
   $('#tabs').innerHTML = `<button class="stab ${S.sel === 'cover' ? 'sel' : ''}" data-act="pick" data-id="cover"><b>0. 표지</b></button>${S.conti.songs.map(tab).join('')}`; $('#tabs .sel')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -2386,7 +2423,7 @@ function drawBoard() {
   const past = [...S.contis].filter((x) => x.id !== c.id && x.songs.length).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 4);
   if (c.begun && $('#fan .preview')) fanFrom = previewSpots(); const moved = fanFrom.length > 0; Moves.before(); const full = (n) => `<em ${ins.length && n === ins.length ? 'class="done"' : ''}>${n}/${ins.length}</em>`;
   const none = !c.begun ? `<div class="ways">${c.songs.length ? '' : `<div class="path"><div><b>아직 곡을 못 정했다면</b><small>영상을 들어 보고 고르면, 고른 곡이 콘티로 이어집니다.</small></div><button class="btn" data-act="choose">선곡 준비로</button></div>`}${S.contis.length ? '' : `<button class="invite" data-act="guide"><span><b>처음이세요?</b><small>설치부터 첫 콘티까지 움직이는 화면으로 봅니다.</small></span><i>${icon('play')}</i></button>`}</div>` : `<div class="nosong"><h2>이제 곡을 넣으세요</h2><p>위 칸에 곡 이름만 적으면 됩니다. 쉼표로 여러 곡을 한 번에 적어도 되고, 유튜브 주소를 넣으면 참고 영상이 함께 붙습니다.</p><div class="row wrap">${loadCount() ? '<button class="btn" data-act="load">선곡한 곡 불러오기</button>' : ''}<button class="btn" data-act="choose">들어 보고 고르기</button></div></div>`;
-  $('#load').hidden = !loadCount(); $('#rows').innerHTML = !c.begun || !c.songs.length ? `${c.begun ? cover : ''}<div class="first">${none}${past.length ? `<h2>지난 콘티에서 시작하기</h2>${past.map((x) => `<button class="old" data-act="copy" data-id="${x.id}"><b>${esc(shortDay(x.date))} ${esc(x.service)}</b><span>${esc(setSongs(x).map((s) => s.title).join(', '))}</span></button>`).join('')}` : ''}${!c.begun && !past.length ? howBox() : ''}<p><button class="btn text" data-act="openfile">받은 편집 파일 열기</button><button class="btn text" data-act="where">콘티가 저장되는 곳</button></p></div>`
+  $('#load').hidden = !loadCount(); $('#rows').innerHTML = !c.begun || !c.songs.length ? `${c.begun ? cover : ''}<div class="first">${none}${past.length ? `<h2>지난 콘티에서 시작하기</h2>${past.map((x) => `<button class="old" data-act="copy" data-id="${x.id}"><b>${esc(shortDay(x.date))} ${esc(x.service)}</b><span>${esc(setSongs(x).map((s) => s.title).join(', '))}</span></button>`).join('')}` : ''}${!c.begun && !past.length ? howBox() : ''}</div>`
     : `<div class="cols"><span>이번 주 곡<em>${ins.length}</em></span><span>악보${full(ins.filter(hasSheet).length)}${window.showDirectoryPicker || 'webkitdirectory' in document.createElement('input') ? `<button class="btn text s" data-act="dir">${Dir.locked ? '폴더 다시 열기' : Dir.name ? `폴더: ${esc(Dir.name)}` : '악보 폴더 연결'}</button>` : ''}</span></div>${cover}${ins.length ? '' : '<div class="nosong"><h2>확정한 곡이 없습니다</h2><p>아래 후보에서 ‘콘티에 넣기’를 누르거나, 위 칸에 곡 이름을 적으세요.</p><button class="btn main" data-act="choose">선곡 준비로</button></div>'}${ins.map(row).join('')}${outs.length ? `<h2>후보</h2>${outs.map(row).join('')}` : ''}`;
   drawNext(); drawFan(); if ($('.howto')) paintHow(); Moves.after(moved);
 }
@@ -2657,8 +2694,8 @@ const Auto = {
   },
 };
 function howDialog() { // 파일로 바로 열었을 때: 유튜브가 막으므로 여는 방법을 알려 준다
-  if (HOME) { const n = S.contis.filter((c) => c.songs.length).length; openDialog('영상은 웹 주소로 열면 나옵니다', `<p>파일로 연 화면에는 유튜브가 영상을 내주지 않습니다. 설치할 것 없이 아래 주소로 여세요.</p>${n ? '<p>여기서 만든 콘티는 파일로 받은 뒤, 새로 연 곳의 ‘지난 콘티’에서 ‘받은 파일 열기’로 옮깁니다.</p>' : ''}<div class="row wrap"><a class="btn main" href="${HOME}" target="_blank" rel="noopener">웹 워십 노트 열기</a>${n ? '<button class="btn" data-act="backup">만든 콘티 파일로 받기</button>' : ''}</div>`); return; }
-  const n = S.contis.filter((c) => c.songs.length).length; openDialog('영상은 ‘콘티북 켜기’로 열면 나옵니다', `<p>콘티북.html을 바로 열면 유튜브가 영상을 막습니다. 악보와 키 바꾸기, 보내기는 이대로도 됩니다.</p><ol class="how"><li>같은 폴더의 <b>콘티북 켜기</b>를 두 번 누릅니다. 설치나 가입은 없습니다.</li><li>새로 열린 워십 노트에서 이어서 만듭니다.</li></ol>${n ? `<p>지금까지 만든 콘티 ${n}개는 파일로 받아 옮길 수 있습니다. 새로 연 곳의 ‘지난 콘티’에서 ‘받은 파일 열기’로 여세요.</p>` : ''}<div class="row wrap"><a class="btn main" href="http://localhost:4747/" target="_blank" rel="noopener">이미 켰으면 여기로</a>${n ? '<button class="btn" data-act="backup">만든 콘티 파일로 받기</button>' : ''}</div>`);
+  if (HOME) { const n = S.contis.filter((c) => c.songs.length).length; openDialog('영상은 웹 주소로 열면 나옵니다', `<p>파일로 연 화면에는 유튜브가 영상을 내주지 않습니다. 설치할 것 없이 아래 주소로 여세요.</p>${n ? '<p>여기서 만든 콘티는 파일로 받은 뒤, 새로 연 곳의 오른쪽 위 사람 모양 단추에서 ‘받은 파일 열기’로 옮깁니다.</p>' : ''}<div class="row wrap"><a class="btn main" href="${HOME}" target="_blank" rel="noopener">웹 워십 노트 열기</a>${n ? '<button class="btn" data-act="backup">만든 콘티 파일로 받기</button>' : ''}</div>`); return; }
+  const n = S.contis.filter((c) => c.songs.length).length; openDialog('영상은 ‘콘티북 켜기’로 열면 나옵니다', `<p>콘티북.html을 바로 열면 유튜브가 영상을 막습니다. 악보와 키 바꾸기, 보내기는 이대로도 됩니다.</p><ol class="how"><li>같은 폴더의 <b>콘티북 켜기</b>를 두 번 누릅니다. 설치나 가입은 없습니다.</li><li>새로 열린 워십 노트에서 이어서 만듭니다.</li></ol>${n ? `<p>지금까지 만든 콘티 ${n}개는 파일로 받아 옮길 수 있습니다. 새로 연 곳의 오른쪽 위 사람 모양 단추에서 ‘받은 파일 열기’로 여세요.</p>` : ''}<div class="row wrap"><a class="btn main" href="http://localhost:4747/" target="_blank" rel="noopener">이미 켰으면 여기로</a>${n ? '<button class="btn" data-act="backup">만든 콘티 파일로 받기</button>' : ''}</div>`);
 }
 function drawAuto() { const el = $('#auto'), s = songById(Auto.list[Auto.i]); if (!$('.screen', el)) el.innerHTML = '<h2>판독 중입니다</h2><p>영상을 듣고 키와 템포를 찾고 있습니다. 25초쯤 걸립니다.</p><div class="screen"></div><div class="cap"><b></b><span class="say"></span><button class="btn s" data-act="autostop">그만</button></div><div class="bar"><i></i></div>'; $('b', el).textContent = `${Auto.list.length > 1 ? `${Auto.i + 1} / ${Auto.list.length}  ` : ''}${s?.title || '새 영상'}`;
   if (!el.open) { const mid = S.at === 'choose'; el.classList.toggle('mid', mid); $('.bar i', el).style.width = '0'; $('.say', el).textContent = '영상을 여는 중입니다'; if (mid) el.showModal(); else el.show(); } }
@@ -2690,9 +2727,9 @@ function dirFind(s) { // 부를 키로 적힌 악보가 있으면 그것을, 없
 }
 /* 새로 들어온 곡에 지난 콘티의 악보·송폼, 악보 폴더의 파일을 붙인다 */
 async function fillIn(songs) {
-  let past = 0, dir = 0; if (Dir.locked && songs.some((s) => !hasSheet(s))) { try { if (await Dir.handle.requestPermission({ mode: 'read' }) === 'granted') await dirScan(); } catch { /* 손으로 누른 때가 아니면 묻지 않는다 */ } }
-  for (const x of songs) { let s = songById(x.id); if (!s || hasSheet(s)) continue; const p = pastOf(s); if (p) { await bring(s, p); past += 1; s = songById(x.id); } if (hasSheet(s)) continue; const { use } = dirFind(s); if (!use.length) continue; await importFiles(await Promise.all(use.map((f) => f.get())), s.id, true); dir += 1; }
-  if (past || dir) toast([past && `${past}곡은 지난 콘티에서`, dir && `${dir}곡은 ‘${Dir.name}’ 폴더에서`].filter(Boolean).join(', ') + ' 악보를 가져왔습니다.', '되돌리기', () => { for (let i = 0; i < past + dir; i += 1) A.undo(); }); return past + dir;
+  let past = 0, dir = 0; const known = []; if (Dir.locked && songs.some((s) => !hasSheet(s))) { try { if (await Dir.handle.requestPermission({ mode: 'read' }) === 'granted') await dirScan(); } catch { /* 손으로 누른 때가 아니면 묻지 않는다 */ } }
+  for (const x of songs) { let s = songById(x.id); if (!s || hasSheet(s)) continue; const p = pastOf(s); if (p) { await bring(s, p); s = songById(x.id); if (hasSheet(s)) past += 1; else if (s.key) known.push(s); } if (hasSheet(s)) continue; const { use } = dirFind(s); if (!use.length) continue; await importFiles(await Promise.all(use.map((f) => f.get())), s.id, true); dir += 1; }
+  if (past || dir) toast([past && `${past}곡은 내 악보함에서`, dir && `${dir}곡은 ‘${Dir.name}’ 폴더에서`].filter(Boolean).join(', ') + ' 악보를 가져왔습니다.', '되돌리기', () => { for (let i = 0; i < past + dir; i += 1) A.undo(); }); else if (known.length) { drawHeader(); toast(`‘${known[0].title}’${known.length > 1 ? ` 외 ${known.length - 1}곡` : ''}은 지난번에 부른 키로 넣었습니다.`); return known.length; } return past + dir;
 }
 async function bring(s, p) { const from = fixConti({ songs: [JSON.parse(JSON.stringify(p.s))] }).songs[0]; await needAssets({ songs: [from] }); edit(() => { const { id, title, link, slot, out, key, bpm, form } = s; Object.assign(s, from, { id, out, slot, title: title || from.title, link: link || from.link, key: key || from.key, bpm: bpm || from.bpm, form: form.length ? form : from.form, doubt: [] }); }); }
 
@@ -2747,9 +2784,9 @@ function dropCand(from, to, e) { // 후보곡 제목보다 위에 놓으면 확�
 }
 
 /* 곡 넣는 칸은 한 곳이다. 곡이 있으면 왼쪽 목록 위, 하나도 없으면 가운데 */
-const putBox = () => `<form class="put" data-form="cand"><label for="cand">곡 이름이나 유튜브 주소</label><div class="row"><textarea id="cand" class="in" rows="1" spellcheck="false" placeholder="예: 은혜, 주님은 아시네">${esc($('#cand')?.value || '')}</textarea><button class="btn main">넣기</button></div></form>`;
+const putBox = () => `<form class="put" data-form="cand"><label for="cand">곡 이름이나 유튜브 주소</label><div class="row"><textarea id="cand" class="in" rows="1" spellcheck="false" placeholder="예: 은혜, 주님은 아시네">${esc($('#cand')?.value || '')}</textarea><button class="btn main">넣기</button></div><div class="hints"></div></form>`;
 /* 곡이 하나라도 있으면 목록 맨 위의 ‘곡 추가’ 카드가 그 자리에서 펼쳐진다. 펼친 채로 이어서 여러 곡을 넣을 수 있다 */
-const addCard = () => `<div class="addcard"><button class="addgo" data-act="addtoggle" aria-expanded="false" aria-controls="addbody"><i>${icon('plus')}</i><b>곡 추가</b>${icon('dn')}</button><form class="put" id="addbody" data-form="cand" hidden><label for="cand">곡 이름이나 유튜브 주소</label><textarea id="cand" class="in" rows="2" spellcheck="false" placeholder="예: 은혜, 주님은 아시네">${esc($('#cand')?.value || '')}</textarea><div class="row"><small>여러 곡은 쉼표로 나눠 적으세요</small><button class="btn main">넣기</button></div></form></div>`;
+const addCard = () => `<div class="addcard"><button class="addgo" data-act="addtoggle" aria-expanded="false" aria-controls="addbody"><i>${icon('plus')}</i><b>곡 추가</b>${icon('dn')}</button><form class="put" id="addbody" data-form="cand" hidden><label for="cand">곡 이름이나 유튜브 주소</label><textarea id="cand" class="in" rows="2" spellcheck="false" placeholder="예: 은혜, 주님은 아시네">${esc($('#cand')?.value || '')}</textarea><div class="hints"></div><div class="row"><small>여러 곡은 쉼표로 나눠 적으세요</small><button class="btn main">넣기</button></div></form></div>`;
 function paintAdd() { const c = $('.addcard'); if (!c) return; c.classList.toggle('open', !!S.adding); $('.addgo', c).setAttribute('aria-expanded', !!S.adding); $('form', c).hidden = !S.adding; }
 const chooseEmpty = () => `<div class="nosong"><h2>첫 곡을 넣으세요</h2>${putBox()}<ol><li><b>곡 넣기</b> 곡 이름만 적어도 됩니다. 유튜브 주소를 붙이면 영상이 바로 나옵니다.</li><li><b>키 정하기</b> 영상이 있으면 ‘판독하기’가 찾아 주고, 없으면 오른쪽에서 바로 고릅니다.</li><li><b>확정하기</b> 부르기로 한 곡만 콘티로 넘어갑니다.</li></ol></div>`;
 const findBtn = (s) => (s.title.trim() ? `<button type="button" class="btn text s findv" data-act="findvideo" data-id="${s.id}" title="주소를 복사하고 돌아오면 저절로 들어갑니다">유튜브에서 찾기</button>` : ''); // 곡 이름으로 검색 창을 연다. 복사해 돌아오면 grab()이 받는다
@@ -2898,7 +2935,7 @@ function doorShow(k) { // 한 사람만 앞으로. 설명과 단추는 아래 �
   say.innerHTML = `<h2>${r.t}</h2><p>${r.d}</p>${r.soon ? '<button class="btn" disabled>준비 중입니다</button>' : `<button class="btn main" data-enter>${r.t}로 시작</button>`}<button class="btn text s" data-step="home">시작 화면으로</button>`;
 }
 function doorEnter(role) { // 고른 역할은 기억한다. 다음에 열 때는 바로 작업 화면이 나온다
-  try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) helloFirst(); });
+  try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; if (Cloud.me) Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) helloFirst(); });
 }
 
 /* ───────── 크롬 확장 안내 ─────────
@@ -3033,8 +3070,8 @@ function turnBar(s) { // 어디까지 내려가 있어도 보이는 곡 넘기�
   $('#turns').innerHTML = i < 0 ? `${head}<span>후보곡</span>${shut}` : `${head}${go(turnTo(s, -1), `${icon('prev')}이전 곡`, '이전 곡', 'Shift+P')}<span>${i + 1} / ${all.length}</span>${go(turnTo(s, 1), `다음 곡${icon('next')}`, '다음 곡', 'Shift+N')}${shut}`;
 }
 
-/* 지난 콘티에서 같은 곡 찾기: 건반이 고친 코드까지 그대로 다시 쓴다 */
-function pastOf(s) { const id = ytId(s.link), t = plain(s.title); return [...S.contis].filter((c) => c.id !== S.conti.id).sort((a, b) => (b.date || '').localeCompare(a.date || '')).flatMap((c) => c.songs.map((x) => ({ c, s: x }))).find((x) => (x.s.sheets.length || x.s.chart.trim() || x.s.form.length) && ((id && ytId(x.s.link) === id) || (t && plain(x.s.title) === t))) || null; }
+/* 전에 부른 같은 곡: 건반이 고친 코드까지 그대로 다시 쓴다 */
+function pastOf(s) { const id = ytId(s.link), r = Lib.find(s.title) || (id && Lib.all().find((x) => x.takes.some((t) => ytId(t.s.link) === id))), got = r && Lib.pick(r, null, S.conti.id); return got ? { s: got } : null; }
 
 /* 탭 템포: 노래에 맞춰 누른 간격으로 셈한다 */
 let taps = [];
@@ -3051,7 +3088,7 @@ function sheetTab(s) {
   const shots = s.sheets.map((x, i) => { const a = Assets.get(x.asset); return a ? `<div class="shot"><canvas data-i="${i}"></canvas><div class="grow"><div class="row"><b class="grow">${i + 1}쪽</b><button class="icon" data-act="sheetup" data-i="${i}" aria-label="위로" ${i ? '' : 'disabled hidden'}>${icon('up')}</button><button class="icon" data-act="sheetdel" data-i="${i}" aria-label="악보 지우기" title="지우기">${icon('trash')}</button></div>${x.small || a.w * cropOf(x).w < 850 ? '<p class="hint red" style="margin:0 0 6px">작은 그림이라 인쇄하면 흐릴 수 있습니다.</p>' : ''}<div class="row wrap" style="gap:4px"><button class="btn s" data-act="crop" data-i="${i}">자르기</button><button class="btn s" data-act="rotate" data-i="${i}">돌리기</button></div><label class="check"><input type="checkbox" data-sheet="clean" data-i="${i}" ${x.clean ? 'checked' : ''}> 종이는 희게, 음표는 진하게</label>${x.alt ? `<label class="check"><input type="checkbox" data-sheet="fresh" data-i="${i}" ${x.fresh ? 'checked' : ''}> 새로 짠 악보 (끄면 원본 그대로)</label>` : ''}${x.clean ? `<input type="range" min="0" max="100" value="${x.ink}" data-sheet="ink" data-i="${i}" aria-label="진하기">` : ''}</div></div>` : `<div class="msg warn">${i + 1}번째 악보 그림을 찾을 수 없습니다. <button class="btn s" data-act="sheetdel" data-i="${i}">목록에서 지우기</button></div>`; }).join('');
   const reads = groups.length ? `<p class="hint" style="margin:0">${bad ? '노란 칸은 확실하지 않습니다. 왼쪽 그림과 다르면 고쳐 주세요.' : '왼쪽 그림과 다르면 고쳐 주세요. 악보 키 기준으로 적습니다.'}</p><div class="reads">${groups.map((g, i) => `<div class="read ${g.unsure ? 'unsure' : ''}"><canvas data-i="${i}"></canvas><input class="in" data-read="${esc(g.text)}" value="${esc(g.text)}" aria-label="읽은 코드 ${esc(g.text)}" spellcheck="false" autocomplete="off"><small>${g.list.length}개</small></div>`).join('')}</div><div class="pick">${bad ? '<button class="btn s" data-act="allsure">모두 맞음</button>' : ''}<button class="btn s" data-act="findchords">다시 찾기</button></div>` : '<p class="hint" style="margin:0 0 8px">코드를 읽어 두면 부를 키를 바꿀 때 악보의 코드도 바뀝니다.</p><button class="btn s" data-act="findchords">악보 코드 읽기</button>';
   const chart = `<label class="f"><span>적은 키</span><select class="in" data-bind="s.chartKey"><option value="">부를 키와 같음</option>${MAJOR_KEYS.map((k) => `<option ${k === s.chartKey ? 'selected' : ''}>${k}</option>`).join('')}</select></label><textarea class="in" id="chart" data-bind="s.chart" rows="10" spellcheck="false" placeholder="# 벌스 1&#10;[G]코드는 대괄호로 [C]가사 앞에 적습니다">${esc(s.chart)}</textarea><p class="hint">인터넷에서 복사한 ‘코드 줄, 가사 줄’은 붙여 넣으면 알아서 바뀝니다.</p>`;
-  return `<section class="sec" id="sec-sheet"><div class="sh"><h3>악보</h3>${hasSheet(s) ? `<small class="st ${needsChords(s) || bad + stale(s) ? '' : 'ok'}">${needsChords(s) || bad + stale(s) ? '코드 확인 필요' : '악보 등록 완료'}</small>` : ''}<span class="grow"></span><button class="btn s drop2" data-act="files">${s.sheets.length ? '더 넣기' : '파일 넣기'}</button><button class="btn s" data-act="findsheet">찾기</button></div>
+  return `<section class="sec" id="sec-sheet"><div class="sh"><h3>악보</h3>${hasSheet(s) ? `<small class="st ${needsChords(s) || bad + stale(s) ? '' : 'ok'}">${needsChords(s) || bad + stale(s) ? '코드 확인 필요' : '악보 등록 완료'}</small>` : ''}<span class="grow"></span>${libSheets(s).length ? '<button class="btn s" data-act="sheetlib" title="전에 쓴 이 곡의 다른 악보를 고릅니다">악보함</button>' : ''}<button class="btn s drop2" data-act="files">${s.sheets.length ? '더 넣기' : '파일 넣기'}</button><button class="btn s" data-act="findsheet">찾기</button></div>
   ${(() => { const ins = setSongs(S.conti), i = ins.indexOf(s), mate = joined(S.conti, s) ? ins[i - 1] : i >= 0 && ins[i + 1] && joined(S.conti, ins[i + 1]) ? ins[i + 1] : null; return mate ? `<p class="hint">PDF에서는 ‘${esc(mate.title || '제목 없는 곡')}’과 한 쪽에 이어집니다. 다 들어가지 않으면 ‘악보 다듬기’에서 부르는 부분만 남기세요.</p>` : ''; })()}${other.length ? `<div class="pick">${other.slice(0, 4).map((f) => `<button class="btn s" data-act="dirtake" data-n="${Dir.files.indexOf(f)}">${esc(f.name)}</button>`).join('')}</div>` : ''}${s.sheets.length ? more('shots', `악보 다듬기 ${s.sheets.length}쪽`, shots) + more('reads', bad ? `악보에서 읽은 코드 확인 <em>${bad}개</em>` : `악보에서 읽은 코드 ${groups.length ? `${groups.length}가지` : '없음'}`, reads) : ''}${more('chart', '코드와 가사로 적기', chart)}</section>`;
 }
 
@@ -3424,7 +3461,7 @@ function bigPage(i) { // 한 쪽을 크게. 옆 쪽으로도 넘긴다
   const pages = buildPages(S.conti, {}), p = pages[i]; if (!p) return; const d = openDialog(`${i + 1}쪽 / ${pages.length}쪽`, `<div class="bigpage"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="bigpage" data-n="${i - 1}" ${i ? '' : 'disabled'}>${icon('prev')}앞 쪽</button><button class="btn" data-act="bigpage" data-n="${i + 1}" ${i < pages.length - 1 ? '' : 'disabled'}>뒤 쪽${icon('next')}</button></div>`, true); $('.bigpage', d).append(pageCanvas(S.conti, pages, i, 1500, {}));
 }
 /* 어디에 저장되는지: 서버가 없다는 것을 숨기지 않는다 */
-const whereDialog = () => Cloud.me ? Cloud.dialog() : openDialog('콘티는 어디에 저장되나요?', `<p>고칠 때마다 <b>이 컴퓨터의 이 브라우저</b>에 저절로 저장됩니다. 화면을 옮기거나 창을 닫아도 남습니다.</p><ul class="how"><li>다른 컴퓨터, 휴대폰, 다른 브라우저에서는 보이지 않습니다.</li><li>시크릿 창에서 만든 콘티는 창을 닫으면 사라집니다.</li><li>‘인터넷 사용 기록 삭제’에서 사이트 데이터를 지우면 콘티도 지워집니다.</li></ul><p>옮기거나 보관하려면 파일로 받아 두세요. 새로 연 곳의 ‘지난 콘티’에서 ‘받은 파일 열기’로 엽니다.</p><div class="row wrap"><button class="btn main" data-act="backup">모든 콘티 파일로 받기</button></div>`);
+const whereDialog = () => Cloud.me ? Cloud.dialog() : openDialog('콘티는 어디에 저장되나요?', `<p>고칠 때마다 <b>이 컴퓨터의 이 브라우저</b>에 저절로 저장됩니다. 화면을 옮기거나 창을 닫아도 남습니다.</p><ul class="how"><li>다른 컴퓨터, 휴대폰, 다른 브라우저에서는 보이지 않습니다.</li><li>시크릿 창에서 만든 콘티는 창을 닫으면 사라집니다.</li><li>‘인터넷 사용 기록 삭제’에서 사이트 데이터를 지우면 콘티도 지워집니다.</li></ul><p>옮기거나 보관하려면 파일로 받아 두세요. 새로 연 곳의 오른쪽 위 사람 모양 단추에서 ‘받은 파일 열기’로 엽니다.</p><div class="row wrap"><button class="btn main" data-act="backup">모든 콘티 파일로 받기</button></div>`);
 
 /* ───────── 가운데 영상: 확장 ‘콘티 키맞춤’이 유튜브 화면 안에서 소리를 맡고, 여기서는 명령을 보내고 상태를 받는다 ───────── */
 const Tube = { id: '', for: '', state: '', frame: null, web: null, ping: 0, limit: 0, title: '', missing: false, win: '' }; // web: 확장 없이 공개 명령으로 다루는 영상, win: 작은 유튜브 창을 열어 둔 곡
@@ -3534,7 +3571,7 @@ const HELLO = [
     [pic(`<g fill="#CFCDF8"><rect x="16" y="32" width="64" height="3" rx="1.5"/><rect x="16" y="44" width="64" height="3" rx="1.5"/><rect x="16" y="56" width="64" height="3" rx="1.5"/><rect x="16" y="68" width="64" height="3" rx="1.5"/></g><path d="M41 27l25-6v33h-6V34l-13 3v26h-6z" ${HG}/><ellipse cx="38" cy="64" rx="9" ry="7" ${HG}/><ellipse cx="57" cy="55" rx="9" ry="7" ${HG}/>`), '콘티 제작', '곡마다 악보, 부를 키, 진행 순서를 채웁니다.'],
     [pic(`<path d="M20 26h56a8 8 0 018 8v26a8 8 0 01-8 8H46L32 80V68H20a8 8 0 01-8-8V34a8 8 0 018-8z" ${HG}/><g fill="#fff"><rect x="26" y="38" width="42" height="4" rx="2"/><rect x="26" y="50" width="28" height="4" rx="2" opacity=".7"/></g>`), 'PDF와 공유', '나갈 쪽을 미리 보고, PDF와 단톡방 글을 받습니다.']] },
   { t: '알아 두면 좋은 두 가지', d: '가입도 결제도 없습니다.', rows: [
-    [pic(`<rect x="14" y="22" width="68" height="44" rx="7" ${HG}/><rect x="36" y="66" width="24" height="7" ${PALE}/><rect x="28" y="73" width="40" height="5" rx="2.5" ${PALE}/><path d="M39 44l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`), '이 브라우저에만 저장됩니다', '다른 컴퓨터로 옮기려면 ‘지난 콘티’에서 파일로 받으세요.'],
+    [pic(`<rect x="14" y="22" width="68" height="44" rx="7" ${HG}/><rect x="36" y="66" width="24" height="7" ${PALE}/><rect x="28" y="73" width="40" height="5" rx="2.5" ${PALE}/><path d="M39 44l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`), '이 브라우저에만 저장됩니다', '로그인하면 다른 컴퓨터에서도 이어서 할 수 있습니다.'],
     [pic(`<path d="M24 34h14a9 9 0 1117 0h15a5 5 0 015 5v12a9 9 0 100 17v7a5 5 0 01-5 5H24a5 5 0 01-5-5V39a5 5 0 015-5z" ${HG}/>`), '크롬 확장은 없어도 됩니다', '설치하면 허용 창 없이 키를 찾고 바꿔 듣습니다. 방법은 사용법에 있습니다.']] }];
 function helloDialog(n = 0) {
   const p = HELLO[n], end = n === HELLO.length - 1, d = dlg(); d.className = 'hello'; d.setAttribute('aria-label', p.t);
@@ -3678,19 +3715,12 @@ async function takeText(text, out = false) { // out: 선곡 준비에서 넣은 
   }); if (S.at === 'choose' && mine.length && (added || !song())) select((mine.find((s) => s.out) || mine[0]).id);
   drawHeader(); const got = await fillIn(mine); if (!got && (added > 1 || g.date)) toast(`${added}곡을 넣었습니다.`, '되돌리기', A.undo); if (Cap.stream && Auto.on) Auto.run(mine.filter(wantsEar)); return true;
 }
-function drawHints(q) { // 지난 콘티에서 부른 곡 이름을 이어서 보여 준다
-  const w = plain(q), list = w && !/\n|https?:/.test(q) ? librarySongs().filter(({ s }) => plain(s.title).includes(w)).slice(0, 5) : []; $('#hints').innerHTML = list.map(({ s, c }) => `<button type="button" data-act="libadd" data-id="${s.id}" data-c="${c.id}">${tile(s.key)}<b>${esc(s.title)}</b><small>${esc(shortDay(c.date))}에 부름${s.sheets.length ? ', 악보 있음' : ''}</small></button>`).join('');
-}
 const dlg = () => $('#dlg');
 function openDialog(title, body, wide = false) {
   const d = dlg(); d.className = wide ? 'wide' : ''; d.removeAttribute('aria-label'); d.innerHTML = `<div class="dh"><h2>${title}</h2><button class="icon" data-act="closedlg" aria-label="닫기">${icon('x')}</button></div><div class="db">${body}</div>`; if (!d.open) d.showModal(); return d;
 }
 async function backup() { // 다른 컴퓨터나 ‘콘티북 켜기’ 쪽으로 옮길 때 쓰는 보관 파일
   await save(); const packs = []; for (const c of S.contis) { await needAssets(c); packs.push(packConti(c)); } download(JSON.stringify({ app: 'contibook', version: 1, all: packs }), `워십 노트 보관함 ${isoDay(new Date())}.json`, 'application/json'); toast(`콘티 ${packs.length}개를 담았습니다. 옮길 곳에서 ‘받은 파일 열기’로 여세요.`);
-}
-function librarySongs() { // 지난 콘티에 있던 곡, 제목이 같으면 가장 최근 것
-  const seen = new Set(S.conti.songs.map((s) => plain(s.title))), out = [];
-  [...S.contis].filter((c) => c.id !== S.conti.id).sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach((c) => c.songs.forEach((s) => { const k = plain(s.title); if (k && !seen.has(k)) { seen.add(k); out.push({ s, c }); } })); return out;
 }
 const fileBase = () => `${S.conti.date} ${S.conti.title}`.replace(/[\\/:*?"<>|]+/g, ' ').trim();
 function download(bytes, name, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }
@@ -3882,21 +3912,17 @@ addEventListener('paste', (e) => { if (Guide.el) { e.preventDefault(); e.stopImm
 addEventListener('hashchange', () => { if (location.hash === '#start') openGuide(); });
 
 /* ───────── 콘티북 고르기: 날짜별 콘티를 표지로 넘겨 보고, 보관함에서 찾는다 ───────── */
-const Shelf = { view: 'flow', at: 0, pos: 0, q: '', raf: 0, drag: null, list: [], pics: new Map(), wheel: 0 };
-const shelfDay = (iso) => { const [y, m, d] = (iso || '').split('-').map(Number); return m ? `${y === new Date().getFullYear() ? '' : `${y}년 `}${m}월 ${d}일` : '날짜 없음'; };
+const Shelf = { at: 0, pos: 0, q: '', raf: 0, drag: null, list: [], pics: new Map(), wheel: 0 };
+const shelfDay = (iso) => { const [y, m, d] = (iso || '').split('-').map(Number); return m ? `${y === new Date().getFullYear() || Math.abs(new Date(y, m - 1, d) - new Date()) < 9e9 ? '' : `${y}년 `}${m}월 ${d}일` : '날짜 없음'; };
 const shelfName = (c) => c.service || (/^(주일예배 )?찬양 콘티$/.test(c.title) ? '' : c.title) || '찬양 콘티';
 const shelfAll = () => [...S.contis].filter((c) => c.songs.length || c.begun || c.id !== S.conti.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.updated - b.updated); // 왼쪽이 지난 것, 오른쪽 끝이 가장 최근 것
 function contisDialog() {
-  const again = !!$('#dlg[open] .shelf'), was = Shelf.list[Shelf.at]?.id, d = openDialog('콘티북 고르기', `<div class="shelf"><div class="shelf-top" role="tablist"><button role="tab" data-shelf="flow">넘겨 보기</button><button role="tab" data-shelf="all">보관함 보기</button></div><div class="shelf-body"></div><div class="shelf-foot"><button class="btn s" data-act="new">새 콘티</button><button class="btn s" data-act="openfile">받은 파일 열기</button><button class="btn text s" data-act="demo">예시 보기</button><span class="grow"></span><small>${Cloud.me ? '내 계정에 저장됩니다' : '이 브라우저에만 저장됩니다'}</small><button class="btn text s" data-act="where">자세히</button>${S.contis.length ? '<button class="btn text s" data-act="backup">모두 파일로 받아 두기</button>' : ''}</div></div>`, true); d.classList.add('shelfd');
-  if (!again) Object.assign(Shelf, { view: 'flow', q: '' }); const el = $('.shelf', d);
-  el.addEventListener('click', (e) => { const b = e.target.closest('[data-shelf]'), c = e.target.closest('[data-pull]'); if (b) shelfView(b.dataset.shelf); else if (c) shelfView('flow', c.dataset.pull); });
-  el.addEventListener('input', (e) => { if (e.target.id === 'shelf-q') { Shelf.q = e.target.value; shelfGrid(); } });
-  el.addEventListener('keydown', (e) => { if (Shelf.view !== 'flow') { if (e.key === 'Enter' && e.target.id === 'shelf-q') { e.preventDefault(); $('.shelf-grid [data-pull]')?.click(); } return; } const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); shelfGo(Shelf.at + n); } else if (e.key === 'Enter' && e.target.matches('.shelf-rack')) { e.preventDefault(); $('.shelf-say .btn.main')?.click(); } });
-  shelfView(Shelf.view, was || S.conti.id);
+  const was = $('#dlg[open] .shelf') && Shelf.list[Shelf.at]?.id, d = openDialog('콘티북 넘겨 보기', '<div class="shelf"><div class="shelf-body"></div></div>', true); d.classList.add('shelfd');
+  $('.shelf', d).addEventListener('keydown', (e) => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); shelfGo(Shelf.at + n); } else if (e.key === 'Enter' && e.target.matches('.shelf-rack')) { e.preventDefault(); $('.shelf-say .btn.main')?.click(); } });
+  shelfView(was || S.conti.id);
 }
-function shelfView(view, id) {
-  Shelf.view = view; $$('.shelf-top button').forEach((b) => b.setAttribute('aria-selected', b.dataset.shelf === view)); glide($('.shelf-top'), 'shelf'); const body = $('.shelf-body');
-  if (view === 'all') { body.innerHTML = `<label class="shelf-find">${icon('search')}<input id="shelf-q" value="${esc(Shelf.q)}" placeholder="날짜, 예배 이름, 곡 이름으로 찾기" aria-label="보관함에서 찾기" autocomplete="off" spellcheck="false"></label><div class="shelf-grid"></div>`; shelfGrid(); $('#shelf-q').focus({ preventScroll: true }); return; }
+function shelfView(id) {
+  const body = $('.shelf-body');
   Shelf.list = [...shelfAll(), null]; const i = Shelf.list.findIndex((c) => c?.id === id); Shelf.at = Shelf.pos = i >= 0 ? i : Math.max(0, Shelf.list.length - 2);
   body.innerHTML = `<div class="shelf-rack" tabindex="0" role="listbox" aria-label="콘티북. 왼쪽 오른쪽 화살표로 넘깁니다">${Shelf.list.map((c, n) => (c ? `<div class="shelf-card" data-i="${n}" role="option" aria-label="${esc(`${shelfDay(c.date)} ${shelfName(c)}`)}"><canvas></canvas></div>` : `<div class="shelf-card add" data-i="${n}" role="option" aria-label="새 콘티"><div>${icon('plus')}<b>새 콘티</b></div></div>`)).join('')}</div><div class="shelf-say" aria-live="polite"></div>`;
   const rack = $('.shelf-rack'); rack.addEventListener('wheel', (e) => { e.preventDefault(); const v = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (Date.now() - Shelf.wheel < 130 || Math.abs(v) < 6) return; Shelf.wheel = Date.now(); shelfGo(Shelf.at + Math.sign(v)); }, { passive: false });
@@ -3916,17 +3942,120 @@ function shelfLay() { // 가운데는 반듯하게, 옆은 기울여 겹쳐 세�
   const rack = $('.shelf-rack'); if (!rack) return; const slim = rack.clientWidth < 500, gap = slim ? 84 : 122, first = slim ? 62 : 96;
   $$('.shelf-card', rack).forEach((c, i) => { const o = i - Shelf.pos, a = Math.max(-1, Math.min(1, o)), far = Math.abs(o), on = 1 - Math.min(1, far); c.style.transform = `translate(-50%,-50%) translateX(${(o * gap + a * first).toFixed(1)}px) translateZ(${(-80 * Math.min(1, far) - 30 * Math.max(0, far - 1)).toFixed(1)}px) rotateY(${(-a * 42).toFixed(2)}deg)`; c.style.zIndex = 100 - Math.round(far * 10); c.style.visibility = far > 5 ? 'hidden' : ''; c.style.filter = on > 0.98 ? 'none' : `opacity(${(0.5 + on * 0.5).toFixed(2)})`; if (far < 6 && Shelf.list[i]) shelfCover($('canvas', c), Shelf.list[i]); });
 }
-function shelfGrid() {
-  const w = plain(Shelf.q), num = Shelf.q.replace(/\s/g, ''), list = shelfAll().reverse().filter((c) => !w || [shelfDay(c.date), shortDay(c.date), c.date, c.service, c.title, c.leader, ...c.songs.map((s) => s.title)].some((t) => t && (plain(t).includes(w) || t.replace(/\s/g, '').includes(num)))), el = $('.shelf-grid');
-  el.innerHTML = list.map((c) => `<button data-pull="${c.id}"><canvas></canvas><b>${esc(shelfDay(c.date))}</b><small>${esc(shelfName(c))}</small><small>${esc(setSongs(c).map((s) => s.title).join(', '))}</small></button>`).join('') || `<p class="empty">${Shelf.q ? `‘${esc(Shelf.q)}’에 맞는 콘티북이 없습니다.` : '아직 저장된 콘티북이 없습니다.'}</p>`;
-  const eye = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { eye.unobserve(e.target); shelfCover($('canvas', e.target), list.find((c) => c.id === e.target.dataset.pull)); } }), { root: el, rootMargin: '200px' }); $$('button', el).forEach((b) => eye.observe(b));
-}
 async function shelfCover(cv, c) { // 표지는 PDF와 같은 그리개로 한 번만 그려 두고 쓴다
   if (cv.dataset.ok) return; cv.dataset.ok = '1'; const id = `${c.id} ${c.updated}`; let pic = Shelf.pics.get(id);
   if (!pic) { pic = (async () => { for (const a of [c.logo, ...(c.photos || [])].filter((x) => x && !Assets.has(x))) { const v = await Cloud.asset(a).catch(() => null); if (v) Assets.set(a, { ...v, img: await loadImage(v.url) }); } await new Promise((r) => setTimeout(r)); const o = document.createElement('canvas'); o.width = 520; o.height = Math.round(520 * PH / PW); hideFor(c); try { drawPage(o.getContext('2d'), c, coverPages(c)[0], 520 / PW, {}, ''); } finally { hideFor(S.conti); } return o; })(); Shelf.pics.set(id, pic); if (Shelf.pics.size > 80) Shelf.pics.delete(Shelf.pics.keys().next().value); }
   try { const o = await pic; cv.width = o.width; cv.height = o.height; cv.getContext('2d').drawImage(o, 0, 0); } catch (e) { console.error(e); Shelf.pics.delete(id); }
 }
 
+/* ───────── 내 악보함 ─────────
+   콘티를 저장하면 그 안의 곡이 저절로 쌓인다. 곡 하나에 '언제 어떤 키로 불렀나'(uses)와 그때의 곡 그대로(takes: 키, 송폼, 악보)를 모은다.
+   콘티에 넣을 때는 복사해 넣으므로, 이번 콘티를 고쳐도 지난 콘티는 그대로다. 콘티를 지워도 악보함의 기록은 남는다.
+   보관함의 assets 칸에 'song:곡 id'로 둔다. 칸을 새로 만들면 예전 창이 열려 있을 때 저장이 막히기 때문이다. */
+const flat = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x)); // 서버는 칸 순서를 바꿔 돌려준다. 순서만 다른 것은 같은 것으로 본다
+const Lib = {
+  list: new Map(), timer: 0, sel: '', key: null, q: '', shown: '',
+  idOf(name) { let a = 2166136261, b = 5381; for (const ch of name) { const n = ch.codePointAt(0); a = Math.imul(a ^ n, 16777619) >>> 0; b = (Math.imul(b, 33) + n) >>> 0; } return `s${a.toString(36)}${b.toString(36)}`.padEnd(8, '0'); },
+  async load() { const rows = Store.ok ? await Store.run('assets', 'readonly', (s) => s.getAll(IDBKeyRange.bound('song:', 'song;'))) : [...Store.mem.assets.values()].filter((x) => x.id.startsWith('song:')); rows.forEach(({ r }) => this.list.set(r.id, r)); },
+  put(r) { this.list.set(r.id, r); return Store.put('assets', { id: `song:${r.id}`, r }); },
+  keep(r) { r.updated = Date.now(); this.put(r).catch(console.error); Cloud.touch(); },
+  all() { return [...this.list.values()].filter((r) => !r.gone && r.takes.length); },
+  find(title) { const t = plain(title || ''); return t ? this.all().find((r) => r.names.includes(t)) || null : null; },
+  takes(r, skip) { return r.takes.filter((t) => t.from !== skip).sort((a, b) => b.d.localeCompare(a.d)); },
+  assets(r) { return assetIds({ songs: r.takes.map((t) => t.s) }); },
+  keys(r) { const n = new Map(); const t = isoDay(new Date()); Object.values(r.uses).forEach((u) => u.k && n.set(u.k, (n.get(u.k) || 0) + (u.d <= t ? 1 : 0))); return [...n].map(([k, c]) => ({ k, c })).sort((a, b) => b.c - a.c); },
+  sung(r) { const t = isoDay(new Date()); return Object.values(r.uses).filter((u) => u.d <= t); },
+  when(r) { const d = this.sung(r).map((u) => u.d).sort().pop(); return d ? `${shelfDay(d)}에 부름` : `${shelfDay(this.last(r))}에 부를 곡`; },
+  last(r) { return Object.values(r.uses).map((u) => u.d).sort().pop() || ''; },
+  pick(r, key = null, skip) { // 콘티에 넣을 곡 한 벌. 고른 키로 부른 가장 최근 것이고, 그때 악보나 송폼이 없었으면 다른 때 것으로 채운다
+    const list = this.takes(r, skip), base = (key !== null && list.find((t) => t.s.key === key)) || list[0]; if (!base) return null;
+    const s = fixConti({ songs: [JSON.parse(JSON.stringify(base.s))] }).songs[0], fill = (has, names) => { if (has(s)) return; const t = list.find((x) => has(x.s)); if (t) names.forEach((k) => { s[k] = JSON.parse(JSON.stringify(t.s[k])); }); };
+    fill(hasSheet, ['sheets', 'sheetKey', 'chart', 'chartKey']); fill((x) => x.form.length, ['form']); s.title = r.title; return s;
+  },
+  search(q) { const w = plain(q), have = new Set(S.conti.songs.map((s) => plain(s.title))); return w ? this.all().filter((r) => r.names.some((n) => n.includes(w)) && !r.names.some((n) => have.has(n)) && this.takes(r, S.conti.id).length).sort((a, b) => (b.names.some((n) => n.startsWith(w)) - a.names.some((n) => n.startsWith(w))) || this.last(b).localeCompare(this.last(a))).slice(0, 5) : []; },
+  learn(c) { // 콘티 하나를 읽어 악보함을 맞춘다. 바뀐 곡만 저장한다
+    if (!c?.begun) return; const on = new Set();
+    for (const s of setSongs(c)) {
+      const t = plain(s.title); if (!t) continue; const cut = [...this.list.values()].find((r) => r.cut && r.names.includes(t)); if (cut && c.updated <= cut.cut) { on.add(cut.id); continue; } // 악보함에서 지운 곡은 그 뒤에 고친 콘티에서만 다시 쌓인다
+      const old = this.find(s.title), r = old ? JSON.parse(JSON.stringify(old)) : { id: this.idOf(t), title: s.title.trim(), names: [t], uses: {}, takes: [], updated: 0 }; if (on.has(r.id)) continue; on.add(r.id);
+      r.uses[c.id] = { d: c.date || '', k: s.key || '' }; r.takes = [...r.takes.filter((x) => x.from !== c.id), { from: c.id, d: c.date || '', s: JSON.parse(JSON.stringify({ ...s, out: false, join: '', part: '', slot: '', doubt: [] })) }].sort((a, b) => b.d.localeCompare(a.d) || a.from.localeCompare(b.from));
+      while (r.takes.length > 10) { const i = r.takes.findLastIndex((x, n) => r.takes.some((y, m) => m < n && y.s.key === x.s.key && (hasSheet(y.s) || !hasSheet(x.s)))); r.takes.splice(i < 0 ? r.takes.length - 1 : i, 1); }
+      if (!old || flat(r) !== flat(old)) this.keep(r);
+    }
+    for (const r of this.all()) if (r.uses[c.id] && !on.has(r.id)) { const n = JSON.parse(JSON.stringify(r)); delete n.uses[c.id]; n.takes = n.takes.filter((x) => x.from !== c.id); n.gone = !n.takes.length; this.keep(n); } // 이름을 적는 중이었거나 콘티에서 뺀 곡
+  },
+  later(c) { clearTimeout(this.timer); this.timer = setTimeout(() => { this.learn(c); if (S.at === 'lib') drawLib(); }, 1500); },
+  join(a, b) { // 같은 곡 두 줄을 하나로. 이름과 지운 표시는 나중에 고친 쪽을 따른다
+    const [x, y] = (a.updated || 0) >= (b.updated || 0) ? [b, a] : [a, b], by = new Map([...x.takes, ...y.takes].map((t) => [t.from, t])), r = { ...x, ...y, id: a.id, names: [...new Set([...a.names, ...b.names])].sort(), uses: { ...x.uses, ...y.uses }, takes: [...by.values()].sort((p, q) => q.d.localeCompare(p.d) || p.from.localeCompare(q.from)).slice(0, 10) }; return r;
+  },
+};
+async function fromLib(r, key, out) { // 악보함의 곡을 이번 콘티에 복사해 넣는다
+  const from = Lib.pick(r, key, key === null ? S.conti.id : undefined); let s = null; edit((c) => { s = { ...newSong(r.title), link: from.link, out }; c.songs = out ? [...c.songs, s] : [...c.songs.filter((x) => !x.out), s, ...c.songs.filter((x) => x.out)]; });
+  await bring(songById(s.id), { s: from }); const got = songById(s.id); drawHeader(); return got;
+}
+const libBack = () => { A.undo(); A.undo(); drawHeader(); };
+
+/* ───────── 내 콘티: 이번 주 콘티와 새 콘티가 맨 위, 지난 콘티는 표지로 고른다 ───────── */
+const inPlace = () => S.at === 'home' || S.at === 'lib', realContis = () => S.contis.filter((c) => c.songs.length || c.begun);
+const land = () => { S.at = realContis().length ? 'home' : 'board'; }; // 콘티가 하나도 없으면 바로 새 콘티를 만드는 화면이 나온다
+const dayFull = (iso) => { const d = new Date(`${iso}T00:00`); return Number.isNaN(+d) ? '날짜 없음' : `${shelfDay(iso)} (${'일월화수목금토'[d.getDay()]})`; };
+const daysTo = (iso) => Math.round((new Date(`${iso}T00:00`) - new Date(`${isoDay(new Date())}T00:00`)) / 864e5);
+function weekCard(c) {
+  const ins = setSongs(c), n = ins.filter(hasSheet).length, d = daysTo(c.date), ready = ins.length && ins.every((s) => songState(s).ok), nums = songNumbers(c);
+  return `<article class="week"><button class="cov" data-act="open" data-id="${c.id}" tabindex="-1" aria-hidden="true"><canvas></canvas></button><div class="wk"><p class="when">${d ? `${d}일 남았어요` : '오늘이에요'}</p><h2>${esc(dayFull(c.date))} <span>${esc(shelfName(c))}</span></h2>
+  ${ins.length ? `<ol>${ins.slice(0, 6).map((s) => `<li>${tile(s.key)}<span>${esc(nums.get(s.id) || '')}${esc(s.title || '제목 없는 곡')}</span></li>`).join('')}</ol>${ins.length > 6 ? `<p class="hint">외 ${ins.length - 6}곡</p>` : ''}` : `<p class="none">${c.songs.length ? `후보 ${c.songs.length}곡이 있습니다. 부를 곡을 정해 보세요.` : '아직 곡이 없습니다. 첫 곡을 넣어 보세요.'}</p>`}
+  <div class="go"><button class="btn main" data-act="open" data-id="${c.id}">${ready ? '콘티 열기' : '이어서 만들기'}${icon('go')}</button>${ins.length ? `<small>${ready ? '준비를 마쳤습니다' : n < ins.length ? `악보 ${n}/${ins.length}` : '키와 진행 순서를 확인하세요'}</small>` : ''}<span class="grow"></span><button class="icon" data-act="delconti" data-id="${c.id}" title="지우기" aria-label="${esc(dayFull(c.date))} 콘티 지우기">${icon('trash')}</button></div></div></article>`;
+}
+function drawHome() {
+  const el = $('#home'); if (!el.firstElementChild) {
+    el.innerHTML = `<div class="hm"><div class="hmtop"><h1></h1><button class="btn" data-act="new">${icon('plus')}새 콘티</button></div><div class="weeks"></div><div class="hmbar"><h2>지난 콘티</h2><span class="grow"></span><button class="btn text" data-act="flow">크게 넘겨 보기</button><label class="shelf-find">${icon('search')}<input id="hm-q" placeholder="날짜, 예배, 곡 이름으로 찾기" aria-label="콘티 찾기" autocomplete="off" spellcheck="false"></label></div><div class="shelf-grid"></div></div>`;
+    $('#hm-q').addEventListener('input', (e) => { Shelf.q = e.target.value; drawHome(); }); $('#hm-q').value = Shelf.q;
+  }
+  const today = isoDay(new Date()), all = shelfAll(), coming = all.filter((c) => c.date >= today), past = all.filter((c) => !(c.date >= today)).reverse(), near = coming.some((c) => daysTo(c.date) < 7), q = Shelf.q.trim(), w = plain(q), num = q.replace(/\s/g, ''), old = past.find((c) => setSongs(c).length);
+  const hits = q ? all.reverse().filter((c) => [shelfDay(c.date), shortDay(c.date), c.date, c.service, c.title, c.leader, ...c.songs.map((s) => s.title)].some((t) => t && ((w && plain(t).includes(w)) || t.replace(/\s/g, '').includes(num)))) : past;
+  $('h1', el).textContent = near || !coming.length ? '이번 주 콘티' : '다가오는 콘티'; $('.hmtop .btn', el).hidden = !coming.length; $('.hmtop', el).hidden = $('.weeks', el).hidden = !!q;
+  $('.weeks', el).innerHTML = coming.length ? coming.map(weekCard).join('') : `<article class="week empty"><div class="wk"><h2>${esc(dayFull(nextSunday()))} 콘티를 준비해 볼까요?</h2><p class="none">${old ? '새로 만들어도 되고, 지난 콘티를 복사해서 곡만 바꿔도 됩니다.' : '날짜와 예배 이름을 적고 곡을 넣으면 됩니다.'}</p><div class="go"><button class="btn main" data-act="new">새 콘티 만들기${icon('go')}</button>${old ? `<button class="btn" data-act="copy" data-id="${old.id}">${esc(shelfDay(old.date))} 콘티 복사해서 시작</button>` : ''}</div></div></article>`;
+  coming.forEach((c, i) => shelfCover($$('.weeks canvas', el)[i], c));
+  $('.hmbar', el).hidden = !past.length && !q; $('.hmbar h2', el).textContent = q ? `찾은 콘티 ${hits.length}개` : '지난 콘티'; $('.hmbar .btn', el).hidden = !!q || past.length < 3;
+  const grid = $('.shelf-grid', el); grid.innerHTML = hits.map((c) => `<div class="book"><button data-act="open" data-id="${c.id}"><canvas></canvas><b>${esc(shelfDay(c.date))}</b><small>${esc(shelfName(c))}</small><small>${esc(setSongs(c).map((s) => s.title).join(', ')) || '아직 곡이 없습니다'}</small></button><div><button class="btn s" data-act="copy" data-id="${c.id}">복사해서 시작</button><button class="icon" data-act="delconti" data-id="${c.id}" title="지우기" aria-label="${esc(shelfDay(c.date))} 콘티 지우기">${icon('trash')}</button></div></div>`).join('') || (q ? `<p class="empty">‘${esc(q)}’에 맞는 콘티가 없습니다. 날짜는 ‘12월 27일’이나 ‘12/27’처럼 적어 보세요.</p>` : '');
+  Shelf.eye?.disconnect(); const eye = Shelf.eye = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { eye.unobserve(e.target); shelfCover($('canvas', e.target), hits[$$('.book', grid).indexOf(e.target)]); } }), { root: el, rootMargin: '200px' }); $$('.book', grid).forEach((b) => eye.observe(b));
+}
+
+/* ───────── 내 악보함 화면: 왼쪽에서 곡을 고르고, 오른쪽에서 키별 악보를 본다 ───────── */
+function drawLib() {
+  const el = $('#lib'); if (!el.firstElementChild) {
+    el.innerHTML = `<div class="lblist"><h1>내 악보함</h1><label class="shelf-find">${icon('search')}<input id="lb-q" placeholder="곡 이름으로 찾기" aria-label="악보함에서 찾기" autocomplete="off" spellcheck="false"></label><div class="lbrows"></div></div><div class="lbone"></div>`;
+    $('#lb-q').addEventListener('input', (e) => { Lib.q = e.target.value; Lib.sel = ''; Lib.key = null; drawLib(); }); $('.lbone', el).addEventListener('change', (e) => { if (e.target.id === 'lb-name') libRename(e.target.value); });
+  }
+  const w = plain(Lib.q), all = Lib.all(), list = all.filter((r) => !w || r.names.some((n) => n.includes(w))).sort((a, b) => Lib.last(b).localeCompare(Lib.last(a)) || a.title.localeCompare(b.title)), r = list.find((x) => x.id === Lib.sel) || list[0], one = $('.lbone', el), rows = $('.lbrows', el), top = rows.scrollTop;
+  el.classList.toggle('none', !all.length); Lib.sel = r?.id || '';
+  rows.innerHTML = list.map((x) => `<button data-act="libsel" data-id="${x.id}" ${x === r ? 'aria-current="true"' : ''}>${tile(Lib.takes(x)[0].s.key)}<span><b>${esc(x.title)}</b><small>${esc(Lib.when(x))}</small></span></button>`).join('') || (all.length ? `<p class="hint">‘${esc(Lib.q)}’이 든 곡이 없습니다.</p>` : ''); rows.scrollTop = top;
+  if (!r) { Lib.shown = ''; one.innerHTML = all.length ? '' : '<div class="nosong"><h2>아직 모아 둔 곡이 없습니다</h2><p>콘티에 곡을 넣으면 키, 송폼, 악보가 여기에 저절로 모입니다. 다음에 같은 곡을 부를 때 그대로 꺼내 쓸 수 있습니다.</p><div class="row wrap"><button class="btn main" data-act="new">새 콘티 만들기</button></div></div>'; return; }
+  const keys = Lib.keys(r), takes = Lib.takes(r); if (!keys.some((k) => k.k === Lib.key)) Lib.key = takes[0].s.key; const s = Lib.pick(r, Lib.key), c = S.conti, have = c.songs.some((x) => r.names.includes(plain(x.title))), stamp = `${r.id} ${r.updated} ${Lib.key} ${c.id} ${c.begun} ${have}`; if (stamp === Lib.shown) return; Lib.shown = stamp;
+  one.innerHTML = `<div class="lbhead"><input class="titlein" id="lb-name" value="${esc(r.title)}" aria-label="곡 이름" title="눌러서 이름을 고칩니다" spellcheck="false"><button class="btn main" data-act="libput" ${have ? 'disabled' : ''}>${have ? '이번 콘티에 있는 곡입니다' : c.begun ? `${esc(shelfDay(c.date))} 콘티에 넣기` : '이 곡으로 새 콘티 시작'}</button></div>
+  <p class="lbsum">${Lib.sung(r).length ? `지금까지 ${Lib.sung(r).length}번 불렀고, 마지막은 ${esc(shelfDay(Lib.sung(r).map((u) => u.d).sort().pop()))}입니다.` : `${esc(shelfDay(Lib.last(r)))}에 처음 부를 곡입니다.`}</p>
+  ${keys.length ? `<div class="lbkeys" role="group" aria-label="부른 키">${keys.map(({ k, c: n }) => `<button data-act="libkey" data-k="${esc(k)}" aria-pressed="${k === Lib.key}">${tile(k)}<span>${n ? `${n}번` : '이번에'}</span></button>`).join('')}</div>` : ''}
+  ${s.form.length ? `<div class="lbform"><h3>송폼</h3><div class="chips">${s.form.map((f) => `<span class="chip" style="${f.kind === 'UP' ? '--b:#F0F0F7;--f:#15161F;--l:transparent' : chipLook(f.kind)}">${esc(formLabel(f))}${f.times > 1 ? ` ×${f.times}` : ''}</span>`).join('')}</div></div>` : ''}
+  <div class="lbsheet">${hasSheet(s) ? '' : '<p class="hint">아직 악보가 없습니다. 콘티에서 악보를 넣으면 여기에도 모입니다.</p>'}</div><div class="lbend"><button class="btn text s" data-act="libsame">같은 곡 합치기</button><button class="btn text s" data-act="libcut">악보함에서 지우기</button></div>`; one.scrollTop = 0;
+  if (hasSheet(s)) libPaper($('.lbsheet', one), s, 1240);
+}
+async function libPaper(box, s, w, only) { // PDF에 나가는 모양 그대로, 그때 부른 키로 그린다
+  const c = { ...newConti(), songs: [s] }; await needAssets(c).catch(console.error); if (!box.isConnected) return; try { const pages = buildPages(c, { cover: false }), n = only ? 1 : pages.length; box.replaceChildren(...Array.from({ length: n }, (x, i) => pageCanvas(c, pages, i, w, {}))); } finally { hideFor(S.conti); }
+}
+function libRename(v) {
+  const r = Lib.list.get(Lib.sel), t = plain(v); if (!r || !t || v.trim() === r.title) { Lib.shown = ''; drawLib(); return; } const same = Lib.all().find((x) => x !== r && x.names.includes(t)); if (same) { libMerge(same, r, v.trim()); return; }
+  Lib.keep({ ...r, title: v.trim(), names: [...new Set([...r.names, t])] }); drawLib(); toast('곡 이름을 고쳤습니다. 지난 콘티에 적힌 이름은 그대로입니다.');
+}
+function libMerge(a, b, title = a.title) { // b를 a에 합친다
+  const was = [a, b].map((r) => JSON.stringify(r)); Lib.keep({ ...Lib.join(a, b), title, gone: false }); Lib.keep({ ...b, uses: {}, takes: [], names: [], gone: true }); Lib.sel = a.id; Lib.key = null; if (dlg().open) dlg().close(); drawLib(); toast(`‘${title}’ 하나로 합쳤습니다.`, '되돌리기', () => { was.forEach((j) => Lib.keep(JSON.parse(j))); drawLib(); });
+}
+function drawHints(q, box = $('#hints')) { // 곡 이름을 적으면 내 악보함이 먼저 나온다. 쉼표로 여러 곡을 적을 때는 마지막에 적는 곡을 본다
+  if (!box) return; const list = /\n|https?:/.test(q) ? [] : Lib.search(q.split(',').pop());
+  box.innerHTML = list.length ? `<p>내 악보함</p>${list.map((r) => { const t = Lib.takes(r, S.conti.id), s = Lib.pick(r, null, S.conti.id), a = s.sheets[0]?.asset; return `<button type="button" data-act="libadd" data-id="${r.id}">${tile(s.key)}<span><b>${esc(r.title)}</b><small>${esc(shelfDay(t[0].d))}${s.key ? ` ${esc(s.key)}키` : ''}${hasSheet(s) ? '' : ', 악보 없음'}</small></span>${a ? `<img data-a="${a}" alt="">` : ''}</button>`; }).join('')}` : '';
+  $$('img[data-a]', box).forEach(async (im) => { const a = Assets.get(im.dataset.a) || await Cloud.asset(im.dataset.a).catch(() => null); if (a) im.src = a.url; else im.remove(); });
+}
+
+const libSheets = (s) => { const r = Lib.find(s.title), seen = new Set([s.sheets[0]?.asset || s.chart.trim()]); return r ? Lib.takes(r, S.conti.id).filter((t) => { const k = t.s.sheets[0]?.asset || t.s.chart.trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; }) : []; }; // 같은 악보는 한 번만
 /* ───────── 단추와 입력 연결, 시작 ───────── */
 function pickFiles(accept, multiple, fn) { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = multiple; i.onchange = () => i.files.length && fn([...i.files]); i.click(); }
 async function demoConti() {
@@ -3975,7 +4104,7 @@ const A = {
   files: (el) => { const id = el.dataset.id || (onSong() && S.sel !== 'cover' ? S.sel : null); pickFiles('image/*,.pdf,application/pdf', true, (f) => importFiles(f, id)); }, findchords: () => findAgain(song()), allsure: () => edit(() => song().sheets.forEach((x) => x.marks.forEach((m) => { if (m.type === 'chord') m.sure = true; }))),
   sheetdel: (el) => { edit(() => song().sheets.splice(+el.dataset.i, 1)); toast('악보를 지웠습니다.', '되돌리기', A.undo); }, sheetup: (el) => edit(() => moveIn(song().sheets, +el.dataset.i, el.dataset.i - 1)), crop: (el) => cropDialog(song(), +el.dataset.i), rotate: (el) => rotateSheet(song(), +el.dataset.i),
   chartopen: () => { if (S.big) { S.fit = 'page'; S.scale = 1; } S.fold = S.big = false; S.tab = 'sheet'; S.open.add('chart'); if (innerWidth < 821) S.view = 'panel'; drawHeader(); drawPanel('#chart'); $('#chart')?.scrollIntoView({ block: 'center' }); },
-  door: () => (Cloud.can ? Cloud.dialog() : doorOpen('role')), account: () => Cloud.dialog(), role: () => { dlg().close(); doorOpen('role'); }, login: () => { dlg().close(); doorOpen('login'); }, logout: (el) => Cloud.leave(el.dataset.sure === '1'), moveup: () => Cloud.move(true), moveno: () => Cloud.move(false),
+  door: () => Cloud.dialog(), account: () => Cloud.dialog(), role: () => { dlg().close(); doorOpen('role'); }, login: () => { dlg().close(); doorOpen('login'); }, logout: (el) => Cloud.leave(el.dataset.sure === '1'), moveup: () => Cloud.move(true), moveno: () => Cloud.move(false),
   mono: () => edit(() => { const s = song(); s.mono = !s.mono; }), // 악보 원본은 두고 보이는 모양만 바꾼다
   tool: (el) => { const k = el.dataset.k, s = song(); closePop(); if (S.conti.hide.includes(k)) { edit((c) => { c.hide = c.hide.filter((x) => x !== k); }); toast('PDF에서 빼 두었던 표시를 다시 켰습니다.'); } if (S.tool?.type === k) S.tool = null; else { S.tool = { type: k }; if (k === 'form') { const used = new Set(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'form').map((m) => m.text))); if (!s.form.length) { goSec('form'); toast('붙일 구간 이름이 없습니다. 오른쪽 ‘송폼’에서 구간 단추를 먼저 눌러 주세요.'); } else S.tool.f = s.form.find((f) => f.kind !== 'UP' && !used.has(formLabel(f))) || s.form.find((f) => f.kind !== 'UP') || { kind: 'V', n: '1' }; } } if (innerWidth < 821) { S.view = 'stage'; drawHeader(); } drawStage(); if (S.tool?.f) $('.tools .tip').textContent = `${formLabel(S.tool.f)} 자리를 누르세요`; },
   formadd: (el) => { const list = song().form, f = parseFormToken(el.dataset.k); if (BAR_KINDS.includes(f.kind)) f.bars = list.findLast((x) => x.kind === f.kind && x.bars)?.bars || 4; pickForm(list.length); edit(() => song().form.push(f)); }, // 마디 수는 4마디에서 시작하고, 같은 구간을 또 넣으면 앞에서 적은 수를 따른다
@@ -3990,10 +4119,17 @@ const A = {
   photoadd: () => pickFiles('image/*', true, async (list) => { const ids = await smallAssets(list.slice(0, 4 - S.conti.photos.length), 1400); if (ids.length) edit((c) => { c.photos.push(...ids); }); }), photodel: (el) => { edit((c) => c.photos.splice(+el.dataset.i, 1)); toast('사진을 뺐습니다.', '되돌리기', A.undo); },
   logoadd: () => pickFiles('image/*', false, async (list) => { const [id] = await smallAssets(list, 700); if (id) edit((c) => { c.logo = id; }); }), logodel: () => edit((c) => { c.logo = ''; }),
   new: async () => { await openConti(newConti()); dlg().close(); firstBox();
-  }, demo: async () => { dlg().close(); toast('예시 콘티를 펼치고 있습니다.'); const c = await demoConti(); await openConti(c); await save(); toast('예시입니다. 곡을 누르면 악보와 키가 한 화면에 나옵니다.'); }, contis: async () => { await save(); contisDialog(); }, openfile: () => pickFiles('.html,.json,text/html', false, (f) => openHandoff(f[0])),
-  open: async (el) => { const c = fixConti(await Store.get('contis', el.dataset.id)); await openConti(c); dlg().close(); }, copy: async (el) => { const c = fixConti(JSON.parse(JSON.stringify(S.contis.find((x) => x.id === el.dataset.id)))); c.id = uid(); c.begun = true; c.date = nextSunday(); c.made = c.updated = Date.now(); await openConti(c); dlg().close(); await save(); toast('지난 콘티를 복사했습니다. 이번 주에 맞게 고치세요.'); },
-  delconti: async (el) => { const c = S.contis.find((x) => x.id === el.dataset.id); if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.outerHTML = `<button class="btn s danger" data-act="delconti" data-id="${c.id}" data-sure="1">정말 지우기</button>`; return; } S.contis = S.contis.filter((x) => x !== c); await Store.del('contis', c.id); Cloud.drop(c.id); if (S.conti?.id === c.id) { S.started = false; await openConti(newConti()); } contisDialog(); drawRail(); },
-  libadd: async (el) => { const from = S.contis.find((c) => c.id === el.dataset.c).songs.find((s) => s.id === el.dataset.id); $('#say').value = ''; drawHints(''); let s = null; edit((c) => { s = { ...newSong(from.title), link: from.link }; c.songs = [...c.songs.filter((x) => !x.out), s, ...c.songs.filter((x) => x.out)]; }); drawHeader(); const p = S.contis.find((c) => c.id === el.dataset.c); await bring(songById(s.id), { c: p, s: from }); toast(`${from.title}을 키와 악보까지 가져왔습니다.`, '되돌리기', () => { A.undo(); A.undo(); }); $('#say').focus(); },
+  }, demo: async () => { dlg().close(); toast('예시 콘티를 펼치고 있습니다.'); const c = await demoConti(); await openConti(c); await save(); toast('예시입니다. 곡을 누르면 악보와 키가 한 화면에 나옵니다.'); }, contis: async () => { await save(); if (dlg().open) dlg().close(); goStage('home'); }, openfile: () => pickFiles('.html,.json,text/html', false, (f) => openHandoff(f[0])),
+  open: async (el) => { const c = fixConti(await Store.get('contis', el.dataset.id)); await openConti(c); dlg().close(); if (!c.begun && c.songs.length) goStage('choose'); }, copy: async (el) => { const c = fixConti(JSON.parse(JSON.stringify(S.contis.find((x) => x.id === el.dataset.id)))); c.id = uid(); c.begun = true; c.date = nextSunday(); for (let d = new Date(`${c.date}T00:00`); S.contis.some((x) => x.begun && x.date === c.date);) { d.setDate(d.getDate() + 7); c.date = isoDay(d); } c.service = ''; c.ment = ''; c.made = c.updated = Date.now(); await openConti(c); dlg().close(); await save(); toast(`${shelfDay(c.date)} 콘티로 복사했습니다. 예배 이름을 적고 곡을 바꿔 보세요.`); $('.svc')?.focus(); },
+  delconti: async (el) => { const c = S.contis.find((x) => x.id === el.dataset.id); if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.outerHTML = `<button class="btn s danger" data-act="delconti" data-id="${c.id}" data-sure="1">정말 지우기</button>`; return; } S.contis = S.contis.filter((x) => x !== c); await Store.del('contis', c.id); Cloud.drop(c.id); if (S.conti?.id === c.id) { S.started = false; await openConti(newConti(), S.at); S.started = true; } if (dlg().open) contisDialog(); if (S.at === 'home' && !realContis().length) { goStage('board'); firstBox(); } else drawRail(); },
+  libadd: async (el) => { const r = Lib.list.get(el.dataset.id), box = el.closest('form').querySelector('textarea'), out = box.id === 'cand'; box.value = box.value.split(',').slice(0, -1).join(','); drawHints('', el.closest('.hints')); sizeSay(); const s = await fromLib(r, null, out); if (out) { S.put = ''; select(s.id); } toast(`‘${r.title}’을 지난번 ${[s.key && '키', s.form.length && '송폼', hasSheet(s) && '악보'].filter(Boolean).join(', ') || '이름'}까지 그대로 넣었습니다.`, '되돌리기', libBack); (out ? $('#cand') : box)?.focus({ preventScroll: true }); },
+  lib: async () => { await save(); if (dlg().open) dlg().close(); clearTimeout(Lib.timer); Lib.learn(S.conti); goStage('lib'); }, libsel: (el) => { Lib.sel = el.dataset.id; Lib.key = null; drawLib(); $('.lbrows [aria-current]')?.focus({ preventScroll: true }); }, libkey: (el) => { Lib.key = el.dataset.k; drawLib(); },
+  libput: async () => { const r = Lib.list.get(Lib.sel); await fromLib(r, Lib.key, false); toast(`‘${r.title}’을 ${shelfDay(S.conti.date)} 콘티에 넣었습니다.`, '콘티로 가기', () => goBoard()); },
+  libcut: () => { const r = Lib.list.get(Lib.sel), was = JSON.stringify(r); Lib.keep({ ...r, uses: {}, takes: [], gone: true, cut: Date.now() }); Lib.sel = ''; Lib.key = null; drawLib(); toast(`‘${r.title}’을 악보함에서 지웠습니다. 콘티는 그대로입니다.`, '되돌리기', () => { Lib.keep(JSON.parse(was)); Lib.sel = r.id; drawLib(); }); },
+  libsame: () => { const r = Lib.list.get(Lib.sel), rest = Lib.all().filter((x) => x !== r).sort((a, b) => a.title.localeCompare(b.title)); openDialog(`‘${esc(r.title)}’과 같은 곡 고르기`, rest.length ? `<p class="hint">고른 곡의 기록과 악보가 ‘${esc(r.title)}’ 하나로 모입니다.</p><div class="lbrows same">${rest.map((x) => `<button data-act="libmerge" data-id="${x.id}">${tile(Lib.takes(x)[0].s.key)}<span><b>${esc(x.title)}</b><small>${esc(Lib.when(x))}</small></span></button>`).join('')}</div>` : '<p>악보함에 다른 곡이 없습니다.</p>'); }, libmerge: (el) => libMerge(Lib.list.get(Lib.sel), Lib.list.get(el.dataset.id)),
+  sheetlib: () => { const s = song(), list = libSheets(s); openDialog('내 악보함에서 고르기', `<p class="hint">고른 악보로 바뀝니다. 지금 부를 키는 그대로입니다.</p><div class="lbpick">${list.map((t, i) => `<button data-act="sheettake" data-n="${i}"><div></div><b>${t.s.sheetKey || t.s.chartKey || t.s.key ? `${esc(t.s.sheetKey || t.s.chartKey || t.s.key)}키 악보` : '키를 모르는 악보'}</b><small>${esc(shelfDay(t.d))}에 씀</small></button>`).join('')}</div>`, true); list.forEach((t, i) => { const x = fixConti({ songs: [JSON.parse(JSON.stringify(t.s))] }).songs[0]; x.key = ''; libPaper($$('.lbpick button>div')[i], x, 520, true); }); },
+  sheettake: async (el) => { const s = song(), t = JSON.parse(JSON.stringify(libSheets(s)[+el.dataset.n].s)); dlg().close(); await needAssets({ songs: [t] }); edit(() => { ['sheets', 'sheetKey', 'chart', 'chartKey'].forEach((k) => { s[k] = t[k]; }); }); S.page = pageOf(s.id); drawStage(); toast('악보를 바꿨습니다.', '되돌리기', A.undo); },
+  flow: async () => { await save(); contisDialog(); },
   export: () => goStage('send'), fix: (el) => { if (/코드/.test(el.textContent)) S.open.add('reads'); select(el.dataset.id); goSec(el.dataset.t); }, outboth: async () => { await copyText(contiText(false)); await outPdf(); toast('PDF를 ‘다운로드’ 폴더에 받았고 글도 복사했습니다. 단톡방에서 Ctrl+V를 누르세요.'); }, outpdf: () => outPdf(), outzip: outZip, outprint: outPrint, outtext: async (el) => { await copyText(contiText(!!el.dataset.full)); toast('복사했습니다. 단톡방에 붙여 넣으세요.'); }, handoff: saveHandoff, closedlg: () => dlg().close(),
 };
 function flip(d) { const n = S.page + d; if (n < 0 || n >= PAGES.length) return; closePop(); S.page = n; S.tool = null; const box = $('.scroll'); if (box) box.scrollTop = 0; const id = PAGES[n].song?.id || 'cover', change = id !== S.sel; S.sel = id; drawRail(); drawStage(d); if (change) { drawPanel(); $('#panel').scrollTop = 0; } }
@@ -4003,7 +4139,7 @@ document.addEventListener('submit', (e) => {
   const f = e.target.dataset.form; if (!f) return; e.preventDefault();
   if (f === 'say') { const v = $('#say').value.trim(); if (!v) return; $('#say').value = ''; sizeSay(); drawHints(''); takeText(v).then((y) => { if (!y) { $('#say').value = v; sizeSay(); } $('#say').focus(); }); }
   if (f === 'load') loadSongs($$('[name=load]:checked', e.target).map((i) => i.value));
-  if (f === 'cand') { const v = $('#cand').value.trim(); if (!v) return; $('#cand').value = ''; putSong(v).then((y) => { if (!y && $('#cand')) { $('#cand').value = v; $('#cand').focus(); } }); }
+  if (f === 'cand') { const v = $('#cand').value.trim(); if (!v) return; $('#cand').value = ''; drawHints('', $('.hints', e.target)); putSong(v).then((y) => { if (!y && $('#cand')) { $('#cand').value = v; $('#cand').focus(); } }); }
   if (f === 'ref') { const v = $('#ref').value.trim(); if (v) putRef(v); }
   if (f === 'join') joinSongs(e.target);
   if (f === 'merge') { const ids = $$('[name=song]:checked', e.target).map((i) => i.value); if (ids.length) mergeSongs(ids); else dlg().close(); }
@@ -4015,7 +4151,7 @@ document.addEventListener('input', (e) => {
   if (t.dataset.memo) { edit(() => { song().form[+t.dataset.memo].memo = t.value; }, { soft: true }); const f = song().form[+t.dataset.memo], tag = $('.fitem.sel small'); if (tag) tag.textContent = t.value || (f.kind === 'UP' ? '전조' : formName(f)); }
   if (t.dataset.sheet === 'ink') { clearTimeout(t.wait); t.wait = setTimeout(() => { edit(() => { song().sheets[+t.dataset.i].ink = +t.value; }, { soft: true }); paintPanel(song()); }, 120); }
   if (t.id === 'seek') seekTo(t.value / 1000 * (spot()?.total || 0), true), tickListen(); // 끄는 동안에는 받아 둔 데까지만 보여 주고, 손을 떼면 정말 옮긴다(유튜브 안내)
-  if (t.id === 'say') { sizeSay(); drawHints(t.value); }
+  if (t.id === 'say') { sizeSay(); drawHints(t.value); } if (t.id === 'cand') drawHints(t.value, $('.hints', t.form));
   if (t.dataset.cue) edit(() => { song().cues.find((q) => q.id === t.dataset.cue).name = t.value; }, { soft: true });
 });
 document.addEventListener('change', (e) => {
@@ -4073,7 +4209,7 @@ document.addEventListener('paste', (e) => {
     if (onSong() && song() && /^https?:\/\/\S+$/.test(text.trim()) && ytId(text)) { e.preventDefault(); setLink(song(), text); return; } if (text.trim() && S.at === 'board') { e.preventDefault(); takeText(text).then(drawHeader); return; }
   }
   if (files.length && Seek.id) { e.preventDefault(); const got = files.map((f) => new File([f], '가져온 악보.png', { type: f.type })); if (Seek.busy) return; if (got.length === 1 && got[0].type.startsWith('image/')) seekPaste(got[0]); else seekTake(got, ''); return; }
-  if (files.length) { e.preventDefault(); const to = onSong() && S.sel !== 'cover' ? S.sel : null, list = files.map((f) => new File([f], S.at === 'board' ? '붙여 넣은 악보.png' : f.name, { type: f.type })); justTaken(list[0]).then((y) => { if (y && list.length === 1) toast('방금 이 악보를 넣었습니다.', '한 번 더 넣기', () => importFiles(list, to)); else importFiles(list, to); }); return; }
+  if (files.length && inPlace()) return; if (files.length) { e.preventDefault(); const to = onSong() && S.sel !== 'cover' ? S.sel : null, list = files.map((f) => new File([f], S.at === 'board' ? '붙여 넣은 악보.png' : f.name, { type: f.type })); justTaken(list[0]).then((y) => { if (y && list.length === 1) toast('방금 이 악보를 넣었습니다.', '한 번 더 넣기', () => importFiles(list, to)); else importFiles(list, to); }); return; }
   if (e.target.id === 'chart') { const t = e.clipboardData.getData('text'), conv = importChart(t); if (conv !== t) { e.preventDefault(); e.target.setRangeText(conv, e.target.selectionStart, e.target.selectionEnd, 'end'); e.target.dispatchEvent(new Event('input', { bubbles: true })); toast('코드 줄을 가사 위에 맞춰 바꿨습니다.'); const s = song(); if (!s.chartKey) { const g = guessKey(chartChords(s.chart)); if (g) { edit(() => { s.chartKey = majorOf(g.key); s.key ||= g.key; }); toast(`${g.key}키로 적힌 악보로 보입니다. 다르면 ‘적은 키’를 바꾸세요.`); } } } }
 });
 async function takeSong(json) { // 크롬 확장 ‘콘티 키맞춤’이 복사해 준 곡: 이미 있는 곡이면 빈칸만 채운다
@@ -4112,14 +4248,14 @@ let resizeWait; addEventListener('resize', () => { clearTimeout(resizeWait); res
 addEventListener('pagehide', () => { if (S.started) save(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && S.started) save(); });
 
 (async function boot() {
-  Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (!doorSeen() && location.hash !== '#start' && !$('#embed').textContent.trim()) doorOpen(Cloud.me ? 'role' : 'home'); /* 넘겨받은 파일과 사용법 주소는 바로 연다 */ if (location.hash === '#start') document.fonts.ready.then(() => openGuide()); await Store.open(); try { S.contis = (await Store.all('contis')).map(fixConti); if (Cloud.me) for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); } catch (e) { console.error(e); }
+  Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (!doorSeen() && location.hash !== '#start' && !$('#embed').textContent.trim()) doorOpen(Cloud.me ? 'role' : 'home'); /* 넘겨받은 파일과 사용법 주소는 바로 연다 */ if (location.hash === '#start') document.fonts.ready.then(() => openGuide()); await Store.open(); try { S.contis = (await Store.all('contis')).map(fixConti); if (Cloud.me) for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); await Lib.load(); [...S.contis].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach((c) => Lib.learn(c)); } catch (e) { console.error(e); }
   await Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px "Pretendard Variable"`, '가A')).concat(document.fonts.load('500 16px "Conti Serif"', '가A'), loadSea()));
   const embed = $('#embed').textContent.trim();
   if (embed) { // 넘겨받은 편집 파일: 이 브라우저에서 이어 고친 것이 더 새것이면 그것을 연다
     try { const pack = JSON.parse(embed), mine = S.contis.find((c) => c.id === pack.conti.id); if (mine && mine.updated > pack.conti.updated) { await openConti(mine); toast('이 컴퓨터에서 마지막으로 고친 내용으로 열었습니다.', '받은 그대로 열기', async () => { const c = await unpackConti(pack); c.id = uid(); c.title += ' (받은 그대로)'; await openConti(c); await save(); }); } else { await openConti(await unpackConti(pack)); await save(); } return; } catch (e) { console.error(e); toast('파일이 끝까지 받아지지 않아 콘티를 읽지 못했습니다. 보낸 사람에게 다시 받아 주세요.'); }
   }
   const now = upcoming();
-  if (now) await openConti(now); else refreshAll(); Store.sweep(S.contis); await dirWake(); Cloud.start(); if (extBack()) return; if (!doorOn() && (!S.conti.songs.length || !S.conti.begun)) firstBox(); helloFirst();
+  land(); if (now) await openConti(now, S.at); else refreshAll(); Store.sweep(S.contis); await dirWake(); const synced = Cloud.start(); if (extBack()) return; if (!doorOn() && S.at === 'board') firstBox(); await synced; helloFirst();
 }());
 
 })();</script>
