@@ -3,21 +3,30 @@
 //   NAVER_KEY_ID, NAVER_KEY : 네이버 클라우드 NAVER API HUB의 Client ID, Client Secret
 // 검색 회사를 바꿀 때는 search 하나만 고치면 된다. 돌려주는 모양은 { items: [{ title, link, thumb, w, h }], more }.
 //
-// POST { q, start }   -> 검색 결과. 그림마다 표(t)를 붙인다.
+// POST { q, start }   -> 검색 결과. 그림마다 표(t)를 붙인다. 이어서 볼 때는 돌려준 next를 start로 보낸다.
 // POST { link, t }    -> 고른 그림 한 장. 이 함수가 찾아 준 그림만(표가 맞을 때만) 대신 받아 온다.
 
 const env = (k: string) => Deno.env.get(k) || '';
-const PAGE = 30, MAX = 15 * 1024 * 1024, HOUR = 3600_000;
+const PAGE = 50, MAX = 15 * 1024 * 1024, HOUR = 3600_000;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const say = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
+type Item = { title: string; link: string; thumb: string; w: number; h: number; t?: string };
 async function search(q: string, start: number) {
   const u = new URL('https://naverapihub.apigw.ntruss.com/search/v1/image');
-  for (const [k, v] of Object.entries({ query: q, display: PAGE, start, sort: 'sim', filter: 'large', format: 'json' })) u.searchParams.set(k, String(v));
+  for (const [k, v] of Object.entries({ query: q, display: PAGE, start, sort: 'sim', filter: 'all', format: 'json' })) u.searchParams.set(k, String(v));
   const r = await fetch(u, { headers: { 'X-NCP-APIGW-API-KEY-ID': env('NAVER_KEY_ID'), 'X-NCP-APIGW-API-KEY': env('NAVER_KEY') }, signal: AbortSignal.timeout(10000) });
   if (!r.ok) { console.error('naver', r.status, (await r.text()).slice(0, 300)); throw Object.assign(new Error('search'), { code: r.status === 429 ? 'limit' : r.status === 401 || r.status === 403 ? 'key' : 'search' }); }
-  const d = await r.json(), items = (d.items || []).map((x: Record<string, string>) => ({ title: plain(x.title), link: x.link, thumb: x.thumbnail, w: +x.sizewidth || 0, h: +x.sizeheight || 0 }));
+  const d = await r.json(), items: Item[] = (d.items || []).map((x: Record<string, string>) => ({ title: plain(x.title), link: x.link, thumb: x.thumbnail, w: +x.sizewidth || 0, h: +x.sizeheight || 0 }));
   return { items, more: start + PAGE <= Math.min(1000, d.total || 0) };
+}
+// 한 검색어로는 절반쯤 놓친다. '곡 이름 악보'면 ccm과 찬양을 붙인 검색어로도 찾아 번갈아 합치고, 제목에 곡 이름이 있는 것을 앞에 둔다
+async function searchAll(q: string, start: number) {
+  const name = q.replace(/\s*악보$/, '').trim(), wide = name && name !== q && !/ccm|찬양|찬송/i.test(q), done = await Promise.allSettled((wide ? [q, `${name} ccm 악보`, `${name} 찬양 악보`] : [q]).map((x) => search(x, start)));
+  if (done[0].status === 'rejected') throw done[0].reason; const got = done.flatMap((d) => (d.status === 'fulfilled' ? [d.value] : [])), seen = new Set<string>(), items: Item[] = [];
+  for (let i = 0; i < PAGE; i += 1) for (const g of got) { const x = g.items[i]; if (x && !seen.has(x.link)) { seen.add(x.link); items.push(x); } }
+  const tight = (t: string) => t.toLowerCase().replace(/\s+/g, ''), words = name.split(/\s+/).map(tight).filter(Boolean), hit = (x: Item) => words.every((w) => tight(x.title).includes(w));
+  return { items: [...items.filter(hit), ...items.filter((x) => !hit(x))], more: got.some((g) => g.more), next: start + PAGE };
 }
 const plain = (t = '') => t.replace(/<[^>]*>/g, '').replace(/&(lt|gt|quot|#39|amp);/g, (_, k) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' } as Record<string, string>)[k]);
 
@@ -54,6 +63,6 @@ Deno.serve(async (req: Request) => {
       try { return await picture(b.link); } catch (e) { console.error(String(e)); return say(422, { error: 'picture' }); }
     }
     const q = String(b.q || '').trim().slice(0, 100), start = Math.min(1000, Math.max(1, Math.floor(+b.start) || 1)); if (!q) return say(400, { error: 'empty' });
-    const got = await search(q, start), till = Date.now() + 2 * HOUR; for (const x of got.items) x.t = await stamp(uid, x.link, till); return say(200, got);
+    const got = await searchAll(q, start), till = Date.now() + 2 * HOUR; for (const x of got.items) x.t = await stamp(uid, x.link, till); return say(200, got);
   } catch (e) { console.error(String(e)); return say(502, { error: (e as { code?: string }).code || 'search' }); }
 });
