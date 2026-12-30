@@ -4,7 +4,8 @@
 // 검색 회사를 바꿀 때는 search 하나만 고치면 된다. 돌려주는 모양은 { items: [{ title, link, thumb, w, h }], more }.
 //
 // POST { q, start }   -> 검색 결과. 그림마다 표(t)를 붙인다. 이어서 볼 때는 돌려준 next를 start로 보낸다.
-// POST { q, posts }   -> 블로그 글 목록 { posts: [{ title, text, link, from, kind, date, rank }] }. 글 안의 그림은 꺼내 오지 않는다.
+// POST { q, posts }   -> 블로그 글 목록 { posts: [{ title, text, link, from, kind, date, rank, t }] }. 네이버 블로그 글에만 표(t)를 붙인다.
+// POST { post, t }    -> 사람이 누른 글 하나만 열어 악보로 보이는 그림 { items: [{ link, thumb, w, h, t }] }. 여러 글을 미리 열지 않는다. 못 열면 422 { error: 'post' }.
 // POST { pics }       -> 작은 그림들 { pics: [base64 또는 ''] }. 앱이 악보인지 사진인지 가려 볼 때 쓴다. [주소, 표]로 받는다.
 // POST { link, t }    -> 고른 그림 한 장. 이 함수가 찾아 준 그림만(표가 맞을 때만) 대신 받아 온다.
 
@@ -66,12 +67,34 @@ function open(link: string) { // 바깥 웹 주소만 연다. 숫자 주소와 �
   const u = new URL(link), h = u.hostname; if (!/^https?:$/.test(u.protocol) || u.port || u.username || !/\.[a-z][a-z0-9-]*$/i.test(h) || /(^|\.)(localhost|local|internal|localdomain)$/i.test(h)) throw new Error('address'); return u;
 }
 async function picture(link: string, wait = 20000) {
-  let u = open(link), r: Response; const signal = AbortSignal.timeout(wait);
-  for (let n = 0; ; n += 1) { r = await fetch(u, { redirect: 'manual', signal, headers: { Accept: 'image/*' } }); const to = r.headers.get('location'); if (r.status < 300 || r.status > 399 || !to) break; await r.body?.cancel(); if (n > 2) throw new Error('redirect'); u = open(new URL(to, u).href); }
+  let u = open(link), r: Response; const naver = PIC.test(u.hostname); const signal = AbortSignal.timeout(wait);
+  for (let n = 0; ; n += 1) { r = await fetch(u, { redirect: 'manual', signal, headers: { Accept: 'image/*' } }); const to = r.headers.get('location'); if (r.status < 300 || r.status > 399 || !to) break; await r.body?.cancel(); if (n > 2) throw new Error('redirect'); u = open(new URL(to, u).href); if (naver && !PIC.test(u.hostname)) throw new Error('address'); }
   const type = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (!r.ok || !r.body || !/^image\/(png|jpe?g|webp|gif|bmp)$/.test(type)) { await r.body?.cancel(); throw new Error(`picture ${r.status} ${type}`); }
   const parts: Uint8Array[] = []; let size = 0; for await (const p of r.body as unknown as AsyncIterable<Uint8Array>) { size += p.length; if (size > MAX) throw new Error('too big'); parts.push(p); }
   return new Response(new Blob(parts as BlobPart[]), { headers: { ...CORS, 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+}
+
+// 블로그 글 하나 열기. 네이버 블로그와 네이버 그림 서버만 다루고, 다른 곳에서 온 것처럼 꾸미지 않는다
+const BLOG = /^(m\.)?blog\.naver\.com$/, PIC = /(^|\.)pstatic\.net$/, WIDE = 966; // 네이버가 글 밖으로 내주는 가장 큰 가로 크기
+function mobile(link: string) { // blog.naver.com/아이디/글번호, PostView.naver?blogId=…&logNo=… 를 휴대폰 주소로
+  try { const u = new URL(link); if (!BLOG.test(u.hostname)) return ''; const m = /^\/([\w-]+)\/(\d+)\/?$/.exec(u.pathname), id = m?.[1] || u.searchParams.get('blogId') || '', no = m?.[2] || u.searchParams.get('logNo') || ''; return /^[\w-]+$/.test(id) && /^\d+$/.test(no) ? `https://m.blog.naver.com/${id}/${no}` : ''; } catch { return ''; }
+}
+async function article(link: string) {
+  let u = new URL(mobile(link)), r: Response; const signal = AbortSignal.timeout(10000);
+  for (let n = 0; ; n += 1) { r = await fetch(u, { redirect: 'manual', signal }); const to = r.headers.get('location'); if (r.status < 300 || r.status > 399 || !to) break; await r.body?.cancel(); const next = mobile(new URL(to, u).href); if (n > 2 || !next) throw new Error('redirect'); u = new URL(next); }
+  if (!r.ok || !r.body) { await r.body?.cancel(); throw new Error(`article ${r.status}`); }
+  let html = '', size = 0; const text = new TextDecoder(); for await (const p of r.body as unknown as AsyncIterable<Uint8Array>) { size += p.length; if (size > 5e6) throw new Error('too big'); html += text.decode(p, { stream: true }); }
+  if (!/se-main-container|post_ct|se_component|postViewArea/.test(html)) throw new Error('no body'); return sheets(html); // 200이어도 지운 글, 이웃만 보는 글의 안내일 수 있다
+}
+// 그림 태그와 그림 정보(data-linkdata)에서 주소와 원래 크기를 모은다. 크기 지정(? 뒤)을 뗀 주소가 같으면 한 그림이다
+function sheets(html: string) {
+  const text = html.replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&').replace(/\\\//g, '/'), seen = new Map<string, Item>();
+  const add = (link: string, w = 0, h = 0) => { try { const u = new URL(link); if (u.port || u.username || !PIC.test(u.hostname) || !/^(postfiles|mblogthumb-phinf|blogfiles|blogthumb)/.test(u.hostname) || /profile|sticker|icon|banner/i.test(u.pathname) || /\.gif$/i.test(u.pathname)) return; const old = seen.get(u.pathname); if (old) { old.w ||= w; old.h ||= h; } else { const src = `https://${u.hostname}${u.pathname}?type=w${WIDE}`; seen.set(u.pathname, { title: '', link: src, thumb: src, w, h }); } } catch { /* 주소가 아닌 것 */ } };
+  for (const m of text.matchAll(/data-linkdata='(\{[^']*\})'|data-linkdata="(\{.*?\})"/g)) { try { const d = JSON.parse(m[1] || m[2]); if (d.src) add(d.src, +d.originalWidth || 0, +d.originalHeight || 0); } catch { /* 모양이 다른 것 */ } }
+  for (const m of text.matchAll(/<img\b[^>]*>/gi)) { const at = (k: string) => new RegExp(`\\s${k}=["']([^"']+)["']`, 'i').exec(m[0])?.[1] || ''; add(at('data-lazy-src') || at('src'), +at('data-width') || 0, +at('data-height') || 0); }
+  const tall = (x: Item) => (x.w && x.h ? (x.h > x.w * 1.1 ? 0 : 1) : 2), all = [...seen.values()].filter((x) => !x.w || !x.h || (x.w >= 400 && x.h >= 400)); // 세로로 긴 것을 앞에. 같은 무리 안에서는 글에 놓인 차례 그대로라 여러 장짜리 악보가 섞이지 않는다
+  return [0, 1, 2].flatMap((n) => all.filter((x) => tall(x) === n)).slice(0, 40).map((x) => (x.w > WIDE ? { ...x, w: WIDE, h: Math.round(x.h * WIDE / x.w) } : x));
 }
 
 Deno.serve(async (req: Request) => {
@@ -87,8 +110,12 @@ Deno.serve(async (req: Request) => {
       const till = parseInt(b.t, 10); if (!(till > Date.now()) || b.t !== await stamp(uid, b.link, till)) return say(403, { error: 'old' });
       try { return await picture(b.link); } catch (e) { console.error(String(e)); return say(422, { error: 'picture' }); }
     }
+    if (typeof b.post === 'string') {
+      const till = parseInt(b.t, 10); if (!(till > Date.now()) || b.t !== await stamp(uid, b.post, till) || !mobile(b.post)) return say(403, { error: 'old' });
+      try { const items = await article(b.post), till = Date.now() + 2 * HOUR; for (const x of items) x.t = await stamp(uid, x.link, till); return say(200, { items }); } catch (e) { console.error(String(e)); return say(422, { error: 'post' }); }
+    }
     const q = String(b.q || '').trim().slice(0, 100), start = Math.min(1000, Math.max(1, Math.floor(+b.start) || 1)); if (!q) return say(400, { error: 'empty' });
-    if (b.posts) return say(200, { posts: await posts(q) });
+    if (b.posts) { const list = await posts(q), till = Date.now() + 2 * HOUR; return say(200, { posts: await Promise.all(list.map(async (x) => (mobile(x.link) ? { ...x, t: await stamp(uid, x.link, till) } : x))) }); }
     const got = await searchAll(q, start), till = Date.now() + 2 * HOUR; for (const x of got.items) { x.t = await stamp(uid, x.link, till); if (!x.cut && x.thumb) x.tt = await stamp(uid, x.thumb, till); } return say(200, got);
   } catch (e) { console.error(String(e)); return say(502, { error: (e as { code?: string }).code || 'search' }); }
 });
