@@ -478,6 +478,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 /* 첫 화면(PC): 세 사람을 허리 위로 크게. 아래는 화면 끝에서 잘린다 */
 @media(min-width:821px) and (min-height:640px){#door[data-step=home]{overflow:hidden}#door[data-step=home] .cast{--h:clamp(400px,calc((100dvh - max(84px,10dvh) - min(17.2dvh,152px) - 250px)*1.62),760px);margin-bottom:calc(var(--h)*-.42)}#door[data-step=home] .cast button{width:calc(var(--h)*.56)}}
 .doubt{position:absolute;border-radius:6px;background:rgba(255,214,90,.34);pointer-events:none}
+.backs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.backs button{display:grid;gap:6px;justify-items:center;font-size:13px;font-weight:600;color:var(--sub)}.backs img,.backs i{display:block;width:100%;aspect-ratio:1/1.414;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.backs [aria-pressed=true]{color:var(--now)}.backs [aria-pressed=true] :is(img,i){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--now)}
 /* 악보 편집 도구 막대와 놓는 중인 표시 */
 .toolbox{position:absolute;left:14px;top:6px;z-index:5;display:grid;gap:3px;padding:5px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 26px -12px rgba(40,38,90,.28)}.toolbox[hidden]{display:none}
 .toolbox button{display:grid;justify-items:center;align-content:center;gap:3px;width:52px;height:52px;border-radius:12px;color:var(--sub);font-size:11.5px;font-weight:600}.toolbox button:hover{background:var(--soft);color:var(--ink)}.toolbox button[aria-pressed=true]{background:var(--now);color:#fff}.toolbox .ic{width:20px;height:20px}
@@ -1845,7 +1846,7 @@ const upcoming = () => { const today = isoDay(new Date()); return S.contis.filte
 
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function nextSunday() { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return isoDay(d); }
-const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', pale: false, begun: false, hide: [], photos: [], songs: [], made: Date.now(), updated: 0 });
+const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', back: '', pale: false, begun: false, hide: [], photos: [], songs: [], made: Date.now(), updated: 0 });
 const newSong = (title = '') => ({ id: uid(), title, artist: '', link: '', origKey: '', sheetKey: '', key: '', origBpm: '', bpm: '', meter: '4/4', form: [], note: '', memo: '', sheets: [], chart: '', chartKey: '', slot: '', cues: [], upSheet: false, mono: false, out: false, doubt: [], auto: false, join: '', part: '' });
 const assetIds = (c) => new Set([...c.songs.flatMap((s) => [...s.sheets, ...(s.other?.sheets || [])].flatMap((x) => [x.asset, x.alt?.asset])), c.logo, ...(c.photos || [])].filter(Boolean));
 // 곡 앞에 붙는 순번. ‘예배부름’처럼 순서 이름을 붙인 곡은 번호를 세지 않는다.
@@ -1873,6 +1874,7 @@ async function addAsset(canvas, file = null) { // 악보는 잃는 것 없이 �
   return a.id;
 }
 async function needAssets(conti) {
+  await Backs.ready(conti);
   for (const id of assetIds(conti)) {
     if (Assets.has(id)) continue;
     const a = await Cloud.asset(id);
@@ -1909,6 +1911,15 @@ function seaOf(key) {
   g.putImageData(d, 0, 0); seaDyed.set(key, cv); return cv;
 }
 
+/* 표지 배경 그림: assets/covers에 넣고 이 목록에 한 줄 더하면 고를 수 있다. 아래 40%에는 인물과 풍경이 있으므로 글은 모두 그 위에 둔다 */
+const BACKS = [{ id: 'cover-01', name: '새벽 하늘' }];
+const Backs = {
+  got: new Map(), url: (id) => `assets/covers/${id}.webp`, of: (c) => BACKS.find((b) => b.id === c.back) || null,
+  load(id) { if (!this.got.has(id)) { const one = { img: null }; one.done = loadImage(this.url(id)).then((img) => { one.img = img; }).catch((e) => { console.error(e); this.got.delete(id); }); this.got.set(id, one); } return this.got.get(id).done; },
+  async ready(c) { const b = this.of(c); if (b) await this.load(b.id); return !b || !!this.got.get(b.id)?.img; },
+  img(c) { return this.got.get(c.back)?.img || null; },
+};
+const BACK = { top: 0.78, from: 250, to: 500, look: { gold: '#FFE7C2', line: 'rgba(255,232,196,.75)', text: '#FFFFFF', big: ['#FFFFFF', '#FFF1DA'], bg: '#1D2238', key: 'ink' } };
 // 표지의 글은 자간을 조금 벌린다. 줄을 나눌 때도 같은 자간으로 잰다
 const airy = (g, size) => { g.letterSpacing = `${(size * 0.035).toFixed(2)}px`; };
 // 멘트 줄 앞의 [강조] [빨강] [파랑]은 그 줄의 색이 된다. dark는 그림 위에서 쓰는 색
@@ -1922,6 +1933,7 @@ const mentStep = (l, size) => size * (l.t ? (size > 15 ? 1.95 : 1.8) : 0.72);
 const mentTall = (lines, size) => lines.reduce((h, l) => h + mentStep(l, size), 0);
 // 첫 장에 멘트를 되도록 다 담는다. 글이 길면 글자를 줄이고, 그래도 넘치면 다음 장으로 잇는다
 function coverPages(conti) {
+  if (Backs.of(conti)) return backPages(conti);
   const n = setSongs(conti).length, ment = conti.ment.trim(), rh = n ? Math.min(38.4, Math.max(24, 330 / n)) : 0, list = COVER.bottom - n * rh, photo = conti.photos.length ? COVER.photo + 22 : 0, room = list - (n ? 40 : 0) - photo - COVER.ment, W = COVER.right - COVER.left;
   let size = 17, lines = []; const fit = (v) => { size = v; lines = ment ? mentLines(measure, conti.ment, W, size) : []; return mentTall(lines, size) <= room; };
   while ((!fit(size) || mentTall(lines, size) > 165) && size > 14) size -= 0.5; while (!fit(size) && size > 12) size -= 0.5;
@@ -1930,6 +1942,26 @@ function coverPages(conti) {
   if (n1 < lines.length) { airy(measure, s2); const rest = lines.slice(n1).flatMap(({ t, look }) => { useSerif(measure, s2, look?.weight || 350); return wrapText(measure, t, W).map((x) => ({ t: x, look })); }); measure.letterSpacing = '0px'; while (rest.length && !rest[0].t) rest.shift(); for (let i = 0; i < rest.length;) { const to = Math.max(i + 1, take(rest, s2, i, PH - 190)); pages.push({ kind: 'cover', size: s2, lines: rest.slice(i, to), more: true }); i = to; } }
   return pages;
 }
+
+// 배경 그림이 있을 때: 날짜, 멘트, 사진, 곡 순서를 위에서부터 차례로 둔다. 멘트가 자리에 다 안 들어가면 통째로 다음 장에 싣는다
+function backPages(conti) {
+  const n = setSongs(conti).length, W = COVER.right - COVER.left, space = BACK.to - BACK.from, photo = conti.photos.length ? 78 : 0, rh = n ? Math.min(28, Math.max(13, (space - photo - 22) / n)) : 0; let size = 15, lines = [];
+  const least = n ? Math.min(rh, 20) : 0, fits = () => mentTall(lines, size) + 14 <= space - photo - (n ? 22 + n * least : 0);
+  if (conti.ment.trim()) { lines = mentLines(measure, conti.ment, W, size); while (!fits() && size > 11) { size -= 0.5; lines = mentLines(measure, conti.ment, W, size); } }
+  const here = lines.length && fits(), tall = here ? mentTall(lines, size) + 14 : 0, row = n ? Math.min(rh, (space - photo - tall - 22) / n) : 0, pages = [{ kind: 'cover', back: true, size, rh: row, lines: here ? lines : [], pics: BACK.from + tall, list: BACK.from + tall + photo + 22, table: true }];
+  if (lines.length && !here) { const s2 = 14, rest = mentLines(measure, conti.ment, W, s2); for (let i = 0; i < rest.length;) { let j = i, h = 0; while (j < rest.length && (j === i || h + mentStep(rest[j], s2) <= PH - 190)) { h += mentStep(rest[j], s2); j += 1; } pages.push({ kind: 'cover', size: s2, lines: rest.slice(i, j), more: true }); i = j; } }
+  return pages;
+}
+function drawBackCover(g, conti, page) {
+  const f = BACK.look, img = Backs.img(conti), k = g.getTransform().a; g.fillStyle = f.bg; g.fillRect(0, 0, PW, PH);
+  if (img) { const z = Math.max(PW / img.naturalWidth, PH / img.naturalHeight), w = img.naturalWidth * z, h = img.naturalHeight * z; g.drawImage(img, (PW - w) / 2, (PH - h) / 2, w, h); }
+  const end = Math.max(300, page.list + page.rh * setSongs(conti).length), q = g.createLinearGradient(0, 0, 0, end + 130), c = (a) => `rgba(16,20,40,${a})`, at = end / (end + 130); q.addColorStop(0, c(0.42)); q.addColorStop(at * 0.5, c(0.44)); q.addColorStop(at, c(0.5)); q.addColorStop(at + (1 - at) * 0.45, c(0.2)); q.addColorStop(1, c(0)); g.fillStyle = q; g.fillRect(0, 0, PW, end + 130); // 글이 끝나는 곳까지만 어둡게 한다
+  const shade = (on) => { g.shadowColor = on ? 'rgba(10,13,30,.6)' : 'transparent'; g.shadowBlur = on ? 5 * k : 0; g.shadowOffsetY = on ? 0.6 * k : 0; }; shade(true);
+  g.save(); g.translate(COVER.mid * (1 - BACK.top), 8); g.scale(BACK.top, BACK.top); drawCoverTop(g, conti, f); g.restore(); shade(true);
+  if (page.lines.length) drawMent(g, { ...conti, pale: false }, page, BACK.from + page.size * 0.6, f); if (conti.photos.length) { shade(false); drawPics(g, conti, page.pics, 64, f); shade(true); } if (page.rh) drawSetList(g, conti, page, f);
+  shade(false); drawLogo(g, conti, PW - 28, 44, 18);
+}
+function drawPics(g, conti, y, h, f) { const pics = conti.photos.map((id) => Assets.get(id)).filter(Boolean).slice(0, 4), { left, right, mid } = COVER, gap = 8, w = pics.length === 1 ? 200 : (right - left - gap * (pics.length - 1)) / pics.length, x0 = mid - (w * pics.length + gap * (pics.length - 1)) / 2; pics.forEach((a, i) => { const k = Math.max(w / a.w, h / a.h), sw = w / k, sh = h / k, x = x0 + i * (w + gap); g.save(); g.beginPath(); g.roundRect(x, y, w, h, 2); g.clip(); g.drawImage(a.img, (a.w - sw) / 2, (a.h - sh) * 0.4, sw, sh, x, y, w, h); g.restore(); g.strokeStyle = f.line; g.lineWidth = 0.7; g.beginPath(); g.roundRect(x, y, w, h, 2); g.stroke(); }); }
 
 const fadeLine = (g, x0, x1, y, color, h = 0.8) => { const q = g.createLinearGradient(x0, 0, x1, 0); q.addColorStop(0, 'rgba(200,160,110,0)'); q.addColorStop(0.5, color); q.addColorStop(1, color); g.fillStyle = q; g.fillRect(Math.min(x0, x1), y - h / 2, Math.abs(x1 - x0), h); };
 function drawStar(g, x, y, r, color) { g.fillStyle = color; const ray = (a, l, w) => { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(0, -l); g.lineTo(w, 0); g.lineTo(0, l); g.lineTo(-w, 0); g.closePath(); g.fill(); g.restore(); }; ray(0, r, r * 0.11); ray(Math.PI / 2, r * 0.72, r * 0.11); ray(Math.PI / 4, r * 0.5, r * 0.08); ray(-Math.PI / 4, r * 0.5, r * 0.08); }
@@ -1940,6 +1972,7 @@ function drawWaves(g, y, f) { g.strokeStyle = f.gold; g.lineWidth = 0.45; for (l
 function drawCover(g, conti, page) {
   const f = fieldOf(conti), { mid } = COVER; g.textAlign = 'left';
   if (page.more) { g.textAlign = 'center'; g.fillStyle = GOLD; drawCaps(g, 'OPENING WORDS', mid, 62, 9, 3); g.textAlign = 'left'; starRule(g, 82, 90, 7, { gold: GOLD, line: 'rgba(169,121,58,.75)' }); drawMent(g, conti, page, 128, null); return; }
+  if (page.back) { drawBackCover(g, conti, page); return; }
   const mentEnd = COVER.ment + mentTall(page.lines, page.size), sea = conti.pale ? null : seaOf(f.key);
   g.fillStyle = f.bg; g.fillRect(0, 0, PW, PH);
   if (sea) { const w = sea.naturalWidth || sea.width, h = sea.naturalHeight || sea.height, k = Math.max(PW / w, PH / h) * (1 + Math.max(0, Math.min(0.44, (590 - page.list) / 320))); g.drawImage(sea, (PW - w * k) * 0.62, PH - h * k, w * k, h * k); }
@@ -1950,8 +1983,7 @@ function drawCover(g, conti, page) {
   } else if (mentEnd < 500 && page.list > 580 && !conti.photos.length) drawWaves(g, 535, f);
   drawCoverTop(g, conti, f);
   if (page.lines.length) { drawMent(g, conti, page, COVER.ment, f); if (page.list - 34 - mentEnd > 70 && !conti.photos.length && (!conti.pale || mentEnd < 430)) { const y = mentEnd - page.size * 0.4; g.fillStyle = f.line; g.fillRect(mid - 0.35, y, 0.7, 36); drawStar(g, mid, y + 18, 2.6, f.gold); } }
-  const pics = conti.photos.map((id) => Assets.get(id)).filter(Boolean).slice(0, 4);
-  if (pics.length) { const { left, right } = COVER, gap = 8, w = pics.length === 1 ? 200 : (right - left - gap * (pics.length - 1)) / pics.length, h = COVER.photo, y = page.list - (page.rh ? 40 : 0) - h - 4, x0 = mid - (w * pics.length + gap * (pics.length - 1)) / 2; pics.forEach((a, i) => { const k = Math.max(w / a.w, h / a.h), sw = w / k, sh = h / k, x = x0 + i * (w + gap); g.save(); g.beginPath(); g.roundRect(x, y, w, h, 2); g.clip(); g.drawImage(a.img, (a.w - sw) / 2, (a.h - sh) * 0.4, sw, sh, x, y, w, h); g.restore(); g.strokeStyle = f.line; g.lineWidth = 0.7; g.beginPath(); g.roundRect(x, y, w, h, 2); g.stroke(); }); }
+  if (conti.photos.length) drawPics(g, conti, page.list - (page.rh ? 40 : 0) - COVER.photo - 4, COVER.photo, f);
   if (page.rh) drawSetList(g, conti, page, f);
   g.textAlign = 'center'; g.fillStyle = f.gold; g.globalAlpha = 0.86; drawCaps(g, 'PRAISE  •  PRAYER  •  TOGETHER', mid, 806, 7.8, 2.4, 350); g.globalAlpha = 1; g.textAlign = 'left'; starRule(g, 822, 86, 6, f);
   drawLogo(g, conti, PW - 28, PH - 14, 18);
@@ -2734,7 +2766,7 @@ function drawFan() {
 }
 async function paintFan() {
   const el = $('#fan'), turn = fanTurn, c = S.conti; if (S.at !== 'board' || !el.offsetWidth) return; const strip = $('.strip', el), pages = buildPages(c, view()), old = new Map($$('.fp', el).map((x) => [x.dataset.key, x])), seen = {}, n = pages.length, from = fanFrom[0], first = !old.size; fanFrom = []; let go = '';
-  const head = JSON.stringify([c.title, c.date, c.service, c.leader, c.ment, c.tint, c.photos, c.logo, c.align, c.pale]), cover = JSON.stringify([head, c.foot, setSongs(c).map((s) => [s.key, s.title, s.bpm, s.form, s.slot, s.part, s.join])]);
+  const head = JSON.stringify([c.title, c.date, c.service, c.leader, c.ment, c.tint, c.photos, c.logo, c.align, c.pale, c.back, !!Backs.img(c)]), cover = JSON.stringify([head, c.foot, setSongs(c).map((s) => [s.key, s.title, s.bpm, s.form, s.slot, s.part, s.join])]);
   peekList = pages.map((p, i) => {
     const id = p.song?.id || 'cover', k = `${id}:${seen[id] = (seen[id] || 0) + 1}`, own = p.song ? JSON.stringify(p.group || p.song) : head, name = p.song ? (p.head || p.song).title || '제목 없는 곡' : '표지'; let b = old.get(k);
     if (!b) { b = document.createElement('button'); b.className = 'fp'; b.dataset.key = k; b.dataset.act = 'peek'; b.append(document.createElement('canvas')); if (!first && p.song) go ||= k; } else if (b.own !== own) go ||= k;
@@ -3169,7 +3201,7 @@ function drawPanel(part) {
     $('#side').innerHTML = `<section class="sec"><h3>시작 멘트</h3><textarea class="in" id="ment" data-bind="c.ment" rows="12" placeholder="예배를 여는 말, 말씀 구절, 기도 제목을 적으세요. 맨 앞장에 그대로 나옵니다." aria-label="시작 멘트">${esc(c.ment)}</textarea>
     <div class="row wrap" style="gap:5px;margin-top:8px">${[['강조', '강조'], ['빨강', '빨간 글자'], ['파랑', '파란 글자']].map(([k, t]) => `<button class="btn s ink-${k}" data-act="mentmark" data-k="${k}">${t}</button>`).join('')}<span class="grow"></span><button class="btn s ${c.align === 'center' ? 'on' : ''}" data-act="align">가운데 맞춤</button></div><p class="hint">글자가 놓인 줄 전체에 색을 입힙니다.</p></section>
     <section class="sec">${field('제목', 'c.title', c.title)}<div class="row">${field('날짜', 'c.date', c.date, 'type="date"')}${field('예배 이름', 'c.service', c.service, 'placeholder="예: 주일 1, 2부"')}</div>${field('인도자', 'c.leader', c.leader, 'placeholder="적지 않아도 됩니다"')}</section>
-    <section class="sec"><h3>표지 사진</h3>${c.photos.length ? `<div class="pics">${c.photos.map((id, i) => `<button data-act="photodel" data-i="${i}" title="누르면 뺍니다" aria-label="${i + 1}번째 사진 빼기"><img src="${Assets.get(id)?.url || ''}" alt=""></button>`).join('')}</div>` : ''}<button class="btn s" data-act="photoadd" ${c.photos.length > 3 ? 'disabled' : ''}>사진 넣기</button></section>${tintRow(c)}
+    <section class="sec"><h3>표지 사진</h3>${c.photos.length ? `<div class="pics">${c.photos.map((id, i) => `<button data-act="photodel" data-i="${i}" title="누르면 뺍니다" aria-label="${i + 1}번째 사진 빼기"><img src="${Assets.get(id)?.url || ''}" alt=""></button>`).join('')}</div>` : ''}<button class="btn s" data-act="photoadd" ${c.photos.length > 3 ? 'disabled' : ''}>사진 넣기</button></section>${backRow(c)}${Backs.of(c) ? '' : tintRow(c)}
     <section class="sec"><h3>모든 쪽 아래</h3>${field('바닥글', 'c.foot', c.foot, 'placeholder="예: 올려 둔 음원 꼭 듣고 오기"')}<div class="row">${c.logo ? `<img class="logopic" src="${Assets.get(c.logo)?.url || ''}" alt="넣은 로고"><button class="btn s" data-act="logodel">로고 빼기</button>` : '<button class="btn s" data-act="logoadd">교회 로고 넣기</button>'}</div></section>`;
   } else {
     if (focus?.dataset?.bind !== 's.title') $('#phead').innerHTML = `${tile(s.key, 'lg')}<input class="titlein" data-bind="s.title" value="${esc(s.title)}" placeholder="곡 제목" aria-label="곡 제목">${S.at === 'choose' ? stateBadge(s) + songMenu(s) : ''}`; else $('#phead .k').outerHTML = tile(s.key, 'lg');
@@ -3184,6 +3216,7 @@ const TABS = [['sheet', '악보'], ['key', '곡 설정'], ['form', '송폼']], T
 const tabRow = (s) => `<div class="ptabs" role="tablist" aria-label="조정판">${TABS.map(([k, t]) => { const todo = k === 'sheet' ? !hasSheet(s) || needsChords(s) || unsure(s) + stale(s) > 0 : k === 'key' ? !s.key : k === 'form' ? !s.form.length : false; return `<button role="tab" data-act="ptab" data-k="${k}" aria-selected="${S.tab === k}" ${todo ? 'title="아직 할 일이 있습니다"' : ''}>${t}${todo ? '<i class="todo1"></i>' : ''}</button>`; }).join('')}</div>`;
 const pane = (k, html) => `<div class="pane" data-k="${k}" role="tabpanel" ${S.tab === k ? '' : 'hidden'}>${html}</div>`;
 function setTab(k) { S.tab = k; $('#app').dataset.tab = k; $$('.pane').forEach((e) => { e.hidden = e.dataset.k !== k; }); $$('.ptabs button').forEach((e) => e.setAttribute('aria-selected', e.dataset.k === k)); glide($('.ptabs'), 'ptabs'); if (song()) paintPanel(song()); }
+function backRow(c) { const one = (id, name, pic) => `<button data-act="back" data-k="${id}" aria-pressed="${(Backs.of(c)?.id || '') === id}">${pic}<span>${name}</span></button>`; return `<section class="sec"><h3>표지 배경 고르기</h3><div class="backs">${BACKS.map((b) => one(b.id, b.name, `<img src="${Backs.url(b.id)}" alt="" loading="lazy">`)).join('')}${one('', '배경 없음', `<i style="background:linear-gradient(${fieldOf({ ...c, pale: false }).bg} 60%,#C99A72)"></i>`)}</div></section>`; }
 function tintRow(c) { const auto = churchSeason(c.date); return `<section class="sec"><h3>표지 색</h3><div class="tints"><button class="btn s ${TINTS[c.tint] ? '' : 'on'}" data-act="tint" data-k="">교회력대로${auto.name ? `, ${auto.name}` : ''}</button>${Object.entries(TINTS).map(([k, [t]]) => `<button class="dot" data-act="tint" data-k="${k}" aria-pressed="${c.tint === k}" title="${t}" aria-label="${t}" style="--c:${FIELDS[k][0]};--o:${FIELDS[k][1]}"></button>`).join('')}</div><button class="btn s ${c.pale ? 'on' : ''}" data-act="pale" aria-pressed="${!!c.pale}" style="margin-top:12px">표지도 흰 종이로</button><p class="hint">표지 그림과 바탕색을 빼서 잉크가 적게 듭니다.</p></section>`; }
 function softPanel() { const s = song(), el = $('#keymsg'); if (s && S.at === 'choose') { softChoose(s); return; } if (s && el) { el.innerHTML = keyMessage(s); $('.beats').innerHTML = beatBars(s.bpm, s.meter); } }
 function paintPanel(s) {
@@ -4093,7 +4126,7 @@ async function backup() { // 다른 컴퓨터나 ‘콘티북 켜기’ 쪽으�
 }
 const fileBase = () => `${S.conti.date} ${S.conti.title}`.replace(/[\\/:*?"<>|]+/g, ' ').trim();
 function download(bytes, name, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }
-async function renderAll(each) { const v = {}, pages = buildPages(S.conti, v), out = []; for (let i = 0; i < pages.length; i += 1) { toast(`${i + 1} / ${pages.length}쪽을 만들고 있습니다.`); await new Promise((r) => setTimeout(r, 0)); out.push(await each(pageCanvas(S.conti, pages, i, 2480, v), pages[i], i)); } return out; }
+async function renderAll(each) { if (!await Backs.ready(S.conti)) toast('표지 배경 그림을 받지 못해 바탕색으로 넣습니다. 인터넷을 확인하고 다시 받아 보세요.'); const v = {}, pages = buildPages(S.conti, v), out = []; for (let i = 0; i < pages.length; i += 1) { toast(`${i + 1} / ${pages.length}쪽을 만들고 있습니다.`); await new Promise((r) => setTimeout(r, 0)); out.push(await each(pageCanvas(S.conti, pages, i, 2480, v), pages[i], i)); } return out; }
 async function outPdf() { const pages = await renderAll(async (cv, p) => ({ jpeg: await canvasBytes(cv), w: cv.width, h: cv.height, links: p.links })), pdf = makePDF(pages, S.conti.title); download(pdf, `${fileBase()}.pdf`, 'application/pdf'); toast(`PDF ${pages.length}쪽을 내려받았습니다.`); return pdf; }
 async function outZip() { const files = await renderAll(async (cv, p, i) => ({ name: `${String(i + 1).padStart(2, '0')} ${(p.kind === 'cover' ? '표지' : `${(p.head || p.song).title || '제목 없음'}${p.parts > 1 ? ` ${p.part}` : ''}`).replace(/[\\/:*?"<>|]+/g, ' ')}.png`, bytes: await canvasBytes(cv, 'image/png') })); download(makeZip(files), `${fileBase()} 이미지.zip`, 'application/zip'); toast(`이미지 ${files.length}장을 내려받았습니다.`); }
 async function outPrint() { const urls = await renderAll(async (cv) => URL.createObjectURL(new Blob([await canvasBytes(cv)], { type: 'image/jpeg' }))); const el = $('#print'); el.innerHTML = urls.map((u) => `<img src="${u}" alt="">`).join(''); await Promise.all($$('img', el).map((i) => i.decode())); $('#toast').classList.remove('show'); dlg().close(); window.print(); }
@@ -4313,7 +4346,7 @@ function shelfLay() { // 가운데는 반듯하게, 옆은 기울여 겹쳐 세�
 }
 async function shelfCover(cv, c) { // 표지는 PDF와 같은 그리개로 한 번만 그려 두고 쓴다
   if (cv.dataset.ok) return; cv.dataset.ok = '1'; const id = `${c.id} ${c.updated}`; let pic = Shelf.pics.get(id);
-  if (!pic) { pic = (async () => { for (const a of [c.logo, ...(c.photos || [])].filter((x) => x && !Assets.has(x))) { const v = await Cloud.asset(a).catch(() => null); if (v) Assets.set(a, { ...v, img: await loadImage(v.url) }); } await new Promise((r) => setTimeout(r)); const o = document.createElement('canvas'); o.width = 520; o.height = Math.round(520 * PH / PW); hideFor(c); try { drawPage(o.getContext('2d'), c, coverPages(c)[0], 520 / PW, {}, ''); } finally { hideFor(S.conti); } return o; })(); Shelf.pics.set(id, pic); if (Shelf.pics.size > 80) Shelf.pics.delete(Shelf.pics.keys().next().value); }
+  if (!pic) { pic = (async () => { await Backs.ready(c); for (const a of [c.logo, ...(c.photos || [])].filter((x) => x && !Assets.has(x))) { const v = await Cloud.asset(a).catch(() => null); if (v) Assets.set(a, { ...v, img: await loadImage(v.url) }); } await new Promise((r) => setTimeout(r)); const o = document.createElement('canvas'); o.width = 520; o.height = Math.round(520 * PH / PW); hideFor(c); try { drawPage(o.getContext('2d'), c, coverPages(c)[0], 520 / PW, {}, ''); } finally { hideFor(S.conti); } return o; })(); Shelf.pics.set(id, pic); if (Shelf.pics.size > 80) Shelf.pics.delete(Shelf.pics.keys().next().value); }
   try { const o = await pic; cv.width = o.width; cv.height = o.height; cv.getContext('2d').drawImage(o, 0, 0); } catch (e) { console.error(e); Shelf.pics.delete(id); }
 }
 
@@ -4457,6 +4490,7 @@ const A = {
   songout: (el) => { const s = songById(el.dataset.id); edit((c) => { s.out = true; c.songs = [...c.songs.filter((x) => !x.out), ...c.songs.filter((x) => x.out)]; }); S.page = pageOf(S.sel); if (S.at === 'work') drawStage(); toast(`‘${s.title || '제목 없는 곡'}’을 후보로 옮겼습니다. 지워지지 않았습니다.`, '되돌리기', A.undo); },
   songin: (el) => { const s = songById(el.dataset.id); edit((c) => { s.out = false; c.songs = [...c.songs.filter((x) => !x.out && x !== s), s, ...c.songs.filter((x) => x.out)]; }); drawHeader(); if (S.at === 'choose') toast(`‘${s.title || '제목 없는 곡'}’을 확정했습니다. ${setSongs(S.conti).length}번째 곡입니다.`, '되돌리기', A.undo); },
   songdel: () => { const s = song(), list = S.conti.songs, near = list[list.indexOf(s) + 1] || list[list.indexOf(s) - 1]; if (S.at === 'choose') { S.sel = near?.id || 'cover'; if (!near) S.view = 'stage'; } else goBoard(); edit((c) => { c.songs = c.songs.filter((x) => x !== s); }); refreshAll(); toast(`${s.title || '곡'}을 지웠습니다.`, '되돌리기', A.undo); },
+  back: async (el) => { const k = el.dataset.k, c = S.conti; if (k && !await Backs.ready({ back: k })) { toast('배경 그림을 받지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'); return; } if (S.conti === c) edit((q) => { q.back = k; if (k) q.pale = false; }); },
   tint: (el) => edit((c) => { c.tint = el.dataset.k; }), pale: () => edit((c) => { c.pale = !c.pale; }),
   opengot: async () => { const c = gotConti; c.id = uid(); c.title += ' (받은 파일)'; await openConti(c); dlg().close(); await save(); }, 
   
