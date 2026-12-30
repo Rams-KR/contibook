@@ -36,17 +36,21 @@ async function models() {
 }
 async function read(pics: string[]) {
   const body = JSON.stringify({ contents: [{ role: 'user', parts: [...pics.map((data) => ({ inlineData: { mimeType: 'image/jpeg', data } })), { text: ASK }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: SHAPE, maxOutputTokens: 16384 } });
-  let why = 'read'; const till = Date.now() + 100_000;
+  let why = 'read', soon = false; const till = Date.now() + 100_000;
   for (const m of await models()) { // 한도에 걸리거나 없어진 모델이면 다음 것으로 넘어간다
     if (till - Date.now() < 5000) break;
     const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': env('GEMINI_KEY'), 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(till - Date.now()) });
-    if (!r.ok) { const t = (await r.text()).slice(0, 300); console.error(m, r.status, t); if (r.status === 429) { why = 'limit'; continue; } if (r.status === 404) { known = []; continue; } if (r.status >= 500) continue; throw fail(r.status === 401 || r.status === 403 || /API key/i.test(t) ? 'key' : 'read'); }
+    if (!r.ok) { const raw = await r.text(), t = raw.slice(0, 300);
+      if (r.status === 429) { const q = quota(raw); console.error('한도', m, q.join(', ') || t); why = 'limit'; if (!q.some((x) => /PerDay/i.test(x))) soon = true; continue; } console.error(m, r.status, t); if (r.status === 404) { known = []; continue; } if (r.status >= 500) continue; throw fail(r.status === 401 || r.status === 403 || /API key/i.test(t) ? 'key' : 'read'); }
     const d = await r.json(), c = d.candidates?.[0]; if (d.promptFeedback?.blockReason || /RECITATION|SAFETY|PROHIBITED|BLOCKLIST/.test(c?.finishReason || '')) { console.error(m, d.promptFeedback?.blockReason || c.finishReason); throw fail('blocked'); }
     if (c?.finishReason === 'MAX_TOKENS') throw fail('long');
+    console.log('읽음', m, JSON.stringify(d.usageMetadata?.totalTokenCount || 0));
     try { return chartOf(JSON.parse((c?.content?.parts || []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text || '').join(''))); } catch { console.error(m, 'shape', c?.finishReason); throw fail('read'); }
   }
-  throw fail(why);
+  throw fail(why === 'limit' && !soon ? 'day' : why); // 모든 모델이 하루 한도에 걸렸을 때만 내일이라고 알린다
 }
+// 구글이 알려 주는 한도 이름과 값. 무료 한도는 공개되지 않으므로 Supabase 기록(Logs)에 남겨 확인한다
+function quota(raw: string) { try { return ((JSON.parse(raw).error?.details || []) as { violations?: { quotaId?: string; quotaValue?: string }[] }[]).flatMap((d) => d.violations || []).filter((v) => v.quotaId).map((v) => `${v.quotaId}=${v.quotaValue ?? '?'}`); } catch { return []; } }
 function chartOf(d: { sections?: { name?: string; lines?: string[] }[] }) {
   return (d.sections || []).map((s) => { const lines = (s.lines || []).flatMap((l) => String(l).split('\n')).map((l) => l.replace(/^\s*#+\s*/, '').trim()).filter(Boolean), name = String(s.name || '').replace(/[\n#]/g, ' ').trim().slice(0, 40); return lines.length ? [...(name ? [`# ${name}`] : []), ...lines].join('\n') : ''; }).filter(Boolean).join('\n\n').slice(0, 20000);
 }
