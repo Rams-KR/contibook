@@ -4,7 +4,7 @@
 // 검색 회사를 바꿀 때는 search 하나만 고치면 된다. 돌려주는 모양은 { items: [{ title, link, thumb, w, h }], more }.
 //
 // POST { q, start }   -> 검색 결과. 그림마다 표(t)를 붙인다. 이어서 볼 때는 돌려준 next를 start로 보낸다.
-// POST { q, posts }   -> 블로그 글 목록 { posts: [{ title, link, from, kind, date }] }. 글 안의 그림은 꺼내 오지 않는다.
+// POST { q, posts }   -> 블로그 글 목록 { posts: [{ title, text, link, from, kind, date, rank }] }. 글 안의 그림은 꺼내 오지 않는다.
 // POST { pics }       -> 작은 그림들 { pics: [base64 또는 ''] }. 앱이 악보인지 사진인지 가려 볼 때 쓴다. [주소, 표]로 받는다.
 // POST { link, t }    -> 고른 그림 한 장. 이 함수가 찾아 준 그림만(표가 맞을 때만) 대신 받아 온다.
 
@@ -46,8 +46,8 @@ async function posts(q: string) {
     return ((await r.json()).items || []).map((x: Record<string, string>) => ({ title: plain(x.title), text: plain(x.description), link: x.link, from: plain(x.bloggername || x.cafename), kind: kind === 'blog' ? '블로그' : '카페', date: x.postdate || '' }));
   };
   const done = await Promise.allSettled([one('blog')]); if (done.every((d) => d.status === 'rejected')) throw (done[0] as PromiseRejectedResult).reason;
-  const all = done.flatMap((d) => (d.status === 'fulfilled' ? d.value : [])).filter((x) => /^https?:/.test(x.link) && has(`${x.title} ${x.text}`)), rank = (x: { title: string }) => (has(x.title) ? 0 : 2) + (MUSIC.test(x.title) ? 0 : 1);
-  return [0, 1, 2, 3].flatMap((n) => all.filter((x) => rank(x) === n)).slice(0, 100).map(({ text: _, ...x }) => x);
+  const all = done.flatMap((d) => (d.status === 'fulfilled' ? d.value : [])).filter((x) => /^https?:/.test(x.link) && has(`${x.title} ${x.text}`)), rank = (x: { title: string }) => (!has(x.title) ? 2 : /악보/.test(x.title) ? 0 : 1); // 0 제목에 곡 이름과 악보, 1 제목에 곡 이름만, 2 본문에만
+  return [0, 1, 2].flatMap((n) => all.filter((x) => rank(x) === n).map((x) => ({ ...x, rank: n }))).slice(0, 100);
 }
 const plain = (t = '') => t.replace(/<[^>]*>/g, '').replace(/&(lt|gt|quot|#39|amp);/g, (_, k) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' } as Record<string, string>)[k]);
 
