@@ -290,13 +290,12 @@ dialog{border-radius:14px}.hello{width:min(500px,calc(100vw - 28px));padding:44p
 
 /* ───── 선곡 준비: 넣기, 판독, 다음 곡이 영상 아래 한 줄로 이어진다 ───── */
 .logo em{margin-left:4px;font-style:normal;font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--sub)}
-.readbar{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}.readbar>span{flex:1;min-width:0}.readbar b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em}.readbar small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--sub)}.readbar .btn{height:44px;padding:0 20px;flex:none}
-.put .ph2{display:flex;align-items:center;gap:2px;min-height:32px;margin-bottom:6px}.put label{margin-right:auto;font-size:15px;font-weight:600}.put .row{gap:8px;align-items:stretch}.put #cand{flex:1;min-width:0;height:48px;padding:13px 16px;font-size:15px;line-height:20px;resize:none;overflow:hidden}.put .row .btn{height:48px;padding:0 22px;flex:none}.pickside .readbar{gap:12px;margin:0 0 8px;padding-bottom:12px}.pickside .readbar b{font-size:15px}.pickside .readbar .btn{height:40px;padding:0 16px}#hear details{margin-top:4px}.put+#listen{margin-top:14px}#listen+.put{margin-top:18px}#listen+.refline{margin-top:10px}.nosong .put{margin:20px 0 8px;text-align:left}.nosong .put .row{justify-content:stretch}
+.put .ph2{display:flex;align-items:center;gap:2px;min-height:32px;margin-bottom:6px}.put label{margin-right:auto;font-size:15px;font-weight:600}.put .row{gap:8px;align-items:stretch}.put #cand{flex:1;min-width:0;height:48px;padding:13px 16px;font-size:15px;line-height:20px;resize:none;overflow:hidden}.put .row .btn{height:48px;padding:0 22px;flex:none}#hear details{margin-top:4px}.put+#listen{margin-top:14px}#listen+.put{margin-top:18px}#listen+.refline{margin-top:10px}.nosong .put{margin:20px 0 8px;text-align:left}.nosong .put .row{justify-content:stretch}
 
 @keyframes got{0%{box-shadow:0 0 0 2px var(--vio2)}100%{box-shadow:0 0 0 2px transparent}}:is(#sec-key,#sec-heard).got{animation:got 1.8s var(--ease)}
 /* 판독 창. 선곡 준비에서는 가운데(mid), 콘티 표에서 여러 곡을 들을 때는 구석에 */
-#auto{inset:auto 22px 22px auto;margin:0;padding:0;max-height:none}#auto:not([open]){display:none}#auto>h2,#auto>p{display:none}#auto.mid{inset:0;margin:auto;width:min(520px,calc(100vw - 28px));height:fit-content;padding:28px}#auto.mid>h2{display:block;margin:0;font-size:22px;font-weight:700;letter-spacing:-.04em}#auto.mid>p{display:block;margin:4px 0 18px;color:var(--sub)}#auto.mid .screen{border-radius:10px;overflow:hidden}#auto.mid .cap{padding:16px 0 14px}#auto.mid .bar{height:6px;border-radius:3px;overflow:hidden;background:var(--soft)}#auto.mid::backdrop{background:rgba(48,46,92,.46)}
-@media(max-width:1280px){.logo em{display:none}}@media(max-width:840px){.readbar{flex-wrap:wrap;gap:10px}.readbar .btn{flex:1 1 100%}#auto{inset:auto 12px 12px;width:auto}#auto.mid{width:calc(100vw - 28px);padding:20px}}
+#auto{inset:auto 22px 22px auto;margin:0;padding:0;max-height:none}#auto:not([open]){display:none}
+@media(max-width:1280px){.logo em{display:none}}@media(max-width:840px){#auto{inset:auto 12px 12px;width:auto}}
 @media(prefers-reduced-motion:reduce){:is(#sec-key,#sec-heard).got{animation:none;box-shadow:0 0 0 2px var(--vio2)}}
 #app[data-at=choose] .player .icon.play{background:var(--soft);color:var(--ink)}#app[data-at=choose] .player .icon.play:hover{background:#E6E6F1}@media(min-width:841px){.onlym{display:none!important}}
 /* ───── 곡 목록: 곡, 악보만 보인다. 키와 빠르기, 송폼은 곡을 눌러 들어가서 정한다 ───── */
@@ -348,7 +347,7 @@ dialog.shelfd{width:min(1080px,calc(100vw - 28px))}.shelf-top{display:grid;grid-
 header{background:rgba(251,251,254,.86)}.say1 em{font-style:normal;padding:0 .05em;margin-left:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo svg{fill:var(--ink);color:#fff}a.btn{color:var(--ink)}#next,.nav,.gnext{color:var(--ink)}.gnext{background:var(--rise)}
 :is(#app,dialog,#guide) .btn,#app[data-at=work] .sec .btn,.cast-say .btn{border-radius:999px}.btn.s{padding-inline:13px}.btn.text.s,.btn.text{padding-inline:12px}
-.song,.sec,.peek,.invite,.picked,.vid,#next,#auto,.gstage{border-radius:18px}.song.tie{border-radius:18px 18px 0 0}.k,.msg,.jpart{border-radius:12px}.k.tiny{border-radius:7px}dialog,#auto.mid{border-radius:24px}#guide{border-radius:0}#toast{border-radius:22px}.nav{border-radius:999px;box-shadow:var(--lift),0 12px 24px -14px rgba(40,38,90,.4)}
+.song,.sec,.peek,.invite,.picked,.vid,#next,#auto,.gstage{border-radius:18px}.song.tie{border-radius:18px 18px 0 0}.k,.msg,.jpart{border-radius:12px}.k.tiny{border-radius:7px}dialog{border-radius:24px}#guide{border-radius:0}#toast{border-radius:22px}.nav{border-radius:999px;box-shadow:var(--lift),0 12px 24px -14px rgba(40,38,90,.4)}
 .btn.main:not([disabled]),.acts .btn{box-shadow:0 12px 22px -14px rgba(21,22,31,.6)}#sayform .btn.main{box-shadow:none!important}
 /* 토글: 고른 자리의 흰 알약이 앞에 고른 자리에서 미끄러져 온다(glide). 켜고 끄는 것은 켜지면 그라데이션 */
 #steps,.shelf-top,.hear2,.segs,.ptabs{padding:4px;gap:0;border-radius:999px;background:#EEEEF6;box-shadow:inset 0 0 0 1px #E4E4EF}:is(#steps,.shelf-top,.hear2,.segs,.ptabs) button,:is(#steps,.shelf-top,.hear2,.segs,.ptabs) button:hover{position:relative;isolation:isolate;border-radius:999px;background:none;color:var(--sub);transition:color .2s}:is(#steps,.shelf-top,.hear2,.segs,.ptabs) button:hover{color:var(--ink)}:is(.shelf-top,.hear2) button{height:38px}
@@ -407,7 +406,7 @@ header{background:rgba(251,251,254,.86)}.say1 em{font-style:normal;padding:0 .05
 #sec-key .sh{display:flex;align-items:center;justify-content:space-between;min-height:32px;margin:0}#sec-key .sh h3{margin:0}#sec-key .twokeys{margin-bottom:0}.twokeys .was{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 6px 10px 12px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .16s;cursor:pointer}.twokeys .was:hover{box-shadow:inset 0 0 0 1px var(--edge)}.twokeys .was span{white-space:nowrap}
 .twokeys .was :is(select,input){width:100%;height:40px;padding:0;border:0;background:none;font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}.twokeys .was select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2374768A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center/15px no-repeat}.twokeys input::placeholder{font-size:16px;font-weight:600;color:var(--faint)}.twokeys select:has(option[value=""]:checked){font-size:16px;font-weight:600;color:var(--sub)}
 .twokeys .now>span{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.twokeys .now small{font-size:12px;font-weight:600;color:var(--vio2)}.twokeys .kstep input{flex:1;width:0;min-width:0;height:40px;padding:0;border:0;border-radius:10px;background:none;text-align:center;font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
-#sec-key.tune>.krow{min-height:36px;margin-top:8px;font-size:13px}#sec-key .krow .btn,#sec-key .meters .segs{margin-left:auto}#sec-key .meters .segs button{height:28px;padding:0 9px;font-size:13px}#sec-key.tune .readbar{margin-top:12px}
+#sec-key.tune>.krow{min-height:36px;margin-top:8px;font-size:13px}#sec-key .krow .btn,#sec-key .meters .segs{margin-left:auto}#sec-key .meters .segs button{height:28px;padding:0 9px;font-size:13px}
 /* 코드 흐름 */
 .lane{height:78px;background:var(--white);border-radius:0 0 18px 18px;box-shadow:inset 0 0 0 1px var(--line);-webkit-mask:linear-gradient(90deg,#000 88%,rgba(0,0,0,.35));mask:linear-gradient(90deg,#000 88%,rgba(0,0,0,.35))}
 /* 구간 반복: 눈금 줄과 재생 막대는 같은 너비라 위아래가 같은 시각이다 */
@@ -446,7 +445,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 .extgo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin:22px 0 24px}.extgo img{display:block;width:100%;height:auto;border-radius:14px;background:var(--rise);box-shadow:0 0 0 1px #DEDEF2}.extgo ol{display:grid;gap:16px;margin:0;padding:0;list-style:none}.extgo li{display:flex;gap:12px}.extgo li>i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rise);color:var(--vio2);font-style:normal;font-size:13px;font-weight:700}.extgo li>span{display:grid;justify-items:start;gap:4px;min-width:0}.extgo li b{font-size:15px;line-height:26px;font-weight:650;word-break:keep-all}.extgo small{font-size:13px;line-height:1.5;color:var(--sub);word-break:keep-all}.extgo li .btn{margin-top:2px}
 .extact{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.extdlg>p+.extact{margin-top:22px}.extact label{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--sub);cursor:pointer}.extact input{width:17px;height:17px;accent-color:var(--vio)}
 @media(max-width:840px){.extdlg{padding:28px 20px 20px}.extgo{grid-template-columns:minmax(0,1fr);gap:18px}}
-.readbar small .btn.s{height:auto;min-height:0;padding:0 2px;font-size:inherit;color:var(--vio2);text-decoration:underline;text-underline-offset:3px}
+
 @media(max-width:840px),(max-height:640px){.extdlg{padding:28px 20px 20px}.extact{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:14px 20px 16px;background:#fff;border-top:1px solid #E8E8F2}}@media(max-width:840px){.extact label{margin-left:0}}
 .findv{justify-self:start;margin-top:4px;color:var(--vio2)}.linkrow .findv{margin:0}
 /* 색 역할은 :root의 네 이름이 정한다. brand: 로고와 주요 단추 / now: 지금 고른 것, 지금 있는 곳 / now-soft: 안내 바탕 / now-tint: 송폼의 노래 구간. 그라데이션은 첫 화면 제목에만 쓴다 */
@@ -584,6 +583,38 @@ header{flex-wrap:nowrap;padding:8px 16px}#steps{order:0;flex:0 1 auto;margin:0 a
 dialog.fdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0}.fdlg .dh{padding:4px 10px 4px 16px}.fdlg .dh h2{font-size:17px}.fdlg .db{padding:0 16px 8px}.fdlg .fd{height:calc(100dvh - 58px)}.fd form,.fdtabs{margin-bottom:6px}.fdview{grid-template:minmax(0,1fr)/minmax(0,1fr) 240px}.fdlist{grid-template-columns:1fr 1fr}.fdfoot{margin-top:6px;flex-wrap:nowrap}.fdfoot .main{flex:0 0 auto!important}
 }
 @media(max-height:500px) and (min-width:600px) and (max-width:840px){#app[data-at=work]{grid-template-rows:48px 44px minmax(0,1fr) 44px}}
+/* 판독 창, 첫 곡 화면, 재생 줄 (2026-12-30) */
+#ear{position:fixed;inset:0;z-index:40;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;border-radius:0;background:rgba(222,222,240,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:auto}#ear[open]{display:grid;place-items:center;animation:earin .24s}@keyframes earin{from{opacity:0}}
+.earcard{display:grid;grid-template-columns:236px minmax(0,1fr);width:min(800px,100%);border-radius:28px;overflow:hidden;background:var(--white);box-shadow:0 0 0 1px var(--line),0 40px 90px -30px rgba(40,38,90,.5)}#ear[data-step=ask] .earcard,#ear[data-step=found] .earcard,#ear[data-step=fail] .earcard,#ear[data-step=all] .earcard{width:min(680px,100%)}
+.earman{align-self:end;height:310px;background:none}.earbody{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:32px 32px 28px 8px}.earbody h2{margin:0;font-size:25px;line-height:1.35;font-weight:700;letter-spacing:-.04em;text-wrap:balance;word-break:keep-all}#ear[data-step=listen] h2{font-size:20px}.earbody>p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--sub);word-break:keep-all}.earbody>.earsong{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--now);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.earact{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:22px}.earact .btn:not(.s){height:46px;min-width:92px;padding:0 22px;justify-content:center;font-size:15px}.earact .earsay{flex:1;margin:0;font-size:15px;font-weight:600}#ear[data-step=listen] .earact{margin-top:14px}.earslot{margin-top:14px;aspect-ratio:16/9;border-radius:14px;background:#000}#ear .bar,.fsay .bar{height:8px;margin-top:14px;border-radius:4px;overflow:hidden;background:var(--soft)}#ear .bar i,.fsay .bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--now);transition:width .3s linear}
+.earfound{display:flex;gap:10px;margin:16px 0 6px}.earfound span{min-width:104px;padding:10px 16px 12px;border-radius:16px;background:var(--now-soft)}.earfound small{display:block;font-size:13px;font-weight:600;color:var(--sub)}.earfound b{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.03em;color:var(--now)}
+.vid.inear{position:fixed!important;z-index:41;border-radius:14px;box-shadow:none}.vid.inear .vbox{height:100%;max-height:none!important;aspect-ratio:auto}.vid.inear :is(.lane,.vmsg){display:none!important}#app[data-at=choose] .vidgap{grid-column:1;grid-row:3}
+/* 고민하는 찬양 인도자 */
+.leadman{position:relative;overflow:hidden}.leadman canvas{position:absolute;left:calc(50% - 146px);top:76px;width:310px;height:auto;pointer-events:none}.leadman .cloud{position:absolute;z-index:1;left:calc(50% + 28px);top:14px;min-width:66px;height:46px;padding:0 14px;display:grid;place-items:center;border-radius:23px;background:var(--now-soft);box-shadow:inset 0 0 0 1.5px var(--now-tint);opacity:0;transform:translateY(10px) scale(.7);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}.leadman .cloud b{font-size:19px;font-weight:700;color:var(--now)}.leadman .cloud i{position:absolute;border-radius:50%;background:var(--now-soft);box-shadow:inset 0 0 0 1.5px var(--now-tint)}.leadman .cloud i:nth-of-type(1){left:4px;top:46px;width:14px;height:14px}.leadman .cloud i:nth-of-type(2){left:-6px;top:62px;width:8px;height:8px}
+.leadman[data-mood=think] .cloud{opacity:1;transform:none;animation:cloudy 2.4s ease-in-out .5s infinite alternate}@keyframes cloudy{to{transform:translateY(-6px)}}.leadman .bulb{position:absolute;z-index:1;left:calc(50% - 40px);top:0;width:72px;height:86px;opacity:0;transform:translateY(26px) scale(.3);transform-origin:50% 90%}.leadman[data-mood=got] .bulb{opacity:1;transform:none;transition:opacity .12s,transform .5s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 0 14px rgba(255,205,60,.8))}.leadman[data-mood=got] .rays{animation:rays .7s ease-in-out infinite alternate}@keyframes rays{from{opacity:.25}}
+@media(max-width:640px){.earcard{grid-template-columns:minmax(0,1fr)}.earman{height:214px;width:100%}.leadman canvas{width:250px;left:calc(50% - 118px)}.earbody{padding:20px 20px 22px;border-top:1px solid var(--line)}#ear[data-step=listen] .earman{height:170px}.earbody h2{font-size:21px}}
+@media(max-height:560px) and (min-width:641px){.earman{height:250px}.earbody{padding-block:18px}.earslot{max-width:320px}}
+/* 첫 곡 화면 */
+#app[data-at=choose] .first{max-width:760px;margin:0 auto;padding:clamp(18px,4.5dvh,48px) 0 24px}.first h2,#app[data-at=choose] .first h2{font-size:30px;font-weight:700;letter-spacing:-.04em}.first>p{margin:6px 0 0;font-size:15px}#app[data-at=choose] .first .put{max-width:600px;margin:20px auto 0;text-align:center}#app[data-at=choose] .first .put label{font-size:14px;color:var(--sub);text-align:center}.first .put .hints{text-align:left}.first .put #cand{height:52px;padding:15px 18px;text-align:left}.first .put .btn.main{height:52px}#app[data-at=choose] .first .btn.main{background:var(--now)!important;color:#fff!important}#app[data-at=choose] .first .put .btn.main:hover{background:#4C4BC8}
+.flow{margin:26px auto 0;max-width:min(100%,max(420px,(100dvh - 440px)*16/9))}.flowbox{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--stage,#ECECF6);box-shadow:0 0 0 1px var(--line)}.flowbox .gbox{height:540px;text-align:left}.flowbox>.icon{position:absolute;right:8px;bottom:8px;z-index:3;color:var(--sub)}
+.nosong .flowsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 0}.nosong .flowsteps li{padding:10px 8px 12px;border:0;border-radius:14px;text-align:center;font-size:13px;line-height:1.45;transition:background .25s;word-break:keep-all}.nosong .flowsteps li:before{position:static;margin:0 auto 6px;transition:.25s}.nosong .flowsteps li b{font-size:15px}.nosong .flowsteps .on{background:var(--now-soft)}.nosong .flowsteps .on:before{background:var(--now);color:#fff}
+.fw{position:absolute;inset:26px;display:grid;grid-template-columns:214px minmax(0,1fr) 214px;gap:16px;transition:filter .3s,opacity .3s}.gbox[data-dim="1"] .fw{filter:blur(7px);opacity:.75}.fl,.fr{padding:18px 16px;border-radius:18px;background:var(--white);box-shadow:0 0 0 1px var(--line)}.fl>b{font-size:17px}.frow{display:flex;align-items:center;gap:10px;margin:14px -6px 0;padding:10px;border-radius:14px;background:var(--now-soft)}.frow .k{width:40px;height:40px;font-size:17px}.frow b,.frow small{display:block}.frow b{font-size:14px;line-height:1.3;word-break:keep-all}.frow small{font-size:12px;color:var(--sub)}.frow.yes small{font-weight:700;color:var(--ok)}
+.fm{display:flex;flex-direction:column;gap:16px;min-width:0}.fput{display:flex;align-items:center;height:60px;padding:0 8px 0 20px;border-radius:18px;background:var(--white);box-shadow:0 0 0 1.5px var(--edge);font-size:17px;font-weight:600}.fput .u{flex:1;min-height:1.3em;white-space:nowrap;overflow:hidden}.fvid{flex:1;position:relative;display:grid;place-items:center;border-radius:18px;background:linear-gradient(150deg,#2B2A55,#5B5BD6 70%,#9A8BEA);color:#fff}.fvid i{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--now)}.fvid i .ic{width:32px;height:32px}.fvid b{position:absolute;left:20px;bottom:16px;font-size:17px}
+.fr{display:flex;flex-direction:column;gap:10px}.fr small{font-size:13px;font-weight:600;color:var(--sub)}.fr .kstep{justify-content:space-between}.fr .fok{margin-top:auto;height:50px;justify-content:center;font-size:15px}.fr .fok .ic{width:18px;height:18px}.fask{position:absolute;left:50%;top:50%;display:grid;grid-template-columns:236px 1fr;align-items:center;width:580px;height:330px;margin:-165px 0 0 -290px;border-radius:28px;overflow:hidden;background:var(--white);box-shadow:0 30px 70px -24px rgba(40,38,90,.5)}.fman{height:310px;align-self:end}.fsay{padding:0 26px 0 6px}.fsay>b{font-size:25px;line-height:1.35;letter-spacing:-.04em}.fsay .row{margin-top:18px;gap:8px}.fsay .btn{height:46px;padding:0 24px;font-size:16px}.fsay>small{display:block;margin-top:8px;font-size:14px;color:var(--sub)}
+@media(max-width:640px){.nosong .flowsteps{grid-template-columns:1fr 1fr}}
+/* 재생 줄: 10초 이동은 또렷한 단추로, 적은 분과 초로 바로 간다 */
+.player .seekrow{row-gap:10px}.player .skip{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--ink);white-space:nowrap}.player .skip:hover{background:#E2E2F0}.player .skip .ic{width:18px;height:18px}.player .icon.play{width:48px;height:44px}#lv-time{margin-left:6px;font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.jumpto{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 6px 0 8px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--edge);font-size:14px;font-weight:600;color:var(--ink)}.jumpto .in{width:48px;height:32px;padding:0 6px;border:0;border-radius:8px;background:var(--soft);box-shadow:none;text-align:center;font-size:15px;font-weight:700}.jumpto .in:focus{outline:2px solid var(--focus);outline-offset:0}.jumpto .btn.s{height:34px;margin-left:4px;background:var(--now);color:#fff}.jumpto .btn.s:hover{background:#4C4BC8}.player :is(.rate b,.rate button,.loopgo){color:var(--ink)}.player .loopgo[aria-pressed=true]{color:var(--vio2)}
+.bring{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.bring h4{margin:0 0 10px;font-size:15px;font-weight:700}.bring .pick{margin:0}.bring .hint{margin:8px 0 0}#listen>.bring:first-child{margin-top:0}
+/* 오른쪽 메모 */
+.pickside #sec-memo{flex:none}.pickside #memo{min-height:66px;max-height:156px}@media(max-width:840px){.pickside #memo{min-height:96px;max-height:320px}.player .skip{padding:0 12px}.jumpto .in{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#ear[open],.leadman .cloud,.leadman .rays{animation:none!important}}
+.player .skip[data-act=skipon] .ic{transform:scaleX(-1)}
+
+.gbox :is(.fvid,.fr).off{visibility:visible;opacity:1;background:#E4E4F1;box-shadow:none}.gbox :is(.fvid,.fr).off>*{visibility:hidden}
+@media(min-width:841px) and (max-height:960px){.pickside{gap:8px}.pickside #memo{min-height:36px}.pickside #sec-memo .sh{margin-bottom:6px}}
+.first .fsay .row{justify-content:flex-start}.nosong .fsay .btn:not(.main),.nosong .fr .fok:not(.main){background:var(--soft)!important}.fr .kstep{width:100%}.fr .kstep b{flex:1;text-align:center;font-size:24px}
 </style>
 </head>
 <body>
@@ -2560,8 +2591,8 @@ function shell() {
   <section id="choose" aria-label="선곡 준비"><h1>선곡 목록</h1><div id="adder"></div><div id="cands"></div><div id="chosen"></div></section><section id="send" aria-label="PDF와 공유"></section><section id="home" aria-label="내 콘티"></section><section id="lib" aria-label="내 악보함"></section>
   <nav id="tabs" aria-label="곡 옮겨 가기"></nav><section id="stage"></section>
   <aside id="panel" aria-label="곡 설정"><div id="turns" hidden></div><div id="phead"></div><button id="vbar" data-act="video" hidden></button><div class="vid" data-video="off"><div class="vbox"></div><div class="vmsg"></div><canvas class="lane" hidden></canvas></div><div id="side"></div></aside>
-  <section id="compare" aria-label="이번 주 선곡 비교"></section><div class="mob"></div><dialog id="auto" aria-label="영상 판독"></dialog><div class="drop"><div><b>여기에 놓으세요</b><small></small></div></div>`;
-  $('#auto').addEventListener('cancel', (e) => { e.preventDefault(); A.autostop(); }); // Esc는 ‘그만’과 같다
+  <section id="compare" aria-label="이번 주 선곡 비교"></section><div class="mob"></div><dialog id="auto" aria-label="영상 판독"></dialog><dialog id="ear" aria-labelledby="ear-h"></dialog><div class="drop"><div><b>여기에 놓으세요</b><small></small></div></div>`;
+  $('#ear').addEventListener('cancel', (e) => { e.preventDefault(); earclose(); }); $('#ear').addEventListener('close', earGone); // 뒤로 가기와 Esc는 ‘그만’과 같다
   sortable($('#rows'), '.song.set', (a, b) => edit((c) => { const ins = c.songs.filter((s) => !s.out), outs = c.songs.filter((s) => s.out); moveIn(ins, a, b); c.songs = [...ins, ...outs]; }));
   sortable($('#cands'), '.cand', dropCand, true);
   dragBlocks($('#panel'));
@@ -2941,12 +2972,13 @@ function pipDraw() {
 }
 
 /* 한 곡을 듣고 키와 템포를 찾는다. 영상 제목에 적힌 키와 귀로 들은 키가 맞으면 12초쯤에서 끝낸다. */
-async function hearOut(p, tell, stop, ext = false) {
-  const ear = ext ? extEar(p) : makeEar(Cap.ctx.sampleRate), t0 = Date.now(); let live = false, idle = Date.now(); if (!ext) Cap.feed = (d) => { if (live) ear.push(d); };
+async function hearOut(p, tell, stop, ext = false, wait = 45000) { // wait: 이만큼 멈춰 있으면 그만둔다. 그 전에 4초마다 다시 틀어 본다
+  const ear = ext ? extEar(p) : makeEar(Cap.ctx.sampleRate), t0 = Date.now(); let live = false, idle = Date.now(), push = idle, quiet = 0; if (!ext) Cap.feed = (d) => { if (live) ear.push(d); };
   try {
     for (;;) {
-      await nap(250); if (stop() || (!ext && !Cap.stream)) return null; if (ear.bad || (ext && !ear.ready && Date.now() - t0 > 20000)) return { bad: ear.bad || '확장이 대답하지 않음(새로고침해 주세요)' }; const s = p.st, now = Date.now(); live = s.playerState === 1 && now - p.moved < 1200; if (live) idle = now;
-      if (p.err) return { bad: p.err === 101 || p.err === 150 ? '밖에서 못 트는 영상' : '열리지 않는 영상' }; if (now - idle > (s.playerState === undefined ? 12000 : 45000)) return { bad: s.playerState === undefined ? '영상이 뜨지 않음' : '재생이 멈춤' };
+      await nap(250); if (stop() || (!ext && !Cap.stream)) return null; if (ear.bad || (ext && !ear.ready && Date.now() - t0 > 20000)) return { bad: ear.bad || '확장이 대답하지 않음(새로고침해 주세요)' }; const s = p.st, now = Date.now(); live = s.playerState === 1 && now - p.moved < 1200; s.adOn = !!ear.ad || (s.playerState === -1 && now - p.moved < 1200); if (live || (s.adOn && now - t0 < 150000)) idle = push = now; // 광고 중에는 유튜브가 시작 전(-1)이라고 알리면서 시간만 흐른다. 멈춘 것이 아니니 기다린다
+      if (live && ear.seconds < 0.5) quiet += 1; if (quiet > 90) return { bad: '소리가 들리지 않음' }; if (now - push > 4000 && s.playerState !== undefined && s.playerState !== 0) { push = now; p.cmd('playVideo'); }
+      if (p.err) return { bad: p.err === 101 || p.err === 150 ? '밖에서 못 트는 영상' : '열리지 않는 영상' }; if (now - idle > (s.playerState === undefined ? 12000 : wait)) return { bad: s.playerState === undefined ? '영상이 뜨지 않음' : '재생이 멈춤', stall: true };
       ear.step(); tell(ear, s); const r = ear.result, t = ear.tempo, sec = ear.seconds, over = s.playerState === 0 || (s.duration && s.currentTime > s.duration - 1); if (over && !r) return { bad: '소리를 듣지 못함' }; const v = judge(r, t, s.videoData?.title, sec, over); if (v) return { ...v, title: videoTitle(s.videoData?.title) };
     }
   } finally { if (ext) ear.end(); else Cap.feed = null; }
@@ -2960,9 +2992,10 @@ function judge(r, t, title, sec, over) { // 귀로 들은 값과 영상 제목�
   return { key, bpm: near ? hint.bpm : t?.bpm || 0, alt: t?.alt || 0, meter: t?.meter || '', doubt };
 }
 function extEar(p) { // 확장이 유튜브 화면 안에서 듣고 알려 주는 값을 귀처럼 쓴다. 탭 공유가 필요 없고 노래가 그대로 들린다.
-  const ear = { result: null, tempo: null, seconds: 0, ready: false, asleep: false, bad: '', step() {}, end() { clearInterval(hi); removeEventListener('message', on); } };
+  const ear = { result: null, tempo: null, seconds: 0, ready: false, asleep: false, ad: false, bad: '', step() {}, end() { clearInterval(hi); removeEventListener('message', on); } }; let fresh = false; // 이미 틀어 둔 영상이면 앞서 들은 것을 지우고 처음부터 듣는다
+  p.frame.contentWindow?.postMessage({ conti: 'in', type: 'again' }, '*');
   const hi = setInterval(() => { if (!ear.ready) p.frame.contentWindow?.postMessage({ conti: 'in', type: 'hello' }, '*'); }, 300);
-  const on = (e) => { const m = e.data; if (e.source !== p.frame.contentWindow || e.origin !== 'https://www.youtube.com' || m?.conti !== 'out') return; ear.ready = true; if (m.state === 'blocked') ear.bad = '밖에서 못 트는 영상'; if (m.state === 'nosound') ear.bad = '소리를 받지 못함'; if (m.state === 'on') Object.assign(ear, { result: m.result, tempo: m.tempo, seconds: m.seconds, asleep: m.asleep }); };
+  const on = (e) => { const m = e.data; if (e.source !== p.frame.contentWindow || e.origin !== 'https://www.youtube.com' || m?.conti !== 'out') return; ear.ready = true; if (m.state === 'blocked') ear.bad = '밖에서 못 트는 영상'; if (m.state === 'nosound') ear.bad = '소리를 받지 못함'; if (m.state === 'on' && !fresh) { if (m.seconds > 1.5) { p.frame.contentWindow?.postMessage({ conti: 'in', type: 'again' }, '*'); return; } fresh = true; } if (m.state === 'on') Object.assign(ear, { ad: m.ad, result: m.result, tempo: m.tempo, seconds: m.seconds, asleep: m.asleep }); };
   addEventListener('message', on); return ear;
 }
 function putHeard(s, r) { // 묻지 않고 넣는다. 사람이 이미 적은 값은 건드리지 않는다.
@@ -2973,18 +3006,84 @@ const Auto = {
   on: false, list: [], i: 0, player: null, stop: false, bad: new Map(),
   async run(list, one = false) {
     if (Auto.on) { list.forEach((s) => { if (!Auto.list.includes(s.id)) Auto.list.push(s.id); }); return; }
-    if (!list.length) { toast('새로 들을 영상이 없습니다. 곡에 유튜브 주소를 넣으면 들을 수 있습니다.'); return; } const ext = extHears(); if (!ext && !await Cap.open(false)) return; Tube.web?.cmd('pauseVideo'); Object.assign(Auto, { on: true, stop: false, list: list.map((s) => s.id), i: 0 }); Auto.bad.clear(); let done = 0; drawAuto();
+    if (!list.length) { toast('새로 들을 영상이 없습니다. 곡에 유튜브 주소를 넣으면 들을 수 있습니다.'); return; } const ext = extHears(), here = S.at === 'choose'; if (!ext && !await Cap.open(false)) return; // here: 선곡 준비에서는 가운데 영상을 그대로 틀어 듣는다
+    if (!here) Tube.web?.cmd('pauseVideo'); Object.assign(Auto, { on: true, stop: false, list: list.map((s) => s.id), i: 0 }); Auto.bad.clear(); let done = 0, last = null; if (here) earStep('listen'); else drawAuto();
     for (; Auto.i < Auto.list.length && !Auto.stop && (ext || Cap.stream); Auto.i += 1) {
-      const s = songById(Auto.list[Auto.i]); if (!s || !wantsEar(s)) continue; drawAuto(); drawRail(); $('#auto .screen').innerHTML = ''; const p = Auto.player = ytFrame($('#auto .screen'), ytId(s.link), { auto: true, conti: ext });
-      const r = await hearOut(p, (ear, st) => { const el = $('#auto'); $('.bar i', el).style.width = `${Math.min(100, ear.seconds / 25 * 100)}%`; $('.say', el).textContent = ear.asleep ? '영상 화면을 한 번 눌러 주세요' : st.playerState === 1 ? (ear.result ? `${ear.result.key}키로 들립니다` : '듣고 있습니다') : '영상을 기다립니다'; }, () => Auto.stop, ext); p.end();
+      const s = songById(Auto.list[Auto.i]); if (!s || !wantsEar(s)) continue; if (here) earStep('listen'); else drawAuto(); drawRail(); let r = null;
+      for (let turn = 0; turn < 2 && !Auto.stop; turn += 1) { // 멈춘 채 살아나지 않으면 영상을 새로 열어 한 번 더 듣는다
+        let p; if (here) p = await midFilm(s, turn > 0); else { $('#auto .screen').innerHTML = ''; p = Auto.player = ytFrame($('#auto .screen'), ytId(s.link), { auto: true, conti: ext }); }
+        r = p ? await hearOut(p, here ? earTell : autoTell, () => Auto.stop || (here && Tube.web !== p), ext, turn ? 30000 : 13000) : { bad: Tube.state === 'blocked' ? '밖에서 못 트는 영상' : '영상이 뜨지 않음', stall: Tube.state !== 'blocked' };
+        if (!r && here && !Auto.stop) r = { bad: Tube.state === 'blocked' ? '밖에서 못 트는 영상' : '재생이 멈춤' }; if (!here) p.end(); else if (Tube.web === p) p.cmd('pauseVideo'); if (!r?.stall) break;
+      }
       const now = songById(s.id); if (!r || !now) continue; if (r.bad) { Auto.bad.set(s.id, r.bad); drawRail(); continue; }
-      const blank = !now.title; putHeard(now, r); done += 1; if (blank) await fillIn([now]);
+      const blank = !now.title; putHeard(now, r); done += 1; last = r; if (blank) await fillIn([now]); if (here && !one) { earStep('found', r); await nap(1700); }
     }
-    Auto.on = false; Auto.player = null; if (!ext) Cap.close(); $('#auto').close(); drawRail(); if (done) toast(one ? '판독이 끝났습니다. 들리는 키와 템포를 채웠습니다.' : `${done}곡의 키와 템포를 채웠습니다.${Auto.bad.size ? ` ${Auto.bad.size}곡은 듣지 못했습니다. 다른 영상으로 바꾸거나 키를 직접 골라 주세요.` : ''}`);
+    const stopped = Auto.stop; Auto.on = false; Auto.player = null; if (!ext) Cap.close(); drawRail(); if (here) { if (stopped) earEnd(); else if (one) earStep(last ? 'found' : 'fail', last || { bad: Auto.bad.get(Auto.list[0]) }); else earStep('all', { done, bad: Auto.bad.size }); return; }
+    $('#auto').close(); if (done) toast(one ? '판독이 끝났습니다. 들리는 키와 템포를 채웠습니다.' : `${done}곡의 키와 템포를 채웠습니다.${Auto.bad.size ? ` ${Auto.bad.size}곡은 듣지 못했습니다. 다른 영상으로 바꾸거나 키를 직접 골라 주세요.` : ''}`);
   },
 };
-function drawAuto() { const el = $('#auto'), s = songById(Auto.list[Auto.i]); if (!$('.screen', el)) el.innerHTML = '<h2>판독 중입니다</h2><p>영상을 듣고 키와 템포를 찾고 있습니다. 25초쯤 걸립니다.</p><div class="screen"></div><div class="cap"><b></b><span class="say"></span><button class="btn s" data-act="autostop">그만</button></div><div class="bar"><i></i></div>'; $('b', el).textContent = `${Auto.list.length > 1 ? `${Auto.i + 1} / ${Auto.list.length}  ` : ''}${s?.title || '새 영상'}`;
-  if (!el.open) { const mid = S.at === 'choose'; el.classList.toggle('mid', mid); $('.bar i', el).style.width = '0'; $('.say', el).textContent = '영상을 여는 중입니다'; if (mid) el.showModal(); else el.show(); } }
+const heardSay = (ear, st) => (ear.asleep || (!st.adOn && st.playerState !== 1 && st.playerState !== 3 && ear.stuck) ? '영상 화면을 한 번 눌러 주세요' : st.adOn ? '광고가 끝나면 듣습니다. ‘건너뛰기’가 보이면 눌러 주세요' : st.playerState === 1 ? (ear.result ? `${ear.result.key}키로 들립니다. 조금 더 들어 봅니다` : '듣고 있습니다') : '영상을 기다립니다');
+function autoTell(ear, st) { const el = $('#auto'); $('.bar i', el).style.width = `${Math.min(100, ear.seconds / 25 * 100)}%`; $('.say', el).textContent = heardSay(ear, st); }
+async function midFilm(s, again) { // 가운데 영상을 처음부터 튼다. 다른 곡이면 그 곡을 먼저 펼친다
+  if (deck && !deck.web && !deck.tube) deck.stop(true); if (song()?.id !== s.id) select(s.id); if (again || Tube.for !== s.id || !Tube.web) tubeOpen(songById(s.id), true); const p = Tube.web; if (!p) return null;
+  for (let i = 0; i < 60 && Tube.web === p && p.st.playerState === undefined && !p.err && !Auto.stop; i += 1) await nap(200); if (Tube.web !== p) return null;
+  if (L.b !== null) { L.a = L.b = null; sendLoop(); } if (deck && L.rate !== 1) setRate(1); if (deck && L.semis) tuneTo(0, 0); if (p.st.muted) p.cmd('unMute'); p.cmd('seekTo', 0, true); p.cmd('playVideo'); return p;
+}
+function drawAuto() { // 콘티 제작에서는 하던 일을 막지 않고 아래 구석에서 듣는다
+  const el = $('#auto'), s = songById(Auto.list[Auto.i]); if (!$('.screen', el)) el.innerHTML = '<div class="screen"></div><div class="cap"><b></b><span class="say"></span><button class="btn s" data-act="autostop">그만</button></div><div class="bar"><i></i></div>'; $('b', el).textContent = `${Auto.list.length > 1 ? `${Auto.i + 1} / ${Auto.list.length}  ` : ''}${s?.title || '새 영상'}`;
+  if (!el.open) { $('.bar i', el).style.width = '0'; $('.say', el).textContent = '영상을 여는 중입니다'; el.show(); } }
+
+/* 선곡 준비의 판독 창: 판독할지 묻고 → 가운데 영상을 이 창으로 옮겨 틀어 듣고 → 찾은 값을 알려 준다. 듣는 동안 찬양 인도자가 고민하고, 찾으면 전구가 켜진다.
+   영상을 새로 열지 않는다. 새로 연 영상은 중간에 멈추는 일이 있었다. .vid를 화면에 고정해 창 안의 빈칸(.earslot)에 맞출 뿐이라 재생이 끊기지 않는다. */
+const Ear = { list: [], step: '', man: null, timer: 0, held: [], back: null, stuck: 0 };
+const canRead = () => extHears() || CAN_HEAR; // 휴대폰과 태블릿은 영상 소리를 받을 길이 없다
+const BULB = '<svg class="bulb" viewBox="0 0 80 96" aria-hidden="true"><g class="rays" fill="none" stroke="#F2B21B" stroke-width="4" stroke-linecap="round"><path d="M40 4v9M13 14l6 7M67 14l-6 7M3 40h9M77 40h-9"/></g><path d="M40 20c-13 0-23 10-23 22.500 0 8 4 13.500 8.500 18.500 2.500 2.800 4 6 4.300 9h20.400c.3-3 1.800-6.200 4.300-9C59 56 63 50.500 63 42.500 63 30 53 20 40 20z" fill="#FFD648"/><path d="M40 20c-13 0-23 10-23 22.500 0 8 4 13.500 8.500 18.500 2.500 2.800 4 6 4.300 9H36c-1-9-9-15-9-27 0-12 6-20 13-23z" fill="#FFE896"/><path d="M33 47l5 5 4-6 4 6 5-5M40 52v17" fill="none" stroke="#C98500" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.500 73h19v4a4 4 0 01-4 4h-11a4 4 0 01-4-4zM35 84h10a5 5 0 01-10 0z" fill="#6B6D80"/></svg>';
+function leadMan(box) { // 첫 화면의 찬양 인도자. set('think')는 고민, 'got'은 전구, 'sad'는 못 찾음, ''은 웃는 얼굴
+  box.classList.add('leadman'); box.innerHTML = `<span class="cloud" aria-hidden="true"><b>?</b><i></i><i></i></span>${BULB}<canvas width="560" height="834" aria-hidden="true"></canvas>`; const cv = $('canvas', box), r = ROLES.find((x) => x.k === 'leader'), M = { mood: '', keys: [], hop: -9, set(m) { if (m === 'got' && M.mood !== m) M.hop = performance.now() / 1000; M.mood = box.dataset.mood = m; }, end() { M.over = true; bend?.end(); bend = null; } }; let bend = null; M.set('');
+  loadImage(demoSheets().roles.leader).then((pic) => {
+    if (M.over) return; bend = calm() ? null : doorBend({ leader: pic }); if (!bend) { const c = cv.getContext('2d'); c.drawImage(pic, 0, 0, cv.width, cv.height); return; }
+    let last = 0, face = 0, amp = 0.8, lid = 1, mouth = 0, turn = 0, next = 0; const e = { x: 0, y: 0, ex: 0, ey: 0 }, ease = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-dt * k));
+    const draw = (now) => {
+      if (M.over) return; if (!box.isConnected) { M.end(); return; } requestAnimationFrame(draw); if (Flow.paused && box.closest('.first')) return; const dt = Math.min(0.05, (now - last) / 1000 || 0), s = now / 1000, think = M.mood === 'think', got = M.mood === 'got'; last = now;
+      face = ease(face, think ? 1 : M.mood === 'sad' ? 0.8 : 0, got ? 14 : 5, dt); amp = ease(amp, think ? 0.35 : 1, 4, dt); mouth = ease(mouth, got && s - M.hop < 1.6 ? 0.55 : 0, 9, dt);
+      if (now > next) { turn += 1; next = now + (think ? 1500 : 2300); if (think && !M.keys.length) $('.cloud b', box).textContent = ['C?', 'G?', 'D?', '음…', 'A?', 'E?'][turn % 6]; else if (think) $('.cloud b', box).textContent = `${M.keys[turn % M.keys.length]}?`; }
+      const tx = think ? [-0.9, 0.95, 0.35][turn % 3] : 0, ty = think ? -1.5 : 0; e.x = ease(e.x, tx, 5, dt); e.y = ease(e.y, think ? -0.8 : 0, 5, dt); e.ex = ease(e.ex, tx, 14, dt); e.ey = ease(e.ey, ty, 14, dt);
+      if (s > lid + 0.3) lid = s + 2 + Math.random() * 2.5; const z = s - lid, shut = z <= 0 ? 0 : z < 0.09 ? z / 0.09 : Math.max(0, 1 - (z - 0.09) / 0.2), since = s - M.hop, hop = since < 1.4 ? 1.5 * Math.exp(-4.2 * since) * Math.sin(10.5 * since) : 0;
+      bend.draw(cv, r, s, amp, shut, mouth, e, hop, face);
+    }; requestAnimationFrame(draw);
+  }).catch((err) => console.warn(err)); return M;
+}
+function earAsk(list) { // 곡이 새로 생겼거나 ‘다시 판독’을 눌렀을 때
+  if (!list.length || Auto.on || S.at !== 'choose' || !canRead() || dlg().open || $('#guide') || doorOn()) return; Ear.list = list.map((s) => s.id); earStep('ask');
+}
+function earyes() { const list = Ear.list.map(songById).filter(Boolean); if (!list.length) earEnd(); else if (list.length === 1) readSong(list[0]); else Auto.run(list, false); }
+function earclose() { if (Auto.on) A.autostop(); else earEnd(); }
+function earEnd() { const el = $('#ear'); if (el.open) el.close(); earGone(); }
+function earGone() { // 창이 어떻게 닫혔든 영상은 제자리로, 잠근 화면은 푼다
+  const el = $('#ear'); if (el.open || !Ear.step) return; Ear.step = ''; clearTimeout(Ear.timer); if (Auto.on) Auto.stop = true; Ear.man?.end(); Ear.man = null; Ear.held.forEach((x) => { x.inert = false; }); Ear.held = []; earSeat(); el.innerHTML = '';
+  if (Ear.back?.isConnected) Ear.back.focus({ preventScroll: true }); else $('#sec-key [data-act=read]')?.focus({ preventScroll: true }); Ear.back = null;
+}
+function earSeat() { // 창 안의 빈칸에 가운데 영상을 맞춘다. 빈칸이 없으면 제자리로 돌려놓는다
+  const v = $('.vid'), slot = $('#ear .earslot'), on = !!slot && $('#ear').open; if (on !== v.classList.contains('inear')) { let gap = $('.vidgap'); if (on) { gap ||= document.createElement('div'); gap.className = 'vidgap'; gap.style.height = `${v.offsetHeight}px`; v.before(gap); } else gap?.remove(); v.classList.toggle('inear', on); if (!on) v.removeAttribute('style'); }
+  if (!on) return; const b = slot.getBoundingClientRect(), css = `left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`; if (v.getAttribute('style') !== css) v.setAttribute('style', css); requestAnimationFrame(earSeat);
+}
+function earTell(ear, st) {
+  if ($('#ear').dataset.step !== 'listen') return; const now = Date.now(), run = st.playerState === 1 || st.adOn; if (run || !Ear.stuck) Ear.stuck = now; ear.stuck = now - Ear.stuck > 6000; $('#ear .bar i').style.width = `${Math.min(100, ear.seconds / 25 * 100)}%`; const say = $('#ear .earsay'), t = heardSay(ear, st); if (say.textContent !== t) say.textContent = t;
+  const name = songById(Auto.list[Auto.i])?.title; if (name) $('#ear .earsong').textContent = `${Auto.list.length > 1 ? `${Auto.i + 1} / ${Auto.list.length}  ` : ''}${name}`; if (Ear.man && ear.result?.options) Ear.man.keys = ear.result.options.slice(0, 3);
+}
+function earStep(step, r = {}) {
+  const el = $('#ear'), n = Ear.list.length, s = songById(Auto.on ? Auto.list[Auto.i] : Ear.list[0] || Auto.list[0]), name = s?.title ? `‘${s.title}’` : '방금 넣은 영상', btn = (act, t, main) => `<button class="btn ${main ? 'main' : ''}" data-act="${act}">${t}</button>`, ext = extHears(); clearTimeout(Ear.timer); Ear.stuck = 0;
+  if (!el.open) { Ear.back = document.activeElement; el.innerHTML = '<div class="earcard"><div class="earman"></div><div class="earbody"></div></div>'; Ear.man = leadMan($('.earman', el)); el.show(); Ear.held = [...$('#app').children, ...$('#panel').children].filter((x) => x !== el && x.id !== 'panel' && !x.inert); Ear.held.forEach((x) => { x.inert = true; }); }
+  if (step === 'listen' && innerWidth < 841 && S.view !== 'panel') A.view({ dataset: { k: 'panel' } }); $('.vid').inert = step !== 'listen'; Ear.step = el.dataset.step = step; Ear.man.keys = []; Ear.man.set({ listen: 'think', found: 'got', all: 'got', fail: 'sad' }[step] || '');
+  const got = `<div class="earfound"><span><small>원곡 키</small><b>${esc(r.key || '')}</b></span>${r.bpm ? `<span><small>템포</small><b>${r.bpm}</b></span>` : ''}</div>`, body = {
+    ask: () => `<h2 id="ear-h">${n > 1 ? `영상 ${n}개의 키를 판독하시겠습니까?` : '어떤 키인지 판독하시겠습니까?'}</h2><p>${n > 1 ? '영상을 차례로 약 30초씩 틀어' : `${esc(name)}을 약 30초 동안 틀어`} 키와 템포를 찾아 드립니다.${ext ? '' : ' 크롬이 물으면 ‘허용’을 눌러 주세요.'}</p><div class="earact">${btn('earyes', '예', true)}${btn('earclose', '아니요')}${!ext && WEBHOST && isPC() && isChromium() ? '<button class="btn text s" data-act="earext">확장을 깔면 묻지 않습니다</button>' : ''}</div>`,
+    listen: () => `<p class="earsong">${esc(s?.title || '새 영상')}</p><h2 id="ear-h">영상이 약 30초 동안 재생되며 판독합니다</h2><div class="earslot"></div><div class="bar"><i></i></div><div class="earact"><p class="earsay" role="status">영상을 여는 중입니다</p>${btn('earclose', '그만')}</div>`,
+    found: () => `<p class="earsong">${esc(s?.title || '')}</p><h2 id="ear-h" role="status">찾았습니다!</h2>${got}<p>${r.doubt?.length ? `${r.doubt.map(esc).join(', ')}와 비슷하게 들립니다. 다르면 오른쪽에서 고르세요.` : '키와 템포를 채웠습니다. 우리 팀이 부를 키는 오른쪽에서 바꿀 수 있습니다.'}</p>${Auto.on ? '' : `<div class="earact">${btn('earclose', '확인', true)}</div>`}`,
+    all: () => `<h2 id="ear-h" role="status">${r.done ? `${r.done}곡의 키와 템포를 찾았습니다` : '판독하지 못했습니다'}</h2><p>${r.bad ? `${r.bad}곡은 듣지 못했습니다. 다른 영상으로 바꾸거나 키를 직접 골라 주세요.` : '곡마다 원곡 키와 템포를 채웠습니다.'}</p><div class="earact">${btn('earclose', '확인', true)}</div>`,
+    fail: () => `<h2 id="ear-h" role="status">판독하지 못했습니다</h2><p>${esc(r.bad || '소리를 듣지 못함')}. 다시 해 보거나, 다른 영상으로 바꾸거나, 들리는 키를 직접 골라 주세요.</p><div class="earact">${btn('earyes', '다시 판독', true)}${btn('earclose', '직접 고르기')}</div>` }[step]();
+  $('.earbody', el).innerHTML = body; if (step === 'all' && !r.done) Ear.man.set('sad'); if (step === 'fail' && !Ear.list.length) Ear.list = [...Auto.list]; earSeat(); ($('.btn.main', el) || $('.earact .btn', el))?.focus({ preventScroll: true });
+  if (step === 'found' && !Auto.on) Ear.timer = setTimeout(earEnd, 6000);
+}
 
 /* 악보 폴더: 한 번 연결하면 곡 제목과 같은 파일을 찾아 넣는다 */
 const Dir = { handle: null, name: '', files: [], locked: false };
@@ -3032,7 +3131,7 @@ async function grab() {
       const pic = it.types.find((t) => t.startsWith('image/')); if (pic) { const b = await it.getType(pic), tag = `${b.size}`; if (tag === Want.last) return; Want.last = tag; Want.id = ''; await importFiles([new File([b], '가져온 악보.png', { type: b.type })], s.id, S.at === 'board', Want.swap); return; }
       if (it.types.includes('text/plain')) { const t = (await (await it.getType('text/plain')).text()).trim(), id = t.length < 400 && ytId(t); if (!id || id === Want.last) return; Want.last = id; const same = S.conti.songs.find((x) => ytId(x.link) === id); if (same === s) return;
         if (same) { toast(`이 영상은 이미 ${same.title ? `‘${same.title}’` : `${S.conti.songs.indexOf(same) + 1}번째 곡`}에 있습니다.`, '그래도 넣기', () => { const now = songById(s.id); if (now) { Want.id = ''; setLink(now, t); } }); return; } // 말없이 넘기면 고장으로 보인다
-        Want.id = ''; if (!setLink(s, t)) toast(`${s.title || '곡'}에 영상 주소를 넣었습니다.`); return; }
+        Want.id = ''; if (!setLink(s, t)) toast(`${s.title || '곡'}에 영상 주소를 넣었습니다.`); if (S.at === 'choose') { drawPanel(); if (wantsEar(s)) earAsk([s]); } return; }
     }
   } catch { Want.id = ''; toast('복사한 것을 브라우저가 바로 읽지 못하게 했습니다. 이 화면에서 Ctrl+V를 누르면 들어갑니다.'); }
 }
@@ -3074,16 +3173,37 @@ const putBox = () => `<form class="put" data-form="cand"><label for="cand">곡 �
 /* 곡이 하나라도 있으면 목록 맨 위의 ‘곡 추가’ 카드가 그 자리에서 펼쳐진다. 펼친 채로 이어서 여러 곡을 넣을 수 있다 */
 const addCard = () => `<div class="addcard"><button class="addgo" data-act="addtoggle" aria-expanded="false" aria-controls="addbody"><i>${icon('plus')}</i><b>곡 추가</b>${icon('dn')}</button><form class="put" id="addbody" data-form="cand" hidden><label for="cand">곡 이름이나 유튜브 주소</label><textarea id="cand" class="in" rows="2" spellcheck="false" placeholder="예: 은혜, 주님은 아시네">${esc($('#cand')?.value || '')}</textarea><div class="hints"></div><div class="row"><small>여러 곡은 쉼표로 나눠 적으세요</small><button class="btn main">넣기</button></div></form></div>`;
 function paintAdd() { const c = $('.addcard'); if (!c) return; c.classList.toggle('open', !!S.adding); $('.addgo', c).setAttribute('aria-expanded', !!S.adding); $('form', c).hidden = !S.adding; }
-const chooseEmpty = () => `<div class="nosong"><h2>첫 곡을 넣으세요</h2>${putBox()}<ol><li><b>곡 넣기</b> 곡 이름만 적어도 됩니다. 유튜브 주소를 붙이면 영상이 바로 나옵니다.</li><li><b>키 정하기</b> 영상이 있으면 ‘판독하기’가 찾아 주고, 없으면 오른쪽에서 바로 고릅니다.</li><li><b>확정하기</b> 부르기로 한 곡만 콘티로 넘어갑니다.</li></ol></div>`;
+const FLOW = [['곡 넣기', '유튜브 주소나 곡 이름을 적습니다'], ['판독하기', '약 30초 듣고 키와 템포를 찾습니다'], ['키 정하기', '우리 팀이 부를 키로 맞춥니다'], ['확정하기', '확정한 곡만 콘티로 넘어갑니다']];
+const chooseEmpty = () => `<div class="nosong first"><h2>첫 곡을 넣으세요</h2><p>곡 이름만 적어도 되고, 유튜브 주소를 붙이면 키까지 찾아 드립니다.</p>${putBox()}
+  <div class="flow"><div class="flowbox"><div class="gbox" aria-hidden="true"></div>${calm() ? '' : `<button class="icon" data-act="flowstop" aria-label="움직임 멈추기" title="움직임 멈추기">${icon('pause')}</button>`}</div><ol class="flowsteps">${FLOW.map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join('')}</ol></div></div>`;
+/* 첫 곡을 넣기 전, 고르는 차례를 움직이는 화면으로 보여 준다. 사용법과 같은 손(guideHand)을 쓴다 */
+const Flow = { el: null, turn: 0, paused: false };
+async function firstPlay() {
+  const el = Flow.el = $('#side .first'), turn = Flow.turn += 1; if (!el) return; Flow.paused = false; const box = $('.gbox', el), wrap = $('.flowbox', el), fit = new ResizeObserver(() => { box.style.transform = `translate(-50%,-50%) scale(${wrap.clientWidth / 960})`; }); fit.observe(wrap);
+  const T = guideHand(box, turn, 0, { get el() { return el.isConnected ? el : null; }, get turn() { return Flow.turn; }, get paused() { return Flow.paused || document.hidden || !!Guide.el; } });
+  try { do { await clipFirst(T); } while (!calm()); } catch (e) { if (e !== STOP) console.error(e); } finally { fit.disconnect(); }
+}
+async function clipFirst(T) {
+  T.root.innerHTML = `<div class="fw"><div class="fl"><b>선곡 목록</b><div class="frow off"><span class="kk">${tile('')}</span><span><b>나 같은 죄인 살리신</b><small>판독 전</small></span></div></div><div class="fm"><div class="fput"><span class="u"></span><span class="btn main">넣기</span></div><div class="fvid off"><i>${icon('play')}</i><b>나 같은 죄인 살리신</b></div></div>
+    <div class="fr off"><small>우리 팀이 부를 키</small><div class="kstep"><button tabindex="-1">−</button><b>?</b><button class="up" tabindex="-1">+</button></div><small class="fnote">원곡 키 모름</small><span class="btn fok">이 곡 확정하기</span></div></div><div class="fask off"><div class="fman"></div><div class="fsay"></div></div>${HAND}`;
+  const q = (x) => $(x, T.root), say = q('.fsay'), man = leadMan(q('.fman')); T.root.dataset.dim = '';
+  try {
+    T.say(0); await T.wait(700); await T.press('.fput .u'); await T.type('.fput .u', 'youtu.be/나같은죄인'); await T.press('.fput .btn'); T.show('.frow'); T.go('.frow', popIn, 380).catch(() => {}); T.show('.fvid'); T.show('.fr'); await T.go('.fvid', popIn, 480); await T.wait(500);
+    T.say(1); T.root.dataset.dim = '1'; say.innerHTML = '<b>어떤 키인지<br>판독하시겠습니까?</b><div class="row"><span class="btn main yes">예</span><span class="btn">아니요</span></div>'; T.show('.fask'); await T.go('.fask', popIn, 420); await T.wait(700); await T.press('.fsay .yes'); man.set('think'); man.keys = ['C', 'G', 'D'];
+    say.innerHTML = '<b>영상을 들으며<br>판독하고 있습니다</b><div class="bar"><i></i></div><small>약 30초</small>'; await T.go('.fsay .bar i', [{ width: '0%' }, { width: '100%' }], 4200, { easing: 'linear' }); man.set('got'); say.innerHTML = '<b>찾았습니다!</b><div class="earfound"><span><small>원곡 키</small><b>G</b></span><span><small>템포</small><b>78</b></span></div>'; q('.frow .kk').innerHTML = tile('G'); q('.frow small').textContent = '원곡 G, 78 BPM'; q('.fr .kstep b').textContent = 'G'; q('.fnote').textContent = '원곡 키 G'; if (calm()) return; await T.wait(2300); await T.go('.fask', [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], 260); T.show('.fask', false); T.root.dataset.dim = '';
+    T.say(2); await T.wait(300); for (const [k, d] of [['Ab', 1], ['A', 2]]) { await T.press('.fr .up'); q('.fr .kstep b').textContent = k; q('.fnote').textContent = `원곡 키 G보다 +${d}`; q('.frow .kk').innerHTML = tile(k); await T.wait(260); } await T.wait(600);
+    T.say(3); await T.press('.fok'); q('.fok').classList.add('main'); q('.fok').innerHTML = `${icon('check')}확정했습니다`; q('.frow').classList.add('yes'); q('.frow small').textContent = '확정한 곡'; await T.wait(2600);
+  } finally { if (!calm()) man.end(); }
+}
 const findBtn = (s) => (s.title.trim() ? `<button type="button" class="btn text s findv" data-act="findvideo" data-id="${s.id}" title="주소를 복사하고 돌아오면 저절로 들어갑니다">유튜브에서 찾기</button>` : ''); // 곡 이름으로 검색 창을 연다. 복사해 돌아오면 grab()이 받는다
 function refBox(s) {
   const has = !!ytId(s.link);
   return `<form class="put ref" data-form="ref"><div class="ph2"><label for="ref">${has ? '바꿀 유튜브 주소' : '참고 영상'}<small>${has ? '' : '없어도 됩니다'}</small></label>${has ? '<button type="button" class="btn text s" data-act="linkswap">바꾸지 않기</button>' : ''}</div><div class="row"><input id="ref" class="in" spellcheck="false" autocomplete="off" placeholder="유튜브 주소를 붙여 넣으면 키와 템포를 찾아 줍니다"><button class="btn">넣기</button></div>${findBtn(s)}</form>`;
 }
-function putRef(v) { const s = song(), id = ytId(v); if (!id) { toast('유튜브 주소가 아닙니다. youtube.com이나 youtu.be로 시작하는 주소를 넣어 주세요.'); return; } S.put = ''; setLink(s, `https://youtu.be/${id}`); drawPanel(); }
+function putRef(v) { const s = song(), id = ytId(v); if (!id) { toast('유튜브 주소가 아닙니다. youtube.com이나 youtu.be로 시작하는 주소를 넣어 주세요.'); return; } S.put = ''; setLink(s, `https://youtu.be/${id}`); drawPanel(); if (wantsEar(s)) earAsk([s]); }
 async function putSong(v) { // 이름, 목록, 유튜브 주소 무엇이든 후보가 된다
-  const id = !/\s/.test(v) && ytId(v), same = id && S.conti.songs.find((x) => ytId(x.link) === id), first = !S.conti.songs.length; if (same) { select(same.id); toast(`이 영상은 이미 ${same.title ? `‘${same.title}’` : '목록'}에 있습니다.`); return true; }
-  const ok = await takeText(id ? `https://youtu.be/${id}` : v, true); if (ok) { S.put = ''; if (first && innerWidth > 840) { S.adding = true; paintAdd(); } drawPanel(); $('#cands .sel')?.scrollIntoView({ block: 'nearest' }); if (innerWidth < 841) A.view({ dataset: { k: 'panel' } }); else if (first) $('#cand')?.focus({ preventScroll: true }); } return ok;
+  const id = !/\s/.test(v) && ytId(v), same = id && S.conti.songs.find((x) => ytId(x.link) === id), first = !S.conti.songs.length, had = new Map(S.conti.songs.map((x) => [x.id, ytId(x.link)])); if (same) { select(same.id); toast(`이 영상은 이미 ${same.title ? `‘${same.title}’` : '목록'}에 있습니다.`); return true; }
+  const ok = await takeText(id ? `https://youtu.be/${id}` : v, true); if (ok) { S.put = ''; if (first && innerWidth > 840) { S.adding = true; paintAdd(); } drawPanel(); $('#cands .sel')?.scrollIntoView({ block: 'nearest' }); if (innerWidth < 841) A.view({ dataset: { k: 'panel' } }); else if (first) $('#cand')?.focus({ preventScroll: true }); earAsk(S.conti.songs.filter((x) => wantsEar(x) && had.get(x.id) !== ytId(x.link) && (id || !x.key))); } return ok;
 }
 function putOpen(q) { if (q === '#cand' && S.conti.songs.length) { S.adding = true; paintAdd(); } if (innerWidth < 841) A.view({ dataset: { k: q === '#cand' && S.conti.songs.length ? 'stage' : 'panel' } }); drawPanel(); const el = $(q); el?.focus({ preventScroll: true }); el?.closest('form').scrollIntoView({ block: 'nearest' }); }
 
@@ -3103,7 +3223,6 @@ const keyOptions = (now) => `<option value="">모름</option>${[...MAJOR_KEYS, .
 function chooseMid(s, film) {
   const vid = !!ytId(s.link), swap = vid && S.put === 'this';
   return `<div class="mid">${film ? '' : instead(s)}<section class="sec" id="sec-video">${!vid || swap ? refBox(s) : ''}<div id="listen">${listenBox(s)}</div></section>
-  <section class="sec" id="sec-memo"><div class="sh"><h3><label for="memo">곡 메모</label></h3><small>준비하며 적는 메모입니다. PDF에는 나가지 않습니다</small></div><textarea id="memo" data-bind="s.memo" spellcheck="false" placeholder="예: 2절부터 드럼 들어오기, 후렴 끝 두 번 반복">${esc(s.memo)}</textarea></section>
   <button class="btn main fill onlym" data-act="view" data-k="tune">키 정하고 확정하기</button></div>`;
 }
 const songMenu = (s) => { const go = (act, name, t, cls = '') => `<button data-act="${act}" class="${cls}">${icon(name)}${t}</button>`; return `<details class="menu"><summary aria-label="이 곡 더보기" title="영상 바꾸기, 곡 지우기">${icon('dots')}</summary><div>${ytId(s.link) ? go('linkswap', 'film', '영상 바꾸기') + go('openlink', 'go', '유튜브에서 열기') + go('linkoff', 'x', '영상 빼기') : ''}${go('songdel', 'trash', '목록에서 지우기', 'danger')}</div></details>`; };
@@ -3113,12 +3232,13 @@ document.addEventListener('click', (e) => { const on = $('.menu[open]'); if (on 
 function chooseSide(s) {
   const from = fromKey(s), known = s.origKey || heardFrom(s), step = (act, n, t, name, off) => `<button data-act="${act}" data-n="${n}" aria-label="${name}" title="${name}" ${off ? 'disabled' : ''}>${t}</button>`, meters = [...new Set(['4/4', '3/4', '6/8', '2/4', '12/8', s.meter])];
   const doubt = s.doubt.length ? `<div class="msg">비슷하게 들리는 키가 있습니다. ${esc(s.origKey)}가 아니면 고르세요.<div class="pick">${s.doubt.map((k) => `<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${k}">${k}</button>`).join('')}<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${s.origKey}">${esc(s.origKey)} 맞음</button></div></div>` : '';
-  return `<div class="pickside"><section class="sec tune" id="sec-key"><div class="sh"><h3>키와 조정</h3>${ytId(s.link) && s.origKey ? '<button class="btn s" data-act="read" title="영상을 처음부터 다시 듣고 원곡 키와 템포를 찾습니다">다시 판독</button>' : ''}</div>${readBar(s)}
+  return `<div class="pickside"><section class="sec tune" id="sec-key"><div class="sh"><h3>키와 조정</h3>${ytId(s.link) && canRead() ? `<button class="btn s" data-act="read" title="영상을 처음부터 듣고 원곡 키와 템포를 찾습니다">${s.origKey || Auto.bad.has(s.id) ? '다시 판독' : '판독'}</button>` : ''}</div>${ytId(s.link) && !s.origKey && (Auto.bad.has(s.id) || !canRead()) ? `<p class="hint">${Auto.bad.has(s.id) ? `판독하지 못했습니다. ${esc(Auto.bad.get(s.id))}.` : '판독은 컴퓨터의 크롬이나 엣지에서 됩니다.'} 들리는 키를 아래에서 골라 주세요.</p>` : ''}
   <div class="twokeys"><label class="was"><span>원곡 키</span><select data-pick="origKey" aria-label="원곡 키">${keyOptions(known)}</select></label><div class="now"><span>우리 팀이 부를 키</span><div class="kstep">${step('keystep', -1, '−', '반음 내리기', !s.key && !from)}<b aria-live="polite" ${s.key ? '' : 'class="yet"'}>${esc(s.key || '키 미정')}</b>${step('keystep', 1, '+', '반음 올리기', !s.key && !from)}</div></div></div>${doubt}
   ${keyTwelve(s)}<div id="hear">${hearBox(s)}</div>
   <div class="twokeys"><label class="was"><span>원곡 템포</span><input id="obpm" data-bind="s.origBpm" value="${esc(s.origBpm)}" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="모름" aria-label="원곡 템포"></label><div class="now"><span>우리 팀 템포<small id="bpmdiff">${bpmDiff(s)}</small></span><div class="kstep">${step('bpmstep', -1, '−', '템포 내리기')}<input id="bpm" data-bind="s.bpm" value="${esc(s.bpm)}" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="?" aria-label="우리 팀 템포">${step('bpmstep', 1, '+', '템포 올리기')}</div></div></div>
   <div class="krow"><span>박자에 맞춰 눌러 찾기</span><button class="btn s" data-act="tap" title="노래에 맞춰 네 번쯤 이어서 누르면 우리 팀 템포에 들어갑니다">탭 템포</button></div>
-  <div class="krow meters"><span>박자</span><div class="segs" role="group" aria-label="박자">${meters.map((m) => `<button data-act="meter" data-k="${m}" aria-pressed="${m === s.meter}">${m}</button>`).join('')}</div></div></section>${decideBox(s)}</div>`;
+  <div class="krow meters"><span>박자</span><div class="segs" role="group" aria-label="박자">${meters.map((m) => `<button data-act="meter" data-k="${m}" aria-pressed="${m === s.meter}">${m}</button>`).join('')}</div></div></section>
+  <section class="sec" id="sec-memo"><div class="sh"><h3><label for="memo">곡 메모</label></h3><small>PDF에는 나가지 않습니다</small></div><textarea id="memo" data-bind="s.memo" spellcheck="false" placeholder="예: 2절부터 드럼 들어오기">${esc(s.memo)}</textarea></section>${decideBox(s)}</div>`;
 }
 const bpmDiff = (s) => { const d = +s.bpm && +s.origBpm ? s.bpm - s.origBpm : null; return d === null ? '' : d ? `원곡보다 ${Math.abs(d)} ${d > 0 ? '빠르게' : '느리게'}` : '원곡과 같음'; };
 function decideBox(s) {
@@ -3149,7 +3269,7 @@ function softChoose(s) { const el = $('#bpmdiff'); if (el) el.textContent = bpmD
 const DOOR_KEY = 'conti-door';
 const ROLES = [ // 화면에 서는 순서. neck·hand: 휘는 자리(그림 안 좌표), low: 이 아래는 움직이지 않음, side: 이 왼쪽은 움직이지 않음
   { k: 'master', t: '밴드 마스터', d: '악보를 보며 편곡과 밴드 연습을 챙깁니다', soon: true, neck: [470, 352], hand: [726, 500, 774, 440, 105], tap: [450, 690, 70], low: 700, side: 0, beat: 0.9, eyes: [473, 233.5, 22, 16, 542.5, 237.5, 17.5, 14], lips: [504, 308, 46, 30], says: ['진행 순서는 제가 챙길게요', '전조는 마지막 코러스에서!'] },
-  { k: 'leader', t: '찬양 인도자', d: '곡을 고르고 키를 정해 이번 주 콘티를 만듭니다', neck: [466, 290], hand: [195, 465, 178, 372, 125], tap: [0, 0, 1], low: 1290, side: 0, beat: 0.8, eyes: [394.5, 172.5, 16, 10.8, 455.5, 172.5, 20, 10.8], lips: [425, 252, 54, 34], says: ['이번 주 콘티, 같이 만들까요?', '이 곡은 G키로 불러요'] },
+  { k: 'leader', t: '찬양 인도자', d: '곡을 고르고 키를 정해 이번 주 콘티를 만듭니다', neck: [466, 290], hand: [195, 465, 178, 372, 125], tap: [0, 0, 1], low: 1290, side: 0, beat: 0.8, eyes: [394.5, 172.5, 16, 10.8, 455.5, 172.5, 20, 10.8], lips: [425, 252, 54, 34], brow: [398, 455, 141], says: ['이번 주 콘티, 같이 만들까요?', '이 곡은 G키로 불러요'] },
   { k: 'session', t: '세션', d: '내가 연주할 악보와 진행 순서를 봅니다', soon: true, neck: [496, 296], hand: [0, 0, -500, -500, 1], tap: [352, 592, 85], low: 1290, side: 330, beat: 1.1, eyes: [412.5, 196.5, 16, 11, 476, 189.5, 21, 11.5], lips: [455, 256, 46, 26], says: ['악보가 한 권에 다 있네요', '코드도 키에 맞게 바뀌었어요'] }]; // eyes·lips: 눈 둘과 입의 가운데와 크기
 const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
 const doorSeen = () => { try { return ROLES.some((r) => !r.soon && r.k === localStorage.getItem(DOOR_KEY)); } catch { return false; } };
@@ -3183,22 +3303,24 @@ function doorBend(pics) { // 그림 한 장을 휘는 작은 그리개: 숨 쉬�
   const cv = document.createElement('canvas'), g = cv.getContext('webgl2', { alpha: true, antialias: false }); if (!g) return null; const mk = (t, s) => { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); return x; }, p = g.createProgram();
   g.attachShader(p, mk(g.VERTEX_SHADER, '#version 300 es\nout vec2 v;void main(){vec2 q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}'));
   g.attachShader(p, mk(g.FRAGMENT_SHADER, `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D s;uniform vec4 body,head,hand;uniform vec3 tap;uniform float reach,tapy,shut,talk,lag;uniform vec4 eyes[2],lips;uniform vec2 look,gaze;
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D s;uniform vec4 body,head,hand;uniform vec3 tap;uniform float reach,tapy,shut,talk,lag;uniform vec4 eyes[2],lips;uniform vec2 look,gaze;uniform float mood;uniform vec3 brow;
 vec2 spin(vec2 p,vec2 c,float a){vec2 d=p-c;float k=cos(a),n=sin(a);return vec2(k*d.x+n*d.y,k*d.y-n*d.x)-d;}
 void main(){vec2 p=v*vec2(900.,1340.);float up=clamp((body.z-p.y)/body.z,0.,1.),free=body.w>0.?max(smoothstep(body.w-70.,body.w+60.,p.x),smoothstep(430.,340.,p.y)):1.;
 vec2 q=p;q.x-=body.x*pow(up,1.4)*free;q.y-=body.y*up*free;
 float w=smoothstep(head.y+38.,head.y-78.,q.y)*(1.-smoothstep(150.,245.,abs(q.x-head.x)));q+=spin(q,head.xy,head.z)*w;q.y-=head.w*w;vec2 f=vec2((eyes[0].x+eyes[1].x)*.5,(eyes[0].y+lips.y)*.5);float dome=max(0.,1.-dot((q-f)/vec2(112.,138.),(q-f)/vec2(112.,138.)));q-=look*dome*(2.-dome);
 float m=1.-smoothstep(reach*.55,reach*1.25,distance(q,hand.zw));q+=spin(q,hand.xy,lag*.012)*m;
 float t=1.-smoothstep(tap.z*.35,tap.z,distance(q,tap.xy));q.y-=tapy*t;
+if(mood>0.&&brow.z>0.){for(int i=0;i<2;i++){vec2 e=(q-vec2(brow[i],brow.z))/vec2(40.,24.);q.y-=(i==0?6.:-9.)*mood*max(0.,1.-dot(e,e));}}
 float n=1.-smoothstep(.45,1.,length((q-lips.xy)/lips.zw));q.y-=(q.y-lips.y)*n*talk*.24;
 for(int i=0;i<2;i++){vec2 e=(q-eyes[i].xy)/(eyes[i].zw*1.05);q-=gaze*max(0.,1.-dot(e,e));}float lash=0.;for(int i=0;i<2;i++){vec2 e=(q-eyes[i].xy)/eyes[i].zw;if(shut<.02||abs(e.x)>=1.)continue;float k=eyes[i].w*sqrt(1.-e.x*e.x),top=eyes[i].y-k,lid=mix(top,eyes[i].y+k*.82,shut);if(q.y>top&&q.y<lid){lash=smoothstep(3.2,1.,lid-q.y)*smoothstep(.1,.4,shut);q.y=top-1.-(q.y-top)*.06;}}
-o=texture(s,q/vec2(900.,1340.),-.6);o.rgb*=mix(1.05,.9,smoothstep(200.,1300.,p.y));o.rgb=min(o.rgb,o.aaa);o.rgb=mix(o.rgb,vec3(.17,.09,.07)*o.a,lash*.85);}`)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.error(g.getProgramInfoLog(p)); return null; } g.useProgram(p); g.bindVertexArray(g.createVertexArray());
+o=texture(s,q/vec2(900.,1340.),-.6);if(mood>0.&&brow.z>0.){vec2 m=q-lips.xy-vec2(2.,0.);float in1=1.-smoothstep(.66,1.,length((m-vec2(-1.,1.))/vec2(46.,27.)));vec3 skin=mix(vec3(.855,.635,.49),vec3(.735,.495,.36),smoothstep(-32.,42.,m.x))*mix(1.,.94,smoothstep(-20.,26.,m.y));float u=(m.x-3.)/17.,line=m.y+1.-3.4*u*u+1.6*u,ends=smoothstep(1.,.75,abs(u));skin=mix(skin,vec3(.80,.42,.34),.34*ends*smoothstep(9.,2.,abs(line-5.)));skin=mix(skin,vec3(.40,.15,.12),ends*smoothstep(2.6,1.,abs(line)));skin*=1.-.10*smoothstep(8.,0.,abs(line-15.))*smoothstep(1.3,.2,abs(u));o.rgb=mix(o.rgb,skin,in1*mood*o.a);}
+o.rgb*=mix(1.05,.9,smoothstep(200.,1300.,p.y));o.rgb=min(o.rgb,o.aaa);o.rgb=mix(o.rgb,vec3(.17,.09,.07)*o.a,lash*.85);}`)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.error(g.getProgramInfoLog(p)); return null; } g.useProgram(p); g.bindVertexArray(g.createVertexArray());
   const tex = {}; g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); for (const k in pics) { tex[k] = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tex[k]); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, pics[k]); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); }
-  const at = (n) => g.getUniformLocation(p, n), U = Object.fromEntries(['body', 'head', 'hand', 'tap', 'reach', 'tapy', 'shut', 'talk', 'eyes', 'lips', 'look', 'gaze', 'lag'].map((n) => [n, at(n)]));
-  return { end: () => g.getExtension('WEBGL_lose_context')?.loseContext(), draw(to, r, t, amp, shut = 0, talk = 0, eye = { x: 0, y: 0, ex: 0, ey: 0 }, hop = 0) {
+  const at = (n) => g.getUniformLocation(p, n), U = Object.fromEntries(['body', 'head', 'hand', 'tap', 'reach', 'tapy', 'shut', 'talk', 'eyes', 'lips', 'look', 'gaze', 'lag', 'mood', 'brow'].map((n) => [n, at(n)]));
+  return { end: () => g.getExtension('WEBGL_lose_context')?.loseContext(), draw(to, r, t, amp, shut = 0, talk = 0, eye = { x: 0, y: 0, ex: 0, ey: 0 }, hop = 0, mood = 0) { // mood: 0은 웃는 얼굴, 1은 입을 오므리고 눈썹을 찡그린 고민하는 얼굴
     if (g.isContextLost()) return; if (cv.width !== to.width || cv.height !== to.height) { cv.width = to.width; cv.height = to.height; } // 몸 → 고개 → 손 순서로 조금씩 늦게 따라온다. 느린 흔들림을 겹쳐 같은 동작이 똑같이 되풀이되지 않는다
     const b = t * Math.PI * r.beat * 0.62, slow = Math.sin(t * 0.43 + r.beat * 9), k = amp * (0.86 + 0.14 * slow), wave = (d) => Math.sin(b - d) + 0.16 * Math.sin(2 * (b - d) + 0.6), dip = (d) => 0.5 - 0.5 * Math.cos(2 * (b - d)), breath = Math.sin(t * 1.55 + r.beat * 5), hit = Math.pow(0.5 + 0.5 * Math.sin(b * 4), 1.6);
-    g.viewport(0, 0, cv.width, cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.bindTexture(g.TEXTURE_2D, tex[r.k]); g.uniform4f(U.body, wave(0) * 8 * k + eye.x * 3, dip(0.2) * 3 * k - breath * 4 + hop * 20, r.low, r.side); g.uniform4f(U.head, r.neck[0], r.neck[1], (wave(0.55) * 0.034 + slow * 0.01) * k + eye.x * 0.012, dip(0.45) * 3.5 * k); g.uniform4f(U.hand, ...r.hand.slice(0, 4)); g.uniform1f(U.lag, (wave(0.95) * 8 + slow * 2) * k); g.uniform2f(U.look, eye.x * 7 + slow * 2.4 + wave(0.7) * 2 * k, eye.y * 4 + breath * 0.8); g.uniform2f(U.gaze, eye.ex * 4.2, eye.ey * 2.2); g.uniform1f(U.reach, r.hand[4]); g.uniform3f(U.tap, ...r.tap); g.uniform1f(U.tapy, (hit - 0.4) * 8 * amp); g.uniform1f(U.shut, shut); g.uniform1f(U.talk, talk); g.uniform4fv(U.eyes, r.eyes); g.uniform4f(U.lips, ...r.lips); g.drawArrays(g.TRIANGLES, 0, 3);
+    g.viewport(0, 0, cv.width, cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.bindTexture(g.TEXTURE_2D, tex[r.k]); g.uniform4f(U.body, wave(0) * 8 * k + eye.x * 3, dip(0.2) * 3 * k - breath * 4 + hop * 20, r.low, r.side); g.uniform4f(U.head, r.neck[0], r.neck[1], (wave(0.55) * 0.034 + slow * 0.01) * k + eye.x * 0.012 + mood * 0.075, dip(0.45) * 3.5 * k); g.uniform4f(U.hand, ...r.hand.slice(0, 4)); g.uniform1f(U.lag, (wave(0.95) * 8 + slow * 2) * k); g.uniform2f(U.look, eye.x * 7 + slow * 2.4 + wave(0.7) * 2 * k, eye.y * 4 + breath * 0.8); g.uniform2f(U.gaze, eye.ex * 4.2, eye.ey * 2.2); g.uniform1f(U.reach, r.hand[4]); g.uniform3f(U.tap, ...r.tap); g.uniform1f(U.tapy, (hit - 0.4) * 8 * amp); g.uniform1f(U.shut, shut); g.uniform1f(U.talk, talk); g.uniform4fv(U.eyes, r.eyes); g.uniform4f(U.lips, ...r.lips); g.uniform1f(U.mood, mood); g.uniform3f(U.brow, ...(r.brow || [0, 0, 0])); g.drawArrays(g.TRIANGLES, 0, 3);
     const c = to.getContext('2d'); c.clearRect(0, 0, to.width, to.height); c.drawImage(cv, 0, 0); } };
 }
 const doorHero = () => { // 내려받은 파일로 열면 로그인할 수 없으므로 웹 주소로 안내한다
@@ -3294,7 +3416,7 @@ Object.assign(S, { peek: 'cover:1' });
 /* ───────── 오른쪽 설정판 ───────── */
 const field = (label, bind, value, extra = '') => `<label class="f"><span>${label}</span><input class="in" data-bind="${bind}" value="${esc(value)}" ${extra}></label>`;
 function drawPanel(part) {
-  const el = $('#panel'), s = onSong() ? song() : null, film = !!s && showVid(s), bar = $('#vbar'); $('.vid').hidden = !film; bar.hidden = !s || S.at !== 'work'; if (S.at === 'choose' && !s) { $('#phead').innerHTML = $('#turns').innerHTML = ''; $('#turns').hidden = true; $('#side').innerHTML = chooseEmpty(); syncTube(null); return; } if (!onSong()) { $('#side').innerHTML = $('#phead').innerHTML = $('#turns').innerHTML = ''; syncTube(null); return; }
+  const el = $('#panel'), s = onSong() ? song() : null, film = !!s && showVid(s), bar = $('#vbar'); $('.vid').hidden = !film; bar.hidden = !s || S.at !== 'work'; if (S.at === 'choose' && !s) { $('#phead').innerHTML = $('#turns').innerHTML = ''; $('#turns').hidden = true; if (!$('#side .first')) { $('#side').innerHTML = chooseEmpty(); firstPlay(); } syncTube(null); return; } if (!onSong()) { $('#side').innerHTML = $('#phead').innerHTML = $('#turns').innerHTML = ''; syncTube(null); return; }
   const top = el.scrollTop, focus = document.activeElement, back = el.contains(focus) && focus.dataset ? (focus.id ? '#' + focus.id : focus.dataset.act ? '[data-act="' + focus.dataset.act + '"]' + ['k', 'i', 'n', 'id'].filter((k) => focus.dataset[k] !== undefined).map((k) => '[data-' + k + '="' + focus.dataset[k] + '"]').join('') : '') : '';
   $('#turns').hidden = !s && S.at !== 'work'; turnBar(s);
   if (!bar.hidden) { bar.setAttribute('aria-expanded', film); bar.innerHTML = `${icon('film')}<span>참고 영상과 연습<small>${ytId(s.link) ? '듣기, 키와 템포 다시 찾기, 구간 반복' : '없어도 됩니다. 넣으면 키와 템포를 찾아 줍니다'}</small></span>${icon('dn')}`; }
@@ -3557,7 +3679,8 @@ let deck = null; // 켜져 있는 소리 장치: {ctx, shift, el, stop}
 
 const spot = () => (deck?.el ? { t: deck.el.currentTime, total: deck.el.duration || 0, paused: deck.el.paused } : L.src === 'tube' || L.src === 'web' ? { t: L.t, total: L.total, paused: L.paused } : null);
 function takeHeard(s) { // 찾은 키와 템포는 바로 곡에 넣는다. 손으로 정한 값은 덮지 않는다.
-  const r = L.for === s?.id ? L.result : null; if (!r || (s.origKey && !s.auto)) return; const v = judge(r, L.tempo, L.src === 'tube' ? Tube.title : '', L.seconds, L.src === 'file'); if (!v || v.key === s.origKey && (s.origBpm || !v.bpm)) return; const first = !s.origKey;
+  const r = L.for === s?.id ? L.result : null; if (!r || Auto.on || (s.origKey && !s.auto)) return; // 판독 창이 듣는 동안에는 그쪽이 넣는다
+  const v = judge(r, L.tempo, L.src === 'tube' ? Tube.title : '', L.seconds, L.src === 'file'); if (!v || v.key === s.origKey && (s.origBpm || !v.bpm)) return; const first = !s.origKey;
   putHeard(s, v); if (first) toast(`찾은 값을 넣었습니다. 들리는 키 ${v.key}${v.bpm ? `, 템포 ${v.bpm}` : ''}`, '되돌리기', A.undo);
 }
 /* 키 칸 안의 듣기: 어떤 키로 들을지는 부를 키를 고르는 바로 아래에서 정한다. 재생과 구간은 영상 밑에 있다 */
@@ -3583,12 +3706,22 @@ function checkText() { // 옮긴 폭을 실제 소리로 잰 결과
 function playBar(s, note = '') {
   const p = spot(); if (!p) return note; const on = L.b !== null;
   return `<div class="player"><div class="rails"><div class="cut" title="끌면 그 구간만 되풀이합니다. 한 번 누르면 그 자리로 갑니다"><div class="ticks" aria-hidden="true"></div><div class="ab" hidden><button class="h" data-edge="a" role="slider" aria-label="반복 시작 자리"></button><button class="h" data-edge="b" role="slider" aria-label="반복 끝 자리"></button></div><i></i></div><div class="grow"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="재생 위치"></div><q class="tipt" hidden></q></div>
-  <div class="row wrap seekrow"><button class="icon play" data-act="playpause" aria-label="재생과 멈춤">${icon(p.paused ? 'play' : 'pause')}</button><button class="skip" data-act="skipback" title="10초 뒤로 (←)" aria-label="10초 뒤로">−10</button><button class="skip" data-act="skipon" title="10초 앞으로 (→)" aria-label="10초 앞으로">+10</button><span id="lv-time">0:00</span><span class="grow"></span><span class="rate"><button data-act="slower" aria-label="느리게">−</button><b id="lv-rate">${rateText()}</b><button data-act="faster" aria-label="빠르게">+</button></span><button class="btn s loopgo" data-act="loop" aria-pressed="${on}">${icon('loop')}${on ? '구간 반복 끄기' : '구간 반복'}</button></div>${note}
+  <div class="row wrap seekrow"><button class="icon play" data-act="playpause" aria-label="재생과 멈춤">${icon(p.paused ? 'play' : 'pause')}</button><button class="skip" data-act="skipback" title="10초 뒤로 (←)">${icon('undo')}10초 뒤로</button><button class="skip" data-act="skipon" title="10초 앞으로 (→)">10초 앞으로${icon('undo')}</button><span id="lv-time">0:00</span><span class="grow"></span><form class="jumpto" data-form="jump" aria-label="적은 시간으로 이동"><input class="in" id="jump-m" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0" aria-label="이동할 분" value="${esc($('#jump-m')?.value || '')}">분<input class="in" id="jump-s" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="00" aria-label="이동할 초" value="${esc($('#jump-s')?.value || '')}">초<button class="btn s">이동</button></form><span class="rate"><button data-act="slower" aria-label="느리게">−</button><b id="lv-rate">${rateText()}</b><button data-act="faster" aria-label="빠르게">+</button></span><button class="btn s loopgo" data-act="loop" aria-pressed="${on}">${icon('loop')}${on ? '구간 반복 끄기' : '구간 반복'}</button></div>${note}
   ${on ? `<div class="loopbox" role="group" aria-label="구간 반복 맞추기">${[['a', '시작'], ['b', '끝']].map(([k, t]) => { const nudge = (n) => `<button data-act="loopnudge" data-k="${k}" data-i="${n}" aria-label="${t} ${Math.abs(n)}초 ${n < 0 ? '앞으로 당기기' : '뒤로 미루기'}">${n < 0 ? '−' : '+'}${Math.abs(n)}</button>`; return `<div class="edge"><span>${t}</span><span class="nudge">${nudge(-5)}${nudge(-1)}<input class="in" data-loop="${k}" value="${clock(L[k] || 0)}" autocomplete="off" aria-label="반복 ${t} 시각">${nudge(1)}${nudge(5)}</span><button class="btn text s" data-act="loopset" data-k="${k}" title="지금 들리는 자리를 ${t}으로">지금 자리로</button></div>`; }).join('')}<p id="lv-loop"></p></div>` : ''}
   ${more('cues', `구간 표시 ${s.cues.length || ''}`, cueBox(s))}</div>`;
 }
 function cueBox(s) { // 곡 안의 자리 표시: 누르면 그 자리로 가고, 다음 표시까지 되풀이할 수 있다
   const list = [...s.cues].sort((a, b) => a.t - b.t); return `<div class="cues">${list.map((q, i) => { const end = list[i + 1]?.t ?? null, on = L.a === q.t && L.b !== null; return `<div class="cue"><button data-act="cuego" data-id="${q.id}">${clock(q.t)}</button><input class="in" data-cue="${q.id}" value="${esc(q.name)}" aria-label="${clock(q.t)} 자리 이름"><button class="btn s ${on ? 'on' : ''}" data-act="cueloop" data-a="${q.t}" data-b="${end ?? ''}">반복</button><button class="icon" data-act="cuedel" data-id="${q.id}" aria-label="${esc(q.name)} 표시 지우기">${icon('x')}</button></div>`; }).join('')}<button class="btn s" data-act="cueadd">지금 자리에 표시</button></div>`;
+}
+async function firstSpot(w, at) { // 광고가 먼저 나오면 옮기라는 말이 사라지므로, 그 자리에 닿을 때까지 2초마다 다시 옮긴다
+  for (let i = 0, last = 0, ok = 0; i < 600 && Tube.web === w && ok < 4; i += 1) { await nap(200); const s = w.st, t = s.currentTime || 0; if (s.playerState === 2) return; if (s.playerState !== 1 || L.ad) continue; if (Math.abs(t - at) < 6) ok += 1; else if (Date.now() - last > 2000) { ok = 0; last = Date.now(); w.cmd('seekTo', at, true); } }
+}
+function jumpTo() { // 분과 초를 적은 자리로 간다. 분 칸에 2:15처럼 한꺼번에 적어도 된다
+  const p = spot(), m = $('#jump-m').value.trim(), s = $('#jump-s').value.trim(), at = m.includes(':') ? readClock(m) : /^\d*$/.test(m) && /^\d*$/.test(s) && (m || s) ? +m * 60 + +s : null;
+  if (at === null) { toast('이동할 분과 초를 숫자로 적어 주세요.'); $('#jump-m').focus(); return; } if (!p || busyEar()) return; const clear = () => { $('#jump-m').value = $('#jump-s').value = ''; };
+  if (Tube.web && (!p.total || (p.paused && p.t < 0.5))) { clear(); const w = Tube.web; w.cmd('playVideo'); firstSpot(w, at); return; } // 아직 한 번도 틀지 않은 영상은 먼저 틀고 나서 옮긴다. 틀기 전에 옮기면 0초에 걸리는 영상이 있다
+  if (p.total && at >= p.total) { toast(`이 곡은 ${clock(p.total)}까지입니다.`); return; }
+  if (L.b !== null && (at < (L.a || 0) || at >= L.b)) loopToggle(); clear(); seekTo(at); tickListen(); if (p.paused) playPause();
 }
 const jump = (d) => { const p = spot(); if (!p) return; const from = Date.now() - (L.hop?.at || 0) < 900 ? L.hop.t : p.t, t = Math.max(0, Math.min(p.total ? p.total - 0.5 : 1e6, from + d)); L.hop = { t, at: Date.now() }; seekTo(t); tickListen(); }; // 잇달아 눌러도 누른 만큼 간다
 /* 구간 반복: 끌어서 고르고, 양 끝 손잡이나 1초, 5초 단추로 다듬는다. 화면에는 초까지만 보인다. 다듬은 끝은 바로 들려준다 */
@@ -3632,13 +3765,13 @@ const setRate = (v) => { if (deck?.web) Tube.web.cmd('setPlaybackRate', v); else
 const rateText = () => { const s = song(), at = Math.round(L.rate * 100), bpm = +s?.bpm || L.tempo?.bpm; return `${at}%${bpm && L.rate !== 1 ? ` (${Math.round(bpm * L.rate)})` : ''}`; };
 function listenBox(s) {
   if (L.for !== s.id) { L.result = L.tempo = null; L.now = ''; }
-  if (L.busy) return `<p class="hint">${esc(L.busy)}</p>`; if (!L.src) return otherWays(s); const ear = L.src !== 'web', note = `${ear ? `<div class="row noterow"><span class="grow hint" id="lv-note" style="margin:0">${esc(listenNote())}</span>${L.src === 'tab' ? '<button class="btn s" data-act="listenagain">처음부터 다시</button>' : ''}${L.src === 'tube' ? '' : `<button class="btn s" data-act="listenstop">${icon('stop')}그만 듣기</button>`}</div>` : ''}`;
-  return `${L.src === 'tab' ? '<div class="meter"><i></i></div>' : ''}${playBar(s, note)}${L.src === 'web' ? otherWays(s) : ''}`;
+  if (L.busy) return `<p class="hint">${esc(L.busy)}</p>`; if (!L.src) return otherWays(); const ear = L.src !== 'web', note = `${ear ? `<div class="row noterow"><span class="grow hint" id="lv-note" style="margin:0">${esc(listenNote())}</span>${L.src === 'tab' ? '<button class="btn s" data-act="listenagain">처음부터 다시</button>' : ''}${L.src === 'tube' ? '' : `<button class="btn s" data-act="listenstop">${icon('stop')}그만 듣기</button>`}</div>` : ''}`;
+  return `${L.src === 'tab' ? '<div class="meter"><i></i></div>' : ''}${playBar(s, note)}${otherWays()}`;
 }
-const otherWays = (s) => more('ways', '다른 소리로 듣기', `<div class="pick" style="margin-top:0"><button class="btn s" data-act="audiofile">음원 파일 열기</button>${CAN_HEAR ? `<button class="btn s" data-act="listen">재생 중인 다른 탭 소리</button>${ytId(s.link) ? '<button class="btn s" data-act="tubewin">작은 유튜브 창</button>' : ''}` : ''}</div>${CAN_HEAR ? '<p class="hint">다른 탭 소리는 공유 창에서 유튜브를 고르고 ‘탭 오디오도 공유’를 켜면 됩니다. 소리는 이 컴퓨터 안에서만 다룹니다.</p>' : ''}${location.protocol === 'https:' && !hasExt() ? '<p class="hint">크롬 확장을 깔면 ‘허용’과 작은 소리 창 없이 이 화면에서 바로 키가 바뀝니다. 없어도 다 됩니다. <button class="btn text s" data-act="exthow">설치 방법</button></p>' : ''}`);
+const otherWays = () => `<div class="bring"><h4>불러오기</h4><div class="pick"><button class="btn s" data-act="audiofile">음원 파일 열기</button>${CAN_HEAR ? '<button class="btn s" data-act="listen">재생 중인 다른 탭 소리</button>' : ''}</div>${CAN_HEAR ? '<p class="hint">다른 탭 소리는 공유 창에서 유튜브를 고르고 ‘탭 오디오도 공유’를 켜면 됩니다. 소리는 이 컴퓨터 안에서만 다룹니다.</p>' : ''}</div>`;
 function refill(el, html) { // 다시 그린다. 막대를 잡고 있으면 건너뛰고, 보던 단추로 초점을 돌려놓는다
   if (!el) return; const at = document.activeElement, mine = el.contains(at); if (mine && at.type === 'range' && at.matches(':active')) return;
-  const act = mine && at.dataset.act, k = mine && at.dataset.k; el.innerHTML = el.was = html; if (act) $(`[data-act="${act}"]${k ? `[data-k="${k}"]` : ''}`, el)?.focus({ preventScroll: true });
+  const act = mine && at.dataset.act, k = mine && at.dataset.k, id = mine && at.id; el.innerHTML = el.was = html; if (id && !act) $(`#${id}`)?.focus({ preventScroll: true }); if (act) $(`[data-act="${act}"]${k ? `[data-k="${k}"]` : ''}`, el)?.focus({ preventScroll: true });
 }
 const redrawListen = () => { const s = song(); if (!s || Cut.on) return; refill($('#listen'), listenBox(s)); refill($('#hear'), hearBox(s)); glide($('.hear2'), 'hear'); tickListen(); };
 function tickListen() { // 자주 바뀌는 숫자만 고친다. 누르고 있는 단추나 막대를 건드리지 않는다.
@@ -3938,7 +4071,7 @@ function goStage(at) {
 }
 function stepNav() {
   const c = S.conti, ins = setSongs(c), now = S.at === 'choose' ? 1 : inMake() ? 2 : 3, ready = ins.length > 0 && ins.every((s) => songState(s).ok);
-  return `<nav id="steps" aria-label="작업 단계">${[[1, 'choose', '선곡 준비', c.chose ? '' : '안 해도 돼요', !!c.chose && ins.length > 0], [2, 'board', '콘티 제작', '', ready], [3, 'export', 'PDF와 공유', '', false]].map(([n, act, t, note, done]) => `<button data-act="${act}" ${n === now ? 'aria-current="step"' : ''} class="${done && n !== now ? 'done' : ''} ${note && n !== now ? 'skip' : ''}" ${note ? 'title="건너뛰어도 되는 단계입니다. 영상을 들어 보고 곡을 고를 때 씁니다"' : ''}><i>${done && n !== now ? icon('check') : n}</i><span>${t}${note ? `<small>${note}</small>` : ''}</span></button>`).join('')}</nav>`;
+  return `<nav id="steps" aria-label="작업 단계">${[[1, 'choose', '선곡 준비', c.chose ? '' : '선택', !!c.chose && ins.length > 0], [2, 'board', '콘티 제작', '', ready], [3, 'export', 'PDF와 공유', '', false]].map(([n, act, t, note, done]) => `<button data-act="${act}" ${n === now ? 'aria-current="step"' : ''} class="${done && n !== now ? 'done' : ''} ${note && n !== now ? 'skip' : ''}" ${note ? 'title="건너뛰어도 되는 단계입니다. 영상을 들어 보고 곡을 고를 때 씁니다"' : ''}><i>${done && n !== now ? icon('check') : n}</i><span>${t}${note ? `<small>${note}</small>` : ''}</span></button>`).join('')}</nav>`;
 }
 /* 곡마다 지금 어디까지 됐는지 하나만 말한다. 악보, 코드, 부를 키, 진행 순서 차례 */
 function songState(s) {
@@ -3961,11 +4094,6 @@ function joinSongs(f) {
   edit((c) => { const ins = setSongs(c), i = ins.findIndex((s) => s.id === id), a = ins[i - 1], b = ins[i]; if (!a) return; a.part = v('pa'); b.part = v('pb'); b.join = a.id;
     if (back) { const r = JSON.parse(JSON.stringify(a)); Object.assign(r, { id: uid(), join: b.id, part: '나머지', slot: '' }); r.sheets.forEach((x) => { x.id = uid(); }); c.songs.splice(c.songs.indexOf(b) + 1, 0, r); } });
   toast('이어 붙였습니다. 순서를 끌어서 떼면 다시 따로 부릅니다.', '되돌리기', A.undo);
-}
-/* 판독 줄: 영상이 있는 곡에서 ‘키와 템포’ 맨 위에 있다. 결과는 바로 아래 칸에 들어가고, 채워진 뒤에는 제목 줄의 ‘다시 판독’만 남는다 */
-function readBar(s) {
-  const bad = Auto.bad.get(s.id); if (!ytId(s.link) || s.origKey) return ''; const ask = !extHears() ? '누른 뒤 크롬이 물으면 ‘허용’을 누르세요. 25초쯤 듣습니다.' : '25초쯤 듣고 아래에 채워 줍니다.';
-  return `<div class="readbar"><span><b>${bad ? '판독하지 못했습니다' : '영상을 듣고 키와 템포를 찾을까요?'}</b><small>${bad ? `${esc(bad)}. 다른 영상으로 바꾸거나 아래에서 직접 고르세요.` : ask}${WEBHOST && isPC() && !extHears() ? ' <button class="btn text s" data-act="exthow">확장 설치하기</button>' : ''}</small></span><button class="btn ${s.out ? 'main' : ''}" data-act="read">${bad ? '다시 판독' : '판독하기'}</button></div>`;
 }
 async function readSong(s) { // 다시 판독할 때는 먼저 비우고, 끝까지 듣지 못하면 있던 값을 돌려놓는다
   const was = { key: s.key, origKey: s.origKey, origBpm: s.origBpm, bpm: s.bpm, meter: s.meter, auto: s.auto, doubt: s.doubt }, id = s.id; if (Auto.on) return; Auto.bad.delete(id);
@@ -4003,7 +4131,7 @@ function tubeClose() { clearInterval(Tube.ping); clearTimeout(Tube.limit); Tube.
 function tubeOpen(s, again = false) {
   const id = ytId(s.link); if (Tube.for === s.id && Tube.id === id && !again) { drawTube(); return; }
   if (deck && !deck.web) deck.stop(true); tubeClose(); Tube.for = s.id; Tube.id = id; if (!id) { drawTube(); redrawListen(); return; }
-  const p = ytFrame($('.vbox'), id, { conti: true, on: (q) => webTell(q, s.id), auto: !!Cap.win }); Tube.frame = p.frame; Tube.web = p; Tube.state = 'wait'; drawTube();
+  const p = ytFrame($('.vbox'), id, { conti: true, on: (q) => webTell(q, s.id), auto: !!Cap.win || Auto.on }); Tube.frame = p.frame; Tube.web = p; Tube.state = 'wait'; drawTube();
   Tube.ping = setInterval(() => tubeSay({ type: 'hello' }), 300); Tube.limit = setTimeout(() => { if (Tube.state !== 'wait') return; const ping = Tube.ping; if (!extHears()) setTimeout(() => clearInterval(ping), 8000); else clearInterval(ping); if (p.st.playerState !== undefined) { webStart(s.id); return; } Tube.state = 'plain'; drawTube(); }, extHears() ? 15000 : Tube.noext ? 0 : 1500); // 확장이 있으면 유튜브가 늦게 열려도 기다린다. 없으면 바로 쓰되, 늦게 대답하는 확장도 잠시 더 부른다.
 }
 function webStart(id) { // 확장이 없으면 유튜브가 공개한 명령으로 재생·이동·빠르기를 다룬다
@@ -4327,8 +4455,8 @@ const GUIDE = [
     extra: () => `<button class="btn" data-g="copy">chrome://extensions 복사</button>${WEBHOST ? '<a class="btn" href="conti-key.zip" download>확장 파일 받기</a>' : ''}`, run: clipInstall },
   { name: '곡 넣기', title: '예배 이름을 적고 곡을 넣으세요', lead: '첫 화면에서 예배 이름을 적고 ‘콘티 만들기’를 누르면 곡을 넣는 화면이 나옵니다. 정해진 형식은 없습니다.',
     steps: [['예배 이름을 적고 ‘콘티 만들기’', '날짜는 다가오는 주일로 들어 있습니다. 선곡 준비에서 고른 곡이 있으면 이때 함께 들어옵니다.'], ['곡 이름을 적고 Enter', '쉼표로 여러 곡을 한 번에 적거나, 적어 둔 목록을 통째로 붙여 넣어도 됩니다.'], ['순서는 끌어서 바꾸기', '잘못 들어가면 위쪽 되돌리기를 누르세요.']], run: clipSongs },
-  { name: '선곡 준비', title: '아직 못 정했다면 들어 보고 고르세요', lead: '건너뛰어도 되는 단계입니다. 곡 이름만 넣어도 되고, 유튜브 주소를 넣으면 ‘판독하기’가 키와 템포를 찾아 줍니다.',
-    steps: [['유튜브 주소를 붙여 넣고 ‘판독하기’를 누릅니다', '다음 곡은 선곡 목록 위 칸에 이어서 넣습니다. 확장이 없으면 크롬이 묻는 창에서 ‘허용’을 누르세요. 이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.'], ['들리는 키와 템포가 들어옵니다', '한 곡에 15~25초쯤 걸립니다. 짐작이니 한 번 들어 보고 확인하세요. 우리 팀이 부를 키는 따로 정합니다.'], ['마음에 드는 곡을 확정합니다', '‘콘티 만들기’를 누르면 키와 템포가 그대로 넘어갑니다. 고르지 않은 곡은 후보로 남습니다.']], run: clipListen },
+  { name: '선곡 준비', title: '아직 못 정했다면 들어 보고 고르세요', lead: '건너뛰어도 되는 단계입니다. 곡 이름만 넣어도 되고, 유튜브 주소를 넣으면 영상을 듣고 키와 템포를 찾아 줍니다.',
+    steps: [['유튜브 주소를 붙여 넣고, 판독할지 물으면 ‘예’를 누릅니다', '다음 곡은 선곡 목록 위 칸에 이어서 넣습니다. 확장이 없으면 크롬이 묻는 창에서 ‘허용’을 누르세요. 이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.'], ['들리는 키와 템포가 들어옵니다', '한 곡에 30초쯤 걸립니다. 짐작이니 한 번 들어 보고 확인하세요. 우리 팀이 부를 키는 따로 정합니다.'], ['마음에 드는 곡을 확정합니다', '‘콘티 만들기’를 누르면 키와 템포가 그대로 넘어갑니다. 고르지 않은 곡은 후보로 남습니다.']], run: clipListen },
   { name: '악보 넣기', title: '악보를 복사해 넣으면 새로 정리됩니다', lead: '작은 캡처도 키우고 또렷하게 다듬어 한 가지 양식으로 바꿉니다.',
     steps: [['‘악보 찾기’를 누릅니다', '옆에 검색 창이 열립니다. 이미 가진 악보 파일은 ‘파일’을 눌러 고르세요.'], ['마음에 드는 그림을 복사합니다', '그림을 오른쪽 클릭해 ‘이미지 복사’를 누른 뒤, 워십 노트 화면에서 Ctrl+V를 누르세요.'], ['제목과 간격이 한 양식으로 정리됩니다', '노란 칸은 확실하지 않은 코드입니다. 눌러서 고치세요.']], run: clipSheet },
   { name: '키와 진행 순서', title: '부를 키를 바꾸면 악보도 바뀝니다', lead: '곡을 누르면 악보가 가운데에 나오고, 오른쪽에서 부를 키와 진행 순서를 정합니다.',
@@ -4336,14 +4464,14 @@ const GUIDE = [
   { name: 'PDF와 공유', title: '모두 보고 한 권으로 받습니다', lead: '표지부터 마지막 곡까지 PDF로 받고, 단톡방에 올릴 글도 함께 복사됩니다.',
     steps: [['맨 위 ‘PDF와 공유’를 누릅니다', '표지와 곡별 악보를 모두 미리 봅니다. 빈 곳이 있으면 알려 주고, 누르면 그 자리로 갑니다.'], ['PDF 한 권이 됩니다', '곡마다 참고 영상 링크와 QR이 들어갑니다.'], ['단톡방에서 Ctrl+V', '날짜, 키, 곡 이름, 주소가 쓰던 형식 그대로 들어갑니다.']], run: clipSend },
 ];
-const Guide = { el: null, i: 0, turn: 0, paused: false, demo: null };
+const Guide = { el: null, i: 0, turn: 0, paused: false, demo: null }, MainGuide = Guide;
 const STOP = Symbol('stop');
 /* 한 단계의 움직임을 이끄는 손. 단계가 바뀌면 다음 기다림에서 멈춘다. at번째 글로 건너뛸 때는 그 앞을 기다리지 않는다. */
-function guideHand(root, turn, from) {
+function guideHand(root, turn, from, Guide = MainGuide) {
   let now = 0; const quick = () => now < from || calm(), live = () => { if (Guide.turn !== turn || !Guide.el) throw STOP; };
   const pick = (q) => (typeof q === 'string' ? $(q, root) : q), hand = () => $('.hand', root);
   const T = {
-    root, quick, pick, say(i) { live(); now = i; $$('.gsteps li', Guide.el).forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); }); },
+    root, quick, pick, say(i) { live(); now = i; $$('.gsteps li,.flowsteps li', Guide.el).forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); }); },
     async wait(ms) { live(); if (quick()) return; for (let left = ms; left > 0; left -= 40) { await new Promise((r) => setTimeout(r, Math.min(left, 40))); while (Guide.paused && Guide.turn === turn) await new Promise((r) => setTimeout(r, 80)); live(); } },
     async go(el, frames, ms = 500, o = {}) { live(); el = pick(el); const a = el.animate(frames, { duration: quick() ? 1 : ms, easing: EASE, fill: 'both', ...o }); if (!quick()) await T.wait(ms + (o.delay || 0)); },
     async to(q, dx = 0, dy = 0) { live(); const el = pick(q), k = root.getBoundingClientRect().width / 960 || 1, a = root.getBoundingClientRect(), b = el.getBoundingClientRect(), x = (b.left + b.width / 2 - a.left) / k + dx, y = (b.top + b.height / 2 - a.top) / k + dy; hand().style.transform = `translate(${x}px,${y}px)`; await T.wait(620); },
@@ -4606,7 +4734,7 @@ const A = {
   sayfocus: () => $('#say').focus(), video: () => { if (S.open.has('video')) { S.open.delete('video'); if (deck) deck.stop(true); S.film = false; } else S.open.add('video'); drawStage(); drawPanel(); $('#panel').scrollTop = 0; },
   checkchords: (el) => { S.open.add('reads'); select(el.dataset.id); goSec('sheet'); $('[data-d=reads]')?.scrollIntoView({ block: 'center' }); }, gokey: (el) => { select(el.dataset.id); goSec('key'); }, guide: () => openGuide(), fanpage: (el) => { select(el.dataset.id, +el.dataset.n); if (innerWidth < 841) A.view({ dataset: { k: 'stage' } }); }, exthow: () => extDialog(), extreload: extReload, extcopy: async (el) => { await copyText(el.dataset.v); toast('복사했습니다. 새 탭의 주소창에 붙여 넣으세요.'); }, auto: (el) => { const id = el.dataset.id; Auto.bad.clear(); Auto.run(id ? [songById(id)] : (S.at === 'choose' ? S.conti.songs : setSongs(S.conti)).filter(wantsEar)); if (S.at === 'board') drawNext(); else drawRail(); }, autostop: () => { Auto.stop = true; Auto.player?.end(); },
   findvideo: (el) => goFind(el.dataset.id ? songById(el.dataset.id) : song(), 'link'), findsheet: (el) => findStart(el.dataset.id || (S.at === 'board' ? '' : song()?.id)), findpick: (el) => { if (Find.busy === 'take') return; findSrc().at = +el.dataset.n; Object.assign(Find, { say: '', sure: false }); findDraw(true); $('.fdlist [aria-pressed=true]').focus({ preventScroll: true }); }, findtab: (el) => { if (Find.busy === 'take') return; Object.assign(Find, { tab: el.dataset.k, open: null, say: Find.items.length ? '' : Find.say, sure: false }); findDraw(true); }, findpost: (el) => findPost(+el.dataset.n), findback: () => { if (Find.busy === 'take') return; const i = Find.posts.indexOf(Find.open); Object.assign(Find, { open: null, say: Find.items.length ? '' : Find.say, sure: false }); findDraw(true); $(`[data-act=findpost][data-n="${i}"]`)?.focus(); }, findpaste: () => findPaste(false), findfile: () => pickFiles('image/*,.pdf,application/pdf', true, (f) => { if (findOpen()) findPut([...f], Find.swap); }), findout: findOut, findmore: findMore, findtake: findTake, findskip: findNext, findside: () => { const id = Find.id; Find.run += 1; dlg().close(); seekStart(id); }, findcopy: () => { const x = findSrc() === Find ? findNow() : Find.open; Want.id = Find.id; Want.kind = 'sheet'; Want.swap = Find.swap; Find.run += 1; dlg().close(); window.open(x.link, '_blank', 'noopener'); toast('열린 그림을 오른쪽 클릭해 ‘이미지 복사’를 누르고 돌아오면 저절로 들어갑니다.'); }, seekskip: () => seekNext(false), seekback: seekBack, seekstop: seekStop, seekfront: () => Seek.win?.focus(), linelabel: lineLabel, fixmissed: (el) => { const b = PAGES[S.page].blocks[+el.dataset.b], q = b.sheet.missed[+el.dataset.i]; markPop(b, { id: uid(), type: 'chord', ...q, text: '', sure: true }, song(), true); }, dir: dirPick, dirtake: async (el) => { const s = song(), f = Dir.files[+el.dataset.n]; await importFiles([await f.get()], s.id); }, goform: (el) => { select(el.dataset.id); goSec('form'); },
-  fixkey: (el) => { const s = songById(el.dataset.id), k = el.dataset.k; edit(() => { if (s.key === s.origKey) s.key = k; s.origKey = k; s.auto = false; s.doubt = []; }); if (L.src) aimKey(s); }, listenself: listenSelf, read: () => { const s = song(); if (s) readSong(s); }, candnew: () => { S.put = ''; putOpen('#cand'); }, linkswap: () => { S.put = S.put === 'this' ? '' : 'this'; putOpen(S.put ? '#ref' : '#cand'); }, linkoff: () => { edit(() => { song().link = ''; }); toast('참고 영상을 뺐습니다. 키와 템포는 그대로 둡니다.', '되돌리기', A.undo); }, make: makeConti, join: (el) => joinDialog(el.dataset.id), partpick: (el) => { $(`[name=${el.dataset.k}]`, dlg()).value = el.dataset.v; }, unjoin: (el) => { dlg().close(); edit(() => { songById(el.dataset.id).join = ''; }); toast('따로 부르는 곡으로 나눴습니다.', '되돌리기', A.undo); }, sheethow: () => openDialog('악보 넣는 법', sheetGuide(songById(Seek.id) || song())), tuned, film: () => { const s = song(); S.film = !filmOn(s); if (S.film) { S.fold = false; $('#app').dataset.fold = ''; S.open.add('video'); } drawPanel(); drawStage(); drawTube(); }, skipback: () => jump(-10), skipon: () => jump(10), slower: () => setRate(Math.max(0.25, Math.round((L.rate - 0.05) * 100) / 100)), faster: () => setRate(Math.min(2, Math.round((L.rate + 0.05) * 100) / 100)), backup,
+  fixkey: (el) => { const s = songById(el.dataset.id), k = el.dataset.k; edit(() => { if (s.key === s.origKey) s.key = k; s.origKey = k; s.auto = false; s.doubt = []; }); if (L.src) aimKey(s); }, listenself: listenSelf, read: () => { const s = song(); if (s) earAsk([s]); }, earyes, earclose, earext: () => { earEnd(); extDialog(); }, flowstop: (el) => { Flow.paused = !Flow.paused; $('.first .gbox').getAnimations({ subtree: true }).forEach((a) => { if (Flow.paused) a.pause(); else if (a.playState === 'paused') a.play(); }); el.innerHTML = icon(Flow.paused ? 'play' : 'pause'); el.ariaLabel = el.title = Flow.paused ? '움직임 이어 보기' : '움직임 멈추기'; }, candnew: () => { S.put = ''; putOpen('#cand'); }, linkswap: () => { S.put = S.put === 'this' ? '' : 'this'; putOpen(S.put ? '#ref' : '#cand'); }, linkoff: () => { edit(() => { song().link = ''; }); toast('참고 영상을 뺐습니다. 키와 템포는 그대로 둡니다.', '되돌리기', A.undo); }, make: makeConti, join: (el) => joinDialog(el.dataset.id), partpick: (el) => { $(`[name=${el.dataset.k}]`, dlg()).value = el.dataset.v; }, unjoin: (el) => { dlg().close(); edit(() => { songById(el.dataset.id).join = ''; }); toast('따로 부르는 곡으로 나눴습니다.', '되돌리기', A.undo); }, sheethow: () => openDialog('악보 넣는 법', sheetGuide(songById(Seek.id) || song())), tuned, film: () => { const s = song(); S.film = !filmOn(s); if (S.film) { S.fold = false; $('#app').dataset.fold = ''; S.open.add('video'); } drawPanel(); drawStage(); drawTube(); }, skipback: () => jump(-10), skipon: () => jump(10), slower: () => setRate(Math.max(0.25, Math.round((L.rate - 0.05) * 100) / 100)), faster: () => setRate(Math.min(2, Math.round((L.rate + 0.05) * 100) / 100)), backup,
   cmpmore: () => { S.open.has('cmpmore') ? S.open.delete('cmpmore') : S.open.add('cmpmore'); drawCompare(); const a = $('#app'); if (S.open.has('cmpmore') && a.scrollTop < 60) a.scrollTo({ top: a.scrollHeight, behavior: calm() ? 'auto' : 'smooth' }); }, cmpgo: () => { const a = $('#app'); a.scrollTo({ top: a.scrollTop > 60 ? 0 : a.scrollHeight, behavior: calm() ? 'auto' : 'smooth' }); },
   view: (el) => { if (S.at === 'choose') $('#app').scrollTop = 0; S.view = el.dataset.k; drawHeader(); if (S.view === 'stage') drawStage(); },
   prev: () => flip(-1), next: () => flip(1), zoom: () => { S.big = !S.big; S.fit = S.big ? 'width' : 'page'; S.scale = 1; if (S.big) S.film = false; closePop(); drawHeader(); drawStage(); if (!S.big) drawPanel(); }, look: () => { S.tool = null; closePop(); drawStage(); }, pageto: (el) => { if (+el.dataset.n !== S.page) flip(+el.dataset.n - S.page); },
@@ -4668,7 +4796,7 @@ function flip(d) { const n = S.page + d; if (n < 0 || n >= PAGES.length) return;
 
 document.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; if (el.dataset.act !== 'pick') e.stopPropagation(); A[el.dataset.act]?.(el, e); });
 document.addEventListener('submit', (e) => {
-  const f = e.target.dataset.form; if (!f) return; e.preventDefault();
+  const f = e.target.dataset.form; if (!f) return; e.preventDefault(); if (f === 'jump') { jumpTo(); return; }
   if (f === 'find') { const q = $('#fd-q').value.trim(); if (q && Find.busy !== 'take') findGo(q); return; }
   if (f === 'say') { const v = $('#say').value.trim(); if (!v) return; $('#say').value = ''; sizeSay(); drawHints(''); takeText(v).then((y) => { if (!y) { $('#say').value = v; sizeSay(); } if (!findOpen()) $('#say').focus(); }); }
   if (f === 'load') loadSongs($$('[name=load]:checked', e.target).map((i) => i.value));
@@ -4707,7 +4835,7 @@ document.addEventListener('click', (e) => { const d = e.target.closest?.('summar
 document.addEventListener('toggle', (e) => { const id = e.target.dataset?.d; if (!id) return; if (e.target.open) S.open.add(id); else S.open.delete(id); }, true);
 document.addEventListener('keydown', (e) => {
   if (doorOn()) return; // 문이 떠 있는 동안에는 뒤 화면이 글쇠를 받지 않는다
-  if ($('#auto')?.matches('.mid[open]')) return; // 판독 창이 떠 있는 동안에는 뒤 화면이 글쇠를 받지 않는다
+  if ($('#ear')?.open) { if (e.key === 'Escape') { e.preventDefault(); earclose(); } return; } // 판독 창이 떠 있는 동안에는 뒤 화면이 글쇠를 받지 않는다
   if (!S.conti?.begun && e.target.matches?.('.svc') && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); startConti(); return; }
   if (e.target.id === 'say' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#sayform').requestSubmit(); return; }
   if (e.target.id === 'cand' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); return; }
@@ -4737,7 +4865,7 @@ document.addEventListener('paste', (e) => {
   const sent = /^콘티북 곡 (\{.*\})$/s.exec((e.clipboardData?.getData('text') || '').trim()); if (sent) { e.preventDefault(); takeSong(sent[1]); return; }
   if (e.target.id === 'say' && /\n/.test((e.clipboardData?.getData('text') || '').trim())) { e.preventDefault(); takeText(e.clipboardData.getData('text')); return; } // 여러 줄은 붙여 넣는 순간 곡이 된다
   if (!S.conti.begun && e.target.matches?.('.svc') && /\n/.test((e.clipboardData?.getData('text') || '').trim())) { e.preventDefault(); e.target.blur(); takeText(e.clipboardData.getData('text')).then(drawHeader); return; } // 이름 칸에 목록을 통째로 붙여도 날짜, 이름, 곡으로 나눈다
-  if ($('#auto')?.matches('.mid[open]')) return; const flat = (e.clipboardData?.getData('text') || '').trim();
+  if ($('#ear')?.open) return; const flat = (e.clipboardData?.getData('text') || '').trim();
   if (S.at === 'choose' && !dlg().open && flat && (e.target.id === 'ref' ? ytId(flat) : e.target.id === 'cand' ? !e.target.value.trim() && (/\n/.test(flat) || (!/\s/.test(flat) && ytId(flat))) : !/^(INPUT|TEXTAREA)$/.test(e.target.tagName))) { e.preventDefault(); if (e.target.id === 'ref' || (e.target.id !== 'cand' && song() && !song().link && !/\s/.test(flat) && ytId(flat))) putRef(flat); else putSong(flat); return; } // 주소를 붙이는 순간 영상이 뜬다
   const files = [...(e.clipboardData?.files || [])], text = e.clipboardData?.getData('text') || '';
   if (!files.length && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && !dlg().open) { // 빈 곳에 붙여 넣은 글: 주소 하나면 이 곡의 참고 영상, 목록이면 곡으로
