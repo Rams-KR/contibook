@@ -3243,6 +3243,7 @@ function chordGroups(s) {
 }
 /* 가사와 코드만 다시 그리기: 서버 함수(sheet-read)가 악보 그림을 구글 Gemini로 읽고, 앱이 '코드와 가사로 적기'와 같은 모양으로 그린다.
    원본 악보는 s.other에 통째로 두고 서로 바꿔 끼운다. 그래서 언제든 돌아간다 */
+const REDO_ON = false; // 실제 악보 두 곡에서 음과 박자가 맞은 마디가 없어 꺼 두었다. 켜려면 true. 이미 다시 그려 둔 곡은 원본과 바꿔 볼 수 있다
 const Redo = {
   ready: null, seen: 0, busy: '', got: null, kept: {}, score: false, out: 0,
   full() { return Date.now() - this.out < 1800000; }, // 하루치를 다 썼다는 답을 받은 뒤 30분 동안은 묻지 않는다
@@ -3250,7 +3251,7 @@ const Redo = {
   paint() { if (S.at === 'work' && song()) drawStage(); },
   call: (json) => Cloud.call('functions/v1/sheet-read', { method: 'POST', json }),
   async check() { // 키를 넣었는지. 넣은 뒤에는 악보를 다시 열면 바로 켜진다
-    if (!Cloud.me || this.ready || Date.now() - this.seen < 30000) return; this.seen = Date.now();
+    if (!REDO_ON || !Cloud.me || this.ready || Date.now() - this.seen < 30000) return; this.seen = Date.now();
     const was = this.ready; try { const r = await this.call({ ping: true }); const d = await r.json(); this.ready = r.ok && !!d.ready; this.score = !!d.score; } catch { this.ready = false; } if (this.ready !== was) this.paint();
   },
   swap(s) { const now = { sheets: s.sheets, sheetKey: s.sheetKey, chart: s.chart, chartKey: s.chartKey }; Object.assign(s, s.other); s.other = now; },
@@ -3264,7 +3265,7 @@ const Redo = {
     const a = s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'chord').map((m) => m.text)), b = chartChords(chart); if (a.length < 4) return 0; const n = new Map(); a.forEach((t) => n.set(t, (n.get(t) || 0) + 1)); return [...n].reduce((sum, [t, c]) => sum + Math.max(0, c - b.filter((x) => x === t).length), 0);
   },
   async start(s, kind = this.score ? 'score' : 'chart') { // score: 음표까지, chart: 가사와 코드만
-    if (this.busy || !s?.sheets.length) return; const kept = this.kept[kind]; if (kept?.id === s.id && kept.of === this.of(s)) { this.got = kept; this.show(); return; } /* 읽어 둔 것이 있으면 횟수를 또 쓰지 않는다 */ if (s.sheets.length > 4) { toast('한 번에 네 쪽까지 읽을 수 있습니다. ‘악보 다듬기’에서 쓰지 않는 쪽을 지워 주세요.'); return; }
+    if (!REDO_ON || this.busy || !s?.sheets.length) return; const kept = this.kept[kind]; if (kept?.id === s.id && kept.of === this.of(s)) { this.got = kept; this.show(); return; } /* 읽어 둔 것이 있으면 횟수를 또 쓰지 않는다 */ if (s.sheets.length > 4) { toast('한 번에 네 쪽까지 읽을 수 있습니다. ‘악보 다듬기’에서 쓰지 않는 쪽을 지워 주세요.'); return; }
     this.busy = s.id; this.paint(); const id = s.id, of = this.of(s); let say = '';
     try {
       const r = await this.call({ kind, pics: s.sheets.map((x) => this.pic(x)).filter(Boolean) }), d = await r.json().catch(() => ({}));
@@ -3353,9 +3354,9 @@ const verOf = (s) => (s.other && (!s.sheets.length || s.sheets[0].score) ? 'redo
 function verSegs(s) { // 악보 한 장의 세 모습. 단추는 여기 한 곳에만 둔다
   if (!s.sheets.length && !s.other) return ''; Redo.check(); const now = verOf(s), busy = Redo.busy === s.id, can = s.other || (Cloud.me && Redo.ready && !Redo.busy && !Redo.full());
   const one = (k, t, tip, off) => `<button data-act="ver" data-k="${k}" aria-pressed="${k === now}" title="${tip}" ${off ? 'disabled' : ''}>${t}</button>`;
-  return `<div class="segs vers" role="group" aria-label="악보 모습">${one('raw', '원본', '받은 그림 그대로 봅니다')}${one('crisp', '선명하게', '종이는 희게, 흐린 음표와 글씨는 또렷하게 다듬습니다')}${one('redo', busy ? '읽는 중' : s.other ? '다시 그린 것' : '다시 그리기', can || busy ? (Redo.score ? '음표와 가사, 코드를 읽어 오선보를 새로 그립니다' : '가사와 코드만 깨끗하게 다시 그립니다. 음표는 빠집니다') : redoWhy(), !can)}</div>`;
+  return `<div class="segs vers" role="group" aria-label="악보 모습">${one('raw', '원본', '받은 그림 그대로 봅니다')}${one('crisp', '선명하게', '종이는 희게, 흐린 음표와 글씨는 또렷하게 다듬습니다')}${!REDO_ON && !s.other ? '' : one('redo', busy ? '읽는 중' : s.other ? '다시 그린 것' : '다시 그리기', can || busy ? (Redo.score ? '음표와 가사, 코드를 읽어 오선보를 새로 그립니다' : '가사와 코드만 깨끗하게 다시 그립니다. 음표는 빠집니다') : redoWhy(), !can)}</div>`;
 }
-const redoWhy = () => (!Cloud.me ? '로그인하면 다시 그릴 수도 있습니다.' : Redo.full() ? '오늘 다시 그리는 횟수를 다 썼습니다. 오후 5시쯤 다시 채워집니다.' : Redo.ready !== false ? '' : '다시 그리기는 아직 준비 중입니다.');
+const redoWhy = () => (!REDO_ON ? '' : !Cloud.me ? '로그인하면 다시 그릴 수도 있습니다.' : Redo.full() ? '오늘 다시 그리는 횟수를 다 썼습니다. 오후 5시쯤 다시 채워집니다.' : Redo.ready !== false ? '' : '다시 그리기는 아직 준비 중입니다.');
 // 악보를 새로 넣은 곡에만 한 번 묻는다. '이대로 좋아요'를 누르면 다시 나오지 않는다
 function drawAsk(s, off) {
   const el = $('.askbar', $('#stage')), busy = s && Redo.busy === s.id; el.hidden = off || !s || !(s.ask || busy) || !(s.sheets.length || s.other); if (el.hidden) return; const ok = '<button class="btn s" data-act="askok">이대로 좋아요</button>', why = redoWhy();
@@ -3363,7 +3364,7 @@ function drawAsk(s, off) {
   el.innerHTML = Sweep.id === s.id ? `<p><b>${verOf(s) === 'redo' ? '다시 그린 악보로 바꾸고 있습니다.' : '악보를 선명하게 다듬고 있습니다.'}</b></p>` : busy ? `<p><span class="dots"><i></i><i></i><i></i></span><b>악보를 읽고 있습니다.</b> ${Redo.score ? '1~2분' : '1분쯤'} 걸릴 수 있습니다. 다른 곡을 먼저 보셔도 됩니다.</p>`
     : verOf(s) === 'redo' ? (s.sheets.length ? `<p>${tick}<b>다시 그렸습니다.</b> ${s.sheets.some((x) => x.doubt?.length) ? '노란 마디는 원본과 맞춰 보세요. 인쇄에는 노란색이 나오지 않습니다.' : '원본과 한 번 맞춰 보세요.'}</p>${ok}` : `<p>${tick}<b>다시 그렸습니다.</b> 틀린 글자가 있으면 고쳐 주세요.</p><button class="btn s go" data-act="chartopen">글자 고치기</button>${ok}`)
     : s.other ? `<p><b>${crisp(s) ? '선명하게 다듬은 악보' : '원본 악보'}입니다.</b> 위에서 다시 그린 것과 바꿔 볼 수 있습니다.</p>${ok}`
-    : why || Redo.ready === null ? `<p>${tick}<b>악보를 선명하게 다듬었습니다.</b> ${why}</p>${ok}`
+    : !REDO_ON || why || Redo.ready === null ? `<p>${tick}<b>악보를 선명하게 다듬었습니다.</b> ${why || (REDO_ON ? '' : '위에서 원본과 바꿔 볼 수 있습니다.')}</p>${ok}`
     : `<p>${tick}<b>깔끔해졌습니다. 마음에 안 드세요?</b> ${Redo.score ? '음표와 가사, 코드를 읽어 오선보를 새로 그려 드립니다.' : '다시 그리면 음표는 빠지고 가사와 코드만 남습니다.'}</p><button class="btn s go" data-act="redo" ${Redo.busy ? 'disabled' : ''}>다시 그리기</button>${ok}`;
 }
 const crisp = (s) => s.sheets.length > 0 && s.sheets.every((x) => x.clean);
