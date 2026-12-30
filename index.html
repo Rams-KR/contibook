@@ -2557,7 +2557,7 @@ function drawStrip(s) {
 const KIT = [['', '선택', 'point', 'V', '표시를 눌러 고치고, 끌어서 옮깁니다'], ['chord', '코드', 'note', 'C', '코드를 넣습니다'], ['form', '구간', 'label', 'S', 'V1, C 같은 구간 이름을 붙입니다'], ['cue', '큐', 'cue', 'Q', '빌드업, 브레이크 같은 연주 신호를 붙입니다'], ['memo', '메모', 'memo', 'M', '메모를 적습니다'], ['white', '지우개', 'erase', 'E', '끌어서 덮은 자리를 지웁니다']];
 /* 큐: 연주 신호를 적은 짧은 꼬리표. 직접 적은 것은 이 브라우저에 남겨 다음에도 고를 수 있게 한다 */
 const Cues = {
-  base: ['빌드업', '섹션', '다운', '올인', '브레이크', '패드만', '아카펠라', '반복'], KEY: 'conti-cues',
+  base: ['빌드업', '브레이크', '다운', '크레센도', '리타르', 'Tag'], KEY: 'conti-cues',
   own() { try { const v = JSON.parse(localStorage.getItem(this.KEY) || '[]'); return Array.isArray(v) ? v.filter((t) => typeof t === 'string' && t).slice(0, 6) : []; } catch { return []; } },
   save(list) { try { localStorage.setItem(this.KEY, JSON.stringify(list.slice(0, 6))); } catch { /* 저장이 막혀 있으면 이번에만 쓴다 */ } },
   add(t) { if (!this.base.includes(t)) this.save([t, ...this.own().filter((x) => x !== t)]); },
