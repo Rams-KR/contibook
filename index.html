@@ -342,7 +342,7 @@ dialog{border-radius:14px}.hello{width:min(500px,calc(100vw - 28px));padding:44p
 .cast button:before{content:"";position:absolute;left:50%;bottom:0;width:62%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,38,90,.24),transparent);transform:translateX(-50%) scale(.85);transition:transform .6s var(--ease)}#door:not([data-step=role]) .cast button:before{width:88%;bottom:1%;background:radial-gradient(closest-side,rgba(40,38,90,.42),transparent)}.cast button[data-at=on]:before{width:78%;height:9%;bottom:-1.5%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,38,90,.5) 24%,rgba(91,91,214,.34) 62%,transparent)}
 .cast span{position:absolute;left:0;right:0;bottom:-38px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--sub);transition:color .2s}.cast button[data-at=on] span{color:var(--ink);font-weight:700}#door:not([data-step=role]) .cast span{opacity:0}.cast button:focus-visible span{text-decoration:underline;text-decoration-color:var(--focus);text-decoration-thickness:3px;text-underline-offset:7px}
 .cast q{position:absolute;z-index:3;left:50%;bottom:101%;quotes:none;padding:9px 15px;border-radius:14px;background:#fff;color:var(--d-ink);font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;box-shadow:0 0 0 1px #E4E4EF,0 12px 24px -12px rgba(40,38,90,.4);opacity:0;transform:translate(-50%,8px) scale(.94);transform-origin:50% 100%;transition:opacity .25s,transform .35s var(--ease)}.cast q:after{content:"";position:absolute;left:50%;bottom:-5px;width:11px;height:11px;margin-left:-5px;background:#fff;box-shadow:1px 1px 0 #E4E4EF;transform:rotate(45deg)}[data-step=home] .cast q.on{opacity:1;transform:translate(-50%,0)}[data-role=master] q{left:44%;bottom:97%}[data-role=leader] q{left:50%}[data-role=session] q{left:58%}
-.door-gate{position:relative;z-index:4;width:min(420px,100%);margin-top:-25dvh;padding:34px 30px 24px;border-radius:20px;background:#fff;color:var(--d-ink);display:grid;justify-items:center;text-align:center;box-shadow:0 0 0 1px #E4E4EF,0 40px 80px -30px rgba(40,38,90,.5);animation:rise .45s var(--ease)}#door[data-step=login] .cast{--h:min(56dvh,540px,50vw)}.door-gate h2{margin:0 0 20px;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.04em}.door-gate .btn{width:100%;height:52px;font-size:16px}.door-gate .btn svg{width:20px;height:20px}.door-gate .kakao,.door-gate .kakao:hover{background:#FEE500;color:#191600}.door-gate .google{margin-top:10px;background:#fff;color:#1D1E28;box-shadow:inset 0 0 0 1px #D5D6E2}.door-gate .google:hover{background:#F5F5FA}.door-gate .btn.text{width:auto;height:40px;margin-top:8px;font-size:14px;color:var(--d-sub)}.door-gate .btn.text:hover{background:#F1F1F8;color:var(--d-ink)}.door-gate small{margin-top:2px;font-size:13px;color:var(--d-sub)}.door-gate form{display:grid;gap:10px;width:100%}.door-gate input{height:52px;width:100%;padding:0 16px;border:0;border-radius:10px;background:#F5F5FA;box-shadow:inset 0 0 0 1px #D5D6E2;font:inherit;font-size:16px;color:var(--d-ink);outline:0}.door-gate input:focus{box-shadow:inset 0 0 0 2px var(--vio)}.door-gate input::placeholder{color:#74768A}.door-gate .mail,.door-gate .mail:hover{background:var(--d-ink);color:#fff}.door-x{position:absolute;right:12px;top:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--d-sub)}.door-x:hover{background:#F1F1F8;color:var(--d-ink)}
+.door-gate{position:relative;z-index:4;width:min(420px,100%);margin-top:-25dvh;padding:34px 30px 24px;border-radius:20px;background:#fff;color:var(--d-ink);display:grid;justify-items:center;text-align:center;box-shadow:0 0 0 1px #E4E4EF,0 40px 80px -30px rgba(40,38,90,.5);animation:rise .45s var(--ease)}#door[data-step=login] .cast{--h:min(56dvh,540px,50vw)}.door-gate h2{margin:0 0 20px;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.04em}.door-gate .btn{width:100%;height:52px;font-size:16px}.door-gate .btn svg{width:20px;height:20px}.door-gate .kakao,.door-gate .kakao:hover{background:#FEE500;color:#191600}.door-gate .google{margin-top:10px;background:#fff;color:#1D1E28;box-shadow:inset 0 0 0 1px #D5D6E2}.door-gate .google:hover{background:#F5F5FA}.door-gate .btn.text{width:auto;height:40px;margin-top:8px;font-size:14px;color:var(--d-sub)}.door-gate .btn.text:hover{background:#F1F1F8;color:var(--d-ink)}.door-gate small{margin-top:2px;font-size:13px;color:var(--d-sub)}.door-gate form{display:grid;gap:10px;width:100%}.door-gate input{height:52px;width:100%;padding:0 16px;border:0;border-radius:10px;background:#F5F5FA;box-shadow:inset 0 0 0 1px #D5D6E2;font:inherit;font-size:16px;color:var(--d-ink);outline:0}.door-gate input:focus{box-shadow:inset 0 0 0 2px var(--vio)}.door-gate input::placeholder{color:#74768A}.door-err{margin:0;font-size:14px;line-height:1.45;color:var(--red)}.door-err:empty{display:none}.door-gate .btn.text+.btn.text{margin-top:0}.door-gate .mail,.door-gate .mail:hover{background:var(--d-ink);color:#fff}.door-x{position:absolute;right:12px;top:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--d-sub)}.door-x:hover{background:#F1F1F8;color:var(--d-ink)}
 .cast-say{margin-top:54px;min-height:150px;width:min(360px,100%);display:grid;justify-items:center;align-content:start;text-align:center}.cast-say h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cast-say p{margin:0 -40px 18px;font-size:15px;color:var(--sub)}.cast-say .btn{height:52px;min-width:232px;padding:0 28px;font-size:16px}.cast-say .btn.text{height:40px;min-width:0;margin-top:8px;font-size:14px}
 @media(max-width:700px){.door-logo{left:20px;top:18px}#door main{padding:72px 16px 24px}#door[data-step=home] main{padding:96px 20px 0}#door h1{font-size:24px}.door-hero h2{font-size:clamp(36px,11.4vw,48px)}.door-hero p{font-size:16px}.door-hero .row{gap:8px}.door-go{height:52px;padding:0 22px;font-size:16px}.cast,#door:not([data-step=role]) .cast{--h:min(43dvh,62vw)}.cast{margin-top:32px}.cast button{width:30vw}.cast span{font-size:15px;bottom:-32px}#door[data-step=home] .cast{margin:64px 0 7dvh}.cast q{font-size:14px;padding:8px 12px}[data-role=master] q{left:70%}[data-role=session] q{left:26%}.door-gate{margin-top:-15dvh;padding:30px 20px 20px}.door-gate h2{font-size:20px}.cast-say p{margin-inline:0}}
 @media(min-width:701px) and (max-height:760px){#door[data-step=home] main{padding-top:64px}.door-hero p{max-width:none;margin-top:12px}.door-hero .row{margin-top:18px}#door[data-step=home] .cast{--h:clamp(160px,calc(79dvh - 272px),340px)}}
@@ -1600,17 +1600,16 @@ function drawQR(g, text, x, y, size) { const q = makeQR(text); if (!q) return fa
 /* ───────── 저장: 이 브라우저 안의 보관함(IndexedDB) ───────── */
 const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 const Store = {
-  db: null, ok: false, mem: { contis: new Map(), assets: new Map() },
-  async open() {
-    try {
-      this.db = await new Promise((done, fail) => {
-        const r = indexedDB.open('contibook', 1);
-        r.onupgradeneeded = () => { r.result.createObjectStore('contis', { keyPath: 'id' }); r.result.createObjectStore('assets', { keyPath: 'id' }); };
-        r.onsuccess = () => done(r.result); r.onerror = () => fail(r.error); r.onblocked = () => fail(new Error('blocked'));
-      });
-      this.ok = true;
-    } catch { this.ok = false; }
+  db: null, ok: false, mem: { contis: new Map(), assets: new Map(), sync: new Map() },
+  name: () => (Cloud.me ? `contibook-${Cloud.me.uid}` : 'contibook'), // 로그인하지 않으면 예전부터 쓰던 보관함
+  link(name) {
+    return new Promise((done, fail) => {
+      const r = indexedDB.open(name, 1);
+      r.onupgradeneeded = () => { ['contis', 'assets', 'sync'].forEach((k) => r.result.createObjectStore(k, { keyPath: 'id' })); }; // sync: 계정 보관함에서만 쓴다(올린 판 번호)
+      r.onsuccess = () => done(r.result); r.onerror = () => fail(r.error); r.onblocked = () => fail(new Error('blocked'));
+    });
   },
+  async open() { try { this.db = await this.link(this.name()); this.ok = true; } catch { this.ok = false; } },
   run(store, mode, fn) {
     return new Promise((done, fail) => { const t = this.db.transaction(store, mode), r = fn(t.objectStore(store)); t.oncomplete = () => done(r && r.result); t.onerror = t.onabort = () => fail(t.error || new Error('저장 공간 오류')); });
   },
@@ -1625,6 +1624,130 @@ const Store = {
     for (const id of ids) if (!used.has(id) && id !== 'dir') await this.del('assets', id);
   },
 };
+
+/* ───────── 계정과 클라우드(Supabase) ─────────
+   서버가 원본이고, 화면은 늘 이 브라우저 보관함에서 먼저 그린다. 계정마다 보관함을 따로 둔다(contibook-계정 id).
+   고치면 보관함에 먼저 저장하고 잠시 뒤 올린다. 끊기면 다시 이어졌을 때 올린다.
+   저장할 때 받은 판 번호가 서버와 다르면 덮어쓰지 않고, 서버 것은 그대로 받고 내 것은 사본으로 남긴다.
+   여기 적는 키는 공개해도 되는 키(publishable)다. 관리자 키(secret, service_role)는 절대 넣지 않는다. 표와 권한은 supabase/01_my_space.sql */
+const CLOUD = { url: 'https://ztbcfguuesuufkxfnelm.supabase.co', key: 'sb_publishable_KDnh-Xt6ww6fJyHKAKSy1g_w19slsL1' };
+const CLOUD_KEY = 'conti-cloud';
+const Cloud = {
+  can: /^https?:$/.test(location.protocol) && !!CLOUD.url, me: null, meta: new Map(), state: '', busy: null, again: false, timer: 0,
+  read() { try { return JSON.parse(localStorage.getItem(CLOUD_KEY)); } catch { return null; } },
+  keep(r, team) { const s = { uid: r.user.id, email: r.user.email, access: r.access_token, refresh: r.refresh_token, exp: Date.now() + r.expires_in * 1000, team }; localStorage.setItem(CLOUD_KEY, JSON.stringify(s)); return s; },
+  init() { this.me = this.can ? this.read() : null; },
+  async auth(path, body, token) {
+    const r = await fetch(`${CLOUD.url}/auth/v1/${path}`, { method: 'POST', headers: { apikey: CLOUD.key, 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body || {}) });
+    return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
+  },
+  async enter(mode, email, password) { // 로그인이나 가입. 안 되면 사람이 읽을 까닭을 돌려준다
+    let r; try { r = await this.auth(mode === 'signup' ? 'signup' : 'token?grant_type=password', { email, password }); } catch { return '인터넷 연결을 확인해 주세요.'; }
+    if (!r.ok) { const k = r.data.error_code || r.data.code; return { invalid_credentials: '이메일이나 비밀번호가 맞지 않습니다.', user_already_exists: '이미 가입한 이메일입니다. 로그인해 주세요.', email_exists: '이미 가입한 이메일입니다. 로그인해 주세요.', weak_password: '비밀번호를 더 길고 어렵게 정해 주세요.', email_address_invalid: '쓸 수 없는 이메일 주소입니다.', validation_failed: '이메일 주소를 확인해 주세요.', signup_disabled: '지금은 가입을 받지 않습니다.', email_not_confirmed: '이메일 확인이 끝나지 않은 계정입니다.' }[k] || (r.status === 429 ? '잠시 뒤에 다시 해 주세요.' : '로그인하지 못했습니다. 잠시 뒤에 다시 해 주세요.'); }
+    if (!r.data.access_token) return '메일로 받은 확인 링크를 누른 뒤 로그인해 주세요.';
+    try { const t = await fetch(`${CLOUD.url}/rest/v1/teams?select=id&personal=eq.true&created_by=eq.${r.data.user.id}&limit=1`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${r.data.access_token}` } }), team = t.ok && (await t.json())[0]?.id; if (!team) return '내 공간을 찾지 못했습니다. 잠시 뒤에 다시 해 주세요.'; if (S.started) await save(); this.keep(r.data, team); } catch (e) { console.error(e); return '로그인을 마치지 못했습니다. 잠시 뒤에 다시 해 주세요.'; }
+    S.started = false; location.reload(); return '';
+  },
+  async token(force) {
+    const s = this.read(), gone = () => Object.assign(new Error('login'), { login: true }); if (!s || s.uid !== this.me.uid) throw gone(); if (!force && s.exp - Date.now() > 60000) return s.access;
+    const renew = async () => { const n = this.read(); if (!n) throw gone(); if (n.access !== s.access && n.exp - Date.now() > 60000) return n.access; const r = await this.auth('token?grant_type=refresh_token', { refresh_token: n.refresh }); if (r.ok) return this.keep(r.data, n.team).access; if ([400, 401, 403].includes(r.status)) throw gone(); throw new Error(`auth ${r.status}`); };
+    return navigator.locks ? navigator.locks.request('conti-auth', renew) : renew(); // 창 두 개가 한꺼번에 새로 받지 않게
+  },
+  async call(path, { method = 'GET', json, blob, headers = {} } = {}) {
+    for (let n = 0; ; n += 1) {
+      const token = await this.token(n > 0), r = await fetch(`${CLOUD.url}/${path}`, { method, headers: { apikey: CLOUD.key, Authorization: `Bearer ${token}`, ...(json ? { 'Content-Type': 'application/json' } : blob ? { 'Content-Type': blob.type } : {}), ...headers }, body: json ? JSON.stringify(json) : blob });
+      if (r.status === 401 && !n) continue; return r;
+    }
+  },
+  async rows(path, opt = {}) { const r = await this.call(`rest/v1/${path}`, { ...opt, headers: opt.method ? { Prefer: 'return=representation' } : {} }); if (!r.ok) throw Object.assign(new Error(`${r.status} ${await r.text()}`), { status: r.status }); return r.json(); },
+  mark(id, v) { const m = { id, ...v }; this.meta.set(id, m); return Store.put('sync', m); },
+  dirty(c) { return !!c?.updated && this.meta.get(c.id)?.sent !== c.updated; },
+  word() { if (!this.me) return '저장됨'; if (this.state === 'login') return '다시 로그인 필요'; return !this.dirty(S.conti) ? '저장됨' : this.state === 'off' ? '저장 대기 중' : this.state === 'err' ? '올리지 못함' : '올리는 중'; },
+  paint() { const el = $('#saved'); if (!el || !this.me || !S.conti?.updated) return; el.innerHTML = savedAt(S.conti.updated); el.className = this.state === 'login' || (this.state === 'err' && this.dirty(S.conti)) ? 'bad' : ''; },
+  touch(wait = 2000) { if (!this.me) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.sync(), wait); },
+  sync() {
+    if (!this.me || !Store.ok) return Promise.resolve(); if (this.busy) { this.again = true; return this.busy; } clearTimeout(this.timer);
+    this.busy = (async () => {
+      try { do { this.again = false; await this.pull(); await this.push(); } while (this.again); this.state = 'ok'; }
+      catch (e) { this.state = e.login ? 'login' : e instanceof TypeError ? 'off' : 'err'; if (this.state === 'err') console.error(e); if (!e.login) this.touch(30000); }
+      finally { this.busy = null; this.paint(); }
+    })(); return this.busy;
+  },
+  async pull() { // 다른 기기에서 바뀐 콘티만 받는다. 내가 아직 못 올린 것은 push에서 맞춰 본다
+    const T = this.me.team, list = await this.rows(`contis?select=id,version,deleted_at&team_id=eq.${T}&order=updated_at.desc`); let drew = false;
+    for (const r of list) {
+      const m = this.meta.get(r.id), mine = S.contis.find((c) => c.id === r.id); if (m?.del || (m?.v || 0) >= r.version || (mine && this.dirty(mine)) || (S.conti.id === r.id && this.dirty(S.conti))) continue;
+      if (r.deleted_at) { if (mine) { S.contis = S.contis.filter((c) => c.id !== r.id); await Store.del('contis', r.id); drew = true; if (S.conti.id === r.id) { await this.show(newConti()); toast('다른 기기에서 지운 콘티라 닫았습니다.'); } } await this.mark(r.id, { v: r.version }); continue; }
+      await this.take(r.id); drew = true;
+    }
+    if (drew && !doorOn()) drawRail();
+  },
+  async take(id) { // 서버 것을 받아 보관함에 둔다
+    const [r] = await this.rows(`contis?select=body,version&team_id=eq.${this.me.team}&id=eq.${id}`); if (!r) return; const c = fixConti(r.body), open = S.conti.id === id; if (open) { await needAssets(c); if (this.dirty(S.conti)) return; } // 받는 사이에 고치기 시작했으면 push에서 맞춘다
+    await Store.put('contis', c); await this.mark(id, { v: r.version, sent: c.updated }); S.contis = [...S.contis.filter((x) => x.id !== id), c]; if (open) await this.show(fixConti(JSON.parse(JSON.stringify(c))));
+  },
+  async show(c) { await needAssets(c); clearTimeout(saveTimer); S.conti = c; S.undo = []; S.redo = []; if (S.sel !== 'cover' && !song()) S.sel = 'cover'; if (S.at === 'choose' && !song() && c.songs.length) S.sel = c.songs[0].id; refreshAll(); },
+  async push() {
+    const T = this.me.team;
+    for (const m of [...this.meta.values()].filter((x) => x.del)) { await this.rows(`contis?team_id=eq.${T}&id=eq.${m.id}&select=version`, { method: 'PATCH', json: { deleted_at: new Date().toISOString() } }); await this.mark(m.id, { v: 1e9 }); }
+    for (const c of S.contis.filter((x) => this.dirty(x))) {
+      for (const a of assetIds(c)) await this.sendAsset(a);
+      const m = this.meta.get(c.id) || {}, row = { date: c.date || null, service: c.service || '', title: c.title || '', body: c }; let got;
+      await this.mark(c.id, { ...m, trying: c.updated });
+      if (m.v) [got] = await this.rows(`contis?team_id=eq.${T}&id=eq.${c.id}&version=eq.${m.v}&select=version`, { method: 'PATCH', json: row });
+      else { try { [got] = await this.rows('contis?select=version', { method: 'POST', json: { team_id: T, id: c.id, ...row } }); } catch (e) { if (e.status !== 409) throw e; } }
+      if (got) await this.mark(c.id, { v: got.version, sent: c.updated }); else await this.clash(c, m.trying);
+    }
+  },
+  async clash(c, trying) { // 그사이 다른 기기에서 바뀌었다
+    const [r] = await this.rows(`contis?select=body,version,deleted_at&team_id=eq.${this.me.team}&id=eq.${c.id}`); if (!r) throw new Error('콘티를 찾지 못했습니다');
+    if (!r.deleted_at && [c.updated, trying].includes(r.body.updated)) { await this.mark(c.id, { v: r.version, sent: r.body.updated }); this.again = true; return; } // 올라갔는데 대답만 못 받은 것이다
+    clearTimeout(saveTimer); const open = S.conti.id === c.id, mine = JSON.parse(JSON.stringify(open ? S.conti : c)); mine.id = uid(); mine.title = `${mine.title} (사본)`; mine.service = `${mine.service || ''} (사본)`.trim(); mine.updated = Date.now();
+    await Store.put('contis', mine); S.contis = [...S.contis.filter((x) => x.id !== c.id), mine]; if (open) { S.conti = fixConti(JSON.parse(JSON.stringify(mine))); S.undo = []; S.redo = []; refreshAll(); }
+    if (r.deleted_at) { await Store.del('contis', c.id); await this.mark(c.id, { v: r.version }); } else await this.take(c.id);
+    this.again = true; toast(r.deleted_at ? '다른 기기에서 지운 콘티입니다. 여기서 고친 것은 사본으로 남겼습니다.' : '다른 기기에서 먼저 고친 콘티입니다. 여기서 고친 것은 사본으로 남겼습니다.');
+  },
+  drop(id) { if (!this.me) return; const m = this.meta.get(id); if (m?.v || m?.trying) this.mark(id, { ...m, del: true }).then(() => this.touch(300)); },
+  async sendAsset(id) {
+    const key = `a:${id}`; if (this.meta.has(key)) return; const a = await Store.get('assets', id); if (!a?.url) return;
+    let blob = await (await fetch(a.url)).blob(); if (blob.size > 4e5) { const im = await loadImage(a.url), cv = document.createElement('canvas'); cv.width = a.w; cv.height = a.h; cv.getContext('2d').drawImage(im, 0, 0, a.w, a.h); const small = await new Promise((ok) => cv.toBlob(ok, 'image/webp', 0.9)); if (small?.type === 'image/webp' && small.size < blob.size) blob = small; } // 1GB를 아끼려고 큰 것만 줄여 올린다. 이 컴퓨터의 원본은 그대로다
+    const r = await this.call(`storage/v1/object/sheets/${this.me.team}/${id}`, { method: 'POST', blob }), t = r.ok ? '' : await r.text(); if (!r.ok && r.status !== 409 && !/Duplicate|already exists/i.test(t)) throw new Error(`악보 ${r.status} ${t}`); await this.mark(key, {});
+  },
+  async asset(id) { // 보관함에 없으면 서버에서 받아 둔다
+    const a = await Store.get('assets', id); if (a || !this.me) return a;
+    try { const r = await this.call(`storage/v1/object/authenticated/sheets/${this.me.team}/${id}`); if (!r.ok) return null; const url = await urlOf(await r.blob()), im = await loadImage(url), got = { id, url, w: im.naturalWidth, h: im.naturalHeight }; await Store.put('assets', got); await this.mark(`a:${id}`, {}); return got; } catch (e) { console.error(e); return null; }
+  },
+  async start() { // 켤 때: 서버와 맞추고, 빈 화면이면 다가오는 예배를 연다
+    if (!this.me) return; await this.sync(); const next = upcoming(); if (!S.conti.updated && !S.conti.songs.length && next && next.id !== S.conti.id) await openConti(next);
+    addEventListener('online', () => this.sync()); document.addEventListener('visibilitychange', () => { if (!document.hidden) this.touch(200); }); if (!doorOn()) this.offer();
+  },
+  async old() { // 로그인하기 전에 이 컴퓨터에 만들어 둔 콘티
+    const db = await Store.link('contibook'), get = (s, f) => new Promise((ok, no) => { const r = f(db.transaction(s, 'readonly').objectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), seen = new Set(this.meta.get('_moved')?.ids || []);
+    return { get, list: (await get('contis', (s) => s.getAll())).map(fixConti).filter((c) => (c.songs.length || c.begun) && !seen.has(c.id) && !S.contis.some((x) => x.id === c.id)) };
+  },
+  async offer() {
+    if (!this.me || dlg().open) return false; let o; try { o = await this.old(); } catch (e) { console.error(e); return false; } if (!o.list.length) return false;
+    openDialog('이 컴퓨터의 콘티를 올릴까요?', `<p>로그인하기 전에 이 컴퓨터에 만든 콘티가 <b>${o.list.length}개</b> 있습니다. 내 계정에 올리면 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><p class="hint">이 컴퓨터에 있던 것도 지우지 않고 남겨 둡니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="moveup">${o.list.length}개 올리기</button><button class="btn text" data-act="moveno">올리지 않기</button></div>`); return true;
+  },
+  async move(yes) {
+    dlg().close(); const o = await this.old(), ids = [...(this.meta.get('_moved')?.ids || []), ...o.list.map((c) => c.id)];
+    if (yes) { for (const c of o.list) { for (const id of assetIds(c)) { const a = await o.get('assets', (s) => s.get(id)); if (a) await Store.put('assets', a); } c.updated ||= Date.now(); await Store.put('contis', c); S.contis.push(c); } const dir = await o.get('assets', (s) => s.get('dir')); if (dir && !(await Store.get('assets', 'dir'))) { await Store.put('assets', dir); await dirWake(); } }
+    await this.mark('_moved', { ids }); if (!yes) return; toast(`콘티 ${o.list.length}개를 올리고 있습니다.`); const next = upcoming(); if (!S.conti.updated && next) await openConti(next); else drawRail(); await this.sync(); if (this.state === 'ok') toast(`콘티 ${o.list.length}개를 내 계정에 올렸습니다.`);
+  },
+  async leave(sure) { // 로그아웃. 다 올렸으면 이 컴퓨터의 사본을 지우고, 못 올린 것이 있으면 남겨 둔다
+    await save(); await this.sync(); const left = S.contis.filter((c) => this.dirty(c)).length + [...this.meta.values()].filter((m) => m.del).length;
+    if (left && !sure) { openDialog('아직 올리지 못한 것이 있습니다', `<p>올리지 못한 변경이 <b>${left}개</b> 있습니다. 지금 로그아웃해도 이 컴퓨터에 남아 있다가, 같은 계정으로 다시 로그인하면 올라갑니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="logout" data-sure="1">그래도 로그아웃</button><button class="btn text" data-act="account">돌아가기</button></div>`); return; }
+    S.started = false; try { const s = this.read(); if (s) await this.auth('logout?scope=local', {}, s.access); } catch { /* 끊겨 있어도 이 컴퓨터에서는 나간다 */ }
+    const name = Store.name(); Store.db?.close(); if (!left) await new Promise((ok) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = ok; });
+    try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(DOOR_KEY); } catch { /* 저장을 막은 화면 */ } this.me = null; location.reload();
+  },
+  dialog() {
+    if (!this.me) { openDialog('내 계정', '<p>로그인하면 콘티와 악보가 내 계정에 저장되어 다른 컴퓨터에서도 이어서 할 수 있습니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="login">로그인 또는 가입</button><button class="btn" data-act="role">역할 다시 고르기</button></div>'); return; }
+    const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : '콘티와 악보가 이 계정에 저장됩니다.'}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}<button class="btn" data-act="role">역할 다시 고르기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button><button class="btn text" data-act="logout">로그아웃</button></div>`);
+  },
+};
+addEventListener('storage', (e) => { if (e.key === CLOUD_KEY && Cloud.can && (Cloud.read()?.uid || '') !== (Cloud.me?.uid || '')) location.reload(); }); // 다른 창에서 로그인하거나 나갔다
+const upcoming = () => { const today = isoDay(new Date()); return S.contis.filter((c) => c.date >= today && (c.songs.length || c.begun)).sort((a, b) => b.updated - a.updated)[0]; }; // 아직 지나지 않은 예배가 있으면 하던 데서 잇는다
 
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function nextSunday() { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return isoDay(d); }
@@ -1658,7 +1781,7 @@ async function addAsset(canvas, file = null) { // 악보는 잃는 것 없이 �
 async function needAssets(conti) {
   for (const id of assetIds(conti)) {
     if (Assets.has(id)) continue;
-    const a = await Store.get('assets', id);
+    const a = await Cloud.asset(id);
     if (a) Assets.set(id, { ...a, img: await loadImage(a.url) });
   }
 }
@@ -2131,11 +2254,11 @@ function edit(fn, { soft = false, part } = {}) {
   clearTimeout(saveTimer); saveTimer = setTimeout(save, 350);
   refreshPages(); drawRail(); if (onSong()) { drawStage(); if (!soft) drawPanel(part); else softPanel(); }
 }
-const savedAt = (t) => { const d = new Date(t); return t ? `${icon('cloud')}저장됨 ${isoDay(d) === isoDay(new Date()) ? `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : ''}` : ''; };
+const savedAt = (t) => { const d = new Date(t); const w = Cloud.word(); return !t ? '' : w !== '저장됨' ? `${icon('cloud')}${w}` : `${icon('cloud')}저장됨 ${isoDay(d) === isoDay(new Date()) ? `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : ''}`; };
 function save() {
   clearTimeout(saveTimer); const c = S.conti, copy = JSON.parse(JSON.stringify(c)); if (!copy.updated) return saving; if (WEB && !S.kept) { S.kept = true; navigator.storage?.persist?.().catch(() => {}); } // 공간이 모자라도 브라우저가 콘티를 먼저 지우지 않게 부탁한다
   const i = S.contis.findIndex((x) => x.id === c.id); if (i >= 0) S.contis[i] = copy; else S.contis.push(copy);
-  saving = Store.put('contis', copy).then(() => { const el = $('#saved'); if (el) { el.innerHTML = Store.ok ? savedAt(copy.updated) : '저장 안 됨: 편집 파일로 보관하세요'; el.className = Store.ok ? '' : 'bad'; } }, () => { const el = $('#saved'); if (el) { el.textContent = '저장 공간이 부족합니다'; el.className = 'bad'; } toast('저장하지 못했습니다. 편집 파일로 내려받아 보관하세요.', '내려받기', saveHandoff); });
+  saving = Store.put('contis', copy).then(() => { Cloud.touch(); const el = $('#saved'); if (el) { el.innerHTML = Store.ok ? savedAt(copy.updated) : '저장 안 됨: 편집 파일로 보관하세요'; el.className = Store.ok ? '' : 'bad'; } }, () => { const el = $('#saved'); if (el) { el.textContent = '저장 공간이 부족합니다'; el.className = 'bad'; } toast('저장하지 못했습니다. 편집 파일로 내려받아 보관하세요.', '내려받기', saveHandoff); });
   return saving;
 }
 function travel(from, to) {
@@ -2202,7 +2325,7 @@ function drawHeader() { // 진한 단추는 한 화면에 하나, 지금 할 일
   const c = S.conti, work = S.at === 'work'; if (S.view === 'tune' && S.at !== 'choose') S.view = 'panel';
   $('header').innerHTML = `${work ? `<button class="btn text back" data-act="board">${icon('prev')}<span>곡 목록</span></button>` : `<button class="logo" data-act="home" title="맨 처음 페이지로"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11"/><g transform="translate(8 8)">${ICONS.note}</g></svg><span><b lang="en">Worship Note</b><small>찬양 인도자를 위한 개인 콘티북</small></span></button>`}${work ? `<div class="title"><b>${esc(shortDay(c.date))} ${esc(c.service || c.title)}</b></div>` : ''}${stepNav()}<button id="saved" data-act="where" title="어디에 저장되는지 보기">${savedAt(c.updated)}</button>
   <button class="icon hidem" data-act="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기" ${S.undo.length ? '' : ''}>${icon('undo')}</button>
-  ${work ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}<button class="btn text" data-act="contis">지난 콘티</button>${work && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}PDF 미리 보기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="역할 다시 고르기" aria-label="역할 다시 고르기">${icon('user')}</button>`}`;
+  ${work ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}<button class="btn text" data-act="contis">지난 콘티</button>${work && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}PDF 미리 보기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="${Cloud.can ? '내 계정' : '역할 다시 고르기'}" aria-label="${Cloud.can ? '내 계정' : '역할 다시 고르기'}">${icon('user')}</button>`}`;
   glide($('#steps'), 'steps');
   $('.mob').innerHTML = (S.at === 'choose' ? [['stage', '곡 목록'], ...(S.conti.songs.length ? [['panel', '영상'], ['tune', '키와 확정']] : [['panel', '첫 곡 넣기']])] : [['stage', S.sel === 'cover' ? '표지 보기' : '악보 보기'], ['panel', S.sel === 'cover' ? '내용 적기' : '키·순서 정하기']]).map(([k, t]) => `<button data-act="view" data-k="${k}" class="${S.view === k ? 'on' : ''}">${t}</button>`).join('');
   $('#app').dataset.view = S.view; $('#app').dataset.at = S.at; $('#app').dataset.fold = S.at === 'work' && (S.fold || S.big) ? '1' : ''; $('#app').dataset.big = S.at === 'work' && S.big ? '1' : ''; $('#app').dataset.tab = S.tab;
@@ -2719,7 +2842,7 @@ async function doorOpen(step = 'home') {
   el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const L = Door.look ||= { x: 0, y: 0, vx: 0, vy: 0, ex: 0, ey: 0, evx: 0, evy: 0, tx: 0, ty: 0, next: 0 }; L.tx = e.clientX / innerWidth * 2 - 1; L.ty = e.clientY / innerHeight * 2 - 1; L.next = performance.now() + 2400; } });
   el.addEventListener('focusin', (e) => { const b = e.target.closest('[data-role]'); if (b) Door.pick = b.dataset.role; if (b) { awake(); doorShow(Door.pick); } });
   el.addEventListener('click', (e) => { const b = e.target.closest('[data-role]'), go = e.target.closest('[data-enter]'), l = e.target.closest('[data-login]'), s = e.target.closest('[data-step]:not(#door)'); if (s) doorStep(s.dataset.step); else if (e.target.closest('[data-tour]')) openGuide(); else if (l) { e.preventDefault(); doorLogin(l.dataset.login); } else if (go) doorEnter(Door.pick); else if (b) { Door.pick = b.dataset.role; awake(); doorShow(Door.pick); } });
-  el.addEventListener('submit', (e) => { e.preventDefault(); doorStep('role'); });
+  el.addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; if (!Cloud.can) { doorStep('role'); return; } const b = $('.mail', f), out = $('.door-err', f); if (b.disabled) return; b.disabled = true; out.textContent = ''; const why = await Cloud.enter(f.dataset.mode, f.email.value.trim(), f.password.value); if (why) { b.disabled = false; out.textContent = why; f.password.focus(); } });
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && Door.step === 'login') { doorStep('home'); return; } if (Door.step !== 'role') return; awake(); const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], b = e.target.closest('[data-role]'); if (d) { e.preventDefault(); const i = ROLES.findIndex((r) => r.k === Door.pick); btns[(i + d + 3) % 3].focus(); } else if (e.key === 'Enter' && b && !ROLES.find((r) => r.k === Door.pick).soon) { e.preventDefault(); doorEnter(Door.pick); } });
   doorStep(step); const pics = {}; await Promise.all(ROLES.map(async (r) => { pics[r.k] = await loadImage(demoSheets().roles[r.k]); })); if (!el.isConnected) return; const bend = still ? null : doorBend(pics); el.classList.add('ready');
   const touch = matchMedia('(hover:none)').matches; let last = 0, rounds = 0, chat = 0, turn = 0; const lids = ROLES.map((x, i) => 1.2 + i * 0.9), talk = (now) => { // 말풍선은 한 번에 하나, 셋이 돌아가며
@@ -2764,6 +2887,7 @@ function doorStep(step) { // 세 사람은 자리만 옮기고, 제목·로그�
 }
 function doorLogin(how) { // 아직 어디에도 보내지 않는다. 적은 이메일도 읽거나 저장하지 않는다
   const gate = $('#door .door-gate'), shut = `<button class="door-x" data-step="home" aria-label="닫기">${icon('x')}</button>`; gate.tabIndex = -1;
+  if (Cloud.can && how !== 'skip') { const join = how === 'signup'; gate.innerHTML = `${shut}<h2>${join ? '처음 오셨네요, 반갑습니다' : '우리 팀 콘티, 여기서 함께 준비해요'}</h2><form data-mode="${join ? 'signup' : 'login'}"><input type="email" name="email" placeholder="이메일" aria-label="이메일" autocomplete="username" required><input type="password" name="password" placeholder="${join ? '비밀번호 (8자 이상)' : '비밀번호'}" aria-label="비밀번호" autocomplete="${join ? 'new-password' : 'current-password'}" ${join ? 'minlength="8"' : ''} required><p class="door-err" role="alert"></p><button class="btn mail">${join ? '가입하고 시작하기' : '로그인'}</button></form><button class="btn text" data-login="${join ? 'back' : 'signup'}">${join ? '이미 계정이 있어요' : '처음이에요, 가입할게요'}</button><button class="btn text skip1" data-login="skip">로그인 없이 이 컴퓨터에만 저장</button>`; if (how !== 'back') $('input', gate).focus({ preventScroll: true }); return; }
   if (how === 'back') gate.innerHTML = `${shut}<h2>우리 팀 콘티, 여기서 함께 준비해요</h2><button class="btn kakao" data-login="kakao">${KAKAO}카카오로 계속하기</button><button class="btn google" data-login="google">${GOOGLE}구글로 계속하기</button><button class="btn text" data-login="mail">이메일로 계속하기</button><small>아직 계정 연결 전이라, 누르면 바로 들어갑니다</small>`;
   else if (how === 'mail') { gate.innerHTML = `${shut}<h2>이메일로 계속하기</h2><form><input type="email" placeholder="name@example.com" aria-label="이메일" autocomplete="off"><button class="btn mail">계속</button></form><button class="btn text" data-login="back">다른 방법으로</button><small>아직 계정 연결 전이라, 적은 내용은 저장되지 않습니다</small>`; $('input', gate).focus({ preventScroll: true }); }
   else doorStep('role');
@@ -2774,7 +2898,7 @@ function doorShow(k) { // 한 사람만 앞으로. 설명과 단추는 아래 �
   say.innerHTML = `<h2>${r.t}</h2><p>${r.d}</p>${r.soon ? '<button class="btn" disabled>준비 중입니다</button>' : `<button class="btn main" data-enter>${r.t}로 시작</button>`}<button class="btn text s" data-step="home">시작 화면으로</button>`;
 }
 function doorEnter(role) { // 고른 역할은 기억한다. 다음에 열 때는 바로 작업 화면이 나온다
-  try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; if (!S.conti.songs.length || !S.conti.begun) firstBox(); helloFirst();
+  try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) helloFirst(); });
 }
 
 /* ───────── 크롬 확장 안내 ─────────
@@ -3300,7 +3424,7 @@ function bigPage(i) { // 한 쪽을 크게. 옆 쪽으로도 넘긴다
   const pages = buildPages(S.conti, {}), p = pages[i]; if (!p) return; const d = openDialog(`${i + 1}쪽 / ${pages.length}쪽`, `<div class="bigpage"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="bigpage" data-n="${i - 1}" ${i ? '' : 'disabled'}>${icon('prev')}앞 쪽</button><button class="btn" data-act="bigpage" data-n="${i + 1}" ${i < pages.length - 1 ? '' : 'disabled'}>뒤 쪽${icon('next')}</button></div>`, true); $('.bigpage', d).append(pageCanvas(S.conti, pages, i, 1500, {}));
 }
 /* 어디에 저장되는지: 서버가 없다는 것을 숨기지 않는다 */
-const whereDialog = () => openDialog('콘티는 어디에 저장되나요?', `<p>고칠 때마다 <b>이 컴퓨터의 이 브라우저</b>에 저절로 저장됩니다. 화면을 옮기거나 창을 닫아도 남습니다.</p><ul class="how"><li>다른 컴퓨터, 휴대폰, 다른 브라우저에서는 보이지 않습니다.</li><li>시크릿 창에서 만든 콘티는 창을 닫으면 사라집니다.</li><li>‘인터넷 사용 기록 삭제’에서 사이트 데이터를 지우면 콘티도 지워집니다.</li></ul><p>옮기거나 보관하려면 파일로 받아 두세요. 새로 연 곳의 ‘지난 콘티’에서 ‘받은 파일 열기’로 엽니다.</p><div class="row wrap"><button class="btn main" data-act="backup">모든 콘티 파일로 받기</button></div>`);
+const whereDialog = () => Cloud.me ? Cloud.dialog() : openDialog('콘티는 어디에 저장되나요?', `<p>고칠 때마다 <b>이 컴퓨터의 이 브라우저</b>에 저절로 저장됩니다. 화면을 옮기거나 창을 닫아도 남습니다.</p><ul class="how"><li>다른 컴퓨터, 휴대폰, 다른 브라우저에서는 보이지 않습니다.</li><li>시크릿 창에서 만든 콘티는 창을 닫으면 사라집니다.</li><li>‘인터넷 사용 기록 삭제’에서 사이트 데이터를 지우면 콘티도 지워집니다.</li></ul><p>옮기거나 보관하려면 파일로 받아 두세요. 새로 연 곳의 ‘지난 콘티’에서 ‘받은 파일 열기’로 엽니다.</p><div class="row wrap"><button class="btn main" data-act="backup">모든 콘티 파일로 받기</button></div>`);
 
 /* ───────── 가운데 영상: 확장 ‘콘티 키맞춤’이 유튜브 화면 안에서 소리를 맡고, 여기서는 명령을 보내고 상태를 받는다 ───────── */
 const Tube = { id: '', for: '', state: '', frame: null, web: null, ping: 0, limit: 0, title: '', missing: false, win: '' }; // web: 확장 없이 공개 명령으로 다루는 영상, win: 작은 유튜브 창을 열어 둔 곡
@@ -3588,7 +3712,7 @@ async function saveHandoff() { await save(); download(handoffHtml(), `${fileBase
 async function readHandoff(file) {
   const text = await file.text(); let pack;
   try { pack = JSON.parse(text.trimStart()[0] === '{' ? text : new DOMParser().parseFromString(text, 'text/html').querySelector('#embed').textContent); } catch { throw new Error('콘티 파일이 아닙니다'); }
-  if (pack.all) { let n = 0; for (const p of pack.all) { const c = await unpackConti(p), old = S.contis.find((x) => x.id === c.id); if (old && old.updated >= c.updated) continue; S.contis = [...S.contis.filter((x) => x.id !== c.id), c]; await Store.put('contis', c); n += 1; } return { all: n }; }
+  if (pack.all) { let n = 0; for (const p of pack.all) { const c = await unpackConti(p), old = S.contis.find((x) => x.id === c.id); if (old && old.updated >= c.updated) continue; S.contis = [...S.contis.filter((x) => x.id !== c.id), c]; await Store.put('contis', c); n += 1; } Cloud.touch(); return { all: n }; }
   return unpackConti(pack);
 }
 async function openHandoff(file) {
@@ -3763,7 +3887,7 @@ const shelfDay = (iso) => { const [y, m, d] = (iso || '').split('-').map(Number)
 const shelfName = (c) => c.service || (/^(주일예배 )?찬양 콘티$/.test(c.title) ? '' : c.title) || '찬양 콘티';
 const shelfAll = () => [...S.contis].filter((c) => c.songs.length || c.begun || c.id !== S.conti.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.updated - b.updated); // 왼쪽이 지난 것, 오른쪽 끝이 가장 최근 것
 function contisDialog() {
-  const again = !!$('#dlg[open] .shelf'), was = Shelf.list[Shelf.at]?.id, d = openDialog('콘티북 고르기', `<div class="shelf"><div class="shelf-top" role="tablist"><button role="tab" data-shelf="flow">넘겨 보기</button><button role="tab" data-shelf="all">보관함 보기</button></div><div class="shelf-body"></div><div class="shelf-foot"><button class="btn s" data-act="new">새 콘티</button><button class="btn s" data-act="openfile">받은 파일 열기</button><button class="btn text s" data-act="demo">예시 보기</button><span class="grow"></span><small>이 브라우저에만 저장됩니다</small><button class="btn text s" data-act="where">자세히</button>${S.contis.length ? '<button class="btn text s" data-act="backup">모두 파일로 받아 두기</button>' : ''}</div></div>`, true); d.classList.add('shelfd');
+  const again = !!$('#dlg[open] .shelf'), was = Shelf.list[Shelf.at]?.id, d = openDialog('콘티북 고르기', `<div class="shelf"><div class="shelf-top" role="tablist"><button role="tab" data-shelf="flow">넘겨 보기</button><button role="tab" data-shelf="all">보관함 보기</button></div><div class="shelf-body"></div><div class="shelf-foot"><button class="btn s" data-act="new">새 콘티</button><button class="btn s" data-act="openfile">받은 파일 열기</button><button class="btn text s" data-act="demo">예시 보기</button><span class="grow"></span><small>${Cloud.me ? '내 계정에 저장됩니다' : '이 브라우저에만 저장됩니다'}</small><button class="btn text s" data-act="where">자세히</button>${S.contis.length ? '<button class="btn text s" data-act="backup">모두 파일로 받아 두기</button>' : ''}</div></div>`, true); d.classList.add('shelfd');
   if (!again) Object.assign(Shelf, { view: 'flow', q: '' }); const el = $('.shelf', d);
   el.addEventListener('click', (e) => { const b = e.target.closest('[data-shelf]'), c = e.target.closest('[data-pull]'); if (b) shelfView(b.dataset.shelf); else if (c) shelfView('flow', c.dataset.pull); });
   el.addEventListener('input', (e) => { if (e.target.id === 'shelf-q') { Shelf.q = e.target.value; shelfGrid(); } });
@@ -3799,7 +3923,7 @@ function shelfGrid() {
 }
 async function shelfCover(cv, c) { // 표지는 PDF와 같은 그리개로 한 번만 그려 두고 쓴다
   if (cv.dataset.ok) return; cv.dataset.ok = '1'; const id = `${c.id} ${c.updated}`; let pic = Shelf.pics.get(id);
-  if (!pic) { pic = (async () => { for (const a of [c.logo, ...(c.photos || [])].filter((x) => x && !Assets.has(x))) { const v = await Store.get('assets', a).catch(() => null); if (v) Assets.set(a, { ...v, img: await loadImage(v.url) }); } await new Promise((r) => setTimeout(r)); const o = document.createElement('canvas'); o.width = 520; o.height = Math.round(520 * PH / PW); hideFor(c); try { drawPage(o.getContext('2d'), c, coverPages(c)[0], 520 / PW, {}, ''); } finally { hideFor(S.conti); } return o; })(); Shelf.pics.set(id, pic); if (Shelf.pics.size > 80) Shelf.pics.delete(Shelf.pics.keys().next().value); }
+  if (!pic) { pic = (async () => { for (const a of [c.logo, ...(c.photos || [])].filter((x) => x && !Assets.has(x))) { const v = await Cloud.asset(a).catch(() => null); if (v) Assets.set(a, { ...v, img: await loadImage(v.url) }); } await new Promise((r) => setTimeout(r)); const o = document.createElement('canvas'); o.width = 520; o.height = Math.round(520 * PH / PW); hideFor(c); try { drawPage(o.getContext('2d'), c, coverPages(c)[0], 520 / PW, {}, ''); } finally { hideFor(S.conti); } return o; })(); Shelf.pics.set(id, pic); if (Shelf.pics.size > 80) Shelf.pics.delete(Shelf.pics.keys().next().value); }
   try { const o = await pic; cv.width = o.width; cv.height = o.height; cv.getContext('2d').drawImage(o, 0, 0); } catch (e) { console.error(e); Shelf.pics.delete(id); }
 }
 
@@ -3851,7 +3975,7 @@ const A = {
   files: (el) => { const id = el.dataset.id || (onSong() && S.sel !== 'cover' ? S.sel : null); pickFiles('image/*,.pdf,application/pdf', true, (f) => importFiles(f, id)); }, findchords: () => findAgain(song()), allsure: () => edit(() => song().sheets.forEach((x) => x.marks.forEach((m) => { if (m.type === 'chord') m.sure = true; }))),
   sheetdel: (el) => { edit(() => song().sheets.splice(+el.dataset.i, 1)); toast('악보를 지웠습니다.', '되돌리기', A.undo); }, sheetup: (el) => edit(() => moveIn(song().sheets, +el.dataset.i, el.dataset.i - 1)), crop: (el) => cropDialog(song(), +el.dataset.i), rotate: (el) => rotateSheet(song(), +el.dataset.i),
   chartopen: () => { if (S.big) { S.fit = 'page'; S.scale = 1; } S.fold = S.big = false; S.tab = 'sheet'; S.open.add('chart'); if (innerWidth < 821) S.view = 'panel'; drawHeader(); drawPanel('#chart'); $('#chart')?.scrollIntoView({ block: 'center' }); },
-  door: () => doorOpen('role'),
+  door: () => (Cloud.can ? Cloud.dialog() : doorOpen('role')), account: () => Cloud.dialog(), role: () => { dlg().close(); doorOpen('role'); }, login: () => { dlg().close(); doorOpen('login'); }, logout: (el) => Cloud.leave(el.dataset.sure === '1'), moveup: () => Cloud.move(true), moveno: () => Cloud.move(false),
   mono: () => edit(() => { const s = song(); s.mono = !s.mono; }), // 악보 원본은 두고 보이는 모양만 바꾼다
   tool: (el) => { const k = el.dataset.k, s = song(); closePop(); if (S.conti.hide.includes(k)) { edit((c) => { c.hide = c.hide.filter((x) => x !== k); }); toast('PDF에서 빼 두었던 표시를 다시 켰습니다.'); } if (S.tool?.type === k) S.tool = null; else { S.tool = { type: k }; if (k === 'form') { const used = new Set(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'form').map((m) => m.text))); if (!s.form.length) { goSec('form'); toast('붙일 구간 이름이 없습니다. 오른쪽 ‘송폼’에서 구간 단추를 먼저 눌러 주세요.'); } else S.tool.f = s.form.find((f) => f.kind !== 'UP' && !used.has(formLabel(f))) || s.form.find((f) => f.kind !== 'UP') || { kind: 'V', n: '1' }; } } if (innerWidth < 821) { S.view = 'stage'; drawHeader(); } drawStage(); if (S.tool?.f) $('.tools .tip').textContent = `${formLabel(S.tool.f)} 자리를 누르세요`; },
   formadd: (el) => { const list = song().form, f = parseFormToken(el.dataset.k); if (BAR_KINDS.includes(f.kind)) f.bars = list.findLast((x) => x.kind === f.kind && x.bars)?.bars || 4; pickForm(list.length); edit(() => song().form.push(f)); }, // 마디 수는 4마디에서 시작하고, 같은 구간을 또 넣으면 앞에서 적은 수를 따른다
@@ -3868,7 +3992,7 @@ const A = {
   new: async () => { await openConti(newConti()); dlg().close(); firstBox();
   }, demo: async () => { dlg().close(); toast('예시 콘티를 펼치고 있습니다.'); const c = await demoConti(); await openConti(c); await save(); toast('예시입니다. 곡을 누르면 악보와 키가 한 화면에 나옵니다.'); }, contis: async () => { await save(); contisDialog(); }, openfile: () => pickFiles('.html,.json,text/html', false, (f) => openHandoff(f[0])),
   open: async (el) => { const c = fixConti(await Store.get('contis', el.dataset.id)); await openConti(c); dlg().close(); }, copy: async (el) => { const c = fixConti(JSON.parse(JSON.stringify(S.contis.find((x) => x.id === el.dataset.id)))); c.id = uid(); c.begun = true; c.date = nextSunday(); c.made = c.updated = Date.now(); await openConti(c); dlg().close(); await save(); toast('지난 콘티를 복사했습니다. 이번 주에 맞게 고치세요.'); },
-  delconti: async (el) => { const c = S.contis.find((x) => x.id === el.dataset.id); if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.outerHTML = `<button class="btn s danger" data-act="delconti" data-id="${c.id}" data-sure="1">정말 지우기</button>`; return; } S.contis = S.contis.filter((x) => x !== c); await Store.del('contis', c.id); if (S.conti?.id === c.id) { S.started = false; await openConti(newConti()); } contisDialog(); drawRail(); },
+  delconti: async (el) => { const c = S.contis.find((x) => x.id === el.dataset.id); if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.outerHTML = `<button class="btn s danger" data-act="delconti" data-id="${c.id}" data-sure="1">정말 지우기</button>`; return; } S.contis = S.contis.filter((x) => x !== c); await Store.del('contis', c.id); Cloud.drop(c.id); if (S.conti?.id === c.id) { S.started = false; await openConti(newConti()); } contisDialog(); drawRail(); },
   libadd: async (el) => { const from = S.contis.find((c) => c.id === el.dataset.c).songs.find((s) => s.id === el.dataset.id); $('#say').value = ''; drawHints(''); let s = null; edit((c) => { s = { ...newSong(from.title), link: from.link }; c.songs = [...c.songs.filter((x) => !x.out), s, ...c.songs.filter((x) => x.out)]; }); drawHeader(); const p = S.contis.find((c) => c.id === el.dataset.c); await bring(songById(s.id), { c: p, s: from }); toast(`${from.title}을 키와 악보까지 가져왔습니다.`, '되돌리기', () => { A.undo(); A.undo(); }); $('#say').focus(); },
   export: () => goStage('send'), fix: (el) => { if (/코드/.test(el.textContent)) S.open.add('reads'); select(el.dataset.id); goSec(el.dataset.t); }, outboth: async () => { await copyText(contiText(false)); await outPdf(); toast('PDF를 ‘다운로드’ 폴더에 받았고 글도 복사했습니다. 단톡방에서 Ctrl+V를 누르세요.'); }, outpdf: () => outPdf(), outzip: outZip, outprint: outPrint, outtext: async (el) => { await copyText(contiText(!!el.dataset.full)); toast('복사했습니다. 단톡방에 붙여 넣으세요.'); }, handoff: saveHandoff, closedlg: () => dlg().close(),
 };
@@ -3988,14 +4112,14 @@ let resizeWait; addEventListener('resize', () => { clearTimeout(resizeWait); res
 addEventListener('pagehide', () => { if (S.started) save(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && S.started) save(); });
 
 (async function boot() {
-  shell(); S.conti = newConti(); S.started = true; if (!doorSeen() && location.hash !== '#start' && !$('#embed').textContent.trim()) doorOpen(); /* 넘겨받은 파일과 사용법 주소는 바로 연다 */ if (location.hash === '#start') document.fonts.ready.then(() => openGuide()); await Store.open(); try { S.contis = (await Store.all('contis')).map(fixConti); } catch (e) { console.error(e); }
+  Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (!doorSeen() && location.hash !== '#start' && !$('#embed').textContent.trim()) doorOpen(Cloud.me ? 'role' : 'home'); /* 넘겨받은 파일과 사용법 주소는 바로 연다 */ if (location.hash === '#start') document.fonts.ready.then(() => openGuide()); await Store.open(); try { S.contis = (await Store.all('contis')).map(fixConti); if (Cloud.me) for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); } catch (e) { console.error(e); }
   await Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px "Pretendard Variable"`, '가A')).concat(document.fonts.load('500 16px "Conti Serif"', '가A'), loadSea()));
   const embed = $('#embed').textContent.trim();
   if (embed) { // 넘겨받은 편집 파일: 이 브라우저에서 이어 고친 것이 더 새것이면 그것을 연다
     try { const pack = JSON.parse(embed), mine = S.contis.find((c) => c.id === pack.conti.id); if (mine && mine.updated > pack.conti.updated) { await openConti(mine); toast('이 컴퓨터에서 마지막으로 고친 내용으로 열었습니다.', '받은 그대로 열기', async () => { const c = await unpackConti(pack); c.id = uid(); c.title += ' (받은 그대로)'; await openConti(c); await save(); }); } else { await openConti(await unpackConti(pack)); await save(); } return; } catch (e) { console.error(e); toast('파일이 끝까지 받아지지 않아 콘티를 읽지 못했습니다. 보낸 사람에게 다시 받아 주세요.'); }
   }
-  const today = isoDay(new Date()), now = S.contis.filter((c) => c.date >= today && (c.songs.length || c.begun)).sort((a, b) => b.updated - a.updated)[0]; // 아직 지나지 않은 예배가 있으면 하던 데서 잇는다
-  if (now) await openConti(now); else refreshAll(); Store.sweep(S.contis); await dirWake(); if (extBack()) return; if (!doorOn() && (!S.conti.songs.length || !S.conti.begun)) firstBox(); helloFirst();
+  const now = upcoming();
+  if (now) await openConti(now); else refreshAll(); Store.sweep(S.contis); await dirWake(); Cloud.start(); if (extBack()) return; if (!doorOn() && (!S.conti.songs.length || !S.conti.begun)) firstBox(); helloFirst();
 }());
 
 })();</script>
