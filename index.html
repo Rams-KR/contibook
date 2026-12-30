@@ -406,7 +406,7 @@ header{background:rgba(251,251,254,.86)}.say1 em{font-style:normal;padding:0 .05
 #sec-key .sh{display:flex;align-items:center;justify-content:space-between;min-height:32px;margin:0}#sec-key .sh h3{margin:0}#sec-key .twokeys{margin-bottom:0}.twokeys .was{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 6px 10px 12px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .16s;cursor:pointer}.twokeys .was:hover{box-shadow:inset 0 0 0 1px var(--edge)}.twokeys .was span{white-space:nowrap}
 .twokeys .was :is(select,input){width:100%;height:40px;padding:0;border:0;background:none;font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}.twokeys .was select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2374768A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center/15px no-repeat}.twokeys input::placeholder{font-size:16px;font-weight:600;color:var(--faint)}.twokeys select:has(option[value=""]:checked){font-size:16px;font-weight:600;color:var(--sub)}
 .twokeys .now>span{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.twokeys .now small{font-size:12px;font-weight:600;color:var(--vio2)}.twokeys .kstep input{flex:1;width:0;min-width:0;height:40px;padding:0;border:0;border-radius:10px;background:none;text-align:center;font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
-#sec-key.tune>.krow{min-height:36px;margin-top:8px;font-size:13px}#sec-key .krow .btn,#sec-key .meters .segs{margin-left:auto}#sec-key .meters .segs button{height:28px;padding:0 9px;font-size:13px}
+#sec-key.tune>.krow{min-height:36px;margin-top:8px;font-size:13px}#sec-key .krow .btn{margin-left:auto}
 /* 코드 흐름 */
 .lane{height:78px;background:var(--white);border-radius:0 0 18px 18px;box-shadow:inset 0 0 0 1px var(--line);-webkit-mask:linear-gradient(90deg,#000 88%,rgba(0,0,0,.35));mask:linear-gradient(90deg,#000 88%,rgba(0,0,0,.35))}
 /* 구간 반복: 눈금 줄과 재생 막대는 같은 너비라 위아래가 같은 시각이다 */
@@ -426,8 +426,8 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 /* 비교표 강조: 크기는 그대로 두고 머리줄, 부를 키, 이어짐에 힘을 준다 */
 .cmpgo h3{display:flex;align-items:center;gap:8px}.cmpgo h3:before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(#2A9FD0,#5B5BD6 50%,#A24BD6)}.cmp{padding:0;box-shadow:0 0 0 1px #DADBE8,0 14px 28px -20px rgba(40,38,90,.4)}.cmp thead th{background:#EEEEF7;color:var(--ink);font-weight:650;border-bottom:1px solid #DADBE8}.cmp :is(th,td):first-child{padding-left:18px}.cmp :is(th,td):last-child{padding-right:18px}.cmp thead th:first-child{border-radius:18px 0 0}.cmp thead th:last-child{border-radius:0 18px 0 0}.cmp tbody :is(th,td){padding-block:7px}.cmp td:first-child{width:52px}.cmp td i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pick);color:#fff;font-size:12px;font-style:normal;font-weight:700}
 .k.sm{width:34px;height:28px;border-radius:9px;font-size:14px}.cmp .k.sm{background:var(--rise);color:var(--vio2)}.cmp tbody th button{font-weight:700}.cmp .lk{color:var(--vio2)}.cmp .cand1 .k.sm{background:var(--soft);color:var(--sub)}.cmp .cand1 :is(th button,td){color:var(--sub)}.cmp .cand1 .stt{color:var(--sub)}.cmp .sel :is(td,th){background:#F4F3FE}.cmp .sel td:first-child{border-radius:0;padding-left:18px;box-shadow:inset 3px 0 var(--vio)}.cmp .sel td:last-child{border-radius:0;padding-right:18px}.cmp tbody tr:not(.sel):hover :is(td,th){background:#FAFAFD}.cmp tbody tr:last-child td:first-child{border-radius:0 0 0 18px}.cmp tbody tr:last-child td:last-child{border-radius:0 0 18px}
-@media(max-width:1180px){.twokeys{grid-template-columns:76px minmax(0,1fr)}.twokeys .kstep :is(b,input){font-size:26px}#sec-key .meters .segs button{padding:0 6px}.loopbox{gap:8px 12px}.loopbox p{margin-left:0}}
-@media(max-width:840px){.lane{height:70px}.cut{height:38px}.cut .ticks span{line-height:38px}.loopbox .edge{flex-wrap:wrap}.nudge button{height:38px;min-width:40px}.nudge .in{height:38px}#sec-key .meters .segs button{height:34px;padding:0 11px}#sec-key.tune>.krow{min-height:44px}#cands .cmp{padding:0}.cmp :is(th,td):first-child,.cmp .sel td:first-child{padding-left:12px;width:42px}#sec-memo .sh{flex-wrap:wrap;gap:2px 10px}.menu summary{width:44px;height:44px}}
+@media(max-width:1180px){.twokeys{grid-template-columns:76px minmax(0,1fr)}.twokeys .kstep :is(b,input){font-size:26px}.loopbox{gap:8px 12px}.loopbox p{margin-left:0}}
+@media(max-width:840px){.lane{height:70px}.cut{height:38px}.cut .ticks span{line-height:38px}.loopbox .edge{flex-wrap:wrap}.nudge button{height:38px;min-width:40px}.nudge .in{height:38px}#sec-key.tune>.krow{min-height:44px}#cands .cmp{padding:0}.cmp :is(th,td):first-child,.cmp .sel td:first-child{padding-left:12px;width:42px}#sec-memo .sh{flex-wrap:wrap;gap:2px 10px}.menu summary{width:44px;height:44px}}
 #app[data-at=work] .loopbox{gap:8px;padding:10px}#app[data-at=work] .loopbox .edge{flex-wrap:wrap;width:100%}#app[data-at=work] .loopbox .edge>.btn{margin-left:auto}#app[data-at=work] .loopbox .nudge{order:3;width:100%}#app[data-at=work] .loopbox .nudge button{flex:1}#app[data-at=work] .nudge button{min-width:30px;padding:0 3px}#app[data-at=work] .nudge .in{width:62px}
 .twokeys .kstep #bpm{flex:1;width:0;height:40px;font-size:30px;border-radius:10px;box-shadow:none}.twokeys .kstep #bpm:focus-visible{outline-offset:-2px}.menu summary{color:var(--ink)}.player:first-child{margin-top:8px}
 @media(max-width:1180px){.twokeys .kstep #bpm{font-size:26px}}
@@ -3027,7 +3027,7 @@ function autoTell(ear, st) { const el = $('#auto'); $('.bar i', el).style.width 
 async function midFilm(s, again) { // 가운데 영상을 처음부터 튼다. 다른 곡이면 그 곡을 먼저 펼친다
   if (deck && !deck.web && !deck.tube) deck.stop(true); if (song()?.id !== s.id) select(s.id); if (again || Tube.for !== s.id || !Tube.web) tubeOpen(songById(s.id), true); const p = Tube.web; if (!p) return null;
   for (let i = 0; i < 60 && Tube.web === p && p.st.playerState === undefined && !p.err && !Auto.stop; i += 1) await nap(200); if (Tube.web !== p) return null;
-  if (L.b !== null) { L.a = L.b = null; sendLoop(); } if (deck && L.rate !== 1) setRate(1); if (deck && L.semis) tuneTo(0, 0); if (p.st.muted) p.cmd('unMute'); p.cmd('seekTo', 0, true); p.cmd('playVideo'); return p;
+  if (L.b !== null) { L.a = L.b = null; sendLoop(); } if (deck && L.rate !== 1) setRate(1); L.aim = false; L.want = ''; L.pace = 1; if (deck && L.semis) tuneTo(0, 0); if (p.st.muted) p.cmd('unMute'); p.cmd('seekTo', 0, true); p.cmd('playVideo'); return p;
 }
 function drawAuto() { // 콘티 제작에서는 하던 일을 막지 않고 아래 구석에서 듣는다
   const el = $('#auto'), s = songById(Auto.list[Auto.i]); if (!$('.screen', el)) el.innerHTML = '<div class="screen"></div><div class="cap"><b></b><span class="say"></span><button class="btn s" data-act="autostop">그만</button></div><div class="bar"><i></i></div>'; $('b', el).textContent = `${Auto.list.length > 1 ? `${Auto.i + 1} / ${Auto.list.length}  ` : ''}${s?.title || '새 영상'}`;
@@ -3174,7 +3174,7 @@ const putBox = () => `<form class="put" data-form="cand"><label for="cand">곡 �
 /* 곡이 하나라도 있으면 목록 맨 위의 ‘곡 추가’ 카드가 그 자리에서 펼쳐진다. 펼친 채로 이어서 여러 곡을 넣을 수 있다 */
 const addCard = () => `<div class="addcard"><button class="addgo" data-act="addtoggle" aria-expanded="false" aria-controls="addbody"><i>${icon('plus')}</i><b>곡 추가</b>${icon('dn')}</button><form class="put" id="addbody" data-form="cand" hidden><label for="cand">곡 이름이나 유튜브 주소</label><textarea id="cand" class="in" rows="2" spellcheck="false" placeholder="예: 은혜, 주님은 아시네">${esc($('#cand')?.value || '')}</textarea><div class="hints"></div><div class="row"><small>여러 곡은 쉼표로 나눠 적으세요</small><button class="btn main">넣기</button></div></form></div>`;
 function paintAdd() { const c = $('.addcard'); if (!c) return; c.classList.toggle('open', !!S.adding); $('.addgo', c).setAttribute('aria-expanded', !!S.adding); $('form', c).hidden = !S.adding; }
-const FLOW = [['곡 넣기', '유튜브 주소나 곡 이름을 적습니다'], ['판독하기', '약 30초 듣고 키와 템포를 찾습니다'], ['키 정하기', '우리 팀이 부를 키로 맞춥니다'], ['확정하기', '확정한 곡만 콘티로 넘어갑니다']];
+const FLOW = [['곡 넣기', '유튜브 주소나 곡 이름을 적습니다'], ['판독하기', '약 30초 듣고 키와 템포를 찾습니다'], ['키 정하기', '우리 팀이 부를 키로 맞춥니다<br>키와 템포를 바꿔 가며 듣고 연습할 수도 있습니다'], ['확정하기', '확정한 곡만 콘티로 넘어갑니다']];
 const chooseEmpty = () => `<div class="nosong first"><h2>첫 곡을 넣으세요</h2><p>곡 이름만 적어도 되고, 유튜브 주소를 붙이면 키까지 찾아 드립니다.</p>${putBox()}
   <div class="flow"><div class="flowbox"><div class="gbox" aria-hidden="true"></div>${calm() ? '' : `<button class="icon" data-act="flowstop" aria-label="움직임 멈추기" title="움직임 멈추기">${icon('pause')}</button>`}</div><ol class="flowsteps">${FLOW.map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join('')}</ol></div></div>`;
 /* 첫 곡을 넣기 전, 고르는 차례를 움직이는 화면으로 보여 준다. 사용법과 같은 손(guideHand)을 쓴다 */
@@ -3231,17 +3231,16 @@ document.addEventListener('click', (e) => { const on = $('.menu[open]'); if (on 
 
 /* 오른쪽: 원곡 값을 보고 우리 팀 값을 정한 뒤 확정한다. 키와 템포가 같은 모양이다. 확정 단추는 늘 보인다 */
 function chooseSide(s) {
-  const from = fromKey(s), known = s.origKey || heardFrom(s), step = (act, n, t, name, off) => `<button data-act="${act}" data-n="${n}" aria-label="${name}" title="${name}" ${off ? 'disabled' : ''}>${t}</button>`, meters = [...new Set(['4/4', '3/4', '6/8', '2/4', '12/8', s.meter])];
+  const from = fromKey(s), known = s.origKey || heardFrom(s), step = (act, n, t, name, off) => `<button data-act="${act}" data-n="${n}" aria-label="${name}" title="${name}" ${off ? 'disabled' : ''}>${t}</button>`;
   const doubt = s.doubt.length ? `<div class="msg">비슷하게 들리는 키가 있습니다. ${esc(s.origKey)}가 아니면 고르세요.<div class="pick">${s.doubt.map((k) => `<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${k}">${k}</button>`).join('')}<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${s.origKey}">${esc(s.origKey)} 맞음</button></div></div>` : '';
   return `<div class="pickside"><section class="sec tune" id="sec-key"><div class="sh"><h3>키와 조정</h3>${ytId(s.link) && canRead() ? `<button class="btn s" data-act="read" title="영상을 처음부터 듣고 원곡 키와 템포를 찾습니다">${s.origKey || Auto.bad.has(s.id) ? '다시 판독' : '판독'}</button>` : ''}</div>${ytId(s.link) && !s.origKey && (Auto.bad.has(s.id) || !canRead()) ? `<p class="hint">${Auto.bad.has(s.id) ? `판독하지 못했습니다. ${esc(Auto.bad.get(s.id))}.` : '판독은 컴퓨터의 크롬이나 엣지에서 됩니다.'} 들리는 키를 아래에서 골라 주세요.</p>` : ''}
   <div class="twokeys"><label class="was"><span>원곡 키</span><select data-pick="origKey" aria-label="원곡 키">${keyOptions(known)}</select></label><div class="now"><span>우리 팀이 부를 키</span><div class="kstep">${step('keystep', -1, '−', '반음 내리기', !s.key && !from)}<b aria-live="polite" ${s.key ? '' : 'class="yet"'}>${esc(s.key || '키 미정')}</b>${step('keystep', 1, '+', '반음 올리기', !s.key && !from)}</div></div></div>${doubt}
   ${keyTwelve(s)}<div id="hear">${hearBox(s)}</div>
   <div class="twokeys"><label class="was"><span>원곡 템포</span><input id="obpm" data-bind="s.origBpm" value="${esc(s.origBpm)}" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="모름" aria-label="원곡 템포"></label><div class="now"><span>우리 팀 템포<small id="bpmdiff">${bpmDiff(s)}</small></span><div class="kstep">${step('bpmstep', -1, '−', '템포 내리기')}<input id="bpm" data-bind="s.bpm" value="${esc(s.bpm)}" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="?" aria-label="우리 팀 템포">${step('bpmstep', 1, '+', '템포 올리기')}</div></div></div>
-  <div class="krow"><span>박자에 맞춰 눌러 찾기</span><button class="btn s" data-act="tap" title="노래에 맞춰 네 번쯤 이어서 누르면 우리 팀 템포에 들어갑니다">탭 템포</button></div>
-  <div class="krow meters"><span>박자</span><div class="segs" role="group" aria-label="박자">${meters.map((m) => `<button data-act="meter" data-k="${m}" aria-pressed="${m === s.meter}">${m}</button>`).join('')}</div></div></section>
+  <div class="krow"><span>노래에 맞춰 눌러 찾기</span><button class="btn s" data-act="tap" title="노래에 맞춰 네 번쯤 이어서 누르면 우리 팀 템포에 들어갑니다">탭 템포</button></div></section>
   <section class="sec" id="sec-memo"><div class="sh"><h3><label for="memo">곡 메모</label></h3><small>PDF에는 나가지 않습니다</small></div><textarea id="memo" data-bind="s.memo" spellcheck="false" placeholder="예: 2절부터 드럼 들어오기">${esc(s.memo)}</textarea></section>${decideBox(s)}</div>`;
 }
-const bpmDiff = (s) => { const d = +s.bpm && +s.origBpm ? s.bpm - s.origBpm : null; return d === null ? '' : d ? `원곡보다 ${Math.abs(d)} ${d > 0 ? '빠르게' : '느리게'}` : '원곡과 같음'; };
+const bpmDiff = (s) => { const d = +s.bpm && +s.origBpm ? s.bpm - s.origBpm : null; return d === null ? (+s.bpm && L.src ? '원곡 템포를 적으면 소리도 바뀝니다' : '') : d ? `원곡보다 ${Math.abs(d)} ${d > 0 ? '빠르게' : '느리게'}` : '원곡과 같음'; };
 function decideBox(s) {
   const ins = setSongs(S.conti), outs = S.conti.songs.filter((x) => x.out), i = outs.indexOf(s), next = s.out ? outs[i + 1] || outs.find((x) => x !== s) : outs[0];
   return `<section class="sec" id="sec-decide">${s.out ? `<button class="btn ${s.key ? 'main' : ''} fill" data-act="songin" data-id="${s.id}">이 곡 확정하기</button>${next ? `<button class="btn fill" data-act="pick" data-id="${next.id}">후보로 두고 다음 후보 보기</button>` : ''}${ins.length ? `<label class="krow"><span>확정한 곡과 바꾸기</span><select id="swap" aria-label="바꿀 곡"><option value="">곡 고르기</option>${ins.map((x, n) => `<option value="${x.id}">${n + 1}. ${esc(x.title || '제목 없는 곡')}</option>`).join('')}</select></label>` : ''}`
@@ -3258,7 +3257,7 @@ function drawCompare() {
   const el = $('#compare'), all = [...setSongs(S.conti), ...S.conti.songs.filter((x) => x.out)], ins = setSongs(S.conti), full = S.open.has('cmpmore'), was = el.contains(document.activeElement) && document.activeElement.dataset; if (all.length < 2) { el.innerHTML = ''; return; }
   const flow = ins.filter((s) => s.key).map((s) => s.key).join(' → '), sign = (n) => (n === null || n === undefined ? '' : n ? `${n > 0 ? '+' : '−'}${Math.abs(n)}` : '같음');
   el.innerHTML = `<section class="sec" id="sec-compare"><div class="sh"><button class="cmpgo" data-act="cmpgo"><h3>이번 주 선곡 비교</h3><span>${all.length}곡</span>${flow ? `<small>부르는 순서대로 ${esc(flow)}</small>` : ''}</button><button class="btn s" data-act="cmpmore" aria-expanded="${full}">${full ? '간단히 보기' : '상세 보기'}${icon('dn')}</button></div>
-  <div class="cmp"><table class="${full ? 'full' : ''}"><thead><tr><th>#</th><th>곡</th><th class="lo">원곡 키</th><th>부를 키</th><th>템포</th><th class="lo">박자</th><th>앞 곡에서 이어짐</th>${full ? '<th>원곡과 차이</th><th>템포 변화</th><th>이어 줄 코드</th>' : ''}<th>상태</th></tr></thead><tbody>${all.map((x) => { const k = linkOf(x), n = ins.indexOf(x); return `<tr class="${x.id === S.sel ? 'sel' : ''} ${x.out ? 'cand1' : ''}"><td>${n < 0 ? '' : `<i>${n + 1}</i>`}</td><th><button data-act="pick" data-id="${x.id}">${esc(x.title || '제목 없는 곡')}</button></th><td class="lo">${esc(x.origKey || '모름')}</td><td>${x.key ? tile(x.key, 'sm') : '<span class="off">안 정함</span>'}</td><td>${esc(x.bpm || '모름')}</td><td class="lo">${esc(x.meter)}</td><td class="${k.off ? 'off' : 'lk'}">${esc(k.t)}</td>${full ? `<td>${esc(keyDiff(x.origKey, x.key).replace('원곡보다 ', '').replace('원곡과 ', '') || '모름')}</td><td>${sign(k.bpm)}</td><td>${esc(k.bridge || '')}</td>` : ''}<td>${stateBadge(x)}</td></tr>`; }).join('')}</tbody></table></div></section>`;
+  <div class="cmp"><table class="${full ? 'full' : ''}"><thead><tr><th>#</th><th>곡</th><th class="lo">원곡 키</th><th>부를 키</th><th>템포</th><th>앞 곡에서 이어짐</th>${full ? '<th>원곡과 차이</th><th>템포 변화</th><th>이어 줄 코드</th>' : ''}<th>상태</th></tr></thead><tbody>${all.map((x) => { const k = linkOf(x), n = ins.indexOf(x); return `<tr class="${x.id === S.sel ? 'sel' : ''} ${x.out ? 'cand1' : ''}"><td>${n < 0 ? '' : `<i>${n + 1}</i>`}</td><th><button data-act="pick" data-id="${x.id}">${esc(x.title || '제목 없는 곡')}</button></th><td class="lo">${esc(x.origKey || '모름')}</td><td>${x.key ? tile(x.key, 'sm') : '<span class="off">안 정함</span>'}</td><td>${esc(x.bpm || '모름')}</td><td class="${k.off ? 'off' : 'lk'}">${esc(k.t)}</td>${full ? `<td>${esc(keyDiff(x.origKey, x.key).replace('원곡보다 ', '').replace('원곡과 ', '') || '모름')}</td><td>${sign(k.bpm)}</td><td>${esc(k.bridge || '')}</td>` : ''}<td>${stateBadge(x)}</td></tr>`; }).join('')}</tbody></table></div></section>`;
   el.style.setProperty('--ch', `${el.offsetHeight}px`); if (was?.act) $(`[data-act="${was.act}"]${was.id ? `[data-id="${was.id}"]` : ''}`, el)?.focus({ preventScroll: true });
 }
 function softChoose(s) { const el = $('#bpmdiff'); if (el) el.textContent = bpmDiff(s); }
@@ -3491,6 +3490,7 @@ function pastOf(s) { const id = ytId(s.link), r = Lib.find(s.title) || (id && Li
 
 /* 탭 템포: 노래에 맞춰 누른 간격으로 셈한다 */
 let taps = [];
+let tapEnd = 0;
 function tapTempo() { const now = performance.now(); if (taps.length && now - taps[taps.length - 1] > 2200) taps = []; taps.push(now); if (taps.length > 9) taps.shift(); if (taps.length < 3) return 0; return Math.round(60000 * (taps.length - 1) / (now - taps[0])); }
 
 const chipLook = (k) => { const [b, f, l] = FORM_KINDS[k].look; return `--b:${b};--f:${f};--l:${l || 'transparent'}`; };
@@ -3671,7 +3671,7 @@ function dragBlocks(box) {
 }
 
 /* ───────── 듣기: 키·템포 찾기, 부를 키로 바꿔 듣기, 음원 연습기 ───────── */
-const L = { src: null, for: null, seconds: 0, level: 0, result: null, tempo: null, chord: '', busy: '', t: 0, total: 0, paused: true, ad: false, now: '', check: null, heard: new Map(), semis: 0, cents: 0, rate: 1, a: null, b: null, name: '', loud: true, aim: true };
+const L = { src: null, for: null, seconds: 0, level: 0, result: null, tempo: null, chord: '', busy: '', t: 0, total: 0, paused: true, ad: false, now: '', check: null, heard: new Map(), semis: 0, cents: 0, rate: 1, a: null, b: null, name: '', loud: true, aim: true, want: '', pace: 1 }; // want: 우리 팀 키와 템포로 듣기로 한 곡, pace: 우리 팀 템포에 맞춰 둔 빠르기
 const clock = (t) => { const s = Math.floor(Math.max(0, t) + 1e-6), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s % 60).padStart(2, '0')}`; }; // 시:분:초. 한 시간이 안 되면 분:초
 const readClock = (v) => { const m = /^\s*(?:(?:(\d+)\s*[:시]\s*)?(\d+)\s*[:분]\s*)?(\d+(?:\.\d+)?)\s*초?\s*$/.exec(v); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + +m[3] : null; };
 const heardFrom = (s) => s.origKey || (L.for === s.id && L.result?.key) || ''; // 지금 틀어 둔 음원의 원래 키
@@ -3686,11 +3686,11 @@ function takeHeard(s) { // 찾은 키와 템포는 바로 곡에 넣는다. 손�
 /* 키 칸 안의 듣기: 어떤 키로 들을지는 부를 키를 고르는 바로 아래에서 정한다. 재생과 구간은 영상 밑에 있다 */
 function hearBox(s) {
   if (!L.src || L.for !== s.id || L.busy) return L.busy || !ytId(s.link) || showVid(s) ? '' : `<button class="btn s" data-act="video">${icon('film')}영상 열고 들어 보기</button>`;
-  const web = L.src === 'web', from = heardFrom(s), on = web ? !!Cap.win : !!L.semis, goal = web ? s.key || from : s.key, act = web ? 'tuned' : 'heargoal', same = !web && from && goal && !keyDistance(from, goal), r = L.result;
+  const web = L.src === 'web', from = heardFrom(s), paced = paceOf(s) !== 1, off = from && s.key && keyDistance(from, s.key), on = web ? !!Cap.win : L.aim && (!!L.semis || paced), raw = !on && !(web && L.aim && paced), goal = web ? s.key || from : s.key, act = web ? 'tuned' : 'heargoal', same = !web && from && goal && !off && !paced, r = L.result;
   const pair = !L.loud ? '<p class="hint warn">이 소리는 키를 바꿔 들을 수 없습니다. 공유 창에서 화면 전체가 아니라 유튜브 ‘탭’을 골라 주세요.</p>'
     : !from ? web && S.at !== 'choose' ? '<button class="btn main" data-act="listenself">키와 템포 찾기</button>' : ''
       : !goal ? '<p class="hint">부를 키를 고르면 그 키로 들어 볼 수 있습니다.</p>'
-        : `<div class="hear2" role="group" aria-label="어떤 소리로 들을지"><button ${on ? `data-act="${act}"` : ''} aria-pressed="${!on}">원래 소리</button><button ${on || same ? '' : `data-act="${act}"`} aria-pressed="${on}" ${same ? 'disabled title="원곡과 같은 키입니다"' : ''}>${esc(goal)}키로 듣기</button></div>`;
+        : `<div class="hear2" role="group" aria-label="어떤 소리로 들을지"><button ${raw ? '' : 'data-act="hearplain"'} aria-pressed="${raw}">원래 소리</button><button ${on || same ? '' : `data-act="${act}"`} aria-pressed="${on}" ${same ? 'disabled title="원곡과 키와 템포가 같습니다"' : ''}>${esc(goal)}키${paced ? ` · ${esc(s.bpm)} BPM` : '로 듣기'}</button></div>${web && !on && off && L.want === s.id && CAN_HEAR ? `<p class="hint">‘${esc(goal)}키${paced ? ` · ${esc(s.bpm)} BPM` : '로 듣기'}’ 단추를 한 번 누르면, 그다음부터는 키를 고르는 대로 소리가 바뀝니다.</p>` : ''}`;
   const tell = [L.now ? `지금은 <b class="red">${L.now}</b>키로 전조했습니다.` : '', r && s.origKey && !s.auto && r.key !== s.origKey ? `소리로는 ${r.key}키로 들립니다.` : '', r && Math.abs(r.cents) > 25 ? `녹음 조율이 표준보다 ${Math.abs(r.cents)}센트 ${r.cents > 0 ? '높습니다' : '낮습니다'}.` : ''].filter(Boolean).join(' ');
   return `${pair}<p class="check1" id="lv-check"></p>${tell ? `<p class="hint">${tell}</p>` : ''}`;
 }
@@ -3762,7 +3762,7 @@ document.addEventListener('keydown', (e) => { // 손잡이를 고른 채 ← →
 });
 const seekTo = (t, rough = false) => { if (deck?.web) { Tube.web.cmd('seekTo', t, !rough); L.t = Tube.web.st.currentTime = t; } else if (deck?.tube) { tubeSay({ type: 'seek', t }); L.t = t; } else if (deck?.el) deck.el.currentTime = t; };
 const setRate = (v) => { if (deck?.web) Tube.web.cmd('setPlaybackRate', v); else if (deck?.tube) tubeSay({ type: 'rate', v }); else if (deck?.el) deck.el.playbackRate = v; else return; L.rate = v; const el = $('#lv-rate'); if (el) el.textContent = rateText(); };
-const rateText = () => { const s = song(), at = Math.round(L.rate * 100), bpm = +s?.bpm || L.tempo?.bpm; return `${at}%${bpm && L.rate !== 1 ? ` (${Math.round(bpm * L.rate)})` : ''}`; };
+const rateText = () => { const s = song(), at = Math.round(L.rate * 100), bpm = +s?.origBpm || L.tempo?.bpm; return `${at}%${bpm && L.rate !== 1 ? ` (${Math.round(bpm * L.rate)})` : ''}`; };
 function listenBox(s) {
   if (L.for !== s.id) { L.result = L.tempo = null; L.now = ''; }
   if (L.busy) return `<p class="hint">${esc(L.busy)}</p>`; if (!L.src) return otherWays(); const ear = L.src !== 'web', note = `${ear ? `<div class="row noterow"><span class="grow hint" id="lv-note" style="margin:0">${esc(listenNote())}</span>${L.src === 'tab' ? '<button class="btn s" data-act="listenagain">처음부터 다시</button>' : ''}${L.src === 'tube' ? '' : `<button class="btn s" data-act="listenstop">${icon('stop')}그만 듣기</button>`}</div>` : ''}`;
@@ -3775,7 +3775,7 @@ function refill(el, html) { // 다시 그린다. 막대를 잡고 있으면 건�
 }
 const redrawListen = () => { const s = song(); if (!s || Cut.on) return; refill($('#listen'), listenBox(s)); refill($('#hear'), hearBox(s)); glide($('.hear2'), 'hear'); tickListen(); };
 function tickListen() { // 자주 바뀌는 숫자만 고친다. 누르고 있는 단추나 막대를 건드리지 않는다.
-  if (Cut.on || !L.src) return; const set = (id, t) => { const el = $(id); if (el && el.textContent !== t) el.textContent = t; };
+  if (Cut.on || !L.src) return; pace(); const set = (id, t) => { const el = $(id); if (el && el.textContent !== t) el.textContent = t; };
   const bar = $('#listen .meter i'); if (bar) bar.style.width = `${Math.min(100, L.level * 160)}%`; set('#lv-note', listenNote()); if (deck?.web) L.check = Cap.check?.result || null;
   const p = spot(); if (p) { const total = p.total || 1, seek = $('#seek'); set('#lv-time', `${clock(p.t)} / ${clock(p.total)}`); if (seek && !seek.matches(':active')) seek.value = p.t / total * 1000; if (seek) seek.style.setProperty('--p', `${seek.value / 10}%`); paintCut(p); }
   const c = $('#lv-check'), html = checkText(); if (c && c.innerHTML !== html) c.innerHTML = html;
@@ -3783,7 +3783,14 @@ function tickListen() { // 자주 바뀌는 숫자만 고친다. 누르고 있�
 // 부를 키로 듣는 중에 원래 키 짐작이 바뀌면 옮기는 폭도 다시 맞춘다
 function aimKey(s) { const from = s && heardFrom(s); if (L.aim && from && s.key) tuneTo(keyDistance(from, s.key)); }
 function tuneTo(semis, cents = L.cents) { L.semis = Math.max(-12, Math.min(12, semis)); L.cents = cents; if (deck?.web && !Cap.win) { L.semis = L.cents = 0; return; } deck?.shift.tune(L.semis, L.cents); (deck?.web ? Cap.check : deck?.check)?.start(L.semis + L.cents / 100); pipDraw(); }
-function singKey(s, k) { if (s.key !== k) edit(() => { s.key = k; }); if (S.at !== 'choose' || L.semis) L.aim = true; if (L.src && L.for === s.id) { aimKey(s); redrawListen(); } pipDraw(); } // 부를 키를 고르면 악보와 소리가 함께 바뀐다
+const paceOf = (s) => { const from = +s?.origBpm, to = +s?.bpm; return from >= 30 && to >= 30 ? Math.max(0.5, Math.min(2, Math.round(to / from * 1000) / 1000)) : 1; }; // 우리 팀 템포로 들으려면 몇 배로 틀어야 하는가
+function pace() { // 우리 팀 템포가 달라졌을 때만 빠르기를 맞춘다. 연습하려고 따로 늦춘 빠르기는 건드리지 않는다. 탭 템포를 두드리는 동안에는 기다린다
+  if (!deck || !L.aim || Auto.on || (taps.length && performance.now() - taps.at(-1) < 900)) return; const s = songById(L.for), v = paceOf(s); if (s && v !== L.pace) { L.pace = v; setRate(deck.web ? Math.round(v * 20) / 20 : v); } // 확장이 없으면 유튜브가 5% 단위로만 받는다
+}
+const aimAt = (id) => S.at !== 'choose' || L.want === id || !!Cap.win; // 선곡 준비에서는 원래 소리로 시작하고, 키나 템포를 고른 곡만 우리 팀 소리로 튼다
+function ours(s) { L.want = s.id; L.aim = true; if (L.src && L.for === s.id) { aimKey(s); redrawListen(); } pipDraw(); }
+function rawSound() { if (Cap.win) Cap.close(); L.want = ''; L.aim = false; tuneTo(0, 0); L.pace = 1; if (L.rate !== 1) setRate(1); redrawListen(); }
+function singKey(s, k) { if (s.key !== k) edit(() => { s.key = k; }); ours(s); } // 부를 키를 고르면 악보와 소리가 함께 바뀐다
 
 /* 소리 길: 원래 소리 → 키 변환 → 스피커. 분석은 바꾸기 전 소리로 한다. */
 async function buildDeck(ctx, onTap) {
@@ -3801,7 +3808,7 @@ async function startDeck(s, kind, make) {
     if (news) { L.result = ear.result; L.tempo = ear.tempo; if (L.aim && was !== L.result?.key) aimKey(songById(s.id)); takeHeard(songById(s.id)); if (was !== L.result?.key) redrawListen(); else { const el = $('#hear'), html = hearBox(songById(s.id) || s); if (el && song()?.id === s.id && el.was !== html) refill(el, html); } }
     tickListen();
   }, 300);
-  Object.assign(L, { src: kind, for: s.id, seconds: 0, level: 0, chord: '', semis: 0, cents: 0, rate: 1, a: null, b: null, aim: S.at !== 'choose', check: null, now: '' });
+  Object.assign(L, { src: kind, for: s.id, seconds: 0, level: 0, chord: '', semis: 0, cents: 0, rate: 1, a: null, b: null, aim: aimAt(s.id), pace: 1, check: null, now: '' });
   deck = { ctx, shift, check, again() { ear.reset(); const q = songById(s.id); if (q?.auto) { q.origKey = ''; q.auto = false; } L.result = L.tempo = null; L.now = L.chord = ''; L.seconds = 0; redrawListen(); }, ...made, stop(quiet) {
     clearInterval(tick); check.end(); deck = null; made.end(); if (ear.seconds > 6) { ear.read(); L.result = ear.result; L.tempo = ear.tempo; } ctx.close(); L.src = null; L.chord = '';
     if (kind === 'tab' && !L.result && !quiet) toast(L.level < 0.002 ? '소리가 들리지 않았습니다. 영상을 재생한 상태에서 다시 해 보세요.' : '6초 이상 들려주어야 키를 찾을 수 있습니다.'); redrawListen(); drawTube();
@@ -3828,7 +3835,7 @@ async function listenSelf() {
 const busyEar = () => { if (Auto.on || Cap.feed) toast('영상을 듣고 키를 찾는 중입니다. 끝나면 틀 수 있습니다.'); return Auto.on || !!Cap.feed; };
 async function tuned() { // 부를 키로 듣기: 소리는 떠 있는 작은 창에서 나온다
   if (busyEar()) return;
-  if (Cap.win) { Cap.close(); return; } const s = song(); if (!deck?.web || !await Cap.open(true)) return; L.aim = true; Cap.feed = null; aimKey(songById(s.id)); if (L.paused) Tube.web?.cmd('playVideo'); redrawListen(); pipDraw();
+  const s = song(); if (!deck?.web || Cap.win || !await Cap.open(true)) return; L.aim = true; L.want = s.id; Cap.feed = null; aimKey(songById(s.id)); if (L.paused) Tube.web?.cmd('playVideo'); redrawListen(); pipDraw();
 }
 async function listenFile(file) {
   const s = song(); deck?.stop(true); L.for = s.id; L.result = L.tempo = null; L.busy = '음원을 듣고 있습니다.'; if (Tube.frame) tubeClose(); redrawListen(); await new Promise((r) => setTimeout(r, 30));
@@ -4135,13 +4142,13 @@ function tubeOpen(s, again = false) {
   Tube.ping = setInterval(() => tubeSay({ type: 'hello' }), 300); Tube.limit = setTimeout(() => { if (Tube.state !== 'wait') return; const ping = Tube.ping; if (!extHears()) setTimeout(() => clearInterval(ping), 8000); else clearInterval(ping); if (p.st.playerState !== undefined) { webStart(s.id); return; } Tube.state = 'plain'; drawTube(); }, extHears() ? 15000 : Tube.noext ? 0 : 1500); // 확장이 있으면 유튜브가 늦게 열려도 기다린다. 없으면 바로 쓰되, 늦게 대답하는 확장도 잠시 더 부른다.
 }
 function webStart(id) { // 확장이 없으면 유튜브가 공개한 명령으로 재생·이동·빠르기를 다룬다
-  if (!extHears()) Tube.noext = true; Tube.state = 'web'; Object.assign(L, { src: 'web', for: id, semis: 0, cents: 0, a: null, b: null, rate: 1, check: null, now: '', chord: '', aim: S.at !== 'choose', loud: true, result: null, tempo: null });
+  if (!extHears()) Tube.noext = true; Tube.state = 'web'; Object.assign(L, { src: 'web', for: id, semis: 0, cents: 0, a: null, b: null, rate: 1, check: null, now: '', chord: '', aim: aimAt(id), pace: 1, loud: true, result: null, tempo: null });
   deck = { web: true, shift: { tune: (n, c) => Cap.shift?.tune(n, c) }, stop() { tubeClose(); redrawListen(); } }; if (Cap.win) aimKey(songById(id)); webTell(Tube.web, id); drawTube(); redrawListen(); pipDraw();
 }
 function webTell(p, id) {
   if (Tube.web !== p || Tube.state === 'wait' || Tube.state === 'on') return; if (Tube.state === 'plain') { if (p.st.playerState !== undefined) webStart(id); return; }
   if (p.err === 101 || p.err === 150) { p.end(); deck = null; L.src = null; Tube.frame = Tube.web = null; Tube.state = 'blocked'; drawTube(); redrawListen(); return; }
-  const was = L.paused, st = p.st; Object.assign(L, { t: st.currentTime || 0, total: st.duration || 0, paused: st.playerState !== 1 && st.playerState !== 3, rate: st.playbackRate || 1 }); clearTimeout(L.turn); if (L.b !== null && L.t >= L.b) seekTo(L.a || 0); else if (L.b !== null && !L.paused && L.b - L.t < 0.6) L.turn = setTimeout(() => { if (L.b !== null && Tube.web === p && !L.paused) seekTo(L.a || 0); }, (L.b - L.t) / L.rate * 1000); // 유튜브는 0.25초마다 알려 오므로, 끝이 가까우면 시간을 재어 맞춰 돌아간다
+  const was = L.paused, st = p.st; if (st.playerState === -1) p.cold = true; else if (p.cold && st.playerState === 1) { p.cold = false; L.pace = 0; } Object.assign(L, { t: st.currentTime || 0, total: st.duration || 0, paused: st.playerState !== 1 && st.playerState !== 3, rate: st.playbackRate || 1 }); clearTimeout(L.turn); if (L.b !== null && L.t >= L.b) seekTo(L.a || 0); else if (L.b !== null && !L.paused && L.b - L.t < 0.6) L.turn = setTimeout(() => { if (L.b !== null && Tube.web === p && !L.paused) seekTo(L.a || 0); }, (L.b - L.t) / L.rate * 1000); // 유튜브는 0.25초마다 알려 오므로, 끝이 가까우면 시간을 재어 맞춰 돌아간다
   const s = songById(id); if (s && !s.title && st.videoData?.title) { edit(() => { s.title = videoTitle(st.videoData.title); }); fillIn([s]); } if (was !== L.paused) { redrawListen(); pipDraw(); } else tickListen();
 }
 addEventListener('message', (e) => {
@@ -4150,9 +4157,10 @@ addEventListener('message', (e) => {
   if (m.state === 'blocked' || m.state === 'nosound') { Tube.state = m.state; if (m.state === 'blocked') { Tube.web?.end(); Tube.frame = Tube.web = null; } drawTube(); redrawListen(); return; }
   if (m.state !== 'on') return; const s = songById(Tube.for); if (!s) { tubeClose(); return; }
   if (Tube.state !== 'on') { // 처음 연결된 순간
-    Object.assign(L, { src: 'tube', for: s.id, semis: 0, cents: 0, rate: 1, a: null, b: null, result: null, tempo: null, check: null, now: '', aim: S.at !== 'choose', loud: true, heard: new Map() }); Tube.state = 'on'; // 선곡 준비에서는 원래 음원 그대로 들려준다. 부를 키로 듣기는 따로 눌렀을 때만
+    Object.assign(L, { src: 'tube', for: s.id, semis: 0, cents: 0, rate: 1, a: null, b: null, result: null, tempo: null, check: null, now: '', aim: aimAt(s.id), pace: 1, loud: true, heard: new Map() }); Tube.state = 'on';
     deck = { tube: true, shift: { tune: (semis, cents) => tubeSay({ type: 'tune', semis, cents }) }, stop() { tubeSay({ type: 'pause' }); tubeClose(); redrawListen(); } }; drawTube(); redrawListen();
   }
+  if (L.ad && !m.ad) L.pace = 0; // 광고가 끝나면 유튜브가 빠르기를 되돌리므로 다시 맞춘다
   Tube.title = m.title; const was = [L.result?.key, L.now, L.a, L.b, L.paused, L.ad, L.tempo?.bpm, L.check?.got].join();
   Object.assign(L, { t: m.t, total: m.total, paused: m.paused, ad: m.ad, muted: m.muted, asleep: m.asleep, rate: m.rate, ...(Date.now() < Cut.keep || Cut.on ? {} : { a: m.a, b: m.b }), at: performance.now(), seconds: m.seconds, level: m.level, result: m.result, now: m.now, check: m.check, chord: m.chord ? shiftKey(m.chord, L.semis) : '' });
   if (m.tempo) L.tempo = { ...m.tempo, bpm: Math.round(m.tempo.bpm / m.rate), alt: Math.round(m.tempo.alt / m.rate) }; // 느리게 틀어도 원곡 템포로 보여 준다
@@ -4456,7 +4464,7 @@ const GUIDE = [
   { name: '곡 넣기', title: '예배 이름을 적고 곡을 넣으세요', lead: '첫 화면에서 예배 이름을 적고 ‘콘티 만들기’를 누르면 곡을 넣는 화면이 나옵니다. 정해진 형식은 없습니다.',
     steps: [['예배 이름을 적고 ‘콘티 만들기’', '날짜는 다가오는 주일로 들어 있습니다. 선곡 준비에서 고른 곡이 있으면 이때 함께 들어옵니다.'], ['곡 이름을 적고 Enter', '쉼표로 여러 곡을 한 번에 적거나, 적어 둔 목록을 통째로 붙여 넣어도 됩니다.'], ['순서는 끌어서 바꾸기', '잘못 들어가면 위쪽 되돌리기를 누르세요.']], run: clipSongs },
   { name: '선곡 준비', title: '아직 못 정했다면 들어 보고 고르세요', lead: '건너뛰어도 되는 단계입니다. 곡 이름만 넣어도 되고, 유튜브 주소를 넣으면 영상을 듣고 키와 템포를 찾아 줍니다.',
-    steps: [['유튜브 주소를 붙여 넣고, 판독할지 물으면 ‘예’를 누릅니다', '다음 곡은 선곡 목록 위 칸에 이어서 넣습니다. 확장이 없으면 크롬이 묻는 창에서 ‘허용’을 누르세요. 이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.'], ['들리는 키와 템포가 들어옵니다', '한 곡에 30초쯤 걸립니다. 짐작이니 한 번 들어 보고 확인하세요. 우리 팀이 부를 키는 따로 정합니다.'], ['마음에 드는 곡을 확정합니다', '‘콘티 만들기’를 누르면 키와 템포가 그대로 넘어갑니다. 고르지 않은 곡은 후보로 남습니다.']], run: clipListen },
+    steps: [['유튜브 주소를 붙여 넣고, 판독할지 물으면 ‘예’를 누릅니다', '다음 곡은 선곡 목록 위 칸에 이어서 넣습니다. 확장이 없으면 크롬이 묻는 창에서 ‘허용’을 누르세요. 이 탭의 소리만 듣고, 저장하거나 보내지 않습니다.'], ['들리는 키와 템포가 들어옵니다', '한 곡에 30초쯤 걸립니다. 짐작이니 한 번 들어 보고 확인하세요.'], ['우리 팀이 부를 키와 템포로 바꿔 듣습니다', '키나 템포를 바꾸면 영상 소리도 그대로 바뀝니다. 바꿔 가며 듣고 연습해 보세요. ‘원래 소리’를 누르면 원곡으로 돌아갑니다.'], ['마음에 드는 곡을 확정합니다', '‘콘티 만들기’를 누르면 키와 템포가 그대로 넘어갑니다. 고르지 않은 곡은 후보로 남습니다.']], run: clipListen },
   { name: '악보 넣기', title: '악보를 복사해 넣으면 새로 정리됩니다', lead: '작은 캡처도 키우고 또렷하게 다듬어 한 가지 양식으로 바꿉니다.',
     steps: [['‘악보 찾기’를 누릅니다', '옆에 검색 창이 열립니다. 이미 가진 악보 파일은 ‘파일’을 눌러 고르세요.'], ['마음에 드는 그림을 복사합니다', '그림을 오른쪽 클릭해 ‘이미지 복사’를 누른 뒤, 워십 노트 화면에서 Ctrl+V를 누르세요.'], ['제목과 간격이 한 양식으로 정리됩니다', '노란 칸은 확실하지 않은 코드입니다. 눌러서 고치세요.']], run: clipSheet },
   { name: '키와 진행 순서', title: '부를 키를 바꾸면 악보도 바뀝니다', lead: '곡을 누르면 악보가 가운데에 나오고, 오른쪽에서 부를 키와 진행 순서를 정합니다.',
@@ -4512,8 +4520,9 @@ async function clipSongs(T) {
 async function clipListen(T) { // 선곡 준비: 후보를 틀어 보고, 찾은 키를 보고, 확정한다
   const ask = '<span class="btn s yes">확정</span>', row = (id, t) => songRow(id, '', t, '', ask);
   T.root.innerHTML = appWin(`<div class="gnext"><div><b>1. 선곡 준비</b><small>후보 3곡, 확정 0곡</small></div><span class="btn main made">콘티 만들기</span></div><div class="grows">${row('a', '거룩 거룩 거룩')}${row('b', '나 같은 죄인 살리신')}${row('c', '우리의 고백')}</div>`, 'board') + '<div class="gear off"><div class="bars">' + '<i></i>'.repeat(22) + '</div><b></b></div>'; const info = $('.gnext small', T.root), hear = async (id, k, bpm) => { const r = $(`[data-r=${id}]`, T.root); r.classList.add('busy'); $('.key', r).innerHTML = '<span class="wait">듣고 있습니다</span>'; $('.gear b', T.root).textContent = $('.t b', r).textContent; await T.wait(1200); $('.key', r).innerHTML = kb(k, bpm); $('.kk', r).innerHTML = tile(k); r.classList.remove('busy'); await T.go($('.kk', r), [{ transform: 'translateY(-16px) scale(1.3) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380); };
-  T.say(0); await T.wait(400); await T.press('[data-r=a] .t'); T.show('.gear'); await T.go('.gear', popIn, 320); await T.wait(700); T.say(1); await hear('a', 'D', '92'); await hear('b', 'G', '78'); await hear('c', 'D', '72'); T.show('.gear', false); await T.wait(900);
-  T.say(2); for (const [n, id] of ['a', 'b'].entries()) { const r = $(`[data-r=${id}]`, T.root); await T.press($('.yes', r)); $('.sht', r).innerHTML = '<b class="st ok">확정한 곡</b>'; $('.t b', r).textContent = `${n + 1}. ${$('.t b', r).textContent}`; info.textContent = `후보 ${2 - n}곡, 확정 ${n + 1}곡`; await T.wait(350); } await T.press('.made'); await T.wait(1100);
+  T.say(0); await T.wait(400); await T.press('[data-r=a] .t'); T.show('.gear'); await T.go('.gear', popIn, 320); await T.wait(700); T.say(1); await hear('a', 'D', '92'); await hear('b', 'G', '78'); await hear('c', 'D', '72'); await T.wait(700);
+  T.say(2); $('.gear b', T.root).textContent = '거룩 거룩 거룩'; for (const [k, bpm] of [['Eb', '92'], ['E', '92'], ['E', '86']]) { const r = $('[data-r=a]', T.root); await T.press($('.kk', r)); $('.kk', r).innerHTML = tile(k); $('.gear b', T.root).textContent = `${k}키, ${bpm} BPM으로 듣기`; await T.wait(650); } await T.wait(500); T.show('.gear', false);
+  T.say(3); for (const [n, id] of ['a', 'b'].entries()) { const r = $(`[data-r=${id}]`, T.root); await T.press($('.yes', r)); $('.sht', r).innerHTML = '<b class="st ok">확정한 곡</b>'; $('.t b', r).textContent = `${n + 1}. ${$('.t b', r).textContent}`; info.textContent = `후보 ${2 - n}곡, 확정 ${n + 1}곡`; await T.wait(350); } await T.press('.made'); await T.wait(1100);
 }
 async function clipSheet(T) {
   const d = demoSheets(), fake = (n) => `<span class="pic p${n}">${n === 1 ? `<img src="${d.amazing}" alt="">` : `<img src="${n % 2 ? d.amazing : d.holy}" alt="">`}</span>`;
@@ -4749,15 +4758,16 @@ const A = {
   opengot: async () => { const c = gotConti; c.id = uid(); c.title += ' (받은 파일)'; await openConti(c); dlg().close(); await save(); }, 
   
   fold: () => { S.fold = !S.fold; if (S.fold) S.film = false; $('#app').dataset.fold = S.fold ? '1' : ''; drawStage(); if (!S.fold) drawPanel(); }, hello: (el) => helloDialog(+el.dataset.n), helloend: () => { dlg().close(); firstBox(); }, helloguide: () => { dlg().close(); openGuide(); },
-  bpmstep: (el) => { const s = song(), v = Math.max(30, Math.min(240, (+s.bpm || +s.origBpm || 80) + (+s.bpm ? +el.dataset.n : 0))); edit(() => { s.bpm = String(v); }, { soft: true }); $('#bpm').value = v; }, meter: (el) => edit(() => { song().meter = el.dataset.k; }), addtoggle: () => { S.adding = !S.adding; paintAdd(); if (S.adding) $('#cand').focus({ preventScroll: true }); },
+  bpmstep: (el) => { const s = song(), v = Math.max(30, Math.min(240, (+s.bpm || +s.origBpm || 80) + (+s.bpm ? +el.dataset.n : 0))); edit(() => { s.bpm = String(v); }, { soft: true }); $('#bpm').value = v; ours(s); }, addtoggle: () => { S.adding = !S.adding; paintAdd(); if (S.adding) $('#cand').focus({ preventScroll: true }); },
   home: () => { save(); $('#toast').classList.remove('show'); if (deck && !L.paused) playPause(); doorOpen('home'); },
  
-  tap: () => { const v = tapTempo(), s = song(); if (v) edit(() => { s.bpm = String(v); }, { soft: true }); if (v) $('#bpm').value = v; if (S.at === 'choose' || !v) $$('[data-act=tap]').forEach((b) => { b.textContent = v ? `${v} BPM` : `${taps.length}번, 계속 누르세요`; }); },
+  tap: () => { const v = tapTempo(), s = song(), p = spot(); if (v) edit(() => { if (!s.origBpm && L.for === s.id && p && !p.paused) s.origBpm = String(Math.round(v / L.rate)); s.bpm = String(v); }, { soft: true }); if (v) { $('#bpm').value = v; if ($('#obpm')) $('#obpm').value = s.origBpm; clearTimeout(tapEnd); tapEnd = setTimeout(() => ours(s), 950); } // 원곡 템포를 모르면 지금 나오는 노래에 맞춰 두드린 값을 원곡 템포로 본다
+    if (S.at === 'choose' || !v) $$('[data-act=tap]').forEach((b) => { b.textContent = v ? `${v} BPM` : `${taps.length}번, 계속 누르세요`; }); },
   openlink: () => { const s = song(), u = s.link.trim(); if (u && !/^https?:\/\/([\w-]+\.)*(youtube\.com|youtu\.be)\//i.test(u)) { toast('유튜브 주소가 아니라 열 수 없습니다. youtube.com이나 youtu.be로 시작하는 주소를 넣어 주세요.'); return; } window.open(u || `https://www.youtube.com/results?search_query=${encodeURIComponent(s.title)}`, '_blank', 'noopener'); },
   listen: () => listenStart(), listenagain: () => deck?.again?.(), tubewin: tubeWindow, listenstop: () => deck?.stop(), playpause: playPause, loop: loopToggle, loopnudge: (el) => stepEdge(el.dataset.k, +el.dataset.i), loopset: (el) => { const k = el.dataset.k, t = spot()?.t; if (t === undefined) return; if (k === 'a' ? t > L.b - 1 : t < (L.a || 0) + 1) { toast(Math.abs(t - (k === 'a' ? L.b : L.a || 0)) < 1 ? '구간은 1초보다 길어야 합니다. 조금 더 들은 뒤에 눌러 주세요.' : k === 'a' ? '지금 자리가 끝보다 뒤입니다. 끝을 먼저 옮겨 주세요.' : '지금 자리가 시작보다 앞입니다. 시작을 먼저 옮겨 주세요.'); return; } moveEdge(k, t); },
   cueadd: () => { const s = song(), p = spot(); if (!p) return; const used = new Set(s.cues.map((q) => q.name)), f = s.form.find((x) => x.kind !== 'UP' && !used.has(formLabel(x))), name = f ? formLabel(f) : ['V1', 'C', 'V2', 'B'].find((x) => !used.has(x)) || `${s.cues.length + 1}`; edit(() => s.cues.push({ id: uid(), t: Math.round(p.t * 10) / 10, name })); }, cuedel: (el) => edit(() => { const s = song(); s.cues = s.cues.filter((q) => q.id !== el.dataset.id); }), cuego: (el) => { seekTo(song().cues.find((q) => q.id === el.dataset.id).t); if (spot()?.paused) playPause(); },
   cueloop: (el) => { const a = +el.dataset.a, p = spot(), b = el.dataset.b ? +el.dataset.b : p.total - 0.2; if (L.a === tenth(a) && L.b !== null) { loopToggle(); return; } setLoop(a, b); if (p.paused) playPause(); redrawListen(); },
-  singkey: (el) => singKey(song(), el.dataset.k), keystep: (el) => { const s = song(); singKey(s, shiftKey(s.key || fromKey(s), s.key ? +el.dataset.n : 0)); }, heargoal: () => { const s = song(); L.aim = !L.semis; if (L.aim) aimKey(s); else tuneTo(0, 0); redrawListen(); }, audiofile: () => pickFiles('audio/*,video/mp4,.m4a,.mp3,.wav', false, (f) => listenFile(f[0])),
+  singkey: (el) => singKey(song(), el.dataset.k), keystep: (el) => { const s = song(); singKey(s, shiftKey(s.key || fromKey(s), s.key ? +el.dataset.n : 0)); }, heargoal: () => ours(song()), hearplain: rawSound, audiofile: () => pickFiles('audio/*,video/mp4,.m4a,.mp3,.wav', false, (f) => listenFile(f[0])),
   files: (el) => { const id = el.dataset.id || (onSong() && S.sel !== 'cover' ? S.sel : null); pickFiles('image/*,.pdf,application/pdf', true, (f) => importFiles(f, id)); }, findchords: () => findAgain(song()), allsure: () => edit(() => song().sheets.forEach((x) => x.marks.forEach((m) => { if (m.type === 'chord') m.sure = true; }))),
   sheetdel: (el) => { edit(() => song().sheets.splice(+el.dataset.i, 1)); toast('악보를 지웠습니다.', '되돌리기', A.undo); }, sheetup: (el) => edit(() => moveIn(song().sheets, +el.dataset.i, el.dataset.i - 1)), crop: (el) => cropDialog(song(), +el.dataset.i), rotate: (el) => rotateSheet(song(), +el.dataset.i),
   chartopen: () => { if (S.big) { S.fit = 'page'; S.scale = 1; } S.fold = S.big = false; S.tab = 'sheet'; S.open.add('chart'); if (innerWidth < 841) S.view = 'panel'; drawHeader(); drawPanel('#chart'); $('#chart')?.scrollIntoView({ block: 'center' }); },
@@ -4808,7 +4818,7 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target, bind = t.dataset.bind;
-  if (bind) { const [o, k] = bind.split('.'), s = song(); if (k === 'bpm' || k === 'origBpm') t.value = t.value.replace(/\D/g, ''); edit((c) => { (o === 'c' ? c : s)[k] = t.value; }, { soft: true }); if (o === 'c' && k !== 'ment') drawHeader(); if (o === 'c' && !S.conti.begun) previewSoon(); if (k === 'title' && o === 's') $('#phead .k').title = ''; }
+  if (bind) { const [o, k] = bind.split('.'), s = song(); if (k === 'bpm' || k === 'origBpm') t.value = t.value.replace(/\D/g, ''); edit((c) => { (o === 'c' ? c : s)[k] = t.value; }, { soft: true }); if (o === 's' && (k === 'bpm' || k === 'origBpm')) ours(s); if (o === 'c' && k !== 'ment') drawHeader(); if (o === 'c' && !S.conti.begun) previewSoon(); if (k === 'title' && o === 's') $('#phead .k').title = ''; }
   if (t.dataset.memo) { edit(() => { song().form[+t.dataset.memo].memo = t.value; }, { soft: true }); const f = song().form[+t.dataset.memo], tag = $('.fitem.sel small'); if (tag) tag.textContent = t.value || (f.kind === 'UP' ? (song().key ? shiftKey(song().key, formSteps(song().form)[+t.dataset.memo]) : signed(f.semis)) : formName(f)); }
   if (t.dataset.sheet === 'ink') { clearTimeout(t.wait); t.wait = setTimeout(() => { edit(() => { song().sheets[+t.dataset.i].ink = +t.value; }, { soft: true }); paintPanel(song()); }, 120); }
   if (t.id === 'seek') seekTo(t.value / 1000 * (spot()?.total || 0), true), tickListen(); // 끄는 동안에는 받아 둔 데까지만 보여 주고, 손을 떼면 정말 옮긴다(유튜브 안내)
