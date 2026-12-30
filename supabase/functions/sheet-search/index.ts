@@ -41,13 +41,13 @@ async function searchAll(q: string, start: number) {
 async function posts(q: string) {
   const name = q.replace(/\s*악보$/, '').trim(), tight = (t: string) => t.toLowerCase().replace(/\s+/g, ''), words = name.split(/\s+/).map(tight).filter(Boolean), has = (t: string) => words.every((w) => tight(t).includes(w));
   const one = async (kind: string) => {
-    const u = new URL(`https://naverapihub.apigw.ntruss.com/search/v1/${kind}`); for (const [k, v] of Object.entries({ query: q, display: 30, start: 1, sort: 'sim', format: 'json' })) u.searchParams.set(k, String(v));
+    const u = new URL(`https://naverapihub.apigw.ntruss.com/search/v1/${kind}`); for (const [k, v] of Object.entries({ query: q, display: 100, start: 1, sort: 'sim', format: 'json' })) u.searchParams.set(k, String(v));
     const r = await fetch(u, { headers: { 'X-NCP-APIGW-API-KEY-ID': env('NAVER_KEY_ID'), 'X-NCP-APIGW-API-KEY': env('NAVER_KEY') }, signal: AbortSignal.timeout(10000) }); if (!r.ok) { console.error('naver', kind, r.status, (await r.text()).slice(0, 300)); throw Object.assign(new Error('posts'), { code: r.status === 429 ? 'limit' : r.status === 401 || r.status === 403 ? 'key' : 'search' }); }
     return ((await r.json()).items || []).map((x: Record<string, string>) => ({ title: plain(x.title), text: plain(x.description), link: x.link, from: plain(x.bloggername || x.cafename), kind: kind === 'blog' ? '블로그' : '카페', date: x.postdate || '' }));
   };
   const done = await Promise.allSettled([one('blog')]); if (done.every((d) => d.status === 'rejected')) throw (done[0] as PromiseRejectedResult).reason;
   const all = done.flatMap((d) => (d.status === 'fulfilled' ? d.value : [])).filter((x) => /^https?:/.test(x.link) && has(`${x.title} ${x.text}`)), rank = (x: { title: string }) => (has(x.title) ? 0 : 2) + (MUSIC.test(x.title) ? 0 : 1);
-  return [0, 1, 2, 3].flatMap((n) => all.filter((x) => rank(x) === n)).slice(0, 30).map(({ text: _, ...x }) => x);
+  return [0, 1, 2, 3].flatMap((n) => all.filter((x) => rank(x) === n)).slice(0, 100).map(({ text: _, ...x }) => x);
 }
 const plain = (t = '') => t.replace(/<[^>]*>/g, '').replace(/&(lt|gt|quot|#39|amp);/g, (_, k) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' } as Record<string, string>)[k]);
 
