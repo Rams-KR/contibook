@@ -477,6 +477,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 .cast button:before,#door:not([data-step=role]) .cast button:before{width:96%;height:9%;bottom:-1.2%;background:radial-gradient(46% 26% at 50% 50%,rgba(24,22,60,.5),transparent),radial-gradient(closest-side,rgba(60,56,130,.3),transparent);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .5s}.cast button[data-at=on]:before{width:104%;height:11%;background:radial-gradient(46% 26% at 50% 50%,rgba(24,22,60,.58),transparent),radial-gradient(closest-side,rgba(70,66,170,.36),transparent)}
 /* 첫 화면(PC): 세 사람을 허리 위로 크게. 아래는 화면 끝에서 잘린다 */
 @media(min-width:821px) and (min-height:640px){#door[data-step=home]{overflow:hidden}#door[data-step=home] .cast{--h:clamp(400px,calc((100dvh - max(84px,10dvh) - min(17.2dvh,152px) - 250px)*1.62),760px);margin-bottom:calc(var(--h)*-.42)}#door[data-step=home] .cast button{width:calc(var(--h)*.56)}}
+.doubt{position:absolute;border-radius:6px;background:rgba(255,214,90,.34);pointer-events:none}
 /* 악보 편집 도구 막대와 놓는 중인 표시 */
 .toolbox{position:absolute;left:14px;top:6px;z-index:5;display:grid;gap:3px;padding:5px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 26px -12px rgba(40,38,90,.28)}.toolbox[hidden]{display:none}
 .toolbox button{display:grid;justify-items:center;align-content:center;gap:3px;width:52px;height:52px;border-radius:12px;color:var(--sub);font-size:11.5px;font-weight:600}.toolbox button:hover{background:var(--soft);color:var(--ink)}.toolbox button[aria-pressed=true]{background:var(--now);color:#fff}.toolbox .ic{width:20px;height:20px}
@@ -2594,6 +2595,7 @@ function drawHits(k) {
     if (S.tool && S.tool.type !== m.type) el.style.pointerEvents = 'none'; over.append(el); // 도구를 든 채로도 같은 종류는 잡아 옮긴다
   }));
   if (needsMove(page.song) && !S.tool) page.blocks.forEach((b, bi) => { const c = cropOf(b.sheet); leftBehind(b.sheet).forEach((q) => { const el = document.createElement('button'); el.className = 'hit missed'; el.dataset.act = 'fixmissed'; el.dataset.b = bi; el.dataset.i = b.sheet.missed.indexOf(q); el.title = '읽지 못해 옛 키로 남은 코드입니다. 눌러서 적으세요'; el.setAttribute('aria-label', '읽지 못한 코드 적기'); el.style.cssText = `left:${(b.rect.x + (q.x - c.x) / c.w * b.rect.w - 2.5) * k}px;top:${(b.rect.y + (q.y - c.y) / c.h * b.rect.h - 2.5) * k}px;width:${(q.w / c.w * b.rect.w + 5) * k}px;height:${(q.h / c.h * b.rect.h + 5) * k}px`; over.append(el); }); });
+  if (page.song?.ask) page.blocks.forEach((b) => (b.sheet.doubt || []).forEach((q) => { const el = document.createElement('div'); el.className = 'doubt'; el.style.cssText = `left:${(b.rect.x + q.x * b.rect.w) * k}px;top:${(b.rect.y + q.y * b.rect.h) * k}px;width:${q.w * b.rect.w * k}px;height:${q.h * b.rect.h * k}px`; over.prepend(el); }));
   drawLineAdds(over, page, k);
 }
 const stageScale = () => $('.paper').getBoundingClientRect().width / PW;
@@ -3209,14 +3211,14 @@ function chordGroups(s) {
 /* 가사와 코드만 다시 그리기: 서버 함수(sheet-read)가 악보 그림을 구글 Gemini로 읽고, 앱이 '코드와 가사로 적기'와 같은 모양으로 그린다.
    원본 악보는 s.other에 통째로 두고 서로 바꿔 끼운다. 그래서 언제든 돌아간다 */
 const Redo = {
-  ready: null, seen: 0, busy: '', got: null, out: 0,
+  ready: null, seen: 0, busy: '', got: null, kept: {}, score: false, out: 0,
   full() { return Date.now() - this.out < 1800000; }, // 하루치를 다 썼다는 답을 받은 뒤 30분 동안은 묻지 않는다
   of: (s) => s.sheets.map((x) => x.asset).join(),
   paint() { if (S.at === 'work' && song()) drawStage(); },
   call: (json) => Cloud.call('functions/v1/sheet-read', { method: 'POST', json }),
   async check() { // 키를 넣었는지. 넣은 뒤에는 악보를 다시 열면 바로 켜진다
     if (!Cloud.me || this.ready || Date.now() - this.seen < 30000) return; this.seen = Date.now();
-    const was = this.ready; try { const r = await this.call({ ping: true }); this.ready = r.ok && !!(await r.json()).ready; } catch { this.ready = false; } if (this.ready !== was) this.paint();
+    const was = this.ready; try { const r = await this.call({ ping: true }); const d = await r.json(); this.ready = r.ok && !!d.ready; this.score = !!d.score; } catch { this.ready = false; } if (this.ready !== was) this.paint();
   },
   swap(s) { const now = { sheets: s.sheets, sheetKey: s.sheetKey, chart: s.chart, chartKey: s.chartKey }; Object.assign(s, s.other); s.other = now; },
   pic(x) { // 새로 짠 악보면 처음 받은 그림을 보낸다. 글자가 읽힐 만큼만 줄인다
@@ -3228,24 +3230,72 @@ const Redo = {
   gap(s, chart) { // 앱이 따로 읽은 코드와 몇 개나 다른지. 원본과 맞춰 볼 곳이 있는지 알려 주는 데만 쓴다
     const a = s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'chord').map((m) => m.text)), b = chartChords(chart); if (a.length < 4) return 0; const n = new Map(); a.forEach((t) => n.set(t, (n.get(t) || 0) + 1)); return [...n].reduce((sum, [t, c]) => sum + Math.max(0, c - b.filter((x) => x === t).length), 0);
   },
-  async start(s) {
-    if (this.busy || !s?.sheets.length) return; if (this.got?.id === s.id && this.got.of === this.of(s)) { this.show(); return; } /* 읽어 둔 것이 있으면 횟수를 또 쓰지 않는다 */ if (s.sheets.length > 4) { toast('한 번에 네 쪽까지 읽을 수 있습니다. ‘악보 다듬기’에서 쓰지 않는 쪽을 지워 주세요.'); return; }
+  async start(s, kind = this.score ? 'score' : 'chart') { // score: 음표까지, chart: 가사와 코드만
+    if (this.busy || !s?.sheets.length) return; const kept = this.kept[kind]; if (kept?.id === s.id && kept.of === this.of(s)) { this.got = kept; this.show(); return; } /* 읽어 둔 것이 있으면 횟수를 또 쓰지 않는다 */ if (s.sheets.length > 4) { toast('한 번에 네 쪽까지 읽을 수 있습니다. ‘악보 다듬기’에서 쓰지 않는 쪽을 지워 주세요.'); return; }
     this.busy = s.id; this.paint(); const id = s.id, of = this.of(s); let say = '';
     try {
-      const r = await this.call({ pics: s.sheets.map((x) => this.pic(x)).filter(Boolean) }), d = await r.json().catch(() => ({}));
-      if (r.ok && d.chart) { const now = songById(id), chart = this.tidy(d.chart); if (now?.sheets.length && this.of(now) === of) { this.got = { id, of, chart, key: now.sheetKey || guessKey(chartChords(chart))?.key || now.key || '' }; if (S.at === 'work' && song()?.id === id && !dlg().open) this.show(); else toast(`‘${now.title || '제목 없는 곡'}’을 다 읽었습니다.`, '보기', () => this.show()); } }
+      const r = await this.call({ kind, pics: s.sheets.map((x) => this.pic(x)).filter(Boolean) }), d = await r.json().catch(() => ({}));
+      if (r.ok && (d.chart || d.score)) { const drawn = d.score ? await Score.sheets(d.score) : null, now = songById(id), chart = drawn ? '' : this.tidy(d.chart); if (now?.sheets.length && this.of(now) === of) { this.got = this.kept[kind] = { id, of, kind, chart, ...(drawn || { sheets: [], key: now.sheetKey || guessKey(chartChords(chart))?.key || now.key || '' }) }; if (S.at === 'work' && song()?.id === id && !dlg().open) this.show(); else toast(`‘${now.title || '제목 없는 곡'}’을 다 읽었습니다.`, '보기', () => this.show()); } }
       else { if (d.error === 'setup') this.ready = false; if (d.error === 'day') this.out = Date.now(); say = REDO_SAY[d.error] || REDO_SAY.read; }
     } catch (e) { console.error(e); say = e.login ? REDO_SAY.login : REDO_SAY.net; }
     this.busy = ''; this.paint(); if (say) toast(say);
   },
   show() {
-    const { id, chart, key } = this.got, s = songById(id); if (!s?.sheets.length) return; const off = this.gap(s, chart);
-    openDialog('원본과 비교해 보세요', `<p class="hint">가사와 코드만 옮겼습니다. 음표는 들어가지 않습니다. ${off ? `<b>앱이 따로 읽은 코드와 ${off}개 다릅니다.</b> 코드를 꼭 맞춰 보세요.` : '틀린 글자는 바꾼 뒤 ‘코드와 가사로 적기’에서 고칠 수 있습니다.'}</p><div class="redocmp" data-left="crisp"><figure><figcaption><div class="segs"><button data-act="redoleft" data-k="crisp" aria-pressed="true">선명하게</button><button data-act="redoleft" data-k="raw" aria-pressed="false">원본</button></div></figcaption>${s.sheets.map((x) => `<img src="${Assets.get((x.fresh && x.alt?.asset) || x.asset)?.url || ''}" alt="원본 악보">`).join('')}</figure><figure><figcaption><span>다시 그린 것</span></figcaption></figure></div><div class="row redoend"><span class="grow hint">원본은 지우지 않습니다. 언제든 되돌릴 수 있습니다.</span><button class="btn" data-act="closedlg">그만두기</button><button class="btn main" data-act="redotake">이걸로 바꾸기</button></div>`, true);
+    const { id, chart, key, sheets, doubt } = this.got, s = songById(id); if (!s?.sheets.length) return; const notes = !!sheets.length, off = notes ? 0 : this.gap(s, chart);
+    openDialog('원본과 비교해 보세요', `<p class="hint">${notes ? `음표, 가사, 코드를 읽어 새로 그렸습니다. ${doubt ? `<b>노란 마디 ${doubt}곳은 잘못 읽었을 수 있습니다.</b> 원본과 맞춰 보세요.` : '박자가 맞지 않는 마디는 없지만, 음이 틀릴 수 있으니 원본과 맞춰 보세요.'}</p>` : `가사와 코드만 옮겼습니다. 음표는 들어가지 않습니다. ${off ? `<b>앱이 따로 읽은 코드와 ${off}개 다릅니다.</b> 코드를 꼭 맞춰 보세요.` : '틀린 글자는 바꾼 뒤 ‘코드와 가사로 적기’에서 고칠 수 있습니다.'}</p>`}<div class="redocmp" data-left="crisp"><figure><figcaption><div class="segs"><button data-act="redoleft" data-k="crisp" aria-pressed="true">선명하게</button><button data-act="redoleft" data-k="raw" aria-pressed="false">원본</button></div></figcaption>${s.sheets.map((x) => `<img src="${Assets.get((x.fresh && x.alt?.asset) || x.asset)?.url || ''}" alt="원본 악보">`).join('')}</figure><figure><figcaption><span>다시 그린 것</span></figcaption></figure></div><div class="row redoend"><span class="grow hint">원본은 지우지 않습니다. 언제든 되돌릴 수 있습니다.</span>${this.score ? `<button class="btn text" data-act="redokind" data-k="${notes ? 'chart' : 'score'}">${notes ? '가사와 코드만 옮기기' : '음표까지 그리기'}</button>` : ''}<button class="btn" data-act="closedlg">그만두기</button><button class="btn main" data-act="redotake">이걸로 바꾸기</button></div>`, true);
     s.sheets.forEach((x) => { const from = sheetCanvas({ ...x, clean: true }, s.mono), cv = canvasOf(from, Math.min(1100, from.width), Math.round(from.height * Math.min(1100, from.width) / from.width)); $$('.redocmp figure', dlg())[0].append(cv); });
-    const t = { ...s, sheets: [], sheetKey: '', chart, chartKey: key, upSheet: false }; songPages(t, {}).forEach((p) => { const cv = document.createElement('canvas'); cv.width = 1100; cv.height = Math.round(1100 * PH / PW); drawPage(cv.getContext('2d'), S.conti, { ...p, num: '' }, 1100 / PW, {}, ''); $$('.redocmp figure', dlg())[1].append(cv); });
+    const t = { ...s, sheets, sheetKey: notes ? key : '', chart, chartKey: key, upSheet: false }; songPages(t, {}).forEach((p) => { const cv = document.createElement('canvas'); cv.width = 1100; cv.height = Math.round(1100 * PH / PW); drawPage(cv.getContext('2d'), S.conti, { ...p, num: '' }, 1100 / PW, {}, ''); this.shade(cv.getContext('2d'), p, 1100 / PW); $$('.redocmp figure', dlg())[1].append(cv); });
   },
+  shade(g, page, k) { g.setTransform(1, 0, 0, 1, 0, 0); page.blocks.forEach((b) => (b.sheet.doubt || []).forEach((q) => { g.fillStyle = 'rgba(255,214,90,.34)'; g.beginPath(); g.roundRect((b.rect.x + q.x * b.rect.w) * k, (b.rect.y + q.y * b.rect.h) * k, q.w * b.rect.w * k, q.h * b.rect.h * k, 4 * k); g.fill(); })); },
   take() {
-    const { id, chart, key } = this.got; const old = song()?.id === id ? Sweep.shot() : null; dlg().close(); S.open.add('chart'); edit((c) => { const s = c.songs.find((x) => x.id === id); s.other = { sheets: [], sheetKey: '', chart, chartKey: key }; this.swap(s); s.ask = true; if (!s.key) s.key = key; }); this.got = null; if (song()?.id === id) { S.page = pageOf(id); drawStage(); Sweep.play(old); } toast('다시 그린 것으로 바꿨습니다. 악보 위에서 원본과 바꿔 볼 수 있습니다.', '되돌리기', A.undo);
+    const { id, chart, key, sheets } = this.got; const old = song()?.id === id ? Sweep.shot() : null; dlg().close(); if (chart) S.open.add('chart'); edit((c) => { const s = c.songs.find((x) => x.id === id); s.other = { sheets, sheetKey: chart ? '' : key, chart, chartKey: chart ? key : '' }; this.swap(s); s.ask = true; if (!s.key) s.key = key; }); this.got = null; if (song()?.id === id) { S.page = pageOf(id); drawStage(); Sweep.play(old); } toast('다시 그린 것으로 바꿨습니다. 악보 위에서 원본과 바꿔 볼 수 있습니다.', '되돌리기', A.undo);
+  },
+};
+/* 음표까지 다시 그리기: 읽어 온 마디들을 ABC로 이어 abcjs로 오선보를 그리고, 보통 악보처럼 그림과 코드 표시로 넣는다.
+   그래서 키 바꾸기, 코드 고치기, PDF가 그대로 된다. 길이가 박자와 안 맞는 마디는 따로 세어 원본과 맞춰 보게 한다 */
+const Score = {
+  lib: null,
+  load() { return this.lib ||= new Promise((ok, no) => { const el = document.createElement('script'); el.src = 'lib/abcjs-basic-min.js'; el.onload = () => (window.ABCJS ? ok(window.ABCJS) : no(new Error('abcjs'))); el.onerror = () => { this.lib = null; el.remove(); no(new Error('abcjs')); }; document.head.append(el); }); },
+  key: (t) => { const m = /^\s*([A-Ga-g])\s*([#♯b♭]?)\s*(m(?!aj)|min)?/.exec(t || ''); return m ? m[1].toUpperCase() + (m[2] ? (/[#♯]/.test(m[2]) ? '#' : 'b') : '') + (m[3] ? 'm' : '') : 'C'; },
+  meter: (t) => (/^\d{1,2}\/(1|2|4|8|16)$/.test(t) ? t : t === 'C|' ? '2/2' : '4/4'),
+  clean(abc) { return abc.replace(/"([^"]*)"/g, (_, t) => { const c = t.trim().replace(/♯/g, '#').replace(/♭/g, 'b'); return isChord(c) ? `\u0001${c}\u0001` : ''; }).replace(/"/g, '').replace(/![^!]*!|\{[^}]*\}/g, '').split('\u0001').map((t, i) => (i % 2 ? `"${t}"` : t.replace(/[^A-Ga-gzx0-9/,'^_=()[\]<>\s-]/g, ''))).join('').trim(); },
+  notes: (abc) => abc.replace(/"[^"]*"/g, ' ').match(/\(\d|\[[^\]]*\]\d*\/*\d*|[\^_=]*[A-Ga-gzx][,']*\d*\/*\d*/g) || [],
+  size(abc) { // 마디 길이(8분음표 몇 개)
+    let sum = 0, left = 0, k = 1; for (const t of this.notes(abc)) { const tup = /^\((\d)$/.exec(t); if (tup) { left = +tup[1]; k = left === 3 ? 2 / 3 : left === 2 ? 1.5 : 1; continue; } const m = /(\d*)(\/*)(\d*)$/.exec(t); sum += (+m[1] || 1) / (m[2] ? +m[3] || 2 ** m[2].length : 1) * (left > 0 ? k : 1); left -= 1; } return sum;
+  },
+  sung: (abc) => Score.notes(abc).filter((t) => !/^\(|^[zx]/.test(t)).length,
+  build(d) {
+    const meter = this.meter(d.meter), key = this.key(d.key), [n, q] = meter.split('/').map(Number), full = n * 8 / q, bars = [], out = ['X:1', 'L:1/8', `M:${meter}`, `K:${key}`], last = d.lines.reduce((t, l) => t + l.bars.length, 0) - 1;
+    d.lines.forEach((l, li) => {
+      const row = l.bars.map((b) => { const abc = this.clean(b.abc) || `z${full}`, max = this.sung(abc), words = b.words.map((w) => w.match(/[^\s-]+-?|-/g) || []), at = bars.length, len = this.size(abc), off = Math.abs(len - full) > 0.01 && !((at === 0 || at === last) && len < full); bars.push({ doubt: b.unsure || off || words.some((w) => w.length > max) }); return { abc, words: words.map((w) => w.slice(0, max).join(' ')) }; });
+      out.push(`${row.map((b) => b.abc).join(' | ')} ${li === d.lines.length - 1 ? '|]' : '|'}`); const verses = Math.max(...row.map((b) => b.words.length)); for (let v = 0; v < verses; v += 1) out.push(`w: ${row.map((b) => b.words[v] || '').join(' | ')}`);
+    });
+    return { key, meter, abc: out.join('\n'), bars, names: d.lines.map((l) => l.name) };
+  },
+  async sheets(d) { // 그린 오선보를 악보 그림으로. 코드는 그림에 넣지 않고 표시로 둔다
+    const lib = await this.load(), made = this.build(d), box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-3000px;top:0;width:800px;background:#fff'; document.body.append(box);
+    try {
+      lib.renderAbc(box, made.abc, { staffwidth: 760, add_classes: true, paddingleft: 0, paddingright: 0, paddingtop: 6, paddingbottom: 6, format: { gchordfont: '"Conti Serif" 15 bold', vocalfont: '"Conti Serif" 14', stretchlast: true, measurenb: -1 } });
+      const svg = $('svg', box), o = svg.getBoundingClientRect(), K = 2.8, groups = $$('.abcjs-staff-wrapper', svg), rows = groups.map((g) => { const r = g.getBoundingClientRect(); return { a: r.top - o.top, b: r.bottom - o.top }; }), W = o.width; if (!rows.length) throw new Error('빈 악보');
+      const cuts = rows.map((r, i) => (i ? Math.max(0, (rows[i - 1].b + r.a) / 2) : Math.max(0, r.a - 4))).concat(Math.min(o.height, rows.at(-1).b + 6)), parts = []; let from = 0; rows.forEach((r, i) => { if (i > from && cuts[i + 1] - cuts[from] > W * 1.12) { parts.push([from, i]); from = i; } }); parts.push([from, rows.length]);
+      const marks = $$('.abcjs-chord', svg).map((t) => { const r = t.getBoundingClientRect(); return { text: t.textContent.trim().replace(/♯/g, '#').replace(/♭/g, 'b'), x: r.left - o.left, y: r.top - o.top + r.height * 0.24, w: r.width, h: 15 * 0.72 * (r.height / t.getBBox().height || 1) }; });
+      const spots = made.bars.map((b, i) => { if (!b.doubt) return null; const list = $$(`.abcjs-mm${i}`, svg).map((e) => e.getBoundingClientRect()).filter((r) => r.width); if (!list.length) return null; const l = Math.min(...list.map((r) => r.left)), t = Math.min(...list.map((r) => r.top)); return { x: l - o.left - 5, y: t - o.top - 4, w: Math.max(...list.map((r) => r.right)) - l + 10, h: Math.max(...list.map((r) => r.bottom)) - t + 8 }; }).filter(Boolean);
+      const sheets = []; for (const [a, b] of parts) {
+        const top = cuts[a], h = cuts[b] - top, cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(h * K); const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); this.paint(g, svg, o, top, K);
+        const inside = (q) => q.y + q.h / 2 >= top && q.y + q.h / 2 < top + h, rel = (q) => ({ x: q.x / W, y: (q.y - top) / h, w: q.w / W, h: q.h / h });
+        const tags = made.names.slice(a, b).map((name, i) => ({ f: name ? parseFormToken(name) : null, y: rows[a + i].a })).filter((q) => q.f && !['X', 'UP'].includes(q.f.kind)).map((q) => ({ id: uid(), type: 'form', kind: q.f.kind, text: formLabel(q.f), x: 0.002, y: Math.max(0, (q.y - top) / h) }));
+        sheets.push({ id: uid(), asset: await addAsset(cv), crop: { x: 0, y: 0, w: 1, h: 1 }, clean: false, ink: 50, fresh: true, small: false, score: true, marks: [...marks.filter(inside).map((q) => ({ id: uid(), type: 'chord', text: q.text, sure: true, ...rel(q) })), ...tags], doubt: spots.filter(inside).map(rel) });
+      }
+      return { sheets, key: made.key, meter: made.meter, doubt: spots.length };
+    } finally { box.remove(); }
+  },
+  paint(g, svg, o, top, K) { // SVG를 그림으로 바로 바꾸면 앱 글꼴이 빠지므로 하나씩 옮겨 그린다
+    g.fillStyle = '#15161F'; g.textBaseline = 'alphabetic';
+    $$('path,text,rect', svg).forEach((e) => {
+      if (e.closest('.abcjs-chord,defs')) return; const m = e.getScreenCTM(); g.setTransform(m.a * K, m.b * K, m.c * K, m.d * K, (m.e - o.left) * K, (m.f - o.top - top) * K);
+      if (e.tagName === 'path') { const css = getComputedStyle(e), p = new Path2D(e.getAttribute('d')); if (css.fill !== 'none') g.fill(p); if (css.stroke !== 'none') { g.strokeStyle = '#15161F'; g.lineWidth = parseFloat(css.strokeWidth) || 1; g.stroke(p); } return; }
+      if (e.tagName !== 'text') return; const css = getComputedStyle(e); g.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`; const lines = $$('tspan', e); (lines.length ? lines : [e]).forEach((t) => { if (!t.textContent || !t.getNumberOfChars()) return; const at = t.getStartPositionOfChar(0); g.fillText(t.textContent, at.x, at.y); });
+    }); g.setTransform(1, 0, 0, 1, 0, 0);
   },
 };
 const REDO_SAY = { setup: '아직 준비 중입니다. 서버에 키를 넣으면 켜집니다.', key: '서버에 넣은 구글 키가 맞지 않습니다. 키를 다시 확인해 주세요.', limit: '잠깐 사이에 너무 많이 읽었습니다. 1분 뒤 다시 눌러 주세요.', day: '오늘 무료로 읽을 수 있는 횟수를 다 썼습니다. 오후 5시쯤 횟수가 다시 채워지면 다시 해 주세요.', blocked: '구글이 이 곡의 가사를 옮기지 못하게 막았습니다. 원본 악보를 그대로 쓰거나 ‘코드와 가사로 적기’에 직접 적어 주세요.', none: '악보에서 가사와 코드를 찾지 못했습니다. 더 크고 또렷한 그림으로 바꿔 다시 해 주세요.', long: '악보가 길어 한 번에 읽지 못했습니다. ‘악보 다듬기’에서 필요한 쪽만 남기고 다시 해 주세요.', big: '그림이 너무 커서 보내지 못했습니다. 쪽수를 줄여 다시 해 주세요.', login: '로그인이 풀렸습니다. 다시 로그인해 주세요.', net: '인터넷 연결이 끊겨 읽지 못했습니다. 다시 눌러 주세요.', read: '악보를 읽지 못했습니다. 잠시 뒤 다시 눌러 주세요.' };
@@ -3266,22 +3316,22 @@ const Sweep = {
   },
   stop() { this.old?.remove(); this.old = null; this.id = ''; },
 };
-const verOf = (s) => (s.other && !s.sheets.length ? 'redo' : crisp(s) ? 'crisp' : 'raw');
+const verOf = (s) => (s.other && (!s.sheets.length || s.sheets[0].score) ? 'redo' : crisp(s) ? 'crisp' : 'raw');
 function verSegs(s) { // 악보 한 장의 세 모습. 단추는 여기 한 곳에만 둔다
   if (!s.sheets.length && !s.other) return ''; Redo.check(); const now = verOf(s), busy = Redo.busy === s.id, can = s.other || (Cloud.me && Redo.ready && !Redo.busy && !Redo.full());
   const one = (k, t, tip, off) => `<button data-act="ver" data-k="${k}" aria-pressed="${k === now}" title="${tip}" ${off ? 'disabled' : ''}>${t}</button>`;
-  return `<div class="segs vers" role="group" aria-label="악보 모습">${one('raw', '원본', '받은 그림 그대로 봅니다')}${one('crisp', '선명하게', '종이는 희게, 흐린 음표와 글씨는 또렷하게 다듬습니다')}${one('redo', busy ? '읽는 중' : s.other ? '다시 그린 것' : '다시 그리기', can || busy ? '가사와 코드만 깨끗하게 다시 그립니다. 음표는 빠집니다' : redoWhy(), !can)}</div>`;
+  return `<div class="segs vers" role="group" aria-label="악보 모습">${one('raw', '원본', '받은 그림 그대로 봅니다')}${one('crisp', '선명하게', '종이는 희게, 흐린 음표와 글씨는 또렷하게 다듬습니다')}${one('redo', busy ? '읽는 중' : s.other ? '다시 그린 것' : '다시 그리기', can || busy ? (Redo.score ? '음표와 가사, 코드를 읽어 오선보를 새로 그립니다' : '가사와 코드만 깨끗하게 다시 그립니다. 음표는 빠집니다') : redoWhy(), !can)}</div>`;
 }
 const redoWhy = () => (!Cloud.me ? '로그인하면 다시 그릴 수도 있습니다.' : Redo.full() ? '오늘 다시 그리는 횟수를 다 썼습니다. 오후 5시쯤 다시 채워집니다.' : Redo.ready !== false ? '' : '다시 그리기는 아직 준비 중입니다.');
 // 악보를 새로 넣은 곡에만 한 번 묻는다. '이대로 좋아요'를 누르면 다시 나오지 않는다
 function drawAsk(s, off) {
   const el = $('.askbar', $('#stage')), busy = s && Redo.busy === s.id; el.hidden = off || !s || !(s.ask || busy) || !(s.sheets.length || s.other); if (el.hidden) return; const ok = '<button class="btn s" data-act="askok">이대로 좋아요</button>', why = redoWhy();
   const tick = `<span class="okmark ${Sweep.done === s.id ? 'okin' : ''}">${icon('check')}</span>`; if (Sweep.done === s.id) Sweep.done = '';
-  el.innerHTML = Sweep.id === s.id ? `<p><b>${verOf(s) === 'redo' ? '다시 그린 악보로 바꾸고 있습니다.' : '악보를 선명하게 다듬고 있습니다.'}</b></p>` : busy ? '<p><span class="dots"><i></i><i></i><i></i></span><b>악보를 읽고 있습니다.</b> 1분쯤 걸릴 수 있습니다. 다른 곡을 먼저 보셔도 됩니다.</p>'
-    : verOf(s) === 'redo' ? `<p>${tick}<b>다시 그렸습니다.</b> 틀린 글자가 있으면 고쳐 주세요.</p><button class="btn s go" data-act="chartopen">글자 고치기</button>${ok}`
+  el.innerHTML = Sweep.id === s.id ? `<p><b>${verOf(s) === 'redo' ? '다시 그린 악보로 바꾸고 있습니다.' : '악보를 선명하게 다듬고 있습니다.'}</b></p>` : busy ? `<p><span class="dots"><i></i><i></i><i></i></span><b>악보를 읽고 있습니다.</b> ${Redo.score ? '1~2분' : '1분쯤'} 걸릴 수 있습니다. 다른 곡을 먼저 보셔도 됩니다.</p>`
+    : verOf(s) === 'redo' ? (s.sheets.length ? `<p>${tick}<b>다시 그렸습니다.</b> ${s.sheets.some((x) => x.doubt?.length) ? '노란 마디는 원본과 맞춰 보세요. 인쇄에는 노란색이 나오지 않습니다.' : '원본과 한 번 맞춰 보세요.'}</p>${ok}` : `<p>${tick}<b>다시 그렸습니다.</b> 틀린 글자가 있으면 고쳐 주세요.</p><button class="btn s go" data-act="chartopen">글자 고치기</button>${ok}`)
     : s.other ? `<p><b>${crisp(s) ? '선명하게 다듬은 악보' : '원본 악보'}입니다.</b> 위에서 다시 그린 것과 바꿔 볼 수 있습니다.</p>${ok}`
     : why || Redo.ready === null ? `<p>${tick}<b>악보를 선명하게 다듬었습니다.</b> ${why}</p>${ok}`
-    : `<p>${tick}<b>깔끔해졌습니다. 마음에 안 드세요?</b> 다시 그리면 음표는 빠지고 가사와 코드만 남습니다.</p><button class="btn s go" data-act="redo" ${Redo.busy ? 'disabled' : ''}>다시 그리기</button>${ok}`;
+    : `<p>${tick}<b>깔끔해졌습니다. 마음에 안 드세요?</b> ${Redo.score ? '음표와 가사, 코드를 읽어 오선보를 새로 그려 드립니다.' : '다시 그리면 음표는 빠지고 가사와 코드만 남습니다.'}</p><button class="btn s go" data-act="redo" ${Redo.busy ? 'disabled' : ''}>다시 그리기</button>${ok}`;
 }
 const crisp = (s) => s.sheets.length > 0 && s.sheets.every((x) => x.clean);
 function sheetTab(s) {
@@ -3947,7 +3997,7 @@ async function importFiles(files, target, quiet = false, swap = false) { // quie
   }
   // 곡을 고른 상태면 그 곡에, 아니면 파일 이름과 같은 곡에 넣는다. 이름으로 알 수 없으면 한 번만 물어본다.
   let last = null, count = 0, made = 0; const ask = [];
-  const put = (s, sheets) => { if (s.other) { if (!s.sheets.length) Redo.swap(s); s.chart = swap ? '' : s.chart; if (swap) { s.chartKey = ''; s.other = null; } } if (swap) { s.sheets = []; s.sheetKey = ''; swap = false; } s.sheets.push(...sheets); s.ask = true; Sweep.fresh.add(s.id); last = s; count += sheets.reduce((n, x) => n + x.marks.length, 0); if (!s.sheetKey) { const g = guessKey(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'chord').map((m) => m.text))); if (g) s.sheetKey = g.key; } if (!s.key && s.sheetKey) s.key = s.origKey || s.sheetKey; formFromMarks(s); };
+  const put = (s, sheets) => { if (s.other) { if (verOf(s) === 'redo') Redo.swap(s); s.chart = swap ? '' : s.chart; if (swap) { s.chartKey = ''; s.other = null; } } if (swap) { s.sheets = []; s.sheetKey = ''; swap = false; } s.sheets.push(...sheets); s.ask = true; Sweep.fresh.add(s.id); last = s; count += sheets.reduce((n, x) => n + x.marks.length, 0); if (!s.sheetKey) { const g = guessKey(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'chord').map((m) => m.text))); if (g) s.sheetKey = g.key; } if (!s.key && s.sheetKey) s.key = s.origKey || s.sheetKey; formFromMarks(s); };
   if (got.length) edit((c) => {
     got.sort((a, b) => a.f.name.localeCompare(b.f.name, 'ko', { numeric: true })).forEach(({ f, sheets }) => {
       const title = nameTitle(f.name), base = plain(title).replace(/\d+$/, ''), n = sheetName(f.name), named = c.songs.filter((x) => plain(x.title));
@@ -4391,8 +4441,8 @@ const A = {
   chartopen: () => { if (S.big) { S.fit = 'page'; S.scale = 1; } S.fold = S.big = false; S.tab = 'sheet'; S.open.add('chart'); if (innerWidth < 821) S.view = 'panel'; drawHeader(); drawPanel('#chart'); $('#chart')?.scrollIntoView({ block: 'center' }); },
   door: () => Cloud.dialog(), account: () => Cloud.dialog(), role: () => { dlg().close(); doorOpen('role'); }, login: () => { dlg().close(); doorOpen('login'); }, logout: (el) => Cloud.leave(el.dataset.sure === '1'), moveup: () => Cloud.move(true), moveno: () => Cloud.move(false),
   ver: (el) => { const s = song(), k = el.dataset.k, now = verOf(s); if (k === now) return; if (k === 'redo' && !s.other) { Redo.start(s); return; } const old = k === 'raw' ? null : Sweep.shot(); Sweep.stop(); // 원본, 선명하게, 다시 그린 것 가운데 하나를 고른다. 어느 것도 지우지 않는다
-    edit(() => { if (k === 'redo' ? s.sheets.length : now === 'redo') Redo.swap(s); if (k !== 'redo') { s.sheets.forEach((x) => { x.clean = k === 'crisp'; }); if (k === 'raw') s.mono = false; } }); S.page = pageOf(song().id); drawStage(); if (old) Sweep.play(old); },
-  redo: () => Redo.start(song()), redotake: () => Redo.take(), askok: () => edit(() => { song().ask = false; }), redoleft: (el) => { $('.redocmp', dlg()).dataset.left = el.dataset.k; $$('.redocmp figcaption button', dlg()).forEach((b) => b.setAttribute('aria-pressed', b === el)); },
+    edit(() => { if (k === 'redo' || now === 'redo') Redo.swap(s); if (k !== 'redo') { s.sheets.forEach((x) => { x.clean = k === 'crisp'; }); if (k === 'raw') s.mono = false; } }); S.page = pageOf(song().id); drawStage(); if (old) Sweep.play(old); },
+  redo: () => Redo.start(song()), redokind: (el) => { dlg().close(); Redo.start(songById(Redo.got.id), el.dataset.k); }, redotake: () => Redo.take(), askok: () => edit(() => { song().ask = false; }), redoleft: (el) => { $('.redocmp', dlg()).dataset.left = el.dataset.k; $$('.redocmp figcaption button', dlg()).forEach((b) => b.setAttribute('aria-pressed', b === el)); },
   mono: () => edit(() => { const s = song(); s.mono = !s.mono; if (s.mono) s.sheets.forEach((x) => { x.clean = true; }); }), // 악보 원본은 두고 보이는 모양만 바꾼다
   tool: (el) => { const k = el.dataset.k, s = song(); closePop(); if (S.conti.hide.includes(k)) { edit((c) => { c.hide = c.hide.filter((x) => x !== k); }); toast('PDF에서 빼 두었던 표시를 다시 켰습니다.'); } if (S.tool?.type === k) S.tool = null; else { S.tool = { type: k }; if (k === 'form') { const used = new Set(s.sheets.flatMap((x) => x.marks.filter((m) => m.type === 'form').map((m) => m.text))), list = formChoices(s); S.tool.f = list.find((f) => !used.has(formLabel(f))) || list[0]; } } if (innerWidth < 821) { S.view = 'stage'; drawHeader(); } drawStage(); }, toolname: (el) => { S.tool.f = formChoices(song())[+el.dataset.i]; closePop(); drawStage(); },
   formadd: (el) => { const list = song().form, f = parseFormToken(el.dataset.k); if (BAR_KINDS.includes(f.kind)) f.bars = list.findLast((x) => x.kind === f.kind && x.bars)?.bars || 4; pickForm(list.length); edit(() => song().form.push(f)); }, // 마디 수는 4마디에서 시작하고, 같은 구간을 또 넣으면 앞에서 적은 수를 따른다
