@@ -1,0 +1,59 @@
+// 워십 노트: 악보 이미지 찾기
+// 앱은 이 함수만 부른다. 검색 키는 Supabase의 Edge Function 비밀값에만 두고 코드에는 적지 않는다.
+//   NAVER_KEY_ID, NAVER_KEY : 네이버 클라우드 NAVER API HUB의 Client ID, Client Secret
+// 검색 회사를 바꿀 때는 search 하나만 고치면 된다. 돌려주는 모양은 { items: [{ title, link, thumb, w, h }], more }.
+//
+// POST { q, start }   -> 검색 결과. 그림마다 표(t)를 붙인다.
+// POST { link, t }    -> 고른 그림 한 장. 이 함수가 찾아 준 그림만(표가 맞을 때만) 대신 받아 온다.
+
+const env = (k: string) => Deno.env.get(k) || '';
+const PAGE = 30, MAX = 15 * 1024 * 1024, HOUR = 3600_000;
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+const say = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
+
+async function search(q: string, start: number) {
+  const u = new URL('https://naverapihub.apigw.ntruss.com/search/v1/image');
+  for (const [k, v] of Object.entries({ query: q, display: PAGE, start, sort: 'sim', filter: 'large', format: 'json' })) u.searchParams.set(k, String(v));
+  const r = await fetch(u, { headers: { 'X-NCP-APIGW-API-KEY-ID': env('NAVER_KEY_ID'), 'X-NCP-APIGW-API-KEY': env('NAVER_KEY') }, signal: AbortSignal.timeout(10000) });
+  if (!r.ok) { console.error('naver', r.status, (await r.text()).slice(0, 300)); throw Object.assign(new Error('search'), { code: r.status === 429 ? 'limit' : r.status === 401 || r.status === 403 ? 'key' : 'search' }); }
+  const d = await r.json(), items = (d.items || []).map((x: Record<string, string>) => ({ title: plain(x.title), link: x.link, thumb: x.thumbnail, w: +x.sizewidth || 0, h: +x.sizeheight || 0 }));
+  return { items, more: start + PAGE <= Math.min(1000, d.total || 0) };
+}
+const plain = (t = '') => t.replace(/<[^>]*>/g, '').replace(/&(lt|gt|quot|#39|amp);/g, (_, k) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' } as Record<string, string>)[k]);
+
+// 로그인한 사람만 쓴다
+async function who(req: Request) {
+  const auth = req.headers.get('authorization') || ''; if (!/^Bearer ./.test(auth)) return '';
+  const r = await fetch(`${env('SUPABASE_URL')}/auth/v1/user`, { headers: { Authorization: auth, apikey: req.headers.get('apikey') || env('SUPABASE_ANON_KEY') }, signal: AbortSignal.timeout(8000) });
+  return r.ok ? String((await r.json()).id || '') : '';
+}
+// 표: 누가, 어느 그림을, 언제까지 받을 수 있는지. 아무 주소나 대신 받아 주는 통로가 되지 않게 한다
+async function stamp(uid: string, link: string, till: number) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(`sheet-search:${env('NAVER_KEY')}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${uid}\n${till}\n${link}`))); return `${till}.${[...sig].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+function open(link: string) { // 바깥 웹 주소만 연다. 숫자 주소와 안쪽 이름은 열지 않는다
+  const u = new URL(link), h = u.hostname; if (!/^https?:$/.test(u.protocol) || u.port || u.username || !/\.[a-z][a-z0-9-]*$/i.test(h) || /(^|\.)(localhost|local|internal|localdomain)$/i.test(h)) throw new Error('address'); return u;
+}
+async function picture(link: string) {
+  let u = open(link), r: Response; const signal = AbortSignal.timeout(20000);
+  for (let n = 0; ; n += 1) { r = await fetch(u, { redirect: 'manual', signal, headers: { Accept: 'image/*' } }); const to = r.headers.get('location'); if (r.status < 300 || r.status > 399 || !to) break; await r.body?.cancel(); if (n > 2) throw new Error('redirect'); u = open(new URL(to, u).href); }
+  const type = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  if (!r.ok || !r.body || !/^image\/(png|jpe?g|webp|gif|bmp)$/.test(type)) { await r.body?.cancel(); throw new Error(`picture ${r.status} ${type}`); }
+  const parts: Uint8Array[] = []; let size = 0; for await (const p of r.body as unknown as AsyncIterable<Uint8Array>) { size += p.length; if (size > MAX) throw new Error('too big'); parts.push(p); }
+  return new Response(new Blob(parts as BlobPart[]), { headers: { ...CORS, 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS }); if (req.method !== 'POST') return say(405, { error: 'method' });
+  try {
+    const uid = await who(req); if (!uid) return say(401, { error: 'login' }); if (!env('NAVER_KEY_ID') || !env('NAVER_KEY')) return say(503, { error: 'setup' });
+    const b = await req.json().catch(() => ({}));
+    if (typeof b.link === 'string') {
+      const till = parseInt(b.t, 10); if (!(till > Date.now()) || b.t !== await stamp(uid, b.link, till)) return say(403, { error: 'old' });
+      try { return await picture(b.link); } catch (e) { console.error(String(e)); return say(422, { error: 'picture' }); }
+    }
+    const q = String(b.q || '').trim().slice(0, 100), start = Math.min(1000, Math.max(1, Math.floor(+b.start) || 1)); if (!q) return say(400, { error: 'empty' });
+    const got = await search(q, start), till = Date.now() + 2 * HOUR; for (const x of got.items) x.t = await stamp(uid, x.link, till); return say(200, got);
+  } catch (e) { console.error(String(e)); return say(502, { error: (e as { code?: string }).code || 'search' }); }
+});
