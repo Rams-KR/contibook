@@ -2295,7 +2295,7 @@ function markRect(block, m) {
   const c = cropOf(block.sheet), r = block.rect;
   return { x: r.x + (m.x - c.x) / c.w * r.w, y: r.y + (m.y - c.y) / c.h * r.h, w: (m.w || 0) / c.w * r.w, h: (m.h || 0) / c.h * r.h };
 }
-const TAG = 11;
+const TAG = 11, TAG_FS = 13; // TAG는 저장된 이름표 자리를 재는 기준, TAG_FS는 보이는 글자 크기. 커진 만큼 위로 늘어나 밑의 악보를 덮지 않는다
 /* 큐와 메모를 처음 놓을 때만 가까운 빈칸을 찾아 준다. 악보 그림과 표시를 작게 그려 보고 검은 점이 없는 칸을 고른다.
    그 뒤로 끌어 옮기면 사람이 놓은 자리 그대로다. 가까이에 빈칸이 없으면 누른 자리에 놓는다 */
 const CueSpot = {
@@ -2316,7 +2316,7 @@ const CueSpot = {
 };
 function markBox(g, block, m, song, view) { // 화면에서 잡을 수 있는 자리
   const r = markRect(block, m);
-  if (m.type === 'form') { useFont(g, TAG, 700); return { ...r, w: Math.max(TAG * 1.8, g.measureText(m.text).width + TAG), h: TAG * 1.65 }; }
+  if (m.type === 'form') { useFont(g, TAG_FS, 700); return { ...r, y: r.y - (TAG_FS - TAG) * 1.65, w: Math.max(TAG_FS * 1.8, g.measureText(m.text).width + TAG_FS), h: TAG_FS * 1.65 }; }
   if (m.type === 'cue') { useFont(g, CUE_FS, 650); return { ...r, w: g.measureText(m.text || '큐').width + CUE_PAD * 2, h: CUE_H }; }
   if (m.type === 'memo') { useFont(g, 10, 600); return { ...r, w: g.measureText(m.text).width + 8, h: 13 }; }
   if (m.type === 'chord' && r.h) { useFont(g, chordSize(block), 700); return { ...r, w: Math.max(r.w, chordShown(song, m, view, block.sheet.fresh).draw ? chordWidth(g, chordShown(song, m, view).text, chordSize(block)) : 0) }; }
@@ -2346,7 +2346,7 @@ function drawMarks(g, block, song, view) {
   });
   marks.forEach((m) => { if (HIDE.has(m.type)) return;
     const b = markBox(g, block, m, song, view);
-    if (m.type === 'form') drawLabel(g, m.kind, m.text, b.x, b.y, b.w, b.h, TAG);
+    if (m.type === 'form') drawLabel(g, m.kind, m.text, b.x, b.y, b.w, b.h, TAG_FS);
     if (m.type === 'cue') { g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, b.h / 2); g.fillStyle = song.mono ? PAPER : CUE_BG; g.fill(); g.strokeStyle = song.mono ? INK : CUE_LINE; g.lineWidth = 0.9; g.stroke(); g.fillStyle = song.mono ? INK : CUE_INK; useFont(g, CUE_FS, 650); g.fillText(m.text, b.x + CUE_PAD, b.y + b.h / 2 + CUE_FS * 0.352); }
     if (m.type === 'memo') { g.globalCompositeOperation = 'multiply'; g.fillStyle = MEMO; g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, 4); g.fill(); g.globalCompositeOperation = 'source-over'; g.fillStyle = INK; useFont(g, 10, 600); g.fillText(m.text, b.x + 4, b.y + 10); } // 형광펜처럼 비쳐서 밑의 음표가 가려지지 않는다
   });
@@ -2786,7 +2786,7 @@ function dragDraft(e, tapped) {
 function followTool(e) { // 고른 도구가 마우스를 따라다닌다
   let el = $('.carry'); const s = song(), t = S.tool?.type, p = t && t !== 'white' && !Draft && (e.pointerType === 'pen' || (e.pointerType === 'mouse' && !e.buttons)) && document.elementFromPoint(e.clientX, e.clientY)?.closest('.over') && !e.target.closest('.hit') ? pointAt(e) : null; if (!p) { el?.remove(); return; }
   if (!el) { el = document.createElement('div'); $('.over').append(el); } const m = newMark(p, s), r = markBox(measure, p.b, m, s, viewFor(PAGES[S.page], view())), k = stageScale(); el.className = `carry ${t === 'cue' ? 'cuetag' : t}`; el.textContent = m.text || { chord: '코드', cue: '큐', memo: '메모' }[t];
-  el.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${Math.max(16, r.h * k)}px;${m.text ? `width:${r.w * k}px;` : ''}${t === 'cue' ? `width:auto;height:${r.h * k}px;font-size:${CUE_FS * k}px;padding:0 ${CUE_PAD * k}px;border-radius:99px` : t === 'memo' ? `height:${r.h * k}px;font-size:${10 * k}px;padding:0 ${4 * k}px` : ''}`;
+  el.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${Math.max(16, r.h * k)}px;${m.text ? `width:${r.w * k}px;` : ''}${t === 'cue' ? `width:auto;height:${r.h * k}px;font-size:${CUE_FS * k}px;padding:0 ${CUE_PAD * k}px;border-radius:99px` : t === 'memo' ? `height:${r.h * k}px;font-size:${10 * k}px;padding:0 ${4 * k}px` : t === 'form' ? `font-size:${TAG_FS * k}px` : ''}`;
 }
 addEventListener('pointermove', followTool);
 /* 애플 펜슬: 손가락과 달리 누르자마자 끌린다. 펜으로 표시하는 동안에는 화면을 넘기지 않고, 그때 닿는 손바닥은 못 본 척한다 */
