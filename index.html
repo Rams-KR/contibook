@@ -469,6 +469,10 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 @media(min-width:841px) and (min-height:640px){#door[data-step=home]{overflow:hidden}#door[data-step=home] .cast{--h:clamp(400px,calc((100dvh - max(84px,10dvh) - min(17.2dvh,152px) - 250px)*1.62),760px);margin-bottom:calc(var(--h)*-.42)}#door[data-step=home] .cast button{width:calc(var(--h)*.56)}}
 .doubt{position:absolute;border-radius:6px;background:rgba(255,214,90,.34);pointer-events:none}
 .backs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.backs button{display:grid;gap:6px;justify-items:center;font-size:13px;font-weight:600;color:var(--sub)}.backs img,.backs i{display:block;width:100%;aspect-ratio:1/1.414;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.backs [aria-pressed=true]{color:var(--now)}.backs [aria-pressed=true] :is(img,i){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--now)}
+.artnew{display:grid!important;place-items:center;background:var(--now-soft);color:var(--now)}.artnew .ic{width:26px;height:26px}.backs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.artd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.artv{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--soft);aspect-ratio:595/842;max-height:calc(100dvh - 170px);justify-self:center}.artv canvas{display:block;width:100%;height:100%;transition:opacity .3s}.artv p{position:absolute;inset:auto 0 0;margin:0;padding:14px;text-align:center;font-weight:600;color:var(--ink)}.artv p:empty{display:none}.artd.busy .artv canvas{opacity:.35}.artd.busy .artv:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--now);transform-origin:left;animation:artwait 11s cubic-bezier(.2,.7,.3,1) both}@keyframes artwait{from{transform:scaleX(0)}to{transform:scaleX(.94)}}
+.arto .f>span{display:block;margin-bottom:8px;font-size:13px;font-weight:500;color:var(--sub)}.arto>.f{margin-top:18px}.arto>.f:first-child{margin-top:0}.artl .row{gap:8px}.artl>.f{display:block;margin-top:18px}.artl button{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.artl img{display:block;width:52px;aspect-ratio:1/1.414;object-fit:cover}.artl [aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--now)}.artb{margin-top:22px}.artb .row{gap:8px}
+@media(max-width:700px){.artd{display:flex;flex-direction:column;align-items:stretch;gap:0}.artv{align-self:center;height:38dvh;margin-bottom:18px}.arto{display:contents}.artv{order:-2}.artl{order:-1}.artl:not(:empty){margin-bottom:18px}.artl>.f{margin-top:0}.artl img{width:44px}.artb{position:sticky;bottom:0;margin:18px -28px -28px;padding:12px 28px 18px;background:var(--white)}.artb .btn{flex:1}}@media(prefers-reduced-motion:reduce){.artd.busy .artv:after{animation:none}}
 /* 악보 편집 도구 막대와 놓는 중인 표시 */
 .toolbox{position:absolute;left:14px;top:6px;z-index:5;display:grid;gap:3px;padding:5px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 26px -12px rgba(40,38,90,.28)}.toolbox[hidden]{display:none}
 .toolbox button{display:grid;justify-items:center;align-content:center;gap:3px;width:52px;height:52px;border-radius:12px;color:var(--sub);font-size:11.5px;font-weight:600}.toolbox button:hover{background:var(--soft);color:var(--ink)}.toolbox button[aria-pressed=true]{background:var(--now);color:#fff}.toolbox .ic{width:20px;height:20px}
@@ -2006,9 +2010,9 @@ const upcoming = () => { const today = isoDay(new Date()); return S.contis.filte
 
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function nextSunday() { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return isoDay(d); }
-const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', back: 'cover-01', pale: false, begun: false, hide: [], photos: [], songs: [], made: Date.now(), updated: 0 });
+const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', back: 'cover-01', pale: false, begun: false, hide: [], photos: [], arts: [], songs: [], made: Date.now(), updated: 0 });
 const newSong = (title = '') => ({ id: uid(), title, artist: '', link: '', origKey: '', sheetKey: '', key: '', origBpm: '', bpm: '', meter: '4/4', form: [], note: '', memo: '', sheets: [], chart: '', chartKey: '', slot: '', cues: [], upSheet: false, out: false, doubt: [], auto: false, join: '', part: '', via: '' });
-const assetIds = (c) => new Set([...c.songs.flatMap((s) => [...s.sheets, ...(s.other?.sheets || [])].flatMap((x) => [x.asset, x.alt?.asset])), c.logo, ...(c.photos || [])].filter(Boolean));
+const assetIds = (c) => new Set([...c.songs.flatMap((s) => [...s.sheets, ...(s.other?.sheets || [])].flatMap((x) => [x.asset, x.alt?.asset])), c.logo, ...(c.photos || []), ...(c.arts || []).map((a) => a.id)].filter(Boolean));
 // 곡 앞에 붙는 순번. ‘예배부름’처럼 순서 이름을 붙인 곡은 번호를 세지 않는다.
 // 앞 곡에서 바로 이어 부르는 곡(join에 앞 곡 id가 있고 정말 바로 뒤에 있을 때)은 번호를 세지 않고 + 로 적는다. 끌어서 떼어 놓으면 저절로 풀린다
 const inSet = (c) => c.songs.filter((s) => !s.out), joined = (c, s) => { const l = inSet(c), i = l.indexOf(s); return i > 0 && !!s.join && s.join === l[i - 1].id; };
@@ -2017,7 +2021,7 @@ function songNumbers(c) { let n = 0; return new Map(inSet(c).map((s) => [s.id, j
 // 예전 파일이나 손으로 고친 파일도 열리도록 빠진 칸을 채운다
 function fixConti(c) {
   if (!c || !Array.isArray(c.songs)) throw new Error('콘티 파일이 아닙니다');
-  const out = { ...newConti(), ...c, photos: Array.isArray(c.photos) ? c.photos : [], hide: Array.isArray(c.hide) ? c.hide : [], back: c.back || '', begun: c.begun ?? c.songs.length > 0 }; // 표지 배경은 새 콘티에만 처음부터 넣는다. 예전 콘티에는 begun이 없다. 곡이 있으면 이미 시작한 콘티다
+  const out = { ...newConti(), ...c, photos: Array.isArray(c.photos) ? c.photos : [], arts: (Array.isArray(c.arts) ? c.arts : []).filter((a) => a?.id), hide: Array.isArray(c.hide) ? c.hide : [], back: c.back || '', begun: c.begun ?? c.songs.length > 0 }; // 표지 배경은 새 콘티에만 처음부터 넣는다. 예전 콘티에는 begun이 없다. 곡이 있으면 이미 시작한 콘티다
   out.songs = c.songs.map((s) => ({ ...newSong(), ...s, origBpm: s.origBpm ?? (s.auto ? s.bpm || '' : ''), form: Array.isArray(s.form) ? s.form.filter((f) => FORM_KINDS[f.kind]).map((f) => (BAR_KINDS.includes(f.kind) && f.n ? { ...f, n: '', bars: +f.n } : f)) : [], cues: (Array.isArray(s.cues) ? s.cues : []).filter((q) => Number.isFinite(q?.t)), sheets: (Array.isArray(s.sheets) ? s.sheets : []).map((x) => ({ crop: { x: 0, y: 0, w: 1, h: 1 }, clean: true, ink: 50, ...x, marks: (x.marks || []).map((m) => (m.type === 'cue' && cueName(m.text) !== m.text ? { ...m, text: cueName(m.text) } : m)) })) }));
   out.songs.forEach((s) => { delete s.mono; }); // 흑백은 2026-12-31에 뺐다
   return out;
@@ -2074,11 +2078,12 @@ function seaOf(key) {
 
 /* 표지 배경 그림: assets/covers에 넣고 이 목록에 한 줄 더하면 고를 수 있다. 아래 40%에는 인물과 풍경이 있으므로 글은 모두 그 위에 둔다 */
 const BACKS = [{ id: 'cover-01', name: '새벽 하늘' }];
+const artId = (c) => (c.back?.startsWith('art:') ? c.back.slice(4) : ''); // AI로 그린 표지. 그림은 악보처럼 내 보관함에 둔다
 const Backs = {
-  got: new Map(), url: (id) => `assets/covers/${id}.webp`, of: (c) => BACKS.find((b) => b.id === c.back) || null,
+  got: new Map(), url: (id) => `assets/covers/${id}.webp`, of: (c) => BACKS.find((b) => b.id === c.back) || (artId(c) ? { id: c.back } : null),
   load(id) { if (!this.got.has(id)) { const one = { img: null }; one.done = loadImage(this.url(id)).then((img) => { one.img = img; if (S.conti?.back === id && S.at === 'work') drawStage(); }).catch((e) => { console.error(e); this.got.delete(id); }); this.got.set(id, one); } return this.got.get(id).done; },
-  async ready(c) { const b = this.of(c); if (b) await this.load(b.id); return !b || !!this.got.get(b.id)?.img; },
-  img(c) { return this.got.get(c.back)?.img || null; },
+  async ready(c) { const b = this.of(c), art = artId(c); if (art) { if (!Assets.has(art)) { const a = await Cloud.asset(art).catch(() => null); if (a) Assets.set(art, { ...a, img: await loadImage(a.url) }); } return Assets.has(art); } if (b) await this.load(b.id); return !b || !!this.got.get(b.id)?.img; },
+  img(c) { return Assets.get(artId(c))?.img || this.got.get(c.back)?.img || null; },
 };
 const BACK = { top: 0.78, from: 250, to: 500, look: { gold: '#FFE7C2', line: 'rgba(255,232,196,.75)', text: '#FFFFFF', big: ['#FFFFFF', '#FFF1DA'], bg: '#1D2238', key: 'ink' } };
 // 표지의 글은 자간을 조금 벌린다. 줄을 나눌 때도 같은 자간으로 잰다
@@ -2094,7 +2099,7 @@ const mentStep = (l, size) => size * (l.t ? (size > 15 ? 1.95 : 1.8) : 0.72);
 const mentTall = (lines, size) => lines.reduce((h, l) => h + mentStep(l, size), 0);
 // 첫 장에 멘트를 되도록 다 담는다. 글이 길면 글자를 줄이고, 그래도 넘치면 다음 장으로 잇는다
 function coverPages(conti) {
-  if (Backs.of(conti)) return backPages(conti);
+  if (Backs.of(conti)) return artId(conti) ? bold(backPages)(conti) : backPages(conti);
   const n = setSongs(conti).length, ment = conti.ment.trim(), rh = n ? Math.min(38.4, Math.max(24, 330 / n)) : 0, list = COVER.bottom - n * rh, photo = conti.photos.length ? COVER.photo + 22 : 0, room = list - (n ? 40 : 0) - photo - COVER.ment, W = COVER.right - COVER.left;
   let size = 17, lines = []; const fit = (v) => { size = v; lines = ment ? mentLines(measure, conti.ment, W, size) : []; return mentTall(lines, size) <= room; };
   while ((!fit(size) || mentTall(lines, size) > 165) && size > 14) size -= 0.5; while (!fit(size) && size > 12) size -= 0.5;
@@ -2122,6 +2127,42 @@ function drawBackCover(g, conti, page) {
   if (page.lines.length) drawMent(g, { ...conti, pale: false }, page, BACK.from + page.size * 0.6, f); if (conti.photos.length) { shade(false); drawPics(g, conti, page.pics, 64, f); shade(true); } if (page.rh) drawSetList(g, conti, page, f);
   shade(false); drawLogo(g, conti, PW - 28, 44, 18);
 }
+/* AI로 그린 표지: 글자 자리는 고정하고, 어떤 그림이 와도 읽히게 앱이 맞춘다.
+   글이 놓일 칸마다 밝은 쪽과 어두운 쪽을 재서 흰 글씨와 짙은 글씨 가운데 덜 가려도 되는 쪽을 고르고, 모자란 만큼만 가림막을 깐다 */
+const ART = { zones: [[30, 54, 5.2], [80, 150, 3.4], [174, 222, 5.2]], light: { gold: '#FFF0D2', line: 'rgba(255,255,255,.5)', text: '#FFFFFF' }, dark: { gold: '#1E2344', line: 'rgba(24,28,56,.38)', text: '#14172B' } }, artSeen = new WeakMap();
+function artGrid(img) { // 표지에 놓인 모습 그대로 줄인 밝기 표. 60×85칸
+  let o = artSeen.get(img); if (o) return o; const W = 60, H = 85, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true }), w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, z = Math.max(W / w, H / h); g.imageSmoothingQuality = 'high'; g.drawImage(img, (W - w * z) / 2, (H - h * z) / 2, w * z, h * z);
+  const d = g.getImageData(0, 0, W, H).data, v = new Float32Array(W * H), sum = [0, 0, 0]; for (let i = 0; i < v.length; i += 1) { const p = i * 4; v[i] = grayOf(0.2126 * toLinear(d[p] / 255) + 0.7152 * toLinear(d[p + 1] / 255) + 0.0722 * toLinear(d[p + 2] / 255)); if (i < W * 50) for (let k = 0; k < 3; k += 1) sum[k] += d[p + k] / (W * 50); }
+  o = { W, H, v, sum, cv }; artSeen.set(img, o); return o;
+}
+const toLinear = (x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4), grayOf = (x) => (x <= 0.0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055);
+function artLook(img, end) {
+  const { W, H, v, sum } = artGrid(img), top = Math.max(...sum, 1), zones = [...ART.zones, [240, end, 6.2]], one = (dark) => { // 가림막 색은 그림의 하늘색에서 뽑아 덧칠한 티가 나지 않게 한다
+    const veil = sum.map((x) => Math.round(dark ? 255 - (255 - x) * 0.12 : (x / top) * 38)), base = grayOf(veil.reduce((s, x, i) => s + toLinear(x / 255) * [0.2126, 0.7152, 0.0722][i], 0)), ink = dark ? 0.012 : 1;
+    const need = zones.map(([y0, y1, min]) => { const px = [], a = Math.floor((y0 / PH) * H), b = Math.min(H, Math.ceil((y1 / PH) * H)); for (let y = a; y < b; y += 1) for (let x = 9; x < W - 9; x += 1) px.push(v[y * W + x]); px.sort((p, q) => p - q); const far = px[Math.floor(px.length * (dark ? 0.04 : 0.96))]; for (let s = 0; s < 0.94; s += 0.02) { const L = toLinear(far * (1 - s) + base * s); if ((dark ? (L + 0.05) / (ink + 0.05) : 1.05 / (L + 0.05)) >= min) return s; } return 0.94; });
+    return { dark, veil, need, cost: need.reduce((s, x) => s + x, 0) + Math.max(...need) };
+  }, a = one(false), b = one(true), best = b.cost < a.cost - 0.05 ? b : a;
+  let rough = 0, n = 0; for (let y = 3; y < Math.min(H - 1, (end / PH) * H); y += 1) for (let x = 9; x < W - 9; x += 1) { rough += Math.abs(v[y * W + x] - v[y * W + x + 1]) + Math.abs(v[y * W + x] - v[(y + 1) * W + x]); n += 2; } return { ...best, rough: rough / n, zones };
+}
+function drawArtCover(g, conti, page) {
+  const img = Backs.img(conti), k = g.getTransform().a, end = Math.max(300, page.list + page.rh * setSongs(conti).length), look = img ? artLook(img, end) : { dark: false, veil: [22, 28, 52], need: [0, 0, 0, 0], rough: 0, zones: [...ART.zones, [240, end]] }, f = ART[look.dark ? 'dark' : 'light'], ink = (a) => `rgba(${look.veil},${a})`;
+  g.fillStyle = look.dark ? '#F4F2EE' : `rgb(${look.veil})`; g.fillRect(0, 0, PW, PH);
+  if (img) { const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height, z = Math.max(PW / w0, PH / h0); g.drawImage(img, (PW - w0 * z) / 2, (PH - h0 * z) / 2, w0 * z, h0 * z); }
+  if (look.rough > 0.022) { // 글 뒤가 어수선하면 흐리게 편다. 줄였다 키우는 방식이라 사파리에서도 같다
+    const s = document.createElement('canvas'), m = document.createElement('canvas'); s.width = 20; s.height = 28; s.getContext('2d').drawImage(artGrid(img).cv, 0, 0, 20, 28); m.width = 298; m.height = 421; const q = m.getContext('2d'), e = q.createLinearGradient(0, 0, 0, ((end + 90) / PH) * 421); q.imageSmoothingQuality = 'high'; q.drawImage(s, 0, 0, 298, 421); e.addColorStop(0, 'rgba(0,0,0,.9)'); e.addColorStop(end / (end + 90), 'rgba(0,0,0,.9)'); e.addColorStop(1, 'rgba(0,0,0,0)'); q.globalCompositeOperation = 'destination-in'; q.fillStyle = e; q.fillRect(0, 0, 298, 421); g.drawImage(m, 0, 0, PW, PH);
+  }
+  const q = g.createLinearGradient(0, 0, 0, end + 120), at = (y) => Math.min(1, y / (end + 120)); look.zones.forEach(([y0, y1], i) => { q.addColorStop(at(y0), ink(look.need[i])); q.addColorStop(at(y1), ink(look.need[i])); }); q.addColorStop(1, ink(0)); g.fillStyle = q; g.fillRect(0, 0, PW, end + 120);
+  const shade = (on) => { g.shadowColor = on && !look.dark ? 'rgba(0,0,0,.28)' : 'transparent'; g.shadowBlur = on ? 4 * k : 0; g.shadowOffsetY = on ? 0.6 * k : 0; }; shade(true); drawArtTop(g, conti, f);
+  if (page.lines.length) drawMent(g, { ...conti, pale: look.dark }, page, BACK.from + page.size * 0.6, f); if (conti.photos.length) { shade(false); drawPics(g, conti, page.pics, 64, f); shade(true); } if (page.rh) drawSetList(g, conti, page, f);
+  shade(false); drawLogo(g, conti, PW - 28, 44, 18);
+}
+function drawArtTop(g, conti, f) { // 굵은 산세리프. 날짜를 가장 크게, 예배 이름은 그 아래
+  const { mid } = COVER, d = new Date(`${conti.date}T12:00:00`), ok = !Number.isNaN(+d), tint = tintOf(conti), service = conti.service || (ok ? shelfName(conti) : ''); g.textAlign = 'center'; g.fillStyle = f.gold; drawCaps(g, 'WORSHIP LEADER’S CONTI BOOK', mid, 46, 8.6, 3.2, 560); g.textAlign = 'left'; g.fillStyle = f.text;
+  if (ok) { const run = (draw, x) => { for (const [t, s, w, gap, sp] of [[`${d.getMonth() + 1}`, 86, 740, 4, -3], ['월', 54, 640, 16, 0], [`${d.getDate()}`, 86, 740, 4, -3], ['일', 54, 640, 0, 0]]) { useSerif(g, s, w); g.letterSpacing = `${sp}px`; if (draw) g.fillText(t, x, 146); x += g.measureText(t).width + gap; } g.letterSpacing = '0px'; return x; }; run(true, mid - run(false, 0) / 2); }
+  else { let s = 46; useSerif(g, s, 700); const t = shelfName(conti); while (s > 22 && g.measureText(t).width > 460) { s -= 1; useSerif(g, s, 700); } g.textAlign = 'center'; g.fillText(fitText(g, t, 460), mid, 140); }
+  g.textAlign = 'center'; if (service) { let s = 19; useSerif(g, s, 620); while (s > 12 && g.measureText(service).width > 420) { s -= 0.5; useSerif(g, s, 620); } g.letterSpacing = '0.3px'; g.fillText(fitText(g, service, 420), mid, 193); g.letterSpacing = '0px'; }
+  const small = [tint.name, conti.service ? ownTitle(conti) : '', conti.leader && `인도 ${conti.leader}`].filter(Boolean).join('   ·   '); if (small) { useSerif(g, 10.5, 500); g.fillStyle = f.gold; g.fillText(fitText(g, small, 400), mid, service ? 214 : 188); } g.textAlign = 'left';
+}
 function drawPics(g, conti, y, h, f) { const pics = conti.photos.map((id) => Assets.get(id)).filter(Boolean).slice(0, 4), { left, right, mid } = COVER, gap = 8, w = pics.length === 1 ? 200 : (right - left - gap * (pics.length - 1)) / pics.length, x0 = mid - (w * pics.length + gap * (pics.length - 1)) / 2; pics.forEach((a, i) => { const k = Math.max(w / a.w, h / a.h), sw = w / k, sh = h / k, x = x0 + i * (w + gap); g.save(); g.beginPath(); g.roundRect(x, y, w, h, 2); g.clip(); g.drawImage(a.img, (a.w - sw) / 2, (a.h - sh) * 0.4, sw, sh, x, y, w, h); g.restore(); g.strokeStyle = f.line; g.lineWidth = 0.7; g.beginPath(); g.roundRect(x, y, w, h, 2); g.stroke(); }); }
 
 const fadeLine = (g, x0, x1, y, color, h = 0.8) => { const q = g.createLinearGradient(x0, 0, x1, 0); q.addColorStop(0, 'rgba(200,160,110,0)'); q.addColorStop(0.5, color); q.addColorStop(1, color); g.fillStyle = q; g.fillRect(Math.min(x0, x1), y - h / 2, Math.abs(x1 - x0), h); };
@@ -2130,10 +2171,11 @@ function starRule(g, y, half, r, f) { const m = COVER.mid; fadeLine(g, m - half,
 // 흰 표지의 물결: 가는 금선 여러 가닥
 function drawWaves(g, y, f) { g.strokeStyle = f.gold; g.lineWidth = 0.45; for (let i = 0; i < 16; i += 1) { g.globalAlpha = 0.16 + 0.34 * (1 - Math.abs(i - 7) / 9); g.beginPath(); for (let x = 0; x <= PW; x += 6) { const u = x / PW, v = y + (i - 7) * 5.2 * Math.sin(u * 3.6 + 0.7) + Math.sin(u * 5.4 + 0.5 + i * 0.05) * 30 - Math.sin(u * 2.3) * 14; if (x) g.lineTo(x, v); else g.moveTo(x, v); } g.stroke(); } g.globalAlpha = 1; }
 
-function drawCover(g, conti, page) {
+const drawCover = (g, conti, page) => (artId(conti) ? bold(drawCover1) : drawCover1)(g, conti, page);
+function drawCover1(g, conti, page) {
   const f = fieldOf(conti), { mid } = COVER; g.textAlign = 'left';
   if (page.more) { g.textAlign = 'center'; g.fillStyle = GOLD; drawCaps(g, 'OPENING WORDS', mid, 62, 9, 3); g.textAlign = 'left'; starRule(g, 82, 90, 7, { gold: GOLD, line: 'rgba(169,121,58,.75)' }); drawMent(g, conti, page, 128, null); return; }
-  if (page.back) { drawBackCover(g, conti, page); return; }
+  if (page.back) { (artId(conti) ? drawArtCover : drawBackCover)(g, conti, page); return; }
   const mentEnd = COVER.ment + mentTall(page.lines, page.size), sea = conti.pale ? null : seaOf(f.key);
   g.fillStyle = f.bg; g.fillRect(0, 0, PW, PH);
   if (sea) { const w = sea.naturalWidth || sea.width, h = sea.naturalHeight || sea.height, k = Math.max(PW / w, PH / h) * (1 + Math.max(0, Math.min(0.44, (590 - page.list) / 320))); g.drawImage(sea, (PW - w * k) * 0.62, PH - h * k, w * k, h * k); }
@@ -2197,8 +2239,10 @@ const setSongs = (c) => c.songs.filter((s) => !s.out);
 const useFont = (g, size, weight = 500) => { g.font = `${weight} ${size}px ${FONT}`; };
 const SERIF = '"Conti Serif", "Noto Serif KR", Batang, "Apple SD Gothic Neo", serif';
 let FACE = SERIF; // 지금 쓰는 글꼴. sans로 감싼 그리기 안에서만 Pretendard가 된다
-const useSerif = (g, size, weight = 500) => { g.font = `${weight} ${size}px ${FACE}`; };
+let HEFT = false; // AI 표지에서는 가는 글자도 굵게 쓴다. 그림 위에서 가는 글자는 묻힌다
+const useSerif = (g, size, weight = 500) => { g.font = `${HEFT ? Math.max(520, weight + 60) : weight} ${size}px ${FACE}`; };
 const sans = (fn) => (...a) => { const was = FACE; FACE = FONT; try { return fn(...a); } finally { FACE = was; } };
+const bold = (fn) => (...a) => { const was = HEFT; HEFT = true; try { return sans(fn)(...a); } finally { HEFT = was; } };
 
 function wrapText(g, text, width) {
   const out = [];
@@ -3575,8 +3619,8 @@ function drawPanel(part) {
     $('#side').innerHTML = `<section class="sec"><h3>시작 멘트</h3><textarea class="in" id="ment" data-bind="c.ment" rows="12" placeholder="예배를 여는 말, 말씀 구절, 기도 제목을 적으세요. 맨 앞장에 그대로 나옵니다." aria-label="시작 멘트">${esc(c.ment)}</textarea>
     <div class="row wrap" style="gap:5px;margin-top:8px">${[['강조', '강조'], ['빨강', '빨간 글자'], ['파랑', '파란 글자']].map(([k, t]) => `<button class="btn s ink-${k}" data-act="mentmark" data-k="${k}">${t}</button>`).join('')}<span class="grow"></span><button class="btn s ${c.align === 'center' ? 'on' : ''}" data-act="align">가운데 맞춤</button></div><p class="hint">글자가 놓인 줄 전체에 색을 입힙니다.</p></section>
     <section class="sec">${field('예배 이름', 'c.service', c.service, 'placeholder="예: 주일 1, 2부"')}${ownTitle(c) && c.service ? field('표지에 작게 덧붙이는 말', 'c.title', c.title) : ''}${field('날짜', 'c.date', c.date, 'type="date"')}${field('인도자', 'c.leader', c.leader, 'placeholder="적지 않아도 됩니다"')}</section>
-    ${backRow(c)}<section class="sec"><h3>표지에 얹을 사진</h3><p class="hint" style="margin:0 0 8px">배경 위에 작게 올라갑니다. 4장까지 넣습니다.</p>${c.photos.length ? `<div class="pics">${c.photos.map((id, i) => `<button data-act="photodel" data-i="${i}" title="누르면 뺍니다" aria-label="${i + 1}번째 사진 빼기"><img src="${Assets.get(id)?.url || ''}" alt=""></button>`).join('')}</div>` : ''}<button class="btn s" data-act="photoadd" ${c.photos.length > 3 ? 'disabled' : ''}>사진 넣기</button></section>
-    <section class="sec"><h3>모든 쪽 아래</h3>${field('바닥글', 'c.foot', c.foot, 'placeholder="예: 올려 둔 음원 꼭 듣고 오기"')}<div class="row">${c.logo ? `<img class="logopic" src="${Assets.get(c.logo)?.url || ''}" alt="넣은 로고"><button class="btn s" data-act="logodel">로고 빼기</button>` : '<button class="btn s" data-act="logoadd">교회 로고 넣기</button>'}</div></section>`;
+    ${Art.look()}${backRow(c)}<section class="sec"><h3>표지에 얹을 사진</h3><p class="hint" style="margin:0 0 8px">배경 위에 작게 올라갑니다. 4장까지 넣습니다.</p>${c.photos.length ? `<div class="pics">${c.photos.map((id, i) => `<button data-act="photodel" data-i="${i}" title="누르면 뺍니다" aria-label="${i + 1}번째 사진 빼기"><img src="${Assets.get(id)?.url || ''}" alt=""></button>`).join('')}</div>` : ''}<button class="btn s" data-act="photoadd" ${c.photos.length > 3 ? 'disabled' : ''}>사진 넣기</button></section>
+    <section class="sec"><h3>모든 쪽 아래</h3>${field('바닥글', 'c.foot', c.foot, 'placeholder="예: 올려 둔 음원 꼭 듣고 오기"')}<div class="row">${c.logo ? `<img class="logopic" src="${Assets.get(c.logo)?.url || ''}" alt="넣은 로고"><button class="btn s" data-act="logodel">로고 빼기</button>` : '<button class="btn s" data-act="logoadd">교회 로고 넣기</button>'}</div></section>`; Art.fill();
   } else {
     if (focus?.dataset?.bind !== 's.title') $('#phead').innerHTML = `${tile(s.key, 'lg')}<input class="titlein ${s.title.length > 13 ? 'long' : ''}" data-bind="s.title" value="${esc(s.title)}" placeholder="곡 제목" aria-label="곡 제목">${S.at === 'choose' ? stateBadge(s) + songMenu(s) : ''}`; else $('#phead .k').outerHTML = tile(s.key, 'lg');
     const video = `<section class="sec" id="sec-video"><div class="linkrow"><input class="in" value="${esc(s.link)}" id="link" placeholder="유튜브 주소" aria-label="유튜브 주소">${s.link ? '<button class="btn text s" data-act="openlink">유튜브에서 열기</button>' : findBtn(s)}</div><div id="listen">${listenBox(s)}</div></section>`;
@@ -3590,7 +3634,7 @@ const TABS = [['sheet', '악보'], ['key', '곡 설정'], ['form', '송폼']], T
 const tabRow = (s) => `<div class="ptabs" role="tablist" aria-label="조정판">${TABS.map(([k, t]) => { const todo = k === 'sheet' ? !hasSheet(s) || needsChords(s) || unsure(s) + stale(s) > 0 : k === 'key' ? !s.key : k === 'form' ? !s.form.length : false; return `<button role="tab" data-act="ptab" data-k="${k}" aria-selected="${S.tab === k}" ${todo ? 'title="아직 할 일이 있습니다"' : ''}>${t}${todo ? '<i class="todo1"></i>' : ''}</button>`; }).join('')}</div>`;
 const pane = (k, html) => `<div class="pane" data-k="${k}" role="tabpanel" ${S.tab === k ? '' : 'hidden'}>${html}</div>`;
 function setTab(k) { S.tab = k; $('#app').dataset.tab = k; $$('.pane').forEach((e) => { e.hidden = e.dataset.k !== k; }); $$('.ptabs button').forEach((e) => e.setAttribute('aria-selected', e.dataset.k === k)); glide($('.ptabs'), 'ptabs'); if (song()) paintPanel(song()); }
-function backRow(c) { const one = (id, name, pic) => `<button data-act="back" data-k="${id}" aria-pressed="${(Backs.of(c)?.id || '') === id}">${pic}<span>${name}</span></button>`; return `<section class="sec"><h3>표지 배경</h3><div class="backs">${BACKS.map((b) => one(b.id, b.name, `<img src="${Backs.url(b.id)}" alt="" loading="lazy">`)).join('')}${one('', '한 가지 색', `<i style="background:linear-gradient(${fieldOf({ ...c, pale: false }).bg} 60%,#C99A72)"></i>`)}</div>${Backs.of(c) ? '' : tintRow(c)}${seasonRow(c)}</section>`; }
+function backRow(c) { const one = (id, name, pic) => `<button data-act="back" data-k="${id}" aria-pressed="${(Backs.of(c)?.id || '') === id}">${pic}<span>${name}</span></button>`; return `<section class="sec"><h3>표지 배경</h3><div class="backs">${Art.tiles(c, one)}${BACKS.map((b) => one(b.id, b.name, `<img src="${Backs.url(b.id)}" alt="" loading="lazy">`)).join('')}${one('', '한 가지 색', `<i style="background:linear-gradient(${fieldOf({ ...c, pale: false }).bg} 60%,#C99A72)"></i>`)}</div>${Backs.of(c) ? '' : tintRow(c)}${seasonRow(c)}</section>`; }
 function seasonRow(c) { const n = churchSeason(c.date).name; return n ? `<label class="check" style="margin-top:12px"><input type="checkbox" data-act="season" ${c.noSeason ? '' : 'checked'}> 표지에 절기 이름 넣기 (${n})</label>` : ''; }
 function tintRow(c) { const auto = churchSeason(c.date); return `<div class="tints" role="group" aria-label="표지 색" style="margin-top:12px"><button class="btn s ${TINTS[c.tint] ? '' : 'on'}" data-act="tint" data-k="">절기에 맞는 색</button>${Object.entries(TINTS).map(([k, [t]]) => `<button class="dot" data-act="tint" data-k="${k}" aria-pressed="${c.tint === k}" title="${t}" aria-label="${t}" style="--c:${FIELDS[k][0]};--o:${FIELDS[k][1]}"></button>`).join('')}</div>${c.pale ? '<button class="btn s" data-act="pale" style="margin-top:12px">흰 종이 표지 그만 쓰기</button>' : ''}`; }
 function softPanel() { const s = song(), el = $('#keymsg'); if (s && S.at === 'choose') { softChoose(s); return; } if (s && el) { el.innerHTML = keyMessage(s); $('.beats').innerHTML = beatBars(s.bpm, s.meter); const b = $('.obk'); if (b) { b.hidden = !s.origBpm || s.bpm === s.origBpm; b.textContent = `원곡 ${s.origBpm}`; } } }
@@ -4559,6 +4603,48 @@ const dlg = () => $('#dlg');
 function openDialog(title, body, wide = false) {
   const d = dlg(); d.className = wide ? 'wide' : ''; d.removeAttribute('aria-label'); d.innerHTML = `<div class="dh"><h2>${title}</h2><button class="icon" data-act="closedlg" aria-label="닫기">${icon('x')}</button></div><div class="db">${body}</div>`; if (!d.open) d.showModal(); return d;
 }
+/* ───────── AI로 표지 그리기 ─────────
+   그림은 worker.js(Cloudflare)가 그린다. 켜져 있는지와 남은 장수는 서버(cover_state)가 알려 주고, 꺼져 있으면 화면에 아무것도 나오지 않는다.
+   그린 그림은 고른 것만 보관함에 담는다. 콘티의 arts에 남아 다른 콘티에서도 다시 고를 수 있다 */
+const Art = {
+  on: false, left: 0, asked: '', mood: 'calm', season: '', word: '', tries: [], at: -1, busy: false, why: '',
+  MOODS: [['calm', '고요함'], ['joy', '기쁨'], ['pray', '묵상'], ['hope', '소망'], ['grand', '장엄함']], SEASONS: ['대림절', '성탄절기', '주현절기', '사순절', '고난주간', '부활절', '부활절기', '성령강림절', '성령강림 후'],
+  WHY: { login: '로그인이 풀렸습니다. 다시 로그인한 뒤 그려 주세요.', off: '지금은 쓸 수 없습니다.', mine: '오늘 그릴 수 있는 장수를 다 썼습니다. 내일 다시 그릴 수 있습니다.', all: '오늘은 모두가 함께 쓰는 장수가 다 찼습니다. 내일 오전 9시부터 다시 그릴 수 있습니다.', word: '그 말로는 그릴 수 없습니다. 풍경이나 장소로 적어 보세요.', busy: '지금 그리는 사람이 많습니다. 잠시 뒤에 다시 눌러 주세요.', net: '인터넷 연결을 확인하고 다시 눌러 주세요.', fail: '그리지 못했습니다. 다시 눌러 주세요. 오늘 장수에서는 빼지 않았습니다.' },
+  here: () => !!Cloud.me && /^https?:$/.test(location.protocol) && !location.hostname.endsWith('.github.io'), // 예전 주소에는 그려 주는 서버가 없다
+  look() { if (this.here() && this.asked !== Cloud.me.uid) { this.asked = Cloud.me.uid; this.ask().then(() => { if (this.on && S.at === 'work' && !song()) drawPanel(); }); } return ''; },
+  async ask() { try { const r = await Cloud.call('rest/v1/rpc/cover_state', { method: 'POST', json: {} }), d = r.ok ? await r.json() : {}; this.on = !!d.on; this.left = d.left || 0; } catch { this.asked = ''; } },
+  mine() { const seen = new Map(); [S.conti, ...[...S.contis].sort((a, b) => b.updated - a.updated)].forEach((c) => [...(c.arts || [])].reverse().forEach((a) => { if (!seen.has(a.id)) seen.set(a.id, a); })); return [...seen.values()]; },
+  tiles(c, one) { const own = artId(c), all = this.mine(), list = all.filter((a, i) => i < 5 || a.id === own); return `${this.on ? `<button data-act="artopen"><i class="artnew">${icon('pic')}</i><span>AI로 그리기</span></button>` : ''}${list.map((a) => one(`art:${a.id}`, esc(a.word || `${a.season || '내'} 그림`), `<img data-art="${a.id}" src="${Assets.get(a.id)?.url || ''}" alt="">`)).join('')}`; },
+  fill() { $$('#side img[data-art]').forEach(async (im) => { if (im.getAttribute('src')) return; const a = await Cloud.asset(im.dataset.art).catch(() => null); if (a) im.src = a.url; else im.closest('button').remove(); }); },
+  open() {
+    this.season ||= churchSeason(S.conti.date).name || '성령강림 후'; if (this.for !== S.conti.id) { this.for = S.conti.id; this.season = churchSeason(S.conti.date).name || '성령강림 후'; this.at = this.tries.length ? this.at : -1; } this.why = '';
+    openDialog('AI로 표지 그리기', `<div class="artd"><div class="artv"><canvas></canvas><p role="status"></p></div><div class="arto"><div class="f"><span>분위기</span><div class="row wrap" id="artmood">${this.MOODS.map(([k, t]) => `<button class="btn s" data-act="artmood" data-k="${k}">${t}</button>`).join('')}</div></div>
+      <label class="f"><span>절기 색</span><select class="in" id="artseason">${this.SEASONS.map((s) => `<option ${s === this.season ? 'selected' : ''}>${s}</option>`).join('')}</select></label><p class="hint">예배 날짜의 절기에 맞춰 두었습니다.</p>
+      <label class="f"><span>그릴 풍경</span><input class="in" id="artword" maxlength="40" value="${esc(this.word)}" placeholder="예: 새벽 들판, 광야" autocomplete="off"></label><p class="hint">비워 두면 절기에 어울리는 풍경을 골라 그립니다.</p>
+      <div class="artl"></div><div class="artb"></div></div></div>`, true); $('#artword').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.draw(); } }); $('#artseason').addEventListener('change', (e) => { this.season = e.target.value; }); this.paint(); this.ask().then(() => this.paint());
+  },
+  paint() {
+    const box = $('.artd'); if (!box) return; const now = this.tries[this.at], done = this.busy || !this.left; box.classList.toggle('busy', this.busy);
+    $$('#artmood .btn').forEach((b) => { const on = b.dataset.k === this.mood; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('.artv p', box).textContent = this.busy ? '그리고 있습니다. 10초쯤 걸립니다.' : '';
+    $('.artl', box).innerHTML = this.tries.length ? `<span class="f"><span>방금 그린 그림</span></span><div class="row wrap">${this.tries.map((a, i) => `<button data-act="artpick" data-i="${i}" aria-pressed="${i === this.at}" aria-label="${i + 1}번째 그림"><img src="${a.url}" alt=""></button>`).join('')}</div>` : '';
+    $('.artb', box).innerHTML = `${this.why ? `<p class="hint warn" role="alert">${this.why}</p>` : ''}<div class="row">${now ? '<button class="btn main" data-act="artuse">이 그림으로 하기</button>' : ''}<button class="btn ${now ? '' : 'main'}" data-act="artdraw" ${done ? 'disabled' : ''}>${this.busy ? '그리는 중' : now ? '다시 그리기' : '그리기'}</button></div><p class="hint">${this.left ? `오늘 ${this.left}장 더 그릴 수 있습니다.` : this.why ? '' : '오늘은 더 그릴 수 없습니다. 그려 둔 그림은 그대로 쓸 수 있습니다.'}</p>`;
+    const c = now ? { ...S.conti, back: `art:${now.id}` } : S.conti, cv = $('canvas', box), w = 720; cv.width = w; cv.height = Math.round(w * PH / PW); hideFor(c); Backs.ready(c).then(() => { try { drawPage(cv.getContext('2d'), c, coverPages(c)[0], w / PW, {}, ''); } finally { hideFor(S.conti); } });
+  },
+  async draw() {
+    if (this.busy || !this.left) return; this.word = $('#artword').value.trim(); this.season = $('#artseason').value; this.busy = true; this.why = ''; this.paint(); const { mood, season, word } = this;
+    try {
+      const go = async (force) => fetch('api/cover', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await Cloud.token(force)}` }, body: JSON.stringify({ word, mood, season }), signal: AbortSignal.timeout(60000) }); let r = await go(false); if (r.status === 401) r = await go(true);
+      const d = await r.json().catch(() => ({})), raw = d.image || d.result?.image; if (!r.ok || !raw) throw Object.assign(new Error('cover'), { why: d.why || 'fail' });
+      const im = await loadImage(`data:image/${raw.startsWith('iVBOR') ? 'png' : raw.startsWith('UklG') ? 'webp' : 'jpeg'};base64,${raw}`), cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.getContext('2d').drawImage(im, 0, 0); let url = cv.toDataURL('image/webp', 0.9); if (!url.startsWith('data:image/webp')) url = cv.toDataURL('image/jpeg', 0.9);
+      const a = { id: uid(), url, w: cv.width, h: cv.height }; Assets.set(a.id, { ...a, img: await loadImage(url) }); this.tries = [...this.tries, { ...a, mood, season, word, seed: +r.headers.get('x-seed') || 0 }].slice(-8); this.at = this.tries.length - 1; this.left = Math.max(0, this.left - 1);
+    } catch (e) { this.why = this.WHY[e.why || (e.login ? 'login' : e instanceof TypeError || e.name === 'TimeoutError' ? 'net' : 'fail')] || this.WHY.fail; if (e.why === 'mine' || e.why === 'all') this.left = 0; if (!e.why) console.error(e); }
+    this.busy = false; if ($('.artd')) this.paint(); else toast(this.why || '표지 그림이 나왔습니다.', this.why ? '' : '보기', this.why ? null : () => this.open());
+  },
+  async use() {
+    const a = this.tries[this.at]; if (!a) return; await Store.put('assets', { id: a.id, url: a.url, w: a.w, h: a.h }); const one = { id: a.id, mood: a.mood, season: a.season, word: a.word, seed: a.seed };
+    edit((c) => { c.back = `art:${a.id}`; c.pale = false; c.arts = [...c.arts.filter((x) => x.id !== a.id), one].slice(-6); }); dlg().close(); toast('표지 배경을 바꿨습니다.', '되돌리기', A.undo);
+  },
+};
 async function backup() { // 통째로 보관하거나 다른 계정으로 옮길 때 쓰는 파일
   await save(); const packs = []; for (const c of S.contis) { await needAssets(c); packs.push(packConti(c)); } download(JSON.stringify({ app: 'contibook', version: 1, all: packs }), `워십 노트 보관함 ${isoDay(new Date())}.json`, 'application/json'); toast(`콘티 ${packs.length}개를 담았습니다. 옮길 곳에서 ‘받은 파일 열기’로 여세요.`);
 }
@@ -4929,7 +5015,8 @@ const A = {
   songout: (el) => { const s = songById(el.dataset.id); edit((c) => { s.out = true; c.songs = [...c.songs.filter((x) => !x.out), ...c.songs.filter((x) => x.out)]; }); S.page = pageOf(S.sel); if (S.at === 'work') drawStage(); toast(`‘${s.title || '제목 없는 곡'}’을 후보로 옮겼습니다. 지워지지 않았습니다.`, '되돌리기', A.undo); },
   songin: (el) => { const s = songById(el.dataset.id); edit((c) => { s.out = false; c.songs = [...c.songs.filter((x) => !x.out && x !== s), s, ...c.songs.filter((x) => x.out)]; }); drawHeader(); if (S.at === 'choose') toast(`‘${s.title || '제목 없는 곡'}’을 확정했습니다. ${setSongs(S.conti).length}번째 곡입니다.`, '되돌리기', A.undo); },
   songdel: () => { const s = song(), list = S.conti.songs, near = list[list.indexOf(s) + 1] || list[list.indexOf(s) - 1]; if (S.at === 'choose') { S.sel = near?.id || 'cover'; if (!near) S.view = 'stage'; } else goBoard(); edit((c) => { c.songs = c.songs.filter((x) => x !== s); }); refreshAll(); toast(`${s.title || '곡'}을 지웠습니다.`, '되돌리기', A.undo); },
-  back: async (el) => { const k = el.dataset.k, c = S.conti; if (k && !await Backs.ready({ back: k })) { toast('배경 그림을 받지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'); return; } if (S.conti === c) edit((q) => { q.back = k; if (k) q.pale = false; }); },
+  back: async (el) => { const k = el.dataset.k, c = S.conti; if (k && !await Backs.ready({ back: k })) { toast('배경 그림을 받지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'); return; } if (S.conti === c) edit((q) => { q.back = k; if (k) q.pale = false; const id = artId(q); if (id && !q.arts.some((a) => a.id === id)) q.arts = [...q.arts, Art.mine().find((a) => a.id === id) || { id }].slice(-6); }); },
+  artopen: () => Art.open(), artmood: (el) => { Art.mood = el.dataset.k; Art.paint(); }, artdraw: () => Art.draw(), artpick: (el) => { Art.at = +el.dataset.i; Art.paint(); }, artuse: () => Art.use(),
   tint: (el) => edit((c) => { c.tint = el.dataset.k; }), pale: () => edit((c) => { c.pale = !c.pale; }), season: () => edit((c) => { c.noSeason = !c.noSeason; }),
   opengot: async () => { const c = gotConti; c.id = uid(); c.title += ' (받은 파일)'; await openConti(c); dlg().close(); await save(); }, 
   

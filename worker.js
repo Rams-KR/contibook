@@ -22,7 +22,7 @@ const SEASONS = {
 // 글이 놓일 위쪽을 비우는 말. 이 모델은 빼 달라는 칸이 따로 없어서 바라는 모습으로 적는다
 const frame = (scene, color, mood) => `${scene}. Color palette of ${color}. Mood: ${mood}.
 Vertical poster background, portrait orientation, one continuous scene.
-The upper 60 percent is only open, calm, low-detail sky with a smooth gradient, nothing in it, clean negative space.
+The upper 60 percent is only open, calm, low-detail sky with a smooth gradient and a hint of soft thin cloud, nothing else in it, clean negative space.
 All scenery and focal elements sit low, inside the bottom third of the image.
 Soft even light, gentle tonal transitions, no sun disc and no harsh highlights in the upper area.
 Soft painterly landscape, muted cinematic colors, refined, subtle film grain.
