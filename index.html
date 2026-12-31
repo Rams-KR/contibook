@@ -4651,9 +4651,9 @@ const Art = {
     if (this.busy || !this.left) return; const word = this.word = $('#artword').value.trim(); if (word.length < 2) { this.why = this.WHY.empty; this.paint(); $('#artword').focus(); return; } this.busy = true; this.why = ''; this.paint(); this.up();
     try {
       const go = async (force) => fetch('api/cover', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await Cloud.token(force)}` }, body: JSON.stringify({ word }), signal: AbortSignal.timeout(60000) }); let r = await go(false); if (r.status === 401) r = await go(true);
-      const d = await r.json().catch(() => ({})), raw = d.image || d.result?.image; if (!r.ok || !raw) throw Object.assign(new Error('cover'), { why: d.why || 'fail' });
+      const d = await r.json().catch(() => ({})), raw = d.image || d.result?.image; if (!r.ok || !raw) throw Object.assign(new Error('cover'), { why: d.why || 'fail', note: d.note || (d.why ? '' : `${r.status}`) });
       this.sel = `art:${await this.keep(`data:image/${raw.startsWith('iVBOR') ? 'png' : raw.startsWith('UklG') ? 'webp' : 'jpeg'};base64,${raw}`, { word })}`; this.left = Math.max(0, this.left - 1);
-    } catch (e) { this.why = this.WHY[e.why || (e.login ? 'login' : e instanceof TypeError || e.name === 'TimeoutError' ? 'net' : 'fail')] || this.WHY.fail; if (e.why === 'mine' || e.why === 'all') this.left = 0; if (!e.why) console.error(e); }
+    } catch (e) { this.why = this.WHY[e.why || (e.login ? 'login' : e instanceof TypeError || e.name === 'TimeoutError' ? 'net' : 'fail')] || this.WHY.fail; if (e.note) this.why += ` (${e.note.slice(0, 90)})`; if (e.why === 'mine' || e.why === 'all') this.left = 0; if (!e.why) console.error(e); }
     this.busy = false; if ($('.artd')) this.paint(); else { const k = this.sel; toast(this.why || '표지 그림이 나왔습니다.', this.why ? '' : '보기', this.why ? null : () => { this.open(); this.sel = k; this.paint(); }); }
   },
   async use() {

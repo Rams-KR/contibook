@@ -7,7 +7,7 @@
 // POST { word } + Authorization -> { image: base64 }, 머리글 x-left(오늘 남은 장수), x-scene(다듬은 설명)
 //   못 그리면 { why }: login 로그인, off 꺼짐, mine 내 몫 끝, all 앱 전체 몫 끝, word 쓸 수 없는 말, busy 잠시 붐빔, fail 그 밖
 const SB = { url: 'https://ztbcfguuesuufkxfnelm.supabase.co', key: 'sb_publishable_KDnh-Xt6ww6fJyHKAKSy1g_w19slsL1' }; // 공개 키. index.html의 CLOUD와 같다
-const WRITER = '@cf/google/gemma-4-26b-a4b-it', LONG = 300;
+const WRITERS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/qwen/qwen3-30b-a3b-fp8'], LONG = 300; // 앞의 것이 안 되면 뒤의 것으로 다듬는다
 
 // 글이 놓일 자리와 크기처럼 사람이 적지 않아도 늘 지키는 조건. 앱은 가운데를 세로 A4로 잘라 쓰고 위 60%에 글을 얹는다
 const KEEP = `The upper two thirds of the picture is only open, calm, low-detail sky or soft plain gradient, with nothing in it. Every object, figure and piece of scenery sits low, in the bottom third. The main subject is near the horizontal center. Gentle tonal transitions, no harsh highlight in the upper area. Refined, high quality, subtle film grain. Clean image without any text, letters, logos, watermark or border.`;
@@ -24,8 +24,9 @@ Rules:
 const say = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers } });
 const err = (why) => Object.assign(new Error(why), { why });
 
-async function write(ai, word) {
-  const r = await ai.run(WRITER, { messages: [{ role: 'system', content: EDIT }, { role: 'user', content: word }], max_tokens: 300, temperature: 0.6, chat_template_kwargs: { enable_thinking: false } });
+async function write(ai, word) { let last; for (const m of WRITERS) { try { return await write1(ai, m, word); } catch (e) { if (e.why) throw e; console.error('write', m, String(e?.message || e)); last = e; } } throw last; }
+async function write1(ai, model, word) {
+  const r = await ai.run(model, { messages: [{ role: 'system', content: EDIT }, { role: 'user', content: word }], max_tokens: 300, temperature: 0.6, chat_template_kwargs: { enable_thinking: false } });
   const t = String(r?.choices?.[0]?.message?.content ?? r?.response ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\s+/g, ' ').trim();
   if (/^["'(]*NO\b/.test(t)) throw err('word'); if (t.length < 20) throw new Error(`글 다듬기 ${JSON.stringify(r).slice(0, 300)}`); return t.slice(0, 900);
 }
@@ -47,7 +48,7 @@ async function cover(req, env) {
     return new Response(r.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'x-left': String(got.left), 'x-scene': encodeURIComponent(scene) } });
   } catch (e) { // 오류 번호는 workers-ai/platform/errors: 3036 하루 무료 몫 끝, 3040 붐빔
     const m = String(e?.message || e); console.error('cover', got.model, m); await rpc('cover_back').catch(() => {});
-    return e.why || /nsfw|flagged|3030/i.test(m) ? say(400, { why: 'word' }) : /3036|daily free allocation/.test(m) ? say(429, { why: 'all' }) : /3040|capacity/i.test(m) ? say(503, { why: 'busy' }) : say(502, { why: 'fail' });
+    return e.why || /nsfw|flagged|3030/i.test(m) ? say(400, { why: 'word' }) : /3036|daily free allocation/.test(m) ? say(429, { why: 'all' }) : /3040|capacity/i.test(m) ? say(503, { why: 'busy' }) : say(502, { why: 'fail', note: m.slice(0, 160) });
   }
 }
 
