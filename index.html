@@ -531,6 +531,7 @@ dialog.fdlg{width:min(1120px,calc(100vw - 28px))}.fd{display:flex;flex-direction
 
 /* ───── 휴대폰과 태블릿(2026-12-30) ─────
    크기는 화면 너비로, 누르는 자리는 손가락으로 쓰는 기기인지(pointer:coarse)로 나눈다. 마우스로 쓰는 PC에는 걸리지 않는다 */
+@media(max-width:600px){#sayform{flex-wrap:wrap;justify-content:flex-end}.saycard{flex:1 0 100%}}
 @media(max-width:900px){#rows .song>.k{grid-column:1}#rows .song.set .grip{display:grid;grid-column:1;grid-row:2;height:40px;color:#A9AAC0}}
 @media(pointer:coarse){
 .in,select,textarea,#say,#cand,#fd-q,.shelf-find input,#bhead input[type=date],.fcard .in{font-size:16px}
@@ -1700,7 +1701,10 @@ function findChords(gray, w, h, rgba) {
   };
   // 키에 없는 근음으로 읽혔으면 글자가 붙은 탓인지 한 번 더 나눠 본다 (C#m7이 Gm7로)
   const strange = (text) => { if (!key || !text) return false; const m = parseKey(majorOf(key)); return ![0, 2, 4, 5, 7, 9, 11].includes(mod(parseNote(text.replace('(', '')).pc - m.pc, 12)); };
-  const missed = []; picked.forEach(({ sp, left, items, loose }) => {
+  const missed = [], bars = []; picked.forEach(({ sp, left, items: all0, loose }) => {
+    // 줄 맨 앞, 음자리표 위에 작게 적힌 것은 마디 번호다(6, 8이 B로 읽힌다). 옆 코드들과 크기와 색이 같고 또렷할 때만 코드로 본다
+    const ahead = (f) => (f.x0 + f.x1) / 2 < left + sp * 2.4, rest = all0.filter((f) => !ahead(f) && f.read.score > 0.68), midCap = rest.map(tall).sort((x, y) => x - y)[rest.length >> 1] || 0, inked = rest.filter((f) => f.li).length > rest.length / 2;
+    const items = all0.filter((f) => !ahead(f) || !rest.length || (f.read.score > 0.8 && tall(f) > midCap * 0.88 && !!f.li === inked)); all0.forEach((f) => { if (!items.includes(f)) bars.push({ x: f.x0 / w, y: f.y0 / h, w: wide(f) / w, h: tall(f) / h }); });
     items.forEach((f) => { if (!f.read.again || !strange(f.read.text)) return; const r = f.read.again(); if (r.text && !strange(r.text) && r.score > 0.62 && r.score + likely(r.text) > f.read.score + likely(f.read.text) - 0.06) f.read = { ...f.read, ...r, margin: Math.min(r.margin, 0.02) }; });
     items.forEach((f) => { const best = f.read.top.map((t) => ({ ...t, v: t.score + likely(t.text) })).sort((x, y) => y.v - x.v); if (best.length) f.read = { ...f.read, ...best[0], score: best[0].score, margin: best[0].v - (best[1]?.v ?? 0) }; });
     // 같은 자리를 여러 번 읽었으면 가장 잘 읽힌 것만 남긴다. 점수가 비슷하면 더 길게 읽은 쪽.
@@ -1714,7 +1718,7 @@ function findChords(gray, w, h, rgba) {
     [...items, ...loose].filter((q) => Math.abs(q.y1 - base) < cap * 0.45 && tall(q) > cap * 0.6 && tall(q) < cap * 1.7 && wide(q) > cap * 0.4 && wide(q) < cap * 7 && q.x0 > left + sp * 3 && !kept.some((k) => hit(k, q))).sort((a, b) => wide(b) - wide(a)).forEach((q) => { if (!lost.some((k) => hit(k, q))) lost.push(q); });
     lost.forEach((q) => missed.push({ x: q.x0 / w, y: q.y0 / h, w: wide(q) / w, h: tall(q) / h }));
   });
-  return { staves: staves.length, missed, chords: chords.sort((a, b) => Math.abs(a.y - b.y) > 0.012 ? a.y - b.y : a.x - b.x) };
+  return { staves: staves.length, missed, bars, chords: chords.sort((a, b) => Math.abs(a.y - b.y) > 0.012 ? a.y - b.y : a.x - b.x) };
 }
 
 /* ───────── 파일 만들기: PDF, ZIP (외부 라이브러리 없이) ───────── */
@@ -4483,17 +4487,17 @@ function assignDialog(ask, put) {
   }; draw();
 }
 /* 코드 읽기. READER는 읽는 방법이 나아질 때마다 하나씩 올린다. 예전 방법으로 읽어 미심쩍은 데가 남은 악보는 그 곡을 펼칠 때 저절로 한 번 다시 읽는다 */
-const READER = 2, touched = (m) => m.type !== 'chord' || m.added || m.edited || m.kept || m.size; // 사람이 손댄 것은 다시 읽어도 바꾸지 않는다
+const READER = 3, touched = (m) => m.type !== 'chord' || m.added || m.edited || m.kept || m.size; // 사람이 손댄 것은 다시 읽어도 바꾸지 않는다
 function readMarks(x) {
   const a = Assets.get(x.asset); if (!a) return null; const look = (cv) => { const px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; return findChords(toGray(px), cv.width, cv.height, px); };
   let r = look(readable(a.img)); if (a.w < 1200) { const raw = look(canvasOf(a.img, a.w, a.h)); if (raw.chords.length > r.chords.length * 1.1) r = raw; } return r;
 }
 const overlaps = (m, c) => Math.min(m.x + m.w, c.x + c.w) - Math.max(m.x, c.x) > Math.min(m.w, c.w) * 0.3 && Math.min(m.y + m.h, c.y + c.h) - Math.max(m.y, c.y) > Math.min(m.h, c.h) * 0.3;
 function mixMarks(x, r, key, gentle) { // 새로 읽은 것을 넣는다. gentle이면 확실하던 코드는 키에 없는 것만 바꾼다. 몇 개가 달라졌는지 돌려준다
-  const odd = (text) => { const m = parseKey(majorOf(key)), n = parseNote(text.replace('(', '')); return !!m && !!n && ![0, 2, 4, 5, 7, 9, 11].includes(mod(n.pc - m.pc, 12)); }, old = x.marks.filter((m) => !touched(m)), keep = x.marks.filter(touched);
+  const odd = (text) => { const m = parseKey(majorOf(key)), n = parseNote(text.replace('(', '')); return !!m && !!n && ![0, 2, 4, 5, 7, 9, 11].includes(mod(n.pc - m.pc, 12)); }, bar = (m) => (r.bars || []).some((b) => overlaps(m, b)), old = x.marks.filter((m) => !touched(m) && !bar(m)), gone = x.marks.filter((m) => !touched(m) && bar(m)).length, keep = x.marks.filter(touched);
   const stay = gentle ? old.filter((m) => { const c = r.chords.find((q) => overlaps(m, q)); return !c || c.text === m.text || (m.sure !== false && !(c.sure && odd(m.text))); }) : [], used = [...keep.filter((m) => m.type === 'chord' || m.type === 'white'), ...stay];
   const add = r.chords.filter((c) => !used.some((m) => overlaps(m, c) || (m.type === 'chord' && Math.abs(m.x - c.x) < c.w && Math.abs(m.y - c.y) < c.h * 0.8))).map((c) => ({ id: uid(), type: 'chord', x: c.x, y: c.y, w: c.w, h: c.h, text: c.text, sure: c.sure }));
-  stay.forEach((m) => { if (m.sure === false && r.chords.some((c) => c.sure && c.text === m.text && overlaps(m, c))) m.sure = true; }); x.marks = [...keep, ...stay, ...add]; x.missed = r.missed; x.read = READER; return add.length;
+  stay.forEach((m) => { if (m.sure === false && r.chords.some((c) => c.sure && c.text === m.text && overlaps(m, c))) m.sure = true; }); x.marks = [...keep, ...stay, ...add]; x.missed = r.missed; x.read = READER; return add.length + gone;
 }
 const Again = {
   seen: new Set(), timer: 0,
