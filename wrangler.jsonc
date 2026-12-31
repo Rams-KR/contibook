@@ -1,0 +1,6 @@
+// Cloudflare에 올리는 설정. 만드는 과정 없이 이 폴더를 그대로 내보낸다. name은 Cloudflare 화면의 프로젝트 이름과 같아야 한다.
+{
+  "name": "worship-note",
+  "compatibility_date": "2026-12-30",
+  "assets": { "directory": "./" }
+}
