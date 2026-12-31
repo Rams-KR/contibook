@@ -1757,7 +1757,7 @@ function makePDF(pages, title = '') {
   put('%PDF-1.4\n'); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
   obj(2, `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_, i) => `${4 + i * 3} 0 R`).join(' ')}] >>`);
-  obj(3, `<< /Title <${hex}> /Producer (Contibook) >>`);
+  obj(3, `<< /Title <${hex}> /Producer (Worship Note) >>`);
   pages.forEach((p, i) => {
     const n = 4 + i * 3, draw = `q 595.28 0 0 841.89 0 0 cm /P Do Q`;
     obj(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents ${n + 1} 0 R /Resources << /XObject << /P ${n + 2} 0 R >> >>${p.links?.length ? ` /Annots [${p.links.map((l) => `<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${[l.x, 841.89 - l.y - l.h, l.x + l.w, 841.89 - l.y].map((v) => v.toFixed(1)).join(' ')}] /A << /S /URI /URI (${l.url.replace(/[^\x21-\x7e]/g, encodeURIComponent).replace(/[\\()]/g, '\\$&')}) >> >>`).join(' ')}]` : ''} >>`);
@@ -3511,9 +3511,9 @@ const extOff = () => { try { return localStorage.getItem('conti-ext-off') === '1
 function extAsk() { if (Ext.asked || !WEBHOST || !isPC() || extHears() || extOff() || dlg().open || doorOn() || $('#guide')) return; Ext.asked = true; extDialog(); }
 function extDialog(still = false) {
   const ok = isChromium(), d = dlg(), copy = (v, t) => `<button class="btn s" data-act="extcopy" data-v="${v}">${t}</button>`; d.className = 'extdlg'; d.setAttribute('aria-label', '크롬 확장 설치');
-  const steps = [['확장 파일을 받아 압축을 풉니다', '지우거나 옮기지 않을 자리에 두세요.'], ['새 탭 주소창에 chrome://extensions 를 넣습니다', copy('chrome://extensions', '주소 복사')], ['오른쪽 위 ‘개발자 모드’를 켭니다', ''], ['‘압축해제된 확장 프로그램 로드’를 누릅니다', '압축을 푼 conti-key 폴더를 고릅니다.'], ['돌아와서 아래 ‘설치했어요’를 누릅니다', '']];
+  const steps = [['확장 파일을 받아 압축을 풉니다', '지우거나 옮기지 않을 자리에 두세요.'], ['새 탭 주소창에 chrome://extensions 를 넣습니다', copy('chrome://extensions', '주소 복사')], ['오른쪽 위 ‘개발자 모드’를 켭니다', ''], ['‘압축해제된 확장 프로그램 로드’를 누릅니다', '압축을 푼 worship-note-key 폴더를 고릅니다.'], ['돌아와서 아래 ‘설치했어요’를 누릅니다', '']];
   d.innerHTML = `<button class="icon" data-act="closedlg" aria-label="닫기">${icon('x')}</button><h2 tabindex="-1">${ok ? still ? '아직 확장이 보이지 않습니다' : '크롬 확장을 설치해 주세요' : '크롬에서 열어 주세요'}</h2><p>${ok ? still ? '크롬 확장 목록에 ‘콘티 키맞춤’이 있고 켜져 있는지 확인해 주세요.' : '영상을 틀면 키와 템포를 바로 찾고, 흐르는 코드를 보면서 부를 키로 바꿔 들을 수 있습니다. 처음 한 번만 하면 됩니다.' : '이 브라우저에는 선곡 준비에 쓰는 확장을 설치할 수 없습니다. 아래 주소를 크롬에서 열어 주세요.'}</p>
-  ${ok ? `<div class="extgo"><img src="ext-guide.gif" width="720" height="500" alt="압축을 풀고, 크롬 확장 화면에서 개발자 모드를 켜고, 폴더를 불러오는 순서를 보여 주는 움직이는 그림"><ol>${steps.map(([b, t], i) => `<li><i>${i + 1}</i><span><b>${b}</b>${t ? t.startsWith('<') ? t : `<small>${t}</small>` : ''}</span></li>`).join('')}</ol></div><div class="extact"><a class="btn main" href="conti-key.zip" download>확장 파일 받기</a><button class="btn" data-act="extreload">설치했어요</button>` : `<div class="extact">${copy(location.href.split('#')[0], '주소 복사').replace('btn s', 'btn main')}`}<button class="btn text" data-act="closedlg">설치 없이 쓰기</button><label><input type="checkbox" id="extoff" ${extOff() ? 'checked' : ''}>다시 보지 않기</label></div>`;
+  ${ok ? `<div class="extgo"><img src="ext-guide.gif" width="720" height="500" alt="압축을 풀고, 크롬 확장 화면에서 개발자 모드를 켜고, 폴더를 불러오는 순서를 보여 주는 움직이는 그림"><ol>${steps.map(([b, t], i) => `<li><i>${i + 1}</i><span><b>${b}</b>${t ? t.startsWith('<') ? t : `<small>${t}</small>` : ''}</span></li>`).join('')}</ol></div><div class="extact"><a class="btn main" href="worship-note-key.zip" download>확장 파일 받기</a><button class="btn" data-act="extreload">설치했어요</button>` : `<div class="extact">${copy(location.href.split('#')[0], '주소 복사').replace('btn s', 'btn main')}`}<button class="btn text" data-act="closedlg">설치 없이 쓰기</button><label><input type="checkbox" id="extoff" ${extOff() ? 'checked' : ''}>다시 보지 않기</label></div>`;
   if (!d.open) d.showModal(); $('h2', d).focus({ preventScroll: true });
 }
 async function extReload() { await save(); try { sessionStorage.setItem('conti-ext-back', '1'); } catch { /* 저장을 막은 화면 */ } location.reload(); } // 확장은 새로 연 화면에서만 보인다
@@ -4635,8 +4635,8 @@ const WEBHOST = WEB && location.host !== 'localhost:4747';
 const GUIDE = [
   { name: '확장 설치', title: '먼저 크롬 확장을 설치하세요', lead: '처음 한 번만 하면 됩니다. 확인 창 없이 키를 바꿔 듣고, 유튜브 사이트에서도 바로 키를 옮길 수 있습니다. 없어도 콘티는 만들 수 있으니 건너뛰어도 됩니다.',
     steps: [WEBHOST ? ['확장 파일을 받아 압축을 풉니다', '폴더를 지우거나 옮기면 확장이 꺼지니 계속 둘 자리에 푸세요.'] : ['‘콘티 키맞춤 (크롬 확장)’ 폴더를 찾습니다', '워십 노트와 함께 받은 폴더입니다. 압축 파일이면 먼저 푸세요. 옮기거나 지우면 확장이 꺼집니다.'],
-      ['주소창에 chrome://extensions 를 넣습니다', '아래 단추로 복사해 붙여 넣으면 됩니다.'], ['오른쪽 위 ‘개발자 모드’를 켭니다', '켜면 왼쪽 위에 단추 세 개가 나타납니다.'], ['‘압축해제된 확장 프로그램 로드’를 누릅니다', '압축을 푼 conti-key 폴더를 고르면 목록에 콘티 키맞춤이 생깁니다.'], ['퍼즐 아이콘에서 핀을 켭니다', '유튜브에서 바로 누를 수 있습니다. 열어 둔 워십 노트는 새로고침하세요.']],
-    extra: () => `<button class="btn" data-g="copy">chrome://extensions 복사</button>${WEBHOST ? '<a class="btn" href="conti-key.zip" download>확장 파일 받기</a>' : ''}`, run: clipInstall },
+      ['주소창에 chrome://extensions 를 넣습니다', '아래 단추로 복사해 붙여 넣으면 됩니다.'], ['오른쪽 위 ‘개발자 모드’를 켭니다', '켜면 왼쪽 위에 단추 세 개가 나타납니다.'], ['‘압축해제된 확장 프로그램 로드’를 누릅니다', '압축을 푼 worship-note-key 폴더를 고르면 목록에 콘티 키맞춤이 생깁니다.'], ['퍼즐 아이콘에서 핀을 켭니다', '유튜브에서 바로 누를 수 있습니다. 열어 둔 워십 노트는 새로고침하세요.']],
+    extra: () => `<button class="btn" data-g="copy">chrome://extensions 복사</button>${WEBHOST ? '<a class="btn" href="worship-note-key.zip" download>확장 파일 받기</a>' : ''}`, run: clipInstall },
   { name: '곡 넣기', title: '예배 이름을 적고 곡을 넣으세요', lead: '첫 화면에서 예배 이름을 적고 ‘콘티 만들기’를 누르면 곡을 넣는 화면이 나옵니다. 정해진 형식은 없습니다.',
     steps: [['예배 이름을 적고 ‘콘티 만들기’', '날짜는 다가오는 주일로 들어 있습니다. 선곡 준비에서 고른 곡이 있으면 이때 함께 들어옵니다.'], ['곡 이름을 적고 Enter', '쉼표로 여러 곡을 한 번에 적거나, 적어 둔 목록을 통째로 붙여 넣어도 됩니다.'], ['순서는 끌어서 바꾸기', '잘못 들어가면 위쪽 되돌리기를 누르세요.']], run: clipSongs },
   { name: '선곡 준비', title: '아직 못 정했다면 들어 보고 고르세요', lead: '건너뛰어도 되는 단계입니다. 곡 이름만 넣어도 되고, 유튜브 주소를 넣으면 영상을 듣고 키와 템포를 찾아 줍니다.',
@@ -4678,7 +4678,7 @@ async function clipInstall(T) {
   T.root.innerHTML = appWin(`<div class="gbar"><i></i><i></i><i></i><span class="gurl"><span class="u"></span></span><span class="gpz">${puzzle}</span><span class="gpin off">${book}</span></div>
     <div class="gpage"><div class="gext off"><div class="gexthead"><b>확장 프로그램</b><span class="gdev">개발자 모드 <i class="sw"></i></span></div><div class="gextbtns off"><span class="load">압축해제된 확장 프로그램 로드</span><span>확장 프로그램 압축</span><span>업데이트</span></div><div class="gcard off">${book}<div><b>콘티 키맞춤</b><small>영상의 키와 템포를 찾고, 부를 키로 바꿔 듣습니다</small></div><i class="sw on"></i></div></div></div>
     <div class="gpop off"><b>확장 프로그램</b><div class="row">${book}<span class="grow">콘티 키맞춤</span><span class="pinb"><svg viewBox="0 0 24 24" class="ic"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg></span></div></div>`, 'chrome')
-    + `<div class="gfold"><div class="gzip"><svg viewBox="0 0 64 52"><path d="M2 10a6 6 0 016-6h15l6 7h27a6 6 0 016 6v27a6 6 0 01-6 6H8a6 6 0 01-6-6z" fill="#6D9BE0"/><path d="M2 20h60v24a6 6 0 01-6 6H8a6 6 0 01-6-6z" fill="#8FB7F2"/></svg><b>${WEBHOST ? 'conti-key' : '콘티 키맞춤 (크롬 확장)'}</b></div></div>`;
+    + `<div class="gfold"><div class="gzip"><svg viewBox="0 0 64 52"><path d="M2 10a6 6 0 016-6h15l6 7h27a6 6 0 016 6v27a6 6 0 01-6 6H8a6 6 0 01-6-6z" fill="#6D9BE0"/><path d="M2 20h60v24a6 6 0 01-6 6H8a6 6 0 01-6-6z" fill="#8FB7F2"/></svg><b>${WEBHOST ? 'worship-note-key' : '콘티 키맞춤 (크롬 확장)'}</b></div></div>`;
   const win = $('.gwin', T.root); T.say(0); win.style.opacity = 0.35; await T.go('.gfold', [{ opacity: 0, transform: 'translate(-50%,-30%) scale(.7) rotate(-8deg)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.25)' }], 700); await T.to('.gfold', 20, 20); await T.wait(1500);
   T.say(1); win.style.opacity = 1; await T.go('.gfold', [{ transform: 'translate(-50%,-50%) scale(1.25)' }, { transform: 'translate(-430px,170px) scale(.8)' }], 600); await T.press('.gurl'); await T.type('.u', 'chrome://extensions'); T.show('.gext'); await T.go('.gext', [{ opacity: 0 }, { opacity: 1 }], 300); await T.wait(900);
   T.say(2); await T.press('.gdev .sw'); $('.gdev .sw', T.root).classList.add('on'); T.show('.gextbtns'); await T.go('.gextbtns', [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }], 380); await T.wait(1000);
@@ -5062,7 +5062,7 @@ document.addEventListener('paste', (e) => {
   if (e.target.id === 'chart') { const t = e.clipboardData.getData('text'), conv = importChart(t); if (conv !== t) { e.preventDefault(); e.target.setRangeText(conv, e.target.selectionStart, e.target.selectionEnd, 'end'); e.target.dispatchEvent(new Event('input', { bubbles: true })); toast('코드 줄을 가사 위에 맞춰 바꿨습니다.'); const s = song(); if (!s.chartKey) { const g = guessKey(chartChords(s.chart)); if (g) { edit(() => { s.chartKey = majorOf(g.key); s.key ||= g.key; }); toast(`${g.key}키로 적힌 악보로 보입니다. 다르면 ‘적은 키’를 바꾸세요.`); } } } }
 });
 async function takeSong(json) { // 크롬 확장 ‘콘티 키맞춤’이 복사해 준 곡: 이미 있는 곡이면 빈칸만 채운다
-  let got; try { got = JSON.parse(json); } catch { toast('복사한 곡 내용이 끊겨 읽지 못했습니다. 확장에서 ‘콘티북에 넣을 곡으로 복사’를 다시 눌러 붙여 주세요.'); return; }
+  let got; try { got = JSON.parse(json); } catch { toast('복사한 곡 내용이 끊겨 읽지 못했습니다. 확장에서 ‘워십 노트에 넣을 곡으로 복사’를 다시 눌러 붙여 주세요.'); return; }
   const text = (v, n = 200) => (typeof v === 'string' ? v.slice(0, n) : ''), key = (v) => (MAJOR_KEYS.includes(v) || MINOR_KEYS.includes(v) ? v : ''), link = /^https:\/\//.test(text(got.link)) ? text(got.link) : '';
   const put = { title: text(got.title, 120) || '새 곡', link, origKey: key(got.origKey), key: key(got.key), bpm: text(String(got.bpm || ''), 3).replace(/\D/g, '') }; if (put.origKey) put.origBpm = put.bpm;
   let s = S.conti.songs.find((x) => (link && (x.link === link || (ytId(link) && ytId(x.link) === ytId(link)))) || plain(x.title) === plain(put.title)) || (song() && !song().link && !song().origKey ? song() : null); const fresh = !s;
