@@ -1,6 +1,10 @@
 // Cloudflare에 올리는 설정. 만드는 과정 없이 이 폴더를 그대로 내보낸다. name은 Cloudflare 화면의 프로젝트 이름과 같아야 한다.
+// worker.js는 AI 표지(/api/cover)만 받는다. 나머지 주소는 파일을 그대로 내보내므로 부르는 횟수에 들지 않는다.
 {
   "name": "worship-note",
+  "main": "worker.js",
   "compatibility_date": "2026-12-30",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
 }

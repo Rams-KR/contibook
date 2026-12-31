@@ -9,3 +9,4 @@ node_modules
 wrangler.jsonc
 HANDOFF.md
 supabase
+worker.js
