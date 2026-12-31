@@ -9,7 +9,7 @@ async function fresh(req, key) { // 끝까지 받은 것만 쓴다. 받다가 �
 }
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url), page = e.request.mode === 'navigate'; if (e.request.method !== 'GET' || !u.href.startsWith(HOME)) return;
-  if (page ? !/\/(index\.html)?$/.test(u.pathname) : !/\/(assets\/|icon\.png)/.test(u.pathname)) return;
+  if (page ? !/\/(index\.html)?$/.test(u.pathname) : !/\/(assets\/|manifest\.webmanifest)/.test(u.pathname)) return;
   const key = page ? HOME : u.origin + u.pathname, net = fresh(e.request, key); e.waitUntil(net.catch(() => {}));
   e.respondWith((async () => {
     const had = await (await caches.open(BOX)).match(key); if (!had) return net;
