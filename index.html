@@ -147,7 +147,7 @@ dialog{border:0;border-radius:14px;padding:0;width:min(600px,calc(100vw - 28px))
 /* 줄마다 구간 이름 붙이는 자리 */
 .lineadd{position:absolute;width:22px;height:22px;margin-top:-11px;border-radius:7px;display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;color:var(--sub);background:var(--white);box-shadow:0 0 0 1px var(--edge);opacity:.45}.lineadd:hover,.lineadd:focus-visible{opacity:1;background:var(--pick);color:var(--on);box-shadow:none}.lineadd.fresh{opacity:.9}.place .lineadd{display:none}
 /* 구간 이름 고르기: 이름표 바로 옆 한 줄. 아래 줄 단추를 가리지 않는다 */
-.grip{position:absolute;z-index:9;width:13px;height:13px;margin:-7px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--now),0 2px 6px rgba(40,38,90,.3);cursor:nesw-resize;touch-action:none}.grip:after{content:"";position:absolute;inset:-8px}.sizer{display:flex;align-items:center;gap:4px;margin:0 0 10px;font-size:13px;color:var(--sub)}.sizer span{margin-right:auto}.sizer button{height:28px;min-width:30px;padding:0 6px;border-radius:7px;background:#F1F1F8;color:var(--ink);font-size:13px;font-weight:600}.sizer button:hover{background:#E6E6F3}.sizer button:disabled{opacity:.4}.sizer .now{min-width:48px;background:none;font-variant-numeric:tabular-nums}.sizer .all{background:none;box-shadow:inset 0 0 0 1px var(--line)}.pop.names .sizer{margin:5px 0 0;padding:5px 3px 0 5px;border-top:1px solid var(--line)}.pin svg{display:block;width:100%;height:100%;overflow:visible}.carry.pin{padding:0;background:none;box-shadow:none}.picks .pinart{display:block;width:26px;height:10px}
+.sizegrip{position:absolute;z-index:9;width:13px;height:13px;margin:-7px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--now),0 2px 6px rgba(40,38,90,.3);cursor:nesw-resize;touch-action:none}.sizegrip:after{content:"";position:absolute;inset:-8px}.sizer{display:flex;align-items:center;gap:4px;margin:0 0 10px;font-size:13px;color:var(--sub)}.sizer span{margin-right:auto}.sizer button{height:28px;min-width:30px;padding:0 6px;border-radius:7px;background:#F1F1F8;color:var(--ink);font-size:13px;font-weight:600}.sizer button:hover{background:#E6E6F3}.sizer button:disabled{opacity:.4}.sizer .now{min-width:48px;background:none;font-variant-numeric:tabular-nums}.sizer .all{background:none;box-shadow:inset 0 0 0 1px var(--line)}.pop.names .sizer{margin:5px 0 0;padding:5px 3px 0 5px;border-top:1px solid var(--line)}.pin svg{display:block;width:100%;height:100%;overflow:visible}.carry.pin{padding:0;background:none;box-shadow:none}.picks .pinart{display:block;width:26px;height:10px}
 .pop.names{width:auto;padding:5px}.pop.names .chips{gap:3px;margin:0!important}.pop.names .chip{height:26px;min-width:28px;padding:0 7px;font-size:12px;border-radius:6px}.pop.names .del{background:none;box-shadow:none;color:var(--red)}.pop.names .del svg{width:16px;height:16px}
 .hit.missed{cursor:pointer;box-shadow:0 0 0 1.5px var(--red);background:rgba(210,40,30,.12)}
 /* 영상을 가운데 크게: 영상 틀을 옮기면 처음부터 다시 열리므로, 자리만 바꿔 보이게 한다 */
@@ -540,7 +540,7 @@ dialog.fdlg{width:min(1120px,calc(100vw - 28px))}.fd{display:flex;flex-direction
 #steps button{height:40px}#turns button,#turns.adj .peekgo{height:40px}#turns.adj .peekgo{border-radius:20px}
 summary{min-height:44px}.sec .in,.krow select,.krow .in{min-height:40px}.krow .step,.kstep button{min-width:44px;min-height:40px}.lnk{min-height:40px}
 .fcard .step,.fcard .step button{min-height:40px}.fcard .step button{min-width:40px}.fpad{gap:8px}.fpad button{height:52px}.fpad small{font-size:12px}.keys12 .seg{min-height:46px}
-.pop .btn.s{height:44px;padding-inline:18px}.pop.names .chip{height:40px;min-width:44px;font-size:14px}.sizer button{height:40px;min-width:42px}.grip{width:18px;height:18px;margin:-10px 0 0 -8px}.grip:after{inset:-13px}
+.pop .btn.s{height:44px;padding-inline:18px}.pop.names .chip{height:40px;min-width:44px;font-size:14px}.sizer button{height:40px;min-width:42px}.sizegrip{width:18px;height:18px;margin:-10px 0 0 -8px}.sizegrip:after{inset:-13px}
 #toast button{min-height:40px;margin-block:-9px;padding-inline:10px}
 .hit,.lineadd,.fx{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.hit{touch-action:manipulation}.hit:after,.lineadd:after,.fx:after{content:"";position:absolute;inset:-9px -5px}.lineadd:after,.fx:after{inset:-11px}.over.place{touch-action:manipulation}.over.wipe{touch-action:pinch-zoom}
 }
@@ -2842,7 +2842,7 @@ function tapOnly(e, then) {
   ['pointermove', 'pointerup', 'pointercancel', 'pointerdown'].forEach((k) => addEventListener(k, on, true));
 }
 function stagePointer(e, tapped) {
-  if (e.target.closest('.grip')) { if (!e.button && !Pen.palm(e)) Size.drag(e); return; }
+  if (e.target.closest('.sizegrip')) { if (!e.button && !Pen.palm(e)) Size.drag(e); return; }
   if (!e.target.closest('.over') || e.button || Pen.palm(e)) return; const pen = e.pointerType === 'pen', soft = e.pointerType === 'touch'; if (pen && !tapped && S.tool && S.tool.type !== 'white' && !Draft && !e.target.closest('.hit')) { e.preventDefault(); penDrop(e); return; } if (pen && !tapped && (Draft || S.tool || e.target.closest('.hit:not(.missed)'))) Pen.hold = true;
   if (soft && !tapped && !e.target.closest('.draft') && (Draft || (S.tool && S.tool.type !== 'white' && !e.target.closest('.hit')))) { e.preventDefault(); tapOnly(e, () => stagePointer(e, true)); return; }
   if (Draft) { e.preventDefault(); dragDraft(e, tapped); return; } const hit = e.target.closest('.hit'), page = PAGES[S.page]; if (hit?.classList.contains('missed')) return;
@@ -2878,12 +2878,12 @@ function stagePointer(e, tapped) {
 // 화면 글쇠판이 올라와 적는 칸을 가리면 그만큼 올린다
 function keepPop() { const el = $('.pop'), v = window.visualViewport; if (!el || !v) return; el.style.translate = ''; const over = el.getBoundingClientRect().bottom - (v.offsetTop + v.height - 10); if (over > 0) el.style.translate = `0 ${-Math.round(over)}px`; }
 window.visualViewport?.addEventListener('resize', keepPop); window.visualViewport?.addEventListener('scroll', keepPop);
-function closePop() { $('.pop')?.remove(); $('.grip')?.remove(); Draft?.el.remove(); Draft = null; if (S.active) { S.active = null; $$('.hit.act').forEach((h) => h.classList.remove('act')); } }
+function closePop() { $('.pop')?.remove(); $('.sizegrip')?.remove(); Draft?.el.remove(); Draft = null; if (S.active) { S.active = null; $$('.hit.act').forEach((h) => h.classList.remove('act')); } }
 /* 표시 크기: 고른 표시의 오른쪽 위 손잡이를 끌거나 −, +를 누른다. 크레센도 기호는 옆으로 끌면 길이가 늘어난다 */
 const Size = {
   busy: false,
   spot(m) { const page = PAGES[S.page], b = page?.blocks?.find((q) => q.sheet.marks.includes(m)); return b && { b, page, r: markBox(measure, b, m, b.song || page.song, viewFor(page, view())) }; },
-  grip(m) { $('.grip')?.remove(); const at = this.spot(m), over = $('.over'); if (!at || !over || m.type === 'white') return; const el = document.createElement('div'), k = stageScale(); el.className = 'grip'; el.dataset.m = m.id; el.title = isPin(m.text) ? '끌어서 길이를 바꿉니다' : '끌어서 크기를 바꿉니다'; el.style.cssText = `left:${(at.r.x + at.r.w) * k}px;top:${(isPin(m.text) ? at.r.y + at.r.h / 2 : at.r.y) * k}px`; over.append(el); },
+  grip(m) { $('.sizegrip')?.remove(); const at = this.spot(m), over = $('.over'); if (!at || !over || m.type === 'white') return; const el = document.createElement('div'), k = stageScale(); el.className = 'sizegrip'; el.dataset.m = m.id; el.title = isPin(m.text) ? '끌어서 길이를 바꿉니다' : '끌어서 크기를 바꿉니다'; el.style.cssText = `left:${(at.r.x + at.r.w) * k}px;top:${(isPin(m.text) ? at.r.y + at.r.h / 2 : at.r.y) * k}px`; over.append(el); },
   show(m) { const cv = $('.paper canvas', $('#stage')), at = this.spot(m); if (!at) return; drawPage(cv.getContext('2d'), S.conti, at.page, cv.width / PW, view(), footOf(S.conti, S.page, PAGES.length)); this.grip(m); const k = stageScale(), hit = $(`.hit[data-m="${m.id}"]`), r = at.r; if (hit) hit.style.cssText = `left:${(r.x - 1) * k}px;top:${(r.y - 1) * k}px;width:${(r.w + 2) * k}px;height:${(r.h + 2) * k}px`; },
   drag(e) {
     const page = PAGES[S.page], b = page.blocks.find((q) => q.sheet.marks.some((o) => o.id === e.target.dataset.m)), m = b?.sheet.marks.find((o) => o.id === e.target.dataset.m); if (!m) return; e.preventDefault(); this.busy = true; if (e.pointerType === 'pen') Pen.hold = true;
