@@ -286,7 +286,7 @@ dialog{border-radius:14px}.hello{width:min(500px,calc(100vw - 28px));padding:44p
 .thumbs img,.shot canvas,.read canvas,.shotpage canvas,.gpaper,.gsheet,.gpile canvas,.fp,.big,.pic2 div{background:#fff}.lineadd{background:#fff;color:#4A5985;box-shadow:0 0 0 1px #B9C4E2}.lineadd:hover,.lineadd:focus-visible{background:#5B5BD6;color:#fff}.hit:hover,.hit:focus-visible,.hit.act,.ghost{box-shadow:0 0 0 1.5px #5B5BD6}.hit:hover,.hit:focus-visible,.hit.act{background:rgba(91,91,214,.13)}
 .stab .k{border-radius:8px}.lineadd{opacity:.8}.invite i{background:var(--pick);color:var(--on)}.invite:hover i{background:#4C4BC8}
 /* 송폼 이름표: PDF의 미색 대신 남색 위에서 같은 뜻을 지킨다. 테두리 색은 종류를 가르는 표시라 살린다 */
-:is(.chips,.flow) .chip{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}:is(.chips,.flow) .chip.up{border-radius:8px;color:var(--vio2);box-shadow:inset 0 0 0 1px var(--vio2)}
+:is(.chips,.flow) .chip{background:var(--b,var(--soft));color:var(--f,var(--ink));box-shadow:none}:is(.chips,.flow) .chip.up{border-radius:8px;color:var(--vio2);box-shadow:inset 0 0 0 1px var(--vio2)}
 .out2 canvas{box-shadow:7px 7px 0 -1px #E9E3D3,14px 14px 0 -2px #CFC9BB,0 34px 54px -26px rgba(40,38,90,0.272)}
 .btn.on,.btn.on:hover,.tools .btn.on{background:var(--pick);color:var(--on)}.invite i,.player .icon.play{background:var(--vio);color:#fff}:is(.invite:hover i,.player .icon.play:hover){background:#4C4BC8}.btn.main,#next .btn.main,.gnext .btn.main,.acts .btn,.howto>.btn,.hello .btn.main,#board>.wrap:not(.begin) #next .btn.main{color:#fff!important}.btn.main[disabled]{color:var(--faint)!important}#board>.wrap:not(.begin) #sayform .btn.main{color:var(--ink)!important}
 
@@ -457,7 +457,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 #steps [aria-current] i,.stab.sel .k:not(.none),.seg[aria-pressed=true],.keys12 .seg[aria-pressed=true],.btn.on,.btn.on:hover,.tools .btn.on,.tools .btn.on:hover,.gnav .on i,.gsteps .on button:before,.check input[type=checkbox]:checked,.sw.on{background:var(--now);color:#fff}
 :is(#steps,.shelf-top,.segs,.ptabs) :is([aria-current],[aria-selected=true],[aria-pressed=true]),.stab.sel b{color:var(--now)!important}
 .singkey,.twokeys .now{box-shadow:inset 0 0 0 1.5px var(--now)}.pagelist [aria-current] canvas,.fp[aria-current]{box-shadow:0 0 0 2px var(--now)}.cmpgo h3:before{background:var(--now)}.hit:hover,.hit:focus-visible,.hit.act,.ghost{box-shadow:0 0 0 1.5px var(--now)}
-.fitem{background:var(--now-tint);color:var(--ink)}.fitem.play{background:var(--soft);color:var(--ink)}.fitem.up{background:#fff}.fitem.up .fb b{font-size:12px}.fitem.up .fb small{font-size:13px;font-weight:700}.fitem.sel,.fitem.up.sel{background:var(--now);color:#fff;outline:0}
+.fitem,.fitem.play{background:var(--b);color:var(--f)}.fitem.up{background:#fff}.fitem .fb small{color:inherit;opacity:.82}.fpad button[style]:not(.up){background:var(--b);color:var(--f);box-shadow:none}.fpad button[style]:not(.up) small{color:inherit;opacity:.82}.fpad button[style]:not(.up):hover{box-shadow:inset 0 0 0 1.5px var(--f)}.picks button[data-act=toolname]:not([aria-pressed=true]){background:var(--b);color:var(--f)}.fitem.up .fb b{font-size:12px}.fitem.up .fb small{font-size:13px;font-weight:700}.fitem.sel,.fitem.up.sel{background:var(--now);color:#fff;outline:0}
 .cand.sel,.cand.sel:hover{background:var(--now-soft)}.cand.sel .k:not(.none){background:var(--now);color:#fff}.cand.sel b{color:var(--now)}
 #app:after{background:none}
 
@@ -474,7 +474,7 @@ button.logo,button.door-logo{text-align:left;color:var(--ink);border-radius:12px
 .toolbox:not([hidden])~.scroll{left:76px}.pagelist:not([hidden])~.toolbox{left:116px}.pagelist:not([hidden])~.toolbox:not([hidden])~.scroll{left:178px}
 .picks{display:flex;gap:4px}.picks button{height:32px;min-width:34px;padding:0 10px;border-radius:9px;background:var(--now-tint);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}.picks button[aria-pressed=true]{background:var(--now);color:#fff}
 .carry,.draft{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:4px;white-space:nowrap;font-weight:700;color:var(--now)}.carry{pointer-events:none;padding:0 5px;font-size:12px;background:rgba(222,222,247,.85);box-shadow:0 0 0 1.5px var(--now)}.carry.form{padding:0;color:var(--ink)}
-.draft{z-index:3;cursor:grab;touch-action:none;user-select:none;font-family:"Conti Serif",serif;outline:1.5px solid var(--now);outline-offset:3px;background:#fff}.draft:active{cursor:grabbing}.draft.memo,.carry.memo{border-radius:4px;font-family:var(--sans);font-weight:600;color:var(--ink);background:#FFE9A8;mix-blend-mode:multiply}.carry.memo{box-shadow:none;outline:1.5px solid var(--now);outline-offset:3px}.draft.cuetag,.carry.cuetag{border:0 solid #BC3A24;border-radius:0;font-family:var(--sans);color:#BC3A24;background:none}.carry.cuetag{box-shadow:none;outline:1.5px solid var(--now);outline-offset:3px}.draft.empty{opacity:.55}
+.draft{z-index:3;cursor:grab;touch-action:none;user-select:none;font-family:"Conti Serif",serif;outline:1.5px solid var(--now);outline-offset:3px;background:#fff}.draft:active{cursor:grabbing}.draft.memo,.carry.memo{border-radius:4px;font-family:var(--sans);font-weight:600;color:var(--ink);background:#FFE9A8;mix-blend-mode:multiply}.carry.memo{box-shadow:none;outline:1.5px solid var(--now);outline-offset:3px}.draft.cuetag,.carry.cuetag{border:0;font-family:var(--sans);font-weight:650;color:#A8321E;background:#FFF4F1;box-shadow:inset 0 0 0 1.2px #C8442C}.carry.cuetag{box-shadow:none;outline:1.5px solid var(--now);outline-offset:3px}.draft.empty{opacity:.55}
 .picks .own{background:none;box-shadow:inset 0 0 0 1px var(--line)}.pop .picks{flex-wrap:wrap;margin:0 0 10px}.pop .picks button{height:28px;padding:0 8px;font-size:12px}.tools .picks{min-width:0;overflow-x:auto;scrollbar-width:none}
 @media(max-width:840px){.toolbox,.pagelist:not([hidden])~.toolbox{left:10px;right:10px;top:0;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px}.toolbox button{width:auto;height:44px}.toolbox:not([hidden])~.scroll,.pagelist:not([hidden])~.toolbox:not([hidden])~.scroll{left:0;top:56px}.picks{flex:none}}
 /* 고치는 중과 다 고친 순간 */
@@ -742,16 +742,16 @@ function keyMove(from, to) {
 }
 
 /* 송폼 */
-const FORM_KINDS = { // look: 바탕, 글자, 테두리
-  I: { ko: '전주', label: 'I', look: ['#F0F0F7', '#15161F', '#D5D6E2'] },
-  V: { ko: '벌스', label: 'V', look: ['#DEDEF7', '#15161F', ''] },
-  PC: { ko: '프리코러스', label: 'PC', look: ['#DEDEF7', '#15161F', ''] },
-  C: { ko: '코러스', label: 'C', look: ['#DEDEF7', '#15161F', ''] },
-  B: { ko: '브릿지', label: 'B', look: ['#DEDEF7', '#15161F', ''] },
-  INT: { ko: '간주', label: 'Int', look: ['#F0F0F7', '#15161F', '#D5D6E2'] },
-  TAG: { ko: '태그', label: 'Tag', look: ['#DEDEF7', '#15161F', ''] },
-  O: { ko: '후주', label: 'O', look: ['#F0F0F7', '#15161F', '#D5D6E2'] },
-  X: { ko: '직접 입력', label: '', look: ['#DEDEF7', '#15161F', ''] },
+const FORM_KINDS = { // look: 바탕, 글자, 테두리. 구간마다 색이 다르다. 종이와 화면의 칸이 이 색을 함께 쓴다
+  I: { ko: '전주', label: 'I', look: ['#D6ECFA', '#0F5479', ''] },
+  V: { ko: '벌스', label: 'V', look: ['#E1E1FA', '#3A3A9E', ''] },
+  PC: { ko: '프리코러스', label: 'PC', look: ['#D2F0EA', '#0B5C50', ''] },
+  C: { ko: '코러스', label: 'C', look: ['#FFDFC7', '#8A3A04', ''] },
+  B: { ko: '브릿지', label: 'B', look: ['#DCF1D3', '#2C6121', ''] },
+  INT: { ko: '간주', label: 'Int', look: ['#E3E7EE', '#3C4658', ''] },
+  TAG: { ko: '태그', label: 'Tag', look: ['#FADAEA', '#93215C', ''] },
+  O: { ko: '후주', label: 'O', look: ['#EFE5D6', '#63481F', ''] },
+  X: { ko: '직접 입력', label: '', look: ['#ECECF1', '#15161F', ''] },
   UP: { ko: '전조', label: '', look: ['#FFFFFF', '#5B5BD6', '#5B5BD6'] }, // 여기부터 키가 바뀐다 (semis 반음)
 };
 const FORM_WORDS = [
@@ -1473,7 +1473,7 @@ function components(bin, w, h) {
 }
 
 // 겹쳐 있는 옆 글자의 획은 빼고 자기 획만 본다
-const inkOf = (bin, b) => (!b.map ? (i) => bin[i] : b.ids.length === 1 ? (i) => (b.map[i] === b.ids[0] ? 1 : 0) : (i) => (b.map[i] && b.ids.includes(b.map[i]) ? 1 : 0));
+const inkOf = (bin, b) => (b.cut ? b.cut : !b.map ? (i) => bin[i] : b.ids.length === 1 ? (i) => (b.map[i] === b.ids[0] ? 1 : 0) : (i) => (b.map[i] && b.ids.includes(b.map[i]) ? 1 : 0));
 const GW = 14, GH = 20;
 // 글자 조각을 14×20 칸에 맞춰 담고 살짝 번지게 해서 글꼴 차이를 흡수한다
 function glyphBits(bin, w, b) {
@@ -1533,10 +1533,13 @@ function chordWords() {
   return CHORD_WORDS;
 }
 const partScores = new WeakMap(); // 나누고 이어 보는 동안 같은 조각을 다시 재지 않는다
+function partTable(bin, w, p) { // 조각 하나가 글자마다 얼마나 닮았는지
+  if (partScores.has(p)) return partScores.get(p); const g = glyphBits(bin, w, p), s = {}; for (const [ch, list] of glyphLibrary()) { let best = -1; for (const t of list) { let d = 0; for (let i = 0; i < t.bits.length; i += 1) d += t.bits[i] * g.bits[i]; d -= Math.min(0.5, Math.abs(t.aspect - g.aspect) * 0.35); if (d > best) best = d; } s[ch] = best; } partScores.set(p, s); return s;
+}
 function readChord(bin, w, parts) {
-  const lib = glyphLibrary(), root = parts.reduce((a, p) => (p.x0 < a.x0 + 3 && p.y1 - p.y0 > a.y1 - a.y0 ? p : a), parts[0]);
+  const root = parts.reduce((a, p) => (p.x0 < a.x0 + 3 && p.y1 - p.y0 > a.y1 - a.y0 ? p : a), parts[0]);
   const table = parts.map((p) => {
-    let s = partScores.get(p); if (s) s = { ...s }; else { const g = glyphBits(bin, w, p); s = {}; for (const [ch, list] of lib) { let best = -1; for (const t of list) { let d = 0; for (let i = 0; i < t.bits.length; i += 1) d += t.bits[i] * g.bits[i]; d -= Math.min(0.5, Math.abs(t.aspect - g.aspect) * 0.35); if (d > best) best = d; } s[ch] = best; } partScores.set(p, { ...s }); }
+    const s = { ...partTable(bin, w, p) };
     const tallness = (p.y1 - p.y0 + 1) / (root.y1 - root.y0 + 1); if (tallness < 0.8) s.M -= 0.25; else if (tallness > 0.9) s.m -= 0.12;
     if (tallness < 0.42) for (const ch in s) if (/[\w#]/.test(ch)) s[ch] -= 0.25; // 이만큼 작으면 글자가 아니라 떨어진 획 조각이다 (E의 아래 획을 4로 읽지 않게)
     // 근음 옆 작은 글자 위에 7·9가 얹혀 있으면 거의 언제나 m이다
@@ -1558,6 +1561,24 @@ function splitWide(bin, w, p) {
   for (let x = p.x0 + Math.round(bw * 0.28); x <= p.x1 - Math.round(bw * 0.28); x += 1) { let n = 0; for (let y = p.y0; y <= p.y1; y += 1) n += ink(y * w + x); if (n < low) { low = n; at = x; } }
   const trim = (x0, x1) => { let y0 = p.y1, y1 = p.y0; for (let y = p.y0; y <= p.y1; y += 1) for (let x = x0; x <= x1; x += 1) if (ink(y * w + x)) { if (y < y0) y0 = y; if (y > y1) y1 = y; } return { ...p, x0, x1, y0, y1 }; };
   return [trim(p.x0, at - 1), trim(at, p.x1)];
+}
+// 기울임꼴처럼 여러 글자가 한 덩어리로 붙은 것: 세로와 비스듬한 금으로 잘게 나눈 뒤, 이어 붙여 가장 코드답게 읽히는 묶음을 찾는다 (B/D#, C#m7)
+const SLANTS = [0, 0.2, 0.36];
+function readStuck(bin, w, parts, read) {
+  const cap = Math.max(...parts.map(tall)), groups = parts.map((p) => {
+    if (wide(p) < 7 || wide(p) < tall(p) * 0.8) return [[p]];
+    const ink = inkOf(bin, p), H = tall(p), spots = []; // 금 하나: 가운데 높이에서의 가로 자리 x와 기울기 s
+    for (const s of SLANTS) for (let x = p.x0 + 2; x <= p.x1 - 1; x += 1) { let n = 0; for (let y = p.y0; y <= p.y1; y += 1) { const xx = Math.round(x + s * ((p.y0 + p.y1) / 2 - y)); if (xx >= p.x0 && xx <= p.x1) n += ink(y * w + xx); } spots.push({ x, s, n }); }
+    const cuts = []; for (const c of spots.sort((a, b) => a.n - b.n || b.s - a.s)) { if (cuts.length > 6 || c.n > H * 0.5) break; if (cuts.every((o) => Math.abs(o.x - c.x) >= Math.max(3, H * 0.17))) cuts.push(c); }
+    if (!cuts.length) return [[p]]; const edge = [null, ...cuts.sort((a, b) => a.x - b.x), null], mid = (p.y0 + p.y1) / 2, made = new Map();
+    const piece = (i, j) => { const k = i * 16 + j; if (made.has(k)) return made.get(k); const l = edge[i], r = edge[j], own = (n) => { if (!ink(n)) return 0; const y = (n / w) | 0, x = n - y * w; return (!l || x >= Math.round(l.x + l.s * (mid - y))) && (!r || x < Math.round(r.x + r.s * (mid - y))) ? 1 : 0; };
+      let x0 = p.x1 + 1, x1 = -1, y0 = p.y1 + 1, y1 = -1; for (let y = p.y0; y <= p.y1; y += 1) for (let x = p.x0; x <= p.x1; x += 1) if (own(y * w + x)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const q = x1 < 0 || y1 - y0 < cap * 0.3 || x1 - x0 > cap * 1.35 ? null : { ...p, x0, x1, y0, y1, cut: own }; made.set(k, q); return q; };
+    const ways = [], walk = (i, list) => { if (i === edge.length - 1) { ways.push(list); return; } for (let j = i + 1; j < edge.length && ways.length < 200; j += 1) { const q = piece(i, j); if (q) walk(j, [...list, q]); } }; walk(0, []); return ways.length ? ways : [[p]];
+  });
+  if (groups.every((g) => g.length === 1)) return read; const fit = new Map(), good = (q) => { if (!fit.has(q)) fit.set(q, Math.max(...Object.values(partTable(bin, w, q)))); return fit.get(q); }, worth = (l) => l.reduce((s, q) => s + good(q), 0) / l.length * 0.6 + Math.min(...l.map(good)) * 0.4;
+  let all = [[]]; for (const g of groups) { const best = g.length > 24 ? [...g].sort((a, b) => worth(b) - worth(a)).slice(0, 24) : g; all = all.flatMap((a) => best.map((b) => [...a, ...b])); if (all.length > 60) all = all.sort((a, b) => worth(b) - worth(a)).slice(0, 60); }
+  let best = read; for (const l of all.filter((q) => q.length < 10).sort((a, b) => worth(b) - worth(a)).slice(0, 24)) { const r = readChord(bin, w, l); if (r.score > best.score + 0.02) best = r; } return best;
 }
 // 가는 획이 흐려 끊긴 글자(D의 세로획과 둥근 부분, F의 가로획 끝)를 이어 본다. 붙은 글자를 나누는 splitWide의 반대.
 function joinBroken(bin, w, parts, read) {
@@ -1599,7 +1620,7 @@ function readWord(bin, w, word, sp) {
   const upper = list.filter((p) => list.some((q) => q !== p && p.y1 < q.y0 + tall(q) * 0.45 && Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > wide(p) * 0.25));
   const base = list.filter((p) => !upper.includes(p)), order = [...base];
   for (const u of upper) { let i = -1; order.forEach((q, k) => { if (q.x0 < u.x1) i = k; }); order.splice(i + 1, 0, u); }
-  let read = readChord(bin, w, order); if (read.score < 0.74 && order.length > 1 && order.length < 11) { const whole = joinBroken(bin, w, order, read); if (whole.score > 0.6) read = whole; }
+  const order0 = [...order]; let read = readChord(bin, w, order); if (read.score < 0.74 && order.length > 1 && order.length < 11) { const whole = joinBroken(bin, w, order, read); if (whole.score > 0.6) read = whole; }
   for (let tries = 0; tries < 3 && read.score < 0.74; tries += 1) { // 붙어 버린 글자를 하나씩 나눠 본다
     let best = null;
     order.forEach((p, i) => {
@@ -1611,7 +1632,8 @@ function readWord(bin, w, word, sp) {
     if (best.alt.score > read.score + 0.03) read = best.alt;
     order.splice(0, order.length, ...best.next);
   }
-  return read.text ? { ...read, least: upper.length ? 0.42 : 0.5 } : null; // 7이 얹힌 모양은 코드일 가능성이 높아 조금 흐려도 물어본다
+  if (order0.length < 8 && tall(word) > sp && (read.score < 0.8 || order0.some((p) => wide(p) > tall(p) * 1.2))) { const free = readStuck(bin, w, order0, read); if (free.score > 0.66) read = free; }
+  return read.text ? { ...read, least: upper.length ? 0.42 : 0.5, again: order0.length < 8 && tall(word) > sp ? () => readStuck(bin, w, order0, { text: '', score: -1, margin: 0, top: [] }) : null } : null; // 7이 얹힌 모양은 코드일 가능성이 높아 조금 흐려도 물어본다
 }
 // 결과: [{x,y,w,h (0~1), text, sure}]. rgba를 주면 색 글씨로 덧쓴 코드를 따로 떼어 읽는다.
 function findChords(gray, w, h, rgba) {
@@ -1668,7 +1690,10 @@ function findChords(gray, w, h, rgba) {
     if (/11|13|6[/]9|[2456]$|[+°-]/.test(rest)) v -= 0.05;
     return v + (seen.has(text) ? 0.03 : 0);
   };
+  // 키에 없는 근음으로 읽혔으면 글자가 붙은 탓인지 한 번 더 나눠 본다 (C#m7이 Gm7로)
+  const strange = (text) => { if (!key || !text) return false; const m = parseKey(majorOf(key)); return ![0, 2, 4, 5, 7, 9, 11].includes(mod(parseNote(text.replace('(', '')).pc - m.pc, 12)); };
   const missed = []; picked.forEach(({ sp, left, items, loose }) => {
+    items.forEach((f) => { if (!f.read.again || !strange(f.read.text)) return; const r = f.read.again(); if (r.text && !strange(r.text) && r.score > 0.62 && r.score + likely(r.text) > f.read.score + likely(f.read.text) - 0.06) f.read = { ...f.read, ...r, margin: Math.min(r.margin, 0.02) }; });
     items.forEach((f) => { const best = f.read.top.map((t) => ({ ...t, v: t.score + likely(t.text) })).sort((x, y) => y.v - x.v); if (best.length) f.read = { ...f.read, ...best[0], score: best[0].score, margin: best[0].v - (best[1]?.v ?? 0) }; });
     // 같은 자리를 여러 번 읽었으면 가장 잘 읽힌 것만 남긴다. 점수가 비슷하면 더 길게 읽은 쪽.
     const value = (f) => f.read.score + (f.read.score > 0.55 ? Math.min(9, f.read.text.length) * 0.06 : 0), kept = [];
@@ -1842,7 +1867,7 @@ const Cloud = {
   sync() {
     if (!this.me || !Store.ok) return Promise.resolve(); if (this.busy) { this.again = true; return this.busy; } clearTimeout(this.timer);
     this.busy = (async () => {
-      try { do { this.again = false; await this.pull(); await this.pullSongs(); S.contis.forEach((c) => Lib.learn(c)); await this.push(); await this.pushSongs(); } while (this.again); this.state = 'ok'; }
+      try { do { this.again = false; await this.pull(); await this.pullSongs(); S.contis.forEach((c) => Lib.learn(c)); await this.push(); await this.pushSongs(); } while (this.again); this.state = 'ok'; Known.seed(); }
       catch (e) { this.state = e.login ? 'login' : e instanceof TypeError ? 'off' : 'err'; if (this.state === 'err') console.error(e); if (!e.login) this.touch(30000); }
       finally { this.busy = null; this.paint(); }
     })(); return this.busy;
@@ -1951,7 +1976,7 @@ const upcoming = () => { const today = isoDay(new Date()); return S.contis.filte
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function nextSunday() { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return isoDay(d); }
 const newConti = () => ({ id: uid(), title: '주일예배 찬양 콘티', date: nextSunday(), service: '', leader: '', ment: '', align: 'left', foot: '', logo: '', tint: '', back: 'cover-01', pale: false, begun: false, hide: [], photos: [], songs: [], made: Date.now(), updated: 0 });
-const newSong = (title = '') => ({ id: uid(), title, artist: '', link: '', origKey: '', sheetKey: '', key: '', origBpm: '', bpm: '', meter: '4/4', form: [], note: '', memo: '', sheets: [], chart: '', chartKey: '', slot: '', cues: [], upSheet: false, mono: false, out: false, doubt: [], auto: false, join: '', part: '' });
+const newSong = (title = '') => ({ id: uid(), title, artist: '', link: '', origKey: '', sheetKey: '', key: '', origBpm: '', bpm: '', meter: '4/4', form: [], note: '', memo: '', sheets: [], chart: '', chartKey: '', slot: '', cues: [], upSheet: false, mono: false, out: false, doubt: [], auto: false, join: '', part: '', via: '' });
 const assetIds = (c) => new Set([...c.songs.flatMap((s) => [...s.sheets, ...(s.other?.sheets || [])].flatMap((x) => [x.asset, x.alt?.asset])), c.logo, ...(c.photos || [])].filter(Boolean));
 // 곡 앞에 붙는 순번. ‘예배부름’처럼 순서 이름을 붙인 곡은 번호를 세지 않는다.
 // 앞 곡에서 바로 이어 부르는 곡(join에 앞 곡 id가 있고 정말 바로 뒤에 있을 때)은 번호를 세지 않고 + 로 적는다. 끌어서 떼어 놓으면 저절로 풀린다
@@ -2160,7 +2185,7 @@ function wrapText(g, text, width) {
 const measure = document.createElement('canvas').getContext('2d');
 function fitText(g, text, width) { if (g.measureText(text).width <= width) return text; let n = text.length; while (n > 1 && g.measureText(`${text.slice(0, n)}…`).width > width) n -= 1; return `${text.slice(0, n)}…`; }
 
-const MEMO = '#FFE9A8', HOT = '#F2C14E', CUE = '#BC3A24';
+const MEMO = '#FFE9A8', HOT = '#F2C14E', CUE = '#BC3A24', CUE_BG = '#FFF4F1', CUE_LINE = '#C8442C', CUE_INK = '#A8321E', CUE_FS = 10.8, CUE_H = 16.8, CUE_PAD = 7.6; // 큐는 테두리가 있는 둥근 알약이라 네모난 구간 이름표와 헷갈리지 않는다
 const linkRect = (page, x, y, w, h, link) => { const url = shortLink(link); if (url) (page.links ||= []).push({ x, y, w, h, url }); return url; };
 
 /* 쪽 나누기 */
@@ -2293,7 +2318,7 @@ const CueSpot = {
 function markBox(g, block, m, song, view) { // 화면에서 잡을 수 있는 자리
   const r = markRect(block, m);
   if (m.type === 'form') { useFont(g, TAG, 700); return { ...r, w: Math.max(TAG * 1.8, g.measureText(m.text).width + TAG), h: TAG * 1.65 }; }
-  if (m.type === 'cue') { useFont(g, 9, 700); return { ...r, w: g.measureText(m.text || '큐').width + 6.5, h: 11 }; }
+  if (m.type === 'cue') { useFont(g, CUE_FS, 650); return { ...r, w: g.measureText(m.text || '큐').width + CUE_PAD * 2, h: CUE_H }; }
   if (m.type === 'memo') { useFont(g, 10, 600); return { ...r, w: g.measureText(m.text).width + 8, h: 13 }; }
   if (m.type === 'chord' && r.h) { useFont(g, chordSize(block), 700); return { ...r, w: Math.max(r.w, chordShown(song, m, view, block.sheet.fresh).draw ? chordWidth(g, chordShown(song, m, view).text, chordSize(block)) : 0) }; }
   return r;
@@ -2323,7 +2348,7 @@ function drawMarks(g, block, song, view) {
   marks.forEach((m) => { if (HIDE.has(m.type)) return;
     const b = markBox(g, block, m, song, view);
     if (m.type === 'form') drawLabel(g, m.kind, m.text, b.x, b.y, b.w, b.h, TAG);
-    if (m.type === 'cue') { g.fillStyle = song.mono ? INK : CUE; g.fillRect(b.x, b.y + 0.8, 1.6, b.h - 1.6); useFont(g, 9, 700); g.fillText(m.text, b.x + 4.5, b.y + 8.7); }
+    if (m.type === 'cue') { g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, b.h / 2); g.fillStyle = song.mono ? PAPER : CUE_BG; g.fill(); g.strokeStyle = song.mono ? INK : CUE_LINE; g.lineWidth = 0.9; g.stroke(); g.fillStyle = song.mono ? INK : CUE_INK; useFont(g, CUE_FS, 650); g.fillText(m.text, b.x + CUE_PAD, b.y + b.h / 2 + CUE_FS * 0.352); }
     if (m.type === 'memo') { g.globalCompositeOperation = 'multiply'; g.fillStyle = MEMO; g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, 4); g.fill(); g.globalCompositeOperation = 'source-over'; g.fillStyle = INK; useFont(g, 10, 600); g.fillText(m.text, b.x + 4, b.y + 10); } // 형광펜처럼 비쳐서 밑의 음표가 가려지지 않는다
   });
   g.restore();
@@ -2381,7 +2406,7 @@ function drawArrow(g, x, y, w) { g.strokeStyle = g.fillStyle; g.lineWidth = Math
 function keyRun(g, song, key, size, x, y, fake) { const last = endKey(song), a = chordWidth(g, key, size); if (!fake) drawChord(g, key, x, y, size); if (!last || last === key) return a; const w = size * 0.95, gap = size * 0.28; if (!fake) { drawArrow(g, x + a + gap, y - size * 0.32, w); drawChord(g, last, x + a + gap * 2 + w, y, size); } return a + gap * 2 + w + chordWidth(g, last, size); }
 function drawNote(g, x, y, s) { g.save(); g.translate(x + s * 0.3, y - s * 0.14); g.rotate(-0.35); g.beginPath(); g.ellipse(0, 0, s * 0.27, s * 0.19, 0, 0, 7); g.fill(); g.restore(); g.fillRect(x + s * 0.49, y - s * 1.02, s * 0.07, s * 0.86); return s * 0.62; }
 
-/* 송폼 한 줄: 앱의 송폼 칸과 같은 모양이다. 부르는 구간은 연보라, 연주는 회색, 강조는 금빛 밑줄.
+/* 송폼 한 줄: 앱의 송폼 칸과 같은 모양이다. 구간마다 색이 다르고(FORM_KINDS), 강조는 금빛 밑줄.
    키가 바뀌는 자리는 Key Up과 올라간 키를 보라 테두리 하나로 묶는다. 칸 하나가 통째로 줄을 바꾸므로 묶음은 쪼개지지 않는다 */
 const formSide = (f) => [f.bars ? `${f.bars}마디` : '', f.times > 1 ? `×${f.times}` : ''].filter(Boolean).join(' ');
 const upName = (f) => (f.semis < 0 ? 'Key Down' : 'Key Up');
@@ -2406,7 +2431,7 @@ const drawForm = sans((g, form, x, y, width, size, key) => {
       const cx = x + c.x, mid = cx + c.w / 2, [bg, fg, edge] = FORM_KINDS[c.f.kind].look, lines = 1 + (c.up ? 1 : 0) + (c.memo ? 1 : 0), small = size * 0.68; let base = y + h / 2 + size * 0.36 - (lines - 1) * size * 0.42;
       g.beginPath(); g.roundRect(cx + 0.5, y + 0.5, c.w - 1, h - 1, 5); g.fillStyle = bg; g.fill(); if (edge) { g.strokeStyle = edge; g.lineWidth = c.up ? 1.2 : 0.6; g.stroke(); }
       if (c.up) { g.fillStyle = fg; useFont(g, small, 700); g.fillText(upName(c.f), mid - c.nw / 2, base - size * 0.06); base += size * 0.94; drawChord(g, c.label, mid - c.lw / 2, base, size); }
-      else { const lx = mid - (c.lw + c.tw) / 2; g.fillStyle = fg; useSerif(g, size, 700); g.fillText(c.label, lx, base); if (c.side) { useFont(g, small, 600); g.fillStyle = SUB; g.fillText(c.side, lx + c.lw + size * 0.26, base); } }
+      else { const lx = mid - (c.lw + c.tw) / 2; g.fillStyle = fg; useSerif(g, size, 700); g.fillText(c.label, lx, base); if (c.side) { useFont(g, small, 600); g.globalAlpha = 0.78; g.fillText(c.side, lx + c.lw + size * 0.26, base); g.globalAlpha = 1; } }
       if (c.memo) { g.fillStyle = CUE; useFont(g, small, 600); g.fillText(c.memo, mid - c.mw / 2, base + size * 0.86); }
       if (c.f.hot) { g.fillStyle = HOT; g.beginPath(); g.roundRect(cx + 5, y + h - 3.6, c.w - 10, 1.8, 0.9); g.fill(); }
     });
@@ -2734,13 +2759,13 @@ const toolBox = () => `<div class="toolbox" role="toolbar" aria-label="악보 �
 function toolBar(s) { // 고른 도구로 무엇을 할지. 구간은 붙일 이름을 여기서 고른다
   if (S.tool.type === 'cue') { const now = S.tool.text, own = Cues.own(); return `<span class="tip">붙일 큐</span><div class="picks" role="group" aria-label="붙일 큐">${Cues.all().map((t) => `<button data-act="cuename" data-t="${esc(t)}" aria-pressed="${t === now}">${esc(t)}</button>`).join('')}<button class="own" data-act="cuename" data-t="" aria-pressed="${!now}">직접 입력</button></div>${own.includes(now) ? `<button class="btn text s" data-act="cuedrop" title="직접 적은 이 큐를 목록에서 뺍니다. 악보에 붙인 것은 그대로 있습니다">목록에서 빼기</button>` : ''}`; }
   if (S.tool.type !== 'form') return `<span class="tip">${{ chord: '코드를 넣을 자리를 누르세요', memo: '메모를 적을 자리를 누르세요', white: '지울 부분을 끌어서 덮으세요' }[S.tool.type]}</span>`;
-  return `<span class="tip">붙일 이름</span><div class="picks" role="group" aria-label="붙일 구간 이름">${formChoices(s).map((f, i) => `<button data-act="toolname" data-i="${i}" aria-pressed="${formLabel(f) === formLabel(S.tool.f)}">${esc(formLabel(f))}</button>`).join('')}</div>`;
+  return `<span class="tip">붙일 이름</span><div class="picks" role="group" aria-label="붙일 구간 이름">${formChoices(s).map((f, i) => `<button data-act="toolname" data-i="${i}" style="${chipLook(f.kind)}" aria-pressed="${formLabel(f) === formLabel(S.tool.f)}">${esc(formLabel(f))}</button>`).join('')}</div>`;
 }
 function newMark(p, s) { // 누른 자리에 놓일 표시. 따라다니는 미리 보기와 실제로 놓이는 자리가 같다
   const c = cropOf(p.b.sheet), kx = c.w / p.b.rect.w, ky = c.h / p.b.rect.h, m = { id: uid(), type: S.tool.type, x: p.x, y: p.y };
   if (m.type === 'chord') { const hs = p.b.sheet.marks.filter((o) => o.type === 'chord').map((o) => o.h).sort((a, b) => a - b); m.h = hs[hs.length >> 1] || 8.5 * ky; m.w = 14 * kx; m.y -= m.h / 2; m.text = ''; m.added = true; m.sure = true; const near = p.b.sheet.marks.find((o) => o.type === 'chord' && Math.abs(o.y + o.h / 2 - p.y) < o.h * 1.2); if (near) m.y = near.y; }
   if (m.type === 'form') { const f = S.tool.f || s.form.find((q) => q.kind !== 'UP') || { kind: 'V', n: '1' }; m.kind = f.kind; m.text = formLabel(f); m.y -= TAG * 0.8 * ky; m.x -= TAG * 0.8 * kx; }
-  if (m.type === 'cue') { m.text = S.tool.text || ''; m.y -= 5.5 * ky; m.x -= 6 * kx; const to = CueSpot.find(p.b, m, s, viewFor(PAGES[S.page], view())); if (to) moveMark(p.b, m, to.x, to.y); }
+  if (m.type === 'cue') { m.text = S.tool.text || ''; m.y -= CUE_H / 2 * ky; m.x -= 6 * kx; const to = CueSpot.find(p.b, m, s, viewFor(PAGES[S.page], view())); if (to) moveMark(p.b, m, to.x, to.y); }
   if (m.type === 'memo') { m.y -= 6.5 * ky; const to = ['2절은 건반만', '메모'].map((text) => CueSpot.find(p.b, { ...m, text }, s, viewFor(PAGES[S.page], view()))).find(Boolean); if (to) moveMark(p.b, m, to.x, to.y); m.text = ''; }
   return m;
 }
@@ -2762,7 +2787,7 @@ function dragDraft(e, tapped) {
 function followTool(e) { // 고른 도구가 마우스를 따라다닌다
   let el = $('.carry'); const s = song(), t = S.tool?.type, p = t && t !== 'white' && !Draft && (e.pointerType === 'pen' || (e.pointerType === 'mouse' && !e.buttons)) && document.elementFromPoint(e.clientX, e.clientY)?.closest('.over') && !e.target.closest('.hit') ? pointAt(e) : null; if (!p) { el?.remove(); return; }
   if (!el) { el = document.createElement('div'); $('.over').append(el); } const m = newMark(p, s), r = markBox(measure, p.b, m, s, viewFor(PAGES[S.page], view())), k = stageScale(); el.className = `carry ${t === 'cue' ? 'cuetag' : t}`; el.textContent = m.text || { chord: '코드', cue: '큐', memo: '메모' }[t];
-  el.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${Math.max(16, r.h * k)}px;${m.text ? `width:${r.w * k}px;` : ''}${t === 'cue' ? `width:auto;height:${r.h * k}px;font-size:${9 * k}px;padding:0 ${2 * k}px 0 ${2.9 * k}px;border-left-width:${1.6 * k}px` : t === 'memo' ? `height:${r.h * k}px;font-size:${10 * k}px;padding:0 ${4 * k}px` : ''}`;
+  el.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${Math.max(16, r.h * k)}px;${m.text ? `width:${r.w * k}px;` : ''}${t === 'cue' ? `width:auto;height:${r.h * k}px;font-size:${CUE_FS * k}px;padding:0 ${CUE_PAD * k}px;border-radius:99px` : t === 'memo' ? `height:${r.h * k}px;font-size:${10 * k}px;padding:0 ${4 * k}px` : ''}`;
 }
 addEventListener('pointermove', followTool);
 /* 애플 펜슬: 손가락과 달리 누르자마자 끌린다. 펜으로 표시하는 동안에는 화면을 넘기지 않고, 그때 닿는 손바닥은 못 본 척한다 */
@@ -2848,7 +2873,7 @@ function markPop(b, m, s, fresh) {
   const input = $('#popin', el); input?.focus({ preventScroll: true }); input?.select();
   if (fresh) { // 적는 글자가 놓일 자리에 바로 보인다
     const chip = document.createElement('div'); chip.className = `draft ${m.type === 'cue' ? 'cuetag' : m.type}`; chip.title = '끌어서 옮길 수 있습니다'; $('.over').append(chip);
-    const sync = () => { b = Draft.b; const r = markRect(b, m), size = (m.type === 'chord' ? chordSize({ ...b, sheet: { ...b.sheet, marks: [...b.sheet.marks, m] } }) : m.type === 'cue' ? 9 : 10) * k; chip.textContent = input.value || { chord: '코드', cue: '큐', memo: '메모' }[m.type]; chip.classList.toggle('empty', !input.value); chip.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${(m.type === 'chord' ? r.h : m.type === 'cue' ? 11 : 13) * k}px;font-size:${size}px${m.type === 'cue' ? `;padding:0 ${2 * k}px 0 ${2.9 * k}px;border-left-width:${1.6 * k}px` : m.type === 'memo' ? `;padding:0 ${4 * k}px` : ''}`; };
+    const sync = () => { b = Draft.b; const r = markRect(b, m), size = (m.type === 'chord' ? chordSize({ ...b, sheet: { ...b.sheet, marks: [...b.sheet.marks, m] } }) : m.type === 'cue' ? CUE_FS : 10) * k; chip.textContent = input.value || { chord: '코드', cue: '큐', memo: '메모' }[m.type]; chip.classList.toggle('empty', !input.value); chip.style.cssText = `left:${r.x * k}px;top:${r.y * k}px;height:${(m.type === 'chord' ? r.h : m.type === 'cue' ? CUE_H : 13) * k}px;font-size:${size}px${m.type === 'cue' ? `;padding:0 ${CUE_PAD * k}px;border-radius:99px` : m.type === 'memo' ? `;padding:0 ${4 * k}px` : ''}`; };
     Draft = { el: chip, pop: el, m, b, sync, seat }; sync(); input.oninput = sync;
   }
   const drop = () => edit(() => { b.sheet.marks = b.sheet.marks.filter((o) => o !== m); if (m.type === 'form') formFromMarks(s); if (m.type === 'chord' && !m.added) b.sheet.marks.push({ id: uid(), type: 'white', x: m.x - 0.002, y: m.y - 0.002, w: m.w + 0.004, h: m.h + 0.004 }); });
@@ -2951,6 +2976,17 @@ function ytFrame(box, id, { auto = false, conti = false, on = null } = {}) {
 }
 
 /* 이 화면의 소리 받기. 듣기만 할 때는 노래가 그대로 들리고, 키를 바꿔 들을 때만 원래 소리를 끄고 바꾼 소리를 떠 있는 작은 창에서 내보낸다. */
+const MIC_SEC = 35;
+const Mic = { // 휴대폰과 태블릿은 영상 소리를 직접 받을 길이 없어, 스피커로 나온 노래를 마이크로 듣는다. 소리는 저장하거나 보내지 않는다
+  stream: null, ctx: null, feed: null,
+  async open() {
+    const ctx = new AudioContext(); ctx.resume(); let stream; // 통화용 소리 다듬기를 끄지 않으면 노래가 뭉개지고, 아이패드에서는 스피커 소리도 작아진다
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); } catch (e) { ctx.close(); toast(e.name === 'NotFoundError' ? '이 기기에서 마이크를 찾지 못했습니다.' : '마이크를 쓰지 못했습니다. 다시 누르고 ‘허용’을 눌러 주세요. 물어보지 않으면 브라우저 설정에서 이 사이트의 마이크를 허용해 주세요.'); return false; }
+    await ctx.resume(); const src = ctx.createMediaStreamSource(stream), tap = ctx.createScriptProcessor(4096, 1, 1); tap.onaudioprocess = (e) => Mic.feed?.(e.inputBuffer.getChannelData(0).slice()); src.connect(tap); tap.connect(ctx.destination); // 나가는 소리는 비어 있다
+    stream.getAudioTracks()[0].addEventListener('ended', () => { if (Mic.stream === stream) Mic.close(); }); Object.assign(Mic, { stream, ctx, tap }); return true;
+  },
+  close() { Mic.stream?.getTracks().forEach((t) => t.stop()); Mic.ctx?.close(); Object.assign(Mic, { stream: null, ctx: null, tap: null, feed: null }); },
+};
 const Cap = {
   stream: null, ctx: null, shift: null, check: null, win: null, feed: null,
   async open(out) {
@@ -2978,6 +3014,17 @@ function pipDraw() {
 }
 
 /* 한 곡을 듣고 키와 템포를 찾는다. 영상 제목에 적힌 키와 귀로 들은 키가 맞으면 12초쯤에서 끝낸다. */
+async function hearMic(p, tell, stop) { // 마이크로 듣는다. p가 있으면 그 영상이 나오는 동안만, 없으면(다른 기기에서 틀 때) 소리가 나는 동안 듣는다
+  const ear = makeEar(Mic.ctx.sampleRate), st = p ? p.st : { playerState: 1 }, t0 = Date.now(); let live = false, rms = 0.02, heard = t0, began = 0; ear.need = MIC_SEC;
+  Mic.feed = (d) => { let sum = 0; for (let i = 0; i < d.length; i += 1) sum += d[i] * d[i]; const now = Math.sqrt(sum / d.length); if (!live || now < 0.0012) { ear.level = 0; return; } heard = Date.now(); rms += (now - rms) * 0.06; const k = Math.min(24, 0.09 / Math.max(rms, 0.002)), out = new Float32Array(d.length); for (let i = 0; i < d.length; i += 1) out[i] = Math.max(-1, Math.min(1, d[i] * k)); ear.push(out); }; // 멀리서 작게 들려도 크기를 고르게 맞춘다
+  try {
+    for (;;) {
+      await nap(250); if (stop() || !Mic.stream) return null; const now = Date.now(); if (p) { if (p.err) return { bad: p.err === 101 || p.err === 150 ? '밖에서 못 트는 영상. 다른 기기에서 틀어 주세요' : '열리지 않는 영상' }; live = st.playerState === 1 && now - p.moved < 1200; st.adOn = st.playerState === -1 && now - p.moved < 1200; if (live && !began) began = heard = now; } else { live = true; began ||= now; }
+      if (!live) heard = now; else if (now - heard > 15000) return { bad: '소리가 들리지 않음. 이어폰을 빼고 소리를 키워 주세요' }; if (!began && now - t0 > 90000) return { bad: '영상이 재생되지 않음' };
+      ear.step(); tell(ear, st); if (ear.seconds < MIC_SEC || !ear.result) { if (ear.seconds > MIC_SEC + 25) return { bad: '화음이 뚜렷하게 들리지 않음' }; continue; } const v = judge(ear.result, ear.tempo, st.videoData?.title, ear.seconds, false); if (v) return { ...v, mic: true, title: videoTitle(st.videoData?.title) };
+    }
+  } finally { Mic.feed = null; }
+}
 async function hearOut(p, tell, stop, ext = false, wait = 45000) { // wait: 이만큼 멈춰 있으면 그만둔다. 그 전에 4초마다 다시 틀어 본다
   const ear = ext ? extEar(p) : makeEar(Cap.ctx.sampleRate), t0 = Date.now(); let live = false, idle = Date.now(), push = idle, quiet = 0; if (!ext) Cap.feed = (d) => { if (live) ear.push(d); };
   try {
@@ -3004,27 +3051,53 @@ function extEar(p) { // 확장이 유튜브 화면 안에서 듣고 알려 주�
   const on = (e) => { const m = e.data; if (e.source !== p.frame.contentWindow || e.origin !== 'https://www.youtube.com' || m?.conti !== 'out') return; ear.ready = true; if (m.state === 'blocked') ear.bad = '밖에서 못 트는 영상'; if (m.state === 'nosound') ear.bad = '소리를 받지 못함'; if (m.state === 'on' && !fresh) { if (m.seconds > 1.5) { p.frame.contentWindow?.postMessage({ conti: 'in', type: 'again' }, '*'); return; } fresh = true; } if (m.state === 'on') Object.assign(ear, { ad: m.ad, result: m.result, tempo: m.tempo, seconds: m.seconds, asleep: m.asleep }); };
   addEventListener('message', on); return ear;
 }
-function putHeard(s, r) { // 묻지 않고 넣는다. 사람이 이미 적은 값은 건드리지 않는다.
-  edit(() => { if (!s.key || (s.auto && s.key === s.origKey)) s.key = r.key; s.origKey = r.key; s.auto = true; s.doubt = r.doubt || []; if (r.bpm) s.origBpm = String(r.bpm); if (r.bpm && !s.bpm) { s.bpm = String(r.bpm); if (s.meter === '4/4' && r.meter) s.meter = r.meter; } if (!s.title && r.title) s.title = r.title; }); return s;
+function putHeard(s, r, how = '') { // 묻지 않고 넣는다. 사람이 이미 적은 값은 건드리지 않는다. how: 어떻게 알았는지(ear, mic, known). 비우면 나누지 않는다
+  edit(() => { if (!s.key || (s.auto && s.key === s.origKey)) s.key = r.key; s.origKey = r.key; s.auto = true; s.via = how; s.doubt = r.doubt || []; if (r.bpm) s.origBpm = String(r.bpm); if (r.bpm && !s.bpm) { s.bpm = String(r.bpm); if (s.meter === '4/4' && r.meter) s.meter = r.meter; } if (!s.title && r.title) s.title = r.title; }); if (how && how !== 'known') Known.put(s, how === 'ear' && r.doubt?.length ? 'weak' : how, r); return s;
 }
+/* 분석 결과 함께 쓰기: 누가 한 번 판독한 유튜브 영상은 서버에 키와 템포만 모아 두고, 같은 영상을 넣으면 듣지 않고 바로 채운다.
+   여러 사람의 값이 다르면 서버가 무게를 더해 고른다(손으로 바로잡음 > 영상 소리 > 마이크). ‘다시 판독’은 서버 값을 보지 않고 새로 듣는다. supabase/03_readings.sql */
+const Known = {
+  SENT: 'conti-known', wait: new Map(),
+  sent() { try { const v = JSON.parse(localStorage.getItem(this.SENT) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } },
+  async get(list) { // 이미 판독된 영상이면 채우고, 채운 곡을 돌려준다. 서버가 늦거나 끊겨도 막지 않는다
+    const want = list.filter(wantsEar), got = []; if (!Cloud.me || !want.length) return got;
+    let rows; try { const r = await Promise.race([Cloud.call('rest/v1/rpc/reading_get', { method: 'POST', json: { vids: [...new Set(want.map((s) => ytId(s.link)))].slice(0, 60) } }), nap(3000)]); if (!r?.ok) return got; rows = await r.json(); } catch { return got; }
+    for (const { id } of want) { const s = songById(id), r = s && wantsEar(s) && rows.find((x) => x.video_id === ytId(s.link)); if (!r || !parseKey(r.key)) continue; putHeard(s, { key: r.key, bpm: r.bpm || 0, meter: r.meter }, 'known'); got.push(s); }
+    if (got.length) { drawRail(); if (song()) ours(song()); toast(got.length === 1 ? `이미 판독한 적이 있는 영상이라 바로 채웠습니다. 원곡 ${got[0].origKey}${got[0].origBpm ? `, 템포 ${got[0].origBpm}` : ''}` : `이미 판독한 적이 있는 영상 ${got.length}개의 키와 템포를 바로 채웠습니다.`); }
+    return got;
+  },
+  put(s, how, r = {}) { // 잇따라 바뀌면 마지막 값만 보낸다
+    const vid = ytId(s.link), id = s.id; if (!Cloud.me || !vid) return; clearTimeout(this.wait.get(vid));
+    this.wait.set(vid, setTimeout(async () => { this.wait.delete(vid); const now = songById(id); if (!now || ytId(now.link) !== vid || !parseKey(now.origKey)) return; await this.send(vid, now.origKey, how === 'mic' ? 0 : +now.origBpm, r.meter || '', how); }, 2500));
+  },
+  async send(vid, k, bpm, meter, how) {
+    try { const r = await Cloud.call('rest/v1/rpc/reading_put', { method: 'POST', json: { vid, k, b: bpm >= 30 && bpm <= 260 ? Math.round(bpm) : null, m: ['4/4', '3/4', '6/8', '2/4', '12/8'].includes(meter) ? meter : '', how } }); if (r.ok) localStorage.setItem(this.SENT, JSON.stringify([...new Set([vid, ...this.sent()])].slice(0, 2000))); return r.ok; } catch { return false; }
+  },
+  async seed() { // 전에 판독해 둔 곡도 한 번만 모은다
+    if (this.busy) return; this.busy = true; const had = new Set(this.sent()), list = new Map(); [...S.contis].sort((a, b) => (a.updated || 0) - (b.updated || 0)).forEach((c) => c.songs.forEach((s) => { const vid = ytId(s.link); if (vid && s.auto && s.origKey && !s.via && !s.doubt?.length && !had.has(vid)) list.set(vid, s); }));
+    for (const [vid, s] of [...list].slice(0, 80)) if (!await this.send(vid, s.origKey, +s.origBpm, '', 'ear')) break; this.busy = false;
+  },
+};
+async function askEar(list) { await Known.get(list); const left = list.map((s) => songById(s.id)).filter((s) => s && wantsEar(s)); if (left.length && !(byMic() && left.length > 1)) earAsk(left); } // 새로 넣은 영상: 아는 것은 채우고 나머지만 묻는다
 const wantsEar = (s) => !!ytId(s.link) && !s.origKey;
 const Auto = {
   on: false, list: [], i: 0, player: null, stop: false, bad: new Map(),
-  async run(list, one = false) {
+  async run(list, one = false, mic = '') { // mic: 'film' 이 기기의 영상을 마이크로, 'air' 다른 데서 나는 노래를 마이크로
     if (Auto.on) { list.forEach((s) => { if (!Auto.list.includes(s.id)) Auto.list.push(s.id); }); return; }
-    if (!list.length) { toast('새로 들을 영상이 없습니다. 곡에 유튜브 주소를 넣으면 들을 수 있습니다.'); return; } const ext = extHears(), here = S.at === 'choose'; if (!ext && !await Cap.open(false)) return; // here: 선곡 준비에서는 가운데 영상을 그대로 틀어 듣는다
+    if (!one && list.length) { const got = await Known.get(list); list = list.map((s) => songById(s.id)).filter((s) => s && wantsEar(s)); if (!list.length && got.length) { earEnd(); return; } }
+    if (!list.length) { toast('새로 들을 영상이 없습니다. 곡에 유튜브 주소를 넣으면 들을 수 있습니다.'); return; } const ext = !mic && extHears(), here = S.at === 'choose', wants = (s) => (mic ? !s.origKey : wantsEar(s)); if (mic ? !await Mic.open() : !ext && !await Cap.open(false)) return; // here: 선곡 준비에서는 가운데 영상을 그대로 틀어 듣는다
     if (!here) Tube.web?.cmd('pauseVideo'); Object.assign(Auto, { on: true, stop: false, list: list.map((s) => s.id), i: 0 }); Auto.bad.clear(); let done = 0, last = null; if (here) earStep('listen'); else drawAuto();
-    for (; Auto.i < Auto.list.length && !Auto.stop && (ext || Cap.stream); Auto.i += 1) {
-      const s = songById(Auto.list[Auto.i]); if (!s || !wantsEar(s)) continue; if (here) earStep('listen'); else drawAuto(); drawRail(); let r = null;
+    for (; Auto.i < Auto.list.length && !Auto.stop && (ext || (mic ? Mic : Cap).stream); Auto.i += 1) {
+      const s = songById(Auto.list[Auto.i]); if (!s || !wants(s)) continue; if (here) earStep('listen'); else drawAuto(); drawRail(); let r = null;
       for (let turn = 0; turn < 2 && !Auto.stop; turn += 1) { // 멈춘 채 살아나지 않으면 영상을 새로 열어 한 번 더 듣는다
-        let p; if (here) p = await midFilm(s, turn > 0); else { $('#auto .screen').innerHTML = ''; p = Auto.player = ytFrame($('#auto .screen'), ytId(s.link), { auto: true, conti: ext }); }
-        r = p ? await hearOut(p, here ? earTell : autoTell, () => Auto.stop || (here && Tube.web !== p), ext, turn ? 30000 : 13000) : { bad: Tube.state === 'blocked' ? '밖에서 못 트는 영상' : '영상이 뜨지 않음', stall: Tube.state !== 'blocked' };
+        let p; if (mic === 'air') { Tube.web?.cmd('pauseVideo'); r = await hearMic(null, earTell, () => Auto.stop); if (!r && !Auto.stop) r = { bad: '마이크가 꺼짐' }; break; } if (here) p = await midFilm(s, turn > 0); else { $('#auto .screen').innerHTML = ''; p = Auto.player = ytFrame($('#auto .screen'), ytId(s.link), { auto: true, conti: ext }); }
+        r = p && mic ? await hearMic(p, earTell, () => Auto.stop || Tube.web !== p) : p ? await hearOut(p, here ? earTell : autoTell, () => Auto.stop || (here && Tube.web !== p), ext, turn ? 30000 : 13000) : { bad: Tube.state === 'blocked' ? '밖에서 못 트는 영상' : '영상이 뜨지 않음', stall: Tube.state !== 'blocked' };
         if (!r && here && !Auto.stop) r = { bad: Tube.state === 'blocked' ? '밖에서 못 트는 영상' : '재생이 멈춤' }; if (!here) p.end(); else if (Tube.web === p) p.cmd('pauseVideo'); if (!r?.stall) break;
       }
       const now = songById(s.id); if (!r || !now) continue; if (r.bad) { Auto.bad.set(s.id, r.bad); drawRail(); continue; }
-      const blank = !now.title; putHeard(now, r); done += 1; last = r; if (blank) await fillIn([now]); if (here && !one) { earStep('found', r); await nap(1700); }
+      const blank = !now.title; putHeard(now, r, mic ? 'mic' : 'ear'); done += 1; last = r; if (blank) await fillIn([now]); if (here && !one) { earStep('found', r); await nap(1700); }
     }
-    const stopped = Auto.stop; Auto.on = false; Auto.player = null; if (!ext) Cap.close(); drawRail(); if (here) { if (song()) ours(song()); if (stopped) earEnd(); else if (one) earStep(last ? 'found' : 'fail', last || { bad: Auto.bad.get(Auto.list[0]) }); else earStep('all', { done, bad: Auto.bad.size }); return; }
+    const stopped = Auto.stop; Auto.on = false; Auto.player = null; if (mic) Mic.close(); else if (!ext) Cap.close(); drawRail(); if (here) { if (song()) ours(song()); if (stopped) earEnd(); else if (one) earStep(last ? 'found' : 'fail', last || { bad: Auto.bad.get(Auto.list[0]) }); else earStep('all', { done, bad: Auto.bad.size }); return; }
     $('#auto').close(); if (done) toast(one ? '판독이 끝났습니다. 들리는 키와 템포를 채웠습니다.' : `${done}곡의 키와 템포를 채웠습니다.${Auto.bad.size ? ` ${Auto.bad.size}곡은 듣지 못했습니다. 다른 영상으로 바꾸거나 키를 직접 골라 주세요.` : ''}`);
   },
 };
@@ -3042,7 +3115,8 @@ function drawAuto() { // 콘티 제작에서는 하던 일을 막지 않고 아�
 /* 선곡 준비의 판독 창: 판독할지 묻고 → 가운데 영상을 이 창으로 옮겨 틀어 듣고 → 찾은 값을 알려 준다. 듣는 동안 찬양 인도자가 고민하고, 찾으면 전구가 켜진다.
    영상을 새로 열지 않는다. 새로 연 영상은 중간에 멈추는 일이 있었다. .vid를 화면에 고정해 창 안의 빈칸(.earslot)에 맞출 뿐이라 재생이 끊기지 않는다. */
 const Ear = { list: [], step: '', man: null, timer: 0, held: [], back: null, stuck: 0 };
-const canRead = () => extHears() || CAN_HEAR; // 휴대폰과 태블릿은 영상 소리를 받을 길이 없다
+const CAN_MIC = !!navigator.mediaDevices?.getUserMedia, byMic = () => !extHears() && !CAN_HEAR && CAN_MIC; // 휴대폰과 태블릿은 영상 소리를 받을 길이 없어 마이크로 듣는다
+const canRead = () => extHears() || CAN_HEAR || CAN_MIC;
 const BULB = '<svg class="bulb" viewBox="0 0 80 96" aria-hidden="true"><g class="rays" fill="none" stroke="#F2B21B" stroke-width="4" stroke-linecap="round"><path d="M40 4v9M13 14l6 7M67 14l-6 7M3 40h9M77 40h-9"/></g><path d="M40 20c-13 0-23 10-23 22.500 0 8 4 13.500 8.500 18.500 2.500 2.800 4 6 4.300 9h20.400c.3-3 1.800-6.200 4.300-9C59 56 63 50.500 63 42.500 63 30 53 20 40 20z" fill="#FFD648"/><path d="M40 20c-13 0-23 10-23 22.500 0 8 4 13.500 8.500 18.500 2.500 2.800 4 6 4.300 9H36c-1-9-9-15-9-27 0-12 6-20 13-23z" fill="#FFE896"/><path d="M33 47l5 5 4-6 4 6 5-5M40 52v17" fill="none" stroke="#C98500" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.500 73h19v4a4 4 0 01-4 4h-11a4 4 0 01-4-4zM35 84h10a5 5 0 01-10 0z" fill="#6B6D80"/></svg>';
 function leadMan(box) { // 헤드셋을 끼고 듣는 찬양 인도자. set('think')는 고민, 'got'은 전구, 'sad'는 못 찾음, ''은 웃는 얼굴
   box.classList.add('leadman'); box.innerHTML = `<span class="cloud" aria-hidden="true"><b>?</b><i></i><i></i></span>${BULB}<canvas width="560" height="834" aria-hidden="true"></canvas>`; const cv = $('canvas', box), r = { ...ROLES.find((x) => x.k === 'leader'), stiff: true, neck: [462, 316] }, M = { mood: '', keys: [], hop: -9, set(m) { if (m === 'got' && M.mood !== m) M.hop = performance.now() / 1000; M.mood = box.dataset.mood = m; M.still?.(); }, end() { M.over = true; bend?.end(); bend = null; } }; let bend = null; M.set('');
@@ -3060,10 +3134,12 @@ function leadMan(box) { // 헤드셋을 끼고 듣는 찬양 인도자. set('thi
     }; requestAnimationFrame(draw);
   }).catch((err) => console.warn(err)); return M;
 }
-function earAsk(list) { // 곡이 새로 생겼거나 ‘다시 판독’을 눌렀을 때
-  if (!list.length || Auto.on || S.at !== 'choose' || !canRead() || dlg().open || $('#guide') || doorOn()) return; Ear.list = list.map((s) => s.id); earStep('ask');
+function earAsk(list, mic = byMic()) { // 곡이 새로 생겼거나 ‘다시 판독’을 눌렀을 때
+  if (!list.length || Auto.on || S.at !== 'choose' || !canRead() || dlg().open || $('#guide') || doorOn()) return; Ear.list = list.map((s) => s.id); Ear.mic = mic ? 'film' : ''; earStep('ask');
 }
-function earyes() { const list = Ear.list.map(songById).filter(Boolean); if (!list.length) earEnd(); else if (list.length === 1) readSong(list[0]); else Auto.run(list, false); }
+function earyes() { const list = Ear.list.map(songById).filter(Boolean); if (!list.length) earEnd(); else if (list.length === 1) { if (Ear.mic && !ytId(list[0].link)) Ear.mic = 'air'; readSong(list[0], Ear.mic); } else Auto.run(list, false); }
+function earair() { Ear.mic = 'air'; earyes(); }
+function earfilm() { Ear.mic = 'film'; earyes(); }
 function earclose() { if (Auto.on) A.autostop(); else earEnd(); }
 function earEnd() { const el = $('#ear'); if (el.open) el.close(); earGone(); }
 function earGone() { // 창이 어떻게 닫혔든 영상은 제자리로, 잠근 화면은 푼다
@@ -3075,7 +3151,7 @@ function earSeat() { // 창 안의 빈칸에 가운데 영상을 맞춘다. 빈�
   if (!on) return; const b = slot.getBoundingClientRect(), css = `left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`; if (v.getAttribute('style') !== css) v.setAttribute('style', css); requestAnimationFrame(earSeat);
 }
 function earTell(ear, st) {
-  if ($('#ear').dataset.step !== 'listen') return; const now = Date.now(), run = st.playerState === 1 || st.adOn; if (run || !Ear.stuck) Ear.stuck = now; ear.stuck = now - Ear.stuck > 6000; $('#ear .bar i').style.width = `${Math.min(100, ear.seconds / 25 * 100)}%`; const say = $('#ear .earsay'), t = heardSay(ear, st); if (say.textContent !== t) say.textContent = t;
+  if ($('#ear').dataset.step !== 'listen') return; const now = Date.now(), run = st.playerState === 1 || st.adOn; if (run || !Ear.stuck) Ear.stuck = now; ear.stuck = now - Ear.stuck > 6000; $('#ear .bar i').style.width = `${Math.min(100, ear.seconds / (ear.need || 25) * 100)}%`; const say = $('#ear .earsay'), t = Ear.mic === 'air' && !ear.result ? (ear.level > 0.01 ? '듣고 있습니다' : '노래를 틀어 주세요') : Ear.mic === 'film' && !st.adOn && !run && !ear.seconds ? '영상이 나오지 않으면 영상 화면을 눌러 주세요' : heardSay(ear, st); if (say.textContent !== t) say.textContent = t;
   const name = songById(Auto.list[Auto.i])?.title; if (name) $('#ear .earsong').textContent = `${Auto.list.length > 1 ? `${Auto.i + 1} / ${Auto.list.length}  ` : ''}${name}`; if (Ear.man && ear.result?.options) Ear.man.keys = ear.result.options.slice(0, 3);
 }
 function earStep(step, r = {}) {
@@ -3083,11 +3159,11 @@ function earStep(step, r = {}) {
   if (!el.open) { Ear.back = document.activeElement; el.innerHTML = '<div class="earcard"><div class="earman"></div><div class="earbody"></div></div>'; Ear.man = leadMan($('.earman', el)); el.show(); Ear.held = [...$('#app').children, ...$('#panel').children].filter((x) => x !== el && x.id !== 'panel' && !x.inert); Ear.held.forEach((x) => { x.inert = true; }); }
   if (step === 'listen' && innerWidth < 841 && S.view !== 'panel') A.view({ dataset: { k: 'panel' } }); $('.vid').inert = step !== 'listen'; Ear.step = el.dataset.step = step; Ear.man.keys = []; Ear.man.set({ listen: 'think', found: 'got', all: 'got', fail: 'sad' }[step] || '');
   const got = `<div class="earfound"><span><small>원곡 키</small><b>${esc(r.key || '')}</b></span>${r.bpm ? `<span><small>템포</small><b>${r.bpm}</b></span>` : ''}</div>`, body = {
-    ask: () => `<h2 id="ear-h">${n > 1 ? `영상 ${n}개의 키를 판독하시겠습니까?` : '어떤 키인지 판독하시겠습니까?'}</h2><p>${n > 1 ? '영상을 차례로 약 30초씩 틀어' : `${esc(name)}을 약 30초 동안 틀어`} 키와 템포를 찾아 드립니다.${ext ? '' : ' 크롬이 물으면 ‘허용’을 눌러 주세요.'}</p><div class="earact">${btn('earyes', '예', true)}${btn('earclose', '아니요')}${!ext && WEBHOST && isPC() && isChromium() ? '<button class="btn text s" data-act="earext">확장을 깔면 묻지 않습니다</button>' : ''}</div>`,
-    listen: () => `<p class="earsong">${esc(s?.title || '새 영상')}</p><h2 id="ear-h">영상이 약 30초 동안 재생되며 판독합니다</h2><div class="earslot"></div><div class="bar"><i></i></div><div class="earact"><p class="earsay" role="status">영상을 여는 중입니다</p>${btn('earclose', '그만')}</div>`,
-    found: () => `<p class="earsong">${esc(s?.title || '')}</p><h2 id="ear-h" role="status">찾았습니다!</h2>${got}<p>${r.doubt?.length ? `${r.doubt.map(esc).join(', ')}와 비슷하게 들립니다. 다르면 오른쪽에서 고르세요.` : '키와 템포를 채웠습니다. 우리 팀이 부를 키는 오른쪽에서 바꿀 수 있습니다.'}</p>${Auto.on ? '' : `<div class="earact">${btn('earclose', '확인', true)}</div>`}`,
+    ask: () => (Ear.mic ? `<h2 id="ear-h">마이크로 듣고 키를 찾을까요?</h2><p>스피커로 나오는 노래를 이 기기의 마이크로 약 ${MIC_SEC}초 듣습니다. 이어폰을 빼고 소리를 키워 주세요. 들은 소리는 저장하거나 보내지 않습니다.</p><div class="earact">${ytId(s?.link) ? btn('earfilm', '이 영상 틀고 듣기', true) + btn('earair', '다른 기기에서 틀기') : btn('earair', '듣기 시작', true)}${btn('earclose', '아니요')}</div>` : `<h2 id="ear-h">${n > 1 ? `영상 ${n}개의 키를 판독하시겠습니까?` : '어떤 키인지 판독하시겠습니까?'}</h2><p>${n > 1 ? '영상을 차례로 약 30초씩 틀어' : `${esc(name)}을 약 30초 동안 틀어`} 키와 템포를 찾아 드립니다.${ext ? '' : ' 크롬이 물으면 ‘허용’을 눌러 주세요.'}</p><div class="earact">${btn('earyes', '예', true)}${btn('earclose', '아니요')}${!ext && WEBHOST && isPC() && isChromium() ? '<button class="btn text s" data-act="earext">확장을 깔면 묻지 않습니다</button>' : ''}</div>`),
+    listen: () => `<p class="earsong">${esc(s?.title || '새 영상')}</p><h2 id="ear-h">${Ear.mic ? `마이크로 약 ${MIC_SEC}초 듣습니다` : '영상이 약 30초 동안 재생되며 판독합니다'}</h2>${Ear.mic === 'air' ? '<p>다른 기기나 스피커로 노래를 틀고 이 기기를 가까이 두세요.</p>' : '<div class="earslot"></div>'}<div class="bar"><i></i></div><div class="earact"><p class="earsay" role="status">영상을 여는 중입니다</p>${btn('earclose', '그만')}</div>`,
+    found: () => `<p class="earsong">${esc(s?.title || '')}</p><h2 id="ear-h" role="status">찾았습니다!</h2>${got}<p>${r.doubt?.length ? `${r.doubt.map(esc).join(', ')}와 비슷하게 들립니다. 다르면 오른쪽에서 고르세요.` : r.mic ? '키와 템포를 채웠습니다. 마이크로 들은 템포는 덜 정확하니 ‘탭 템포’로 한 번 확인해 주세요.' : '키와 템포를 채웠습니다. 우리 팀이 부를 키는 오른쪽에서 바꿀 수 있습니다.'}</p>${Auto.on ? '' : `<div class="earact">${btn('earclose', '확인', true)}</div>`}`,
     all: () => `<h2 id="ear-h" role="status">${r.done ? `${r.done}곡의 키와 템포를 찾았습니다` : '판독하지 못했습니다'}</h2><p>${r.bad ? `${r.bad}곡은 듣지 못했습니다. 다른 영상으로 바꾸거나 키를 직접 골라 주세요.` : '곡마다 원곡 키와 템포를 채웠습니다.'}</p><div class="earact">${btn('earclose', '확인', true)}</div>`,
-    fail: () => `<h2 id="ear-h" role="status">판독하지 못했습니다</h2><p>${esc(r.bad || '소리를 듣지 못함')}. 다시 해 보거나, 다른 영상으로 바꾸거나, 들리는 키를 직접 골라 주세요.</p><div class="earact">${btn('earyes', '다시 판독', true)}${btn('earclose', '직접 고르기')}</div>` }[step]();
+    fail: () => `<h2 id="ear-h" role="status">판독하지 못했습니다</h2><p>${esc(r.bad || '소리를 듣지 못함')}. 다시 해 보거나, 다른 영상으로 바꾸거나, 들리는 키를 직접 골라 주세요.</p><div class="earact">${btn('earyes', '다시 판독', true)}${Ear.mic === 'film' ? btn('earair', '다른 기기에서 틀기') : ''}${btn('earclose', '직접 고르기')}</div>` }[step]();
   $('.earbody', el).innerHTML = body; if (step === 'all' && !r.done) Ear.man.set('sad'); if (step === 'fail' && !Ear.list.length) Ear.list = [...Auto.list]; earSeat(); ($('.btn.main', el) || $('.earact .btn', el))?.focus({ preventScroll: true });
   if (step === 'found' && !Auto.on) Ear.timer = setTimeout(earEnd, 6000);
 }
@@ -3138,14 +3214,14 @@ async function grab() {
       const pic = it.types.find((t) => t.startsWith('image/')); if (pic) { const b = await it.getType(pic), tag = `${b.size}`; if (tag === Want.last) return; Want.last = tag; Want.id = ''; await importFiles([new File([b], '가져온 악보.png', { type: b.type })], s.id, S.at === 'board', Want.swap); return; }
       if (it.types.includes('text/plain')) { const t = (await (await it.getType('text/plain')).text()).trim(), id = t.length < 400 && ytId(t); if (!id || id === Want.last) return; Want.last = id; const same = S.conti.songs.find((x) => ytId(x.link) === id); if (same === s) return;
         if (same) { toast(`이 영상은 이미 ${same.title ? `‘${same.title}’` : `${S.conti.songs.indexOf(same) + 1}번째 곡`}에 있습니다.`, '그래도 넣기', () => { const now = songById(s.id); if (now) { Want.id = ''; setLink(now, t); } }); return; } // 말없이 넘기면 고장으로 보인다
-        Want.id = ''; if (!setLink(s, t)) toast(`${s.title || '곡'}에 영상 주소를 넣었습니다.`); if (S.at === 'choose') { drawPanel(); if (wantsEar(s)) earAsk([s]); } return; }
+        Want.id = ''; if (!setLink(s, t)) toast(`${s.title || '곡'}에 영상 주소를 넣었습니다.`); if (S.at === 'choose') { drawPanel(); if (wantsEar(s)) askEar([s]); } return; }
     }
   } catch { Want.id = ''; toast('복사한 것을 브라우저가 바로 읽지 못하게 했습니다. 이 화면에서 Ctrl+V를 누르면 들어갑니다.'); }
 }
 function setLink(s, t) { if (deck && !deck.tube && !deck.web && L.for === s.id) deck.stop(true); // 파일이나 다른 탭 소리를 듣던 중이면 끄고 영상으로 바꾼다. 다른 영상으로 바꾸면 귀로 찾은 키와 템포는 비우고 다시 찾는다. 손으로 정한 값은 두되 말해 준다. 알림을 띄웠으면 true
   const link = shortLink(t.trim()); if (link === s.link) return false; const swap = !!ytId(s.link) && !!ytId(link) && ytId(link) !== ytId(s.link), heard = s.auto, hand = swap && !heard && !!(s.origKey || s.bpm);
-  const wipe = (x, all) => { if (all && x.key === x.origKey) x.key = ''; x.origKey = x.origBpm = x.bpm = ''; x.auto = false; x.doubt = []; };
-  edit(() => { if (heard && ytId(link) !== ytId(s.link)) wipe(s, true); s.link = link; }); Auto.bad.delete(s.id); if (S.at === 'work' && song() === s && ytId(link) && !S.open.has('video')) { S.open.add('video'); drawPanel(); } if (L.for === s.id) L.result = L.tempo = null; if (onSong() && song() === s && showVid(s)) syncTube(s);
+  const wipe = (x, all) => { if (all && x.key === x.origKey) x.key = ''; x.origKey = x.origBpm = x.bpm = x.via = ''; x.auto = false; x.doubt = []; };
+  edit(() => { if (heard && ytId(link) !== ytId(s.link)) wipe(s, true); s.link = link; }); Auto.bad.delete(s.id); if (S.at === 'work' && wantsEar(s)) Known.get([s]); if (S.at === 'work' && song() === s && ytId(link) && !S.open.has('video')) { S.open.add('video'); drawPanel(); } if (L.for === s.id) L.result = L.tempo = null; if (onSong() && song() === s && showVid(s)) syncTube(s);
   if (swap && heard) toast('영상이 바뀌어 들리는 키와 템포를 비웠습니다. 새 영상에서 다시 찾습니다.', '되돌리기', A.undo);
   else if (hand) toast(`들리는 키${s.origKey ? ` ${s.origKey}` : ''}와 템포는 적어 둔 그대로입니다.`, '비우고 다시 찾기', () => { const now = songById(s.id); if (now) edit(() => wipe(now, false)); });
   return swap && (heard || hand);
@@ -3208,10 +3284,10 @@ function refBox(s) {
   const has = !!ytId(s.link);
   return `<form class="put ref" data-form="ref"><div class="ph2"><label for="ref">${has ? '바꿀 유튜브 주소' : '참고 영상'}<small>${has ? '' : '없어도 됩니다'}</small></label>${has ? '<button type="button" class="btn text s" data-act="linkswap">바꾸지 않기</button>' : ''}</div><div class="row"><input id="ref" class="in" spellcheck="false" autocomplete="off" placeholder="유튜브 주소를 붙여 넣으면 키와 템포를 찾아 줍니다"><button class="btn">넣기</button></div>${findBtn(s)}</form>`;
 }
-function putRef(v) { const s = song(), id = ytId(v); if (!id) { toast('유튜브 주소가 아닙니다. youtube.com이나 youtu.be로 시작하는 주소를 넣어 주세요.'); return; } S.put = ''; setLink(s, `https://youtu.be/${id}`); drawPanel(); if (wantsEar(s)) earAsk([s]); }
+function putRef(v) { const s = song(), id = ytId(v); if (!id) { toast('유튜브 주소가 아닙니다. youtube.com이나 youtu.be로 시작하는 주소를 넣어 주세요.'); return; } S.put = ''; setLink(s, `https://youtu.be/${id}`); drawPanel(); if (wantsEar(s)) askEar([s]); }
 async function putSong(v) { // 이름, 목록, 유튜브 주소 무엇이든 후보가 된다
   const id = !/\s/.test(v) && ytId(v), same = id && S.conti.songs.find((x) => ytId(x.link) === id), first = !S.conti.songs.length, had = new Map(S.conti.songs.map((x) => [x.id, ytId(x.link)])); if (same) { select(same.id); toast(`이 영상은 이미 ${same.title ? `‘${same.title}’` : '목록'}에 있습니다.`); return true; }
-  const ok = await takeText(id ? `https://youtu.be/${id}` : v, true); if (ok) { S.put = ''; if (first && innerWidth > 840) { S.adding = true; paintAdd(); } drawPanel(); $('#cands .sel')?.scrollIntoView({ block: 'nearest' }); if (innerWidth < 841) A.view({ dataset: { k: 'panel' } }); else if (first) $('#cand')?.focus({ preventScroll: true }); earAsk(S.conti.songs.filter((x) => wantsEar(x) && had.get(x.id) !== ytId(x.link) && (id || !x.key))); } return ok;
+  const ok = await takeText(id ? `https://youtu.be/${id}` : v, true); if (ok) { S.put = ''; if (first && innerWidth > 840) { S.adding = true; paintAdd(); } drawPanel(); $('#cands .sel')?.scrollIntoView({ block: 'nearest' }); if (innerWidth < 841) A.view({ dataset: { k: 'panel' } }); else if (first) $('#cand')?.focus({ preventScroll: true }); askEar(S.conti.songs.filter((x) => wantsEar(x) && had.get(x.id) !== ytId(x.link) && (id || !x.key))); } return ok;
 }
 function putOpen(q) { if (q === '#cand' && S.conti.songs.length) { S.adding = true; paintAdd(); } if (innerWidth < 841) A.view({ dataset: { k: q === '#cand' && S.conti.songs.length ? 'stage' : 'panel' } }); drawPanel(); const el = $(q); el?.focus({ preventScroll: true }); el?.closest('form').scrollIntoView({ block: 'nearest' }); }
 
@@ -3240,7 +3316,7 @@ document.addEventListener('click', (e) => { const on = $('.menu[open]'); if (on 
 function chooseSide(s) {
   const from = fromKey(s), known = s.origKey || heardFrom(s), step = (act, n, t, name, off) => `<button data-act="${act}" data-n="${n}" aria-label="${name}" title="${name}" ${off ? 'disabled' : ''}>${t}</button>`;
   const doubt = s.doubt.length ? `<div class="msg">비슷하게 들리는 키가 있습니다. ${esc(s.origKey)}가 아니면 고르세요.<div class="pick">${s.doubt.map((k) => `<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${k}">${k}</button>`).join('')}<button class="btn s" data-act="fixkey" data-id="${s.id}" data-k="${s.origKey}">${esc(s.origKey)} 맞음</button></div></div>` : '';
-  return `<div class="pickside"><section class="sec tune" id="sec-key"><div class="sh"><h3>키와 조정</h3>${ytId(s.link) && canRead() ? `<button class="btn s" data-act="read" title="영상을 처음부터 듣고 원곡 키와 템포를 찾습니다">${s.origKey || Auto.bad.has(s.id) ? '다시 판독' : '판독'}</button>` : ''}</div>${ytId(s.link) && !s.origKey && (Auto.bad.has(s.id) || !canRead()) ? `<p class="hint">${Auto.bad.has(s.id) ? `판독하지 못했습니다. ${esc(Auto.bad.get(s.id))}.` : '판독은 컴퓨터의 크롬이나 엣지에서 됩니다.'} 들리는 키를 아래에서 골라 주세요.</p>` : ''}
+  return `<div class="pickside"><section class="sec tune" id="sec-key"><div class="sh"><h3>키와 조정</h3>${ytId(s.link) && canRead() ? `<button class="btn s" data-act="read" title="영상을 처음부터 듣고 원곡 키와 템포를 찾습니다">${s.origKey || Auto.bad.has(s.id) ? '다시 판독' : '판독'}</button>` : ''}</div>${ytId(s.link) && !s.origKey && (Auto.bad.has(s.id) || !canRead()) ? `<p class="hint">${Auto.bad.has(s.id) ? `판독하지 못했습니다. ${esc(Auto.bad.get(s.id))}.` : '판독은 컴퓨터의 크롬이나 엣지에서 됩니다.'} 들리는 키를 아래에서 골라 주세요.</p>` : ''}${s.via === 'known' && s.origKey ? '<p class="hint">이미 판독한 적이 있는 영상이라 바로 채웠습니다. 다르게 들리면 ‘다시 판독’을 누르거나 연필로 고쳐 주세요.</p>' : ''}
   <div class="twokeys"><div class="was ${known ? '' : 'fix'}"><span>원곡 키<label class="fixit" title="원곡 키 고치기">${icon('pen')}<select data-pick="origKey" aria-label="원곡 키 고치기">${keyOptions(known)}</select></label></span><button class="backto" data-act="origback" data-k="key" title="누르면 원곡 키로 돌아갑니다" aria-label="원곡 키 ${esc(known)}로 돌아가기">${backMark(known, s.key && keyDistance(known, s.key))}</button></div><div class="now"><span>우리 팀이 부를 키</span><div class="kstep">${step('keystep', -1, '−', '반음 내리기', !s.key && !from)}<b aria-live="polite" ${s.key ? '' : 'class="yet"'}>${esc(s.key || '키 미정')}</b>${step('keystep', 1, '+', '반음 올리기', !s.key && !from)}</div></div></div>${doubt}
   ${keyTwelve(s)}<div id="hear">${hearBox(s)}</div>
   <div class="twokeys"><div class="was tempo ${s.origBpm ? '' : 'fix'}"><span>원곡 템포<button class="fixit" data-act="obpmfix" title="원곡 템포 고치기" aria-label="원곡 템포 고치기">${icon('pen')}</button></span><button class="backto" data-act="origback" data-k="bpm" title="누르면 원곡 템포로 돌아갑니다" aria-label="원곡 템포로 돌아가기">${backMark(s.origBpm, s.bpm && s.bpm !== s.origBpm)}</button><input id="obpm" data-bind="s.origBpm" value="${esc(s.origBpm)}" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="모름" aria-label="원곡 템포"></div><div class="now"><span>우리 팀 템포<small id="bpmdiff">${bpmDiff(s)}</small></span><div class="kstep">${step('bpmstep', -1, '−', '템포 내리기')}<input id="bpm" data-bind="s.bpm" value="${esc(s.bpm)}" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="?" aria-label="우리 팀 템포">${step('bpmstep', 1, '+', '템포 올리기')}</div></div></div>
@@ -3649,12 +3725,12 @@ const FORM_PAD = ['I', 'V1', 'V2', 'V3', 'PC', 'C', 'B', 'INT', 'TAG', 'O', '+1'
 const formAt = (s) => (S.fsel?.id === s.id && s.form[S.fsel.i] ? S.fsel.i : -1), pickForm = (i) => { S.fsel = { id: song().id, i }; };
 function formTab(s) {
   const placed = s.sheets.some((x) => x.marks.some((m) => m.type === 'form')), steps = formSteps(s.form), ups = upSteps(s), at = formAt(s), up = (f, i) => (s.key ? shiftKey(s.key, steps[i]) : signed(f.semis)), tag = (f) => (f.kind === 'UP' ? upName(f) : formLabel(f));
-  const block = (f, i) => { const bars = BAR_KINDS.includes(f.kind), name = f.kind === 'UP' ? up(f, i) : formName(f); return `<div class="fitem ${bars ? 'play' : ''} ${f.kind === 'UP' ? 'up' : ''} ${f.hot ? 'hot' : ''} ${i === at ? 'sel' : ''}" style="--w:${Math.min(3, f.times || 1)}"><button class="fb" data-act="formpick" data-i="${i}" aria-pressed="${i === at}" title="누르면 고치고, 끌면 옮깁니다"><b>${esc(tag(f))}${bars && f.bars ? ` <i>${f.bars}마디</i>` : f.times > 1 ? ` <i>×${f.times}</i>` : ''}</b><small>${esc(f.memo || name)}</small></button><button class="fx" data-act="formdel" data-i="${i}" aria-label="${esc(formLabel(f))} 빼기" title="빼기">${icon('x')}</button></div>`; };
+  const block = (f, i) => { const bars = BAR_KINDS.includes(f.kind), name = f.kind === 'UP' ? up(f, i) : formName(f); return `<div class="fitem ${bars ? 'play' : ''} ${f.kind === 'UP' ? 'up' : ''} ${f.hot ? 'hot' : ''} ${i === at ? 'sel' : ''}" style="--w:${Math.min(3, f.times || 1)};${chipLook(f.kind)}"><button class="fb" data-act="formpick" data-i="${i}" aria-pressed="${i === at}" title="누르면 고치고, 끌면 옮깁니다"><b>${esc(tag(f))}${bars && f.bars ? ` <i>${f.bars}마디</i>` : f.times > 1 ? ` <i>×${f.times}</i>` : ''}</b><small>${esc(f.memo || name)}</small></button><button class="fx" data-act="formdel" data-i="${i}" aria-label="${esc(formLabel(f))} 빼기" title="빼기">${icon('x')}</button></div>`; };
   const card = (f, i) => { const bars = BAR_KINDS.includes(f.kind), isUp = f.kind === 'UP', what = isUp ? '올리는 폭' : bars ? '마디 수' : '부르는 횟수', now = isUp ? signed(f.semis) : bars ? (f.bars ? `${f.bars}마디` : '안 적음') : `${f.times}번`;
     return `<div class="fcard"><div class="row"><b class="grow">${esc(tag(f))} <small>${esc(isUp ? up(f, i) : formName(f))}</small></b><button class="btn s" data-act="formmove" data-n="-1" title="한 칸 앞으로 옮깁니다" ${i ? '' : 'disabled'}>앞으로</button><button class="btn s" data-act="formmove" data-n="1" title="한 칸 뒤로 옮깁니다" ${i < s.form.length - 1 ? '' : 'disabled'}>뒤로</button><button class="btn s danger" data-act="formdel" data-i="${i}">빼기</button></div>
     <div class="row"><span class="grow">${what}</span><span class="step"><button data-act="times" data-i="${i}" data-n="-1" aria-label="${what} 줄이기">−</button><span>${now}</span><button data-act="times" data-i="${i}" data-n="1" aria-label="${what} 늘리기">+</button></span>${isUp ? '' : `<button class="btn s ${f.hot ? 'on' : ''}" data-act="hot" data-i="${i}" aria-pressed="${!!f.hot}" title="PDF에서 이 구간에 금빛 밑줄을 긋습니다">강조</button>`}</div>
     <input class="in" data-memo="${i}" value="${esc(f.memo)}" placeholder="전할 말 (없어도 됩니다). 예: 건반만" aria-label="${esc(formLabel(f))} 전할 말"></div>`; };
-  const pad = FORM_PAD.map((t) => { const f = parseFormToken(t), isUp = f.kind === 'UP'; return `<button class="${BAR_KINDS.includes(f.kind) ? 'play' : ''} ${isUp ? 'up' : ''}" data-act="formadd" data-k="${t}" aria-label="${formName(f)} 넣기"><b>${esc(tag(f))}</b><small>${formName(f)}</small></button>`; }).join('');
+  const pad = FORM_PAD.map((t) => { const f = parseFormToken(t), isUp = f.kind === 'UP'; return `<button class="${isUp ? 'up' : ''}" style="${chipLook(f.kind)}" data-act="formadd" data-k="${t}" aria-label="${formName(f)} 넣기"><b>${esc(tag(f))}</b><small>${formName(f)}</small></button>`; }).join('');
   return `<section class="sec" id="sec-form"><h3>곡 진행 순서(송폼)</h3>
   ${s.form.length ? `<div class="blocks" role="group" aria-label="진행 순서">${s.form.map(block).join('')}</div>` : `<div class="fempty"><div class="fghost" aria-hidden="true"><i>I</i><i>V1</i><i>C</i></div><p>아래 단추를 부르는 순서대로 누르세요.<br>누를 때마다 여기에 한 칸씩 쌓입니다.</p></div>`}
   ${at >= 0 ? card(s.form[at], at) : s.form.length ? '<div class="fcard none"><p><b>칸을 누르면</b> 횟수와 마디를 고치거나 뺍니다.<br><b>칸을 끌면</b> 순서가 바뀝니다.</p></div>' : ''}
@@ -3687,9 +3763,9 @@ let deck = null; // 켜져 있는 소리 장치: {ctx, shift, el, stop}
 
 const spot = () => (deck?.el ? { t: deck.el.currentTime, total: deck.el.duration || 0, paused: deck.el.paused } : L.src === 'tube' || L.src === 'web' ? { t: L.t, total: L.total, paused: L.paused } : null);
 function takeHeard(s) { // 찾은 키와 템포는 바로 곡에 넣는다. 손으로 정한 값은 덮지 않는다.
-  const r = L.for === s?.id ? L.result : null; if (!r || Auto.on || (s.origKey && !s.auto)) return; // 판독 창이 듣는 동안에는 그쪽이 넣는다
+  const r = L.for === s?.id ? L.result : null; if (!r || Auto.on || (s.origKey && (!s.auto || s.via === 'known'))) return; // 판독 창이 듣는 동안에는 그쪽이 넣는다
   const v = judge(r, L.tempo, L.src === 'tube' ? Tube.title : '', L.seconds, L.src === 'file'); if (!v || v.key === s.origKey && (s.origBpm || !v.bpm)) return; const first = !s.origKey;
-  putHeard(s, v); if (first) toast(`찾은 값을 넣었습니다. 들리는 키 ${v.key}${v.bpm ? `, 템포 ${v.bpm}` : ''}`, '되돌리기', A.undo);
+  putHeard(s, v, L.src === 'tube' ? 'ear' : ''); if (first) toast(`찾은 값을 넣었습니다. 들리는 키 ${v.key}${v.bpm ? `, 템포 ${v.bpm}` : ''}`, '되돌리기', A.undo);
 }
 /* 키 칸 안의 듣기: 어떤 키로 들을지는 부를 키를 고르는 바로 아래에서 정한다. 재생과 구간은 영상 밑에 있다 */
 function hearBox(s) {
@@ -3699,7 +3775,7 @@ function hearBox(s) {
     : !from ? web && S.at !== 'choose' ? '<button class="btn main" data-act="listenself">키와 템포 찾기</button>' : ''
       : !s.key ? '<p class="hint">부를 키를 고르면 그 키로 들어 볼 수 있습니다.</p>'
         : web && off && !Cap.win && CAN_HEAR ? `<button class="btn fill" data-act="tuned">${esc(s.key)}키 소리로 듣기</button><p class="hint">크롬이 물으면 ‘허용’을 눌러 주세요. 한 번 허용하면 그다음부터는 키를 고르는 대로 소리가 바뀝니다.</p>` : '';
-  const tell = [L.now ? `지금은 <b class="red">${L.now}</b>키로 전조했습니다.` : '', r && s.origKey && !s.auto && r.key !== s.origKey ? `소리로는 ${r.key}키로 들립니다.` : '', r && Math.abs(r.cents) > 25 ? `녹음 조율이 표준보다 ${Math.abs(r.cents)}센트 ${r.cents > 0 ? '높습니다' : '낮습니다'}.` : ''].filter(Boolean).join(' ');
+  const tell = [L.now ? `지금은 <b class="red">${L.now}</b>키로 전조했습니다.` : '', r && s.origKey && (!s.auto || s.via === 'known') && r.key !== s.origKey ? `소리로는 ${r.key}키로 들립니다.` : '', r && Math.abs(r.cents) > 25 ? `녹음 조율이 표준보다 ${Math.abs(r.cents)}센트 ${r.cents > 0 ? '높습니다' : '낮습니다'}.` : ''].filter(Boolean).join(' ');
   return `${pair}<p class="check1" id="lv-check"></p>${tell ? `<p class="hint">${tell}</p>` : ''}`;
 }
 function listenNote() {
@@ -3776,7 +3852,7 @@ function listenBox(s) {
   if (L.busy) return `<p class="hint">${esc(L.busy)}</p>`; const ways = !ytId(s.link) || (Tube.state === 'blocked' && Tube.for === s.id) ? otherWays() : ''; if (!L.src) return ways || '<p class="hint">영상이 열리면 여기에 재생 줄이 나옵니다.</p>'; const ear = L.src !== 'web', note = `${ear ? `<div class="row noterow"><span class="grow hint" id="lv-note" style="margin:0">${esc(listenNote())}</span>${L.src === 'tab' ? '<button class="btn s" data-act="listenagain">처음부터 다시</button>' : ''}${L.src === 'tube' ? '' : `<button class="btn s" data-act="listenstop">${icon('stop')}그만 듣기</button>`}</div>` : ''}`;
   return `${L.src === 'tab' ? '<div class="meter"><i></i></div>' : ''}${playBar(s, note)}${ways}`;
 }
-const otherWays = () => `<div class="bring"><h4>불러오기</h4><div class="pick"><button class="btn s" data-act="audiofile">음원 파일 열기</button>${CAN_HEAR ? '<button class="btn s" data-act="listen">재생 중인 다른 탭 소리</button>' : ''}</div>${CAN_HEAR ? '<p class="hint">다른 탭 소리는 공유 창에서 유튜브를 고르고 ‘탭 오디오도 공유’를 켜면 됩니다. 소리는 이 컴퓨터 안에서만 다룹니다.</p>' : ''}</div>`;
+const otherWays = () => `<div class="bring"><h4>불러오기</h4><div class="pick"><button class="btn s" data-act="audiofile">음원 파일 열기</button>${CAN_HEAR ? '<button class="btn s" data-act="listen">재생 중인 다른 탭 소리</button>' : ''}${CAN_MIC && S.at === 'choose' ? '<button class="btn s" data-act="micread">마이크로 듣기</button>' : ''}</div>${CAN_HEAR ? '<p class="hint">다른 탭 소리는 공유 창에서 유튜브를 고르고 ‘탭 오디오도 공유’를 켜면 됩니다. 소리는 이 컴퓨터 안에서만 다룹니다.</p>' : ''}</div>`;
 function refill(el, html) { // 다시 그린다. 막대를 잡고 있으면 건너뛰고, 보던 단추로 초점을 돌려놓는다
   if (!el) return; const at = document.activeElement, mine = el.contains(at); if (mine && at.type === 'range' && at.matches(':active')) return;
   const act = mine && at.dataset.act, k = mine && at.dataset.k, id = mine && at.id; el.innerHTML = el.was = html; if (id && !act) $(`#${id}`)?.focus({ preventScroll: true }); if (act) $(`[data-act="${act}"]${k ? `[data-k="${k}"]` : ''}`, el)?.focus({ preventScroll: true });
@@ -3837,7 +3913,7 @@ async function listenStart() { // 다른 탭이나 작은 유튜브 창의 소�
 async function listenSelf() {
   if (busyEar()) return;
   const s = song(), p = Tube.web; if (!p) return; if (!await Cap.open(false)) return; const from = p.st.currentTime || 0; if (from > 3) p.cmd('seekTo', 0, true); p.cmd('playVideo'); L.busy = '영상을 듣고 키와 템포를 찾고 있습니다. 25초쯤 걸립니다.'; redrawListen();
-  const r = await hearOut(p, () => {}, () => Tube.web !== p); L.busy = ''; if (!Cap.win) Cap.close(); if (Tube.web === p) { p.cmd('pauseVideo'); p.cmd('seekTo', from, true); } const now = songById(s.id); if (!r || !now) { redrawListen(); return; } if (r.bad) { toast(`${r.bad}이라 키를 찾지 못했습니다. 다른 영상으로 바꾸거나, 들리는 키를 직접 골라 주세요.`); redrawListen(); return; } const blank = !now.title; putHeard(now, r); toast(`찾은 값을 넣었습니다. 들리는 키 ${r.key}${r.bpm ? `, 템포 ${r.bpm}` : ''}`, '되돌리기', A.undo); if (blank) fillIn([now]);
+  const r = await hearOut(p, () => {}, () => Tube.web !== p); L.busy = ''; if (!Cap.win) Cap.close(); if (Tube.web === p) { p.cmd('pauseVideo'); p.cmd('seekTo', from, true); } const now = songById(s.id); if (!r || !now) { redrawListen(); return; } if (r.bad) { toast(`${r.bad}이라 키를 찾지 못했습니다. 다른 영상으로 바꾸거나, 들리는 키를 직접 골라 주세요.`); redrawListen(); return; } const blank = !now.title; putHeard(now, r, 'ear'); toast(`찾은 값을 넣었습니다. 들리는 키 ${r.key}${r.bpm ? `, 템포 ${r.bpm}` : ''}`, '되돌리기', A.undo); if (blank) fillIn([now]);
 }
 const busyEar = () => { if (Auto.on || Cap.feed) toast('영상을 듣고 키를 찾는 중입니다. 끝나면 틀 수 있습니다.'); return Auto.on || !!Cap.feed; };
 async function tuned() { // 부를 키로 듣기: 소리는 떠 있는 작은 창에서 나온다
@@ -4109,10 +4185,10 @@ function joinSongs(f) {
     if (back) { const r = JSON.parse(JSON.stringify(a)); Object.assign(r, { id: uid(), join: b.id, part: '나머지', slot: '' }); r.sheets.forEach((x) => { x.id = uid(); }); c.songs.splice(c.songs.indexOf(b) + 1, 0, r); } });
   toast('이어 붙였습니다. 순서를 끌어서 떼면 다시 따로 부릅니다.', '되돌리기', A.undo);
 }
-async function readSong(s) { // 다시 판독할 때는 먼저 비우고, 끝까지 듣지 못하면 있던 값을 돌려놓는다
-  const was = { key: s.key, origKey: s.origKey, origBpm: s.origBpm, bpm: s.bpm, meter: s.meter, auto: s.auto, doubt: s.doubt }, id = s.id; if (Auto.on) return; Auto.bad.delete(id);
-  if (was.origKey) edit(() => { if (was.auto && s.bpm === s.origBpm) s.bpm = ''; if (was.auto) s.origBpm = ''; if (was.auto && s.key === s.origKey) s.key = ''; s.origKey = ''; s.auto = false; s.doubt = []; });
-  await Auto.run([s], true); const now = songById(id); if (!now) return; if (was.origKey && !now.origKey) edit(() => Object.assign(now, was)); else drawPanel(); if (song()?.id === id) ours(song());
+async function readSong(s, mic = '') { // 다시 판독할 때는 먼저 비우고, 끝까지 듣지 못하면 있던 값을 돌려놓는다
+  const was = { key: s.key, origKey: s.origKey, origBpm: s.origBpm, bpm: s.bpm, meter: s.meter, auto: s.auto, via: s.via || '', doubt: s.doubt }, id = s.id; if (Auto.on) return; Auto.bad.delete(id);
+  if (was.origKey) edit(() => { if (was.auto && s.bpm === s.origBpm) s.bpm = ''; if (was.auto) s.origBpm = ''; if (was.auto && s.key === s.origKey) s.key = ''; s.origKey = s.via = ''; s.auto = false; s.doubt = []; });
+  await Auto.run([s], true, mic); const now = songById(id); if (!now) return; if (was.origKey && !now.origKey) edit(() => Object.assign(now, was)); else drawPanel(); if (song()?.id === id) ours(song());
   if (now.origKey && !Auto.bad.has(id)) { const el = $('#sec-key'); el?.classList.add('got'); setTimeout(() => el?.classList.remove('got'), 1800); }
 }
 function swapSong(id) { const s = song(), was = songById(id); if (!s || !was) return; edit((c) => { const i = c.songs.indexOf(was), rest = c.songs.filter((x) => x !== s && x !== was); s.out = false; was.out = true; rest.splice(i, 0, s); c.songs = [...rest.filter((x) => !x.out), was, ...rest.filter((x) => x.out)]; }); toast(`‘${was.title || '제목 없는 곡'}’ 자리에 ‘${s.title || '제목 없는 곡'}’을 넣었습니다. 바꾼 곡은 후보에 남아 있습니다.`, '되돌리기', A.undo); }
@@ -4750,7 +4826,7 @@ const A = {
   sayfocus: () => $('#say').focus(), video: () => { if (S.open.has('video')) { S.open.delete('video'); if (deck) deck.stop(true); S.film = false; } else S.open.add('video'); drawStage(); drawPanel(); $('#panel').scrollTop = 0; },
   checkchords: (el) => { S.open.add('reads'); select(el.dataset.id); goSec('sheet'); $('[data-d=reads]')?.scrollIntoView({ block: 'center' }); }, gokey: (el) => { select(el.dataset.id); goSec('key'); }, guide: () => openGuide(), fanpage: (el) => { select(el.dataset.id, +el.dataset.n); if (innerWidth < 841) A.view({ dataset: { k: 'stage' } }); }, exthow: () => extDialog(), extreload: extReload, extcopy: async (el) => { await copyText(el.dataset.v); toast('복사했습니다. 새 탭의 주소창에 붙여 넣으세요.'); }, auto: (el) => { const id = el.dataset.id; Auto.bad.clear(); Auto.run(id ? [songById(id)] : (S.at === 'choose' ? S.conti.songs : setSongs(S.conti)).filter(wantsEar)); if (S.at === 'board') drawNext(); else drawRail(); }, autostop: () => { Auto.stop = true; Auto.player?.end(); },
   findvideo: (el) => goFind(el.dataset.id ? songById(el.dataset.id) : song(), 'link'), findsheet: (el) => findStart(el.dataset.id || (S.at === 'board' ? '' : song()?.id)), findpick: (el) => { if (Find.busy === 'take') return; findSrc().at = +el.dataset.n; Object.assign(Find, { say: '', sure: false }); findDraw(true); $('.fdlist [aria-pressed=true]').focus({ preventScroll: true }); }, findtab: (el) => { if (Find.busy === 'take') return; Object.assign(Find, { tab: el.dataset.k, open: null, say: Find.items.length ? '' : Find.say, sure: false }); findDraw(true); }, findpost: (el) => findPost(+el.dataset.n), findback: () => { if (Find.busy === 'take') return; const i = Find.posts.indexOf(Find.open); Object.assign(Find, { open: null, say: Find.items.length ? '' : Find.say, sure: false }); findDraw(true); $(`[data-act=findpost][data-n="${i}"]`)?.focus(); }, findpaste: () => findPaste(false), findfile: () => pickFiles('image/*,.pdf,application/pdf', true, (f) => { if (findOpen()) findPut([...f], Find.swap); }), findout: findOut, findmore: findMore, findtake: findTake, findskip: findNext, findside: () => { const id = Find.id; Find.run += 1; dlg().close(); seekStart(id); }, findcopy: () => { const x = findSrc() === Find ? findNow() : Find.open; Want.id = Find.id; Want.kind = 'sheet'; Want.swap = Find.swap; Find.run += 1; dlg().close(); window.open(x.link, '_blank', 'noopener'); toast('열린 그림을 오른쪽 클릭해 ‘이미지 복사’를 누르고 돌아오면 저절로 들어갑니다.'); }, seekskip: () => seekNext(false), seekback: seekBack, seekstop: seekStop, seekfront: () => Seek.win?.focus(), linelabel: lineLabel, fixmissed: (el) => { const b = PAGES[S.page].blocks[+el.dataset.b], q = b.sheet.missed[+el.dataset.i]; markPop(b, { id: uid(), type: 'chord', ...q, text: '', sure: true }, song(), true); }, dir: dirPick, dirtake: async (el) => { const s = song(), f = Dir.files[+el.dataset.n]; await importFiles([await f.get()], s.id); }, goform: (el) => { select(el.dataset.id); goSec('form'); },
-  fixkey: (el) => { const s = songById(el.dataset.id), k = el.dataset.k; edit(() => { if (s.key === s.origKey) s.key = k; s.origKey = k; s.auto = false; s.doubt = []; }); if (L.src) aimKey(s); }, listenself: listenSelf, read: () => { const s = song(); if (s) earAsk([s]); }, earyes, earclose, earext: () => { earEnd(); extDialog(); }, flowstop: (el) => { Flow.paused = !Flow.paused; $('.first .gbox').getAnimations({ subtree: true }).forEach((a) => { if (Flow.paused) a.pause(); else if (a.playState === 'paused') a.play(); }); el.innerHTML = icon(Flow.paused ? 'play' : 'pause'); el.ariaLabel = el.title = Flow.paused ? '움직임 이어 보기' : '움직임 멈추기'; }, candnew: () => { S.put = ''; putOpen('#cand'); }, linkswap: () => { S.put = S.put === 'this' ? '' : 'this'; putOpen(S.put ? '#ref' : '#cand'); }, linkoff: () => { edit(() => { song().link = ''; }); toast('참고 영상을 뺐습니다. 키와 템포는 그대로 둡니다.', '되돌리기', A.undo); }, make: makeConti, join: (el) => joinDialog(el.dataset.id), partpick: (el) => { $(`[name=${el.dataset.k}]`, dlg()).value = el.dataset.v; }, unjoin: (el) => { dlg().close(); edit(() => { songById(el.dataset.id).join = ''; }); toast('따로 부르는 곡으로 나눴습니다.', '되돌리기', A.undo); }, sheethow: () => openDialog('악보 넣는 법', sheetGuide(songById(Seek.id) || song())), tuned, film: () => { const s = song(); S.film = !filmOn(s); if (S.film) { S.fold = false; $('#app').dataset.fold = ''; S.open.add('video'); } drawPanel(); drawStage(); drawTube(); }, skipback: () => jump(-10), skipon: () => jump(10), slower: () => setRate(Math.max(0.25, Math.round((L.rate - 0.05) * 100) / 100)), faster: () => setRate(Math.min(2, Math.round((L.rate + 0.05) * 100) / 100)), backup,
+  fixkey: (el) => { const s = songById(el.dataset.id), k = el.dataset.k; edit(() => { if (s.key === s.origKey) s.key = k; s.origKey = k; s.via = ''; s.auto = false; s.doubt = []; }); Known.put(s, 'hand'); if (L.src) aimKey(s); }, listenself: listenSelf, read: () => { const s = song(); if (s) earAsk([s]); }, earyes, earair, earfilm, earclose, micread: () => { const s = song(); if (s) earAsk([s], true); }, earext: () => { earEnd(); extDialog(); }, flowstop: (el) => { Flow.paused = !Flow.paused; $('.first .gbox').getAnimations({ subtree: true }).forEach((a) => { if (Flow.paused) a.pause(); else if (a.playState === 'paused') a.play(); }); el.innerHTML = icon(Flow.paused ? 'play' : 'pause'); el.ariaLabel = el.title = Flow.paused ? '움직임 이어 보기' : '움직임 멈추기'; }, candnew: () => { S.put = ''; putOpen('#cand'); }, linkswap: () => { S.put = S.put === 'this' ? '' : 'this'; putOpen(S.put ? '#ref' : '#cand'); }, linkoff: () => { edit(() => { song().link = ''; }); toast('참고 영상을 뺐습니다. 키와 템포는 그대로 둡니다.', '되돌리기', A.undo); }, make: makeConti, join: (el) => joinDialog(el.dataset.id), partpick: (el) => { $(`[name=${el.dataset.k}]`, dlg()).value = el.dataset.v; }, unjoin: (el) => { dlg().close(); edit(() => { songById(el.dataset.id).join = ''; }); toast('따로 부르는 곡으로 나눴습니다.', '되돌리기', A.undo); }, sheethow: () => openDialog('악보 넣는 법', sheetGuide(songById(Seek.id) || song())), tuned, film: () => { const s = song(); S.film = !filmOn(s); if (S.film) { S.fold = false; $('#app').dataset.fold = ''; S.open.add('video'); } drawPanel(); drawStage(); drawTube(); }, skipback: () => jump(-10), skipon: () => jump(10), slower: () => setRate(Math.max(0.25, Math.round((L.rate - 0.05) * 100) / 100)), faster: () => setRate(Math.min(2, Math.round((L.rate + 0.05) * 100) / 100)), backup,
   cmpmore: () => { S.open.has('cmpmore') ? S.open.delete('cmpmore') : S.open.add('cmpmore'); drawCompare(); const a = $('#app'); if (S.open.has('cmpmore') && a.scrollTop < 60) a.scrollTo({ top: a.scrollHeight, behavior: calm() ? 'auto' : 'smooth' }); }, cmpgo: () => { const a = $('#app'); a.scrollTo({ top: a.scrollTop > 60 ? 0 : a.scrollHeight, behavior: calm() ? 'auto' : 'smooth' }); },
   view: (el) => { if (S.at === 'choose') $('#app').scrollTop = 0; S.view = el.dataset.k; drawHeader(); if (S.view === 'stage') drawStage(); },
   prev: () => flip(-1), next: () => flip(1), zoom: () => { S.big = !S.big; S.fit = S.big ? 'width' : 'page'; S.scale = 1; if (S.big) S.film = false; closePop(); drawHeader(); drawStage(); if (!S.big) drawPanel(); }, look: () => { S.tool = null; closePop(); drawStage(); }, pageto: (el) => { if (+el.dataset.n !== S.page) flip(+el.dataset.n - S.page); },
@@ -4825,7 +4901,7 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target, bind = t.dataset.bind;
-  if (bind) { const [o, k] = bind.split('.'), s = song(); if (k === 'bpm' || k === 'origBpm') t.value = t.value.replace(/\D/g, ''); edit((c) => { (o === 'c' ? c : s)[k] = t.value; }, { soft: true }); if (o === 's' && (k === 'bpm' || k === 'origBpm')) ours(s); if (o === 'c' && k !== 'ment') drawHeader(); if (o === 'c' && !S.conti.begun) previewSoon(); if (k === 'title' && o === 's') $('#phead .k').title = ''; }
+  if (bind) { const [o, k] = bind.split('.'), s = song(); if (k === 'bpm' || k === 'origBpm') t.value = t.value.replace(/\D/g, ''); edit((c) => { (o === 'c' ? c : s)[k] = t.value; }, { soft: true }); if (o === 's' && k === 'origBpm' && +t.value >= 30 && s.origKey && !s.doubt.length) Known.put(s, 'hand'); if (o === 's' && (k === 'bpm' || k === 'origBpm')) ours(s); if (o === 'c' && k !== 'ment') drawHeader(); if (o === 'c' && !S.conti.begun) previewSoon(); if (k === 'title' && o === 's') $('#phead .k').title = ''; }
   if (t.dataset.memo) { edit(() => { song().form[+t.dataset.memo].memo = t.value; }, { soft: true }); const f = song().form[+t.dataset.memo], tag = $('.fitem.sel small'); if (tag) tag.textContent = t.value || (f.kind === 'UP' ? (song().key ? shiftKey(song().key, formSteps(song().form)[+t.dataset.memo]) : signed(f.semis)) : formName(f)); }
   if (t.dataset.sheet === 'ink') { clearTimeout(t.wait); t.wait = setTimeout(() => { edit(() => { song().sheets[+t.dataset.i].ink = +t.value; }, { soft: true }); paintPanel(song()); }, 120); }
   if (t.id === 'seek') seekTo(t.value / 1000 * (spot()?.total || 0), true), tickListen(); // 끄는 동안에는 받아 둔 데까지만 보여 주고, 손을 떼면 정말 옮긴다(유튜브 안내)
@@ -4842,7 +4918,7 @@ document.addEventListener('change', (e) => {
   if (t.id === 'obpm' && t.value && !s.bpm) edit(() => { s.bpm = t.value; });
   if (t.dataset.loop) { const v = readClock(t.value); if (v === null) toast('시각은 1:02처럼 적어 주세요.'); else moveEdge(t.dataset.loop, v); t.value = clock(L[t.dataset.loop] || 0); }
   if (t.id === 'swap' && t.value) { swapSong(t.value); drawHeader(); return; }
-  if (t.dataset.pick) edit(() => { const k = t.dataset.pick; s[k] = t.value; if (k === 'origKey') { s.auto = false; s.doubt = []; s.key ||= t.value; } }); if (t.dataset.pick === 'origKey' && L.src) aimKey(s);
+  if (t.dataset.pick) edit(() => { const k = t.dataset.pick; s[k] = t.value; if (k === 'origKey') { s.auto = false; s.via = ''; s.doubt = []; s.key ||= t.value; } }); if (t.dataset.pick === 'origKey' && t.value) Known.put(s, 'hand'); if (t.dataset.pick === 'origKey' && L.src) aimKey(s);
   if (t.dataset.show) { const k = t.dataset.show; edit((c) => { c.hide = t.checked ? c.hide.filter((x) => x !== k) : [...c.hide, k]; }); }
   if (t.id === 'upsheet') edit(() => { s.upSheet = t.checked; });
 });
