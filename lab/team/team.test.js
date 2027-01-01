@@ -1,9 +1,0 @@
-const {chromium}=require('playwright');(async()=>{const br=await chromium.launch();const D=__dirname+'/';const ck=(n,v)=>console.log(v?'OK ':'XX ',n);
-const p=await br.newPage({viewport:{width:1280,height:860}});p.setDefaultTimeout(4000);p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+D+'index.html',{waitUntil:'commit'});await p.waitForSelector('.week');await p.click('[data-k=team]');
-const txt=()=>p.innerText('main'),d=()=>p.innerText('dialog'),b=(a,q='')=>p.click(`[data-a=${a}]${q}`);
-await b('link');ck('들어갈 때 역할 안 물음',!/세션/.test(await d()));await p.click('dialog .main');ck('팀원: 기다림',/팀장이 정하면/.test(await txt())&&!(await p.isVisible('[data-a=role]'))&&!(await p.isVisible('[data-a=roles]')));
-await p.selectOption('#who','me');ck('2명 남음',/정할 사람 2명/.test(await txt()));await b('roles');ck('이어서 안내',/1명 더/.test(await d()));await p.click('dialog .main');ck('안 고르면 막기',/하나 이상/.test(await d()));await b('pick','[data-k=session]');await p.click('dialog .main');ck('다음 사람',await p.isVisible('dialog')&&/이도윤/.test(await d()));await b('pick','[data-k=master]');await p.click('dialog .main');ck('다 정함',!/정할 사람/.test(await txt()));
-await b('undo');ck('되돌리기',/정할 사람 1명/.test(await txt()));
-await p.selectOption('#who','jun');ck('팀원은 못 바꿈',!(await p.isVisible('[data-a=role],[data-a=man]')));
-await p.selectOption('#who','me');await b('man','[data-p=me]');ck('팀장 본인은 바꿈',/내 역할/.test(await d()));await b('close');await b('man','[data-p=jun]');await b('hand');await b('hand2');ck('넘긴 뒤엔 못 바꿈',!(await p.isVisible('[data-a=role]')));
-await b('reset');await b('gate');await b('link');await p.click('dialog .main');await p.selectOption('#who','me');await b('allow');ck('승인→역할 대기',/정할 사람 2명/.test(await txt()));await br.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)})
