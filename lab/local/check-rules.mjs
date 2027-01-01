@@ -1,0 +1,40 @@
+// 팀 규칙 확인: 연습용 서버에서 계정 넷으로 직접 불러 본다. 끝나면 만든 팀을 지운다
+const B='http://127.0.0.1:8790', html=await (await fetch(B)).text(), [,url,key]=html.match(/const CLOUD = \{ url: '([^']*)', key: '([^']*)'/);
+const who=async(w)=>(await fetch(`${B}/local/login/${w}`,{method:'POST'})).json();
+const req=async(u,p,method='GET',body)=>{const r=await fetch(`${url}/${p}`,{method,headers:{apikey:key,...(u?{Authorization:`Bearer ${u.access}`}:{}),...(body?{'Content-Type':'application/json',Prefer:'return=representation'}:{})},body:body&&JSON.stringify(body)});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch{}return {s:r.status,j}};
+const rpc=(u,f,b={})=>req(u,`rest/v1/rpc/${f}`,'POST',b);
+let bad=0,n=0;const ok=(t,c,x)=>{n++;if(!c){bad++;console.log('실패:',t,JSON.stringify(x))}};
+const [L,M,J,G]=await Promise.all(['leader','master','session','guest'].map(who));
+let r=await rpc(L,'team_make',{title:'권한 확인 팀',my_roles:['leader']});ok('팀 만들기',r.s===200,r);const T=r.j;
+const all=async(u)=>(await rpc(u,'team_all')).j, mine=async(u)=>(await all(u)).teams.find(t=>t.id===T);
+let t=await mine(L);ok('코드 여섯 자리',/^[A-HJKMNP-Z2-9]{6}$/.test(t.code),t);ok('만든 사람이 팀장',t.lead&&t.roles[0]==='leader'&&t.men[0].name==='한지우',t);
+ok('남은 팀이 안 보임',!(await mine(J)));ok('로그인 안 하면 막힘',[401,403,404].includes((await rpc(null,'team_all')).s));
+ok('틀린 코드',(await rpc(J,'team_find',{c:'ZZZZZZ'})).j===null);r=await rpc(J,'team_find',{c:t.code.toLowerCase()});ok('코드로 찾기',r.j?.name==='권한 확인 팀'&&r.j.leads[0]==='한지우'&&!r.j.in,r);
+r=await rpc(J,'team_join',{c:t.code});ok('기다림',r.j?.in===false,r);ok('기다리는 동안 못 봄',!(await mine(J))&&(await all(J)).waits.length>=1);
+ok('기다리는 사람이 스스로 들이기 막힘',(await rpc(J,'team_answer',{t:T,u:J.uid,ok:true})).s===403);
+t=await mine(L);ok('팀장에게 보임',t.asks[0]?.name==='박준호',t);ok('들이기',(await rpc(L,'team_answer',{t:T,u:J.uid,ok:true})).s<300);
+await rpc(L,'team_set',{t:T,g:false});r=await rpc(M,'team_join',{c:t.code});ok('확인 끄면 바로 들어옴',r.j?.in===true,r);await rpc(G,'team_join',{c:t.code});
+ok('역할 없이 들어옴',(await mine(J)).roles.length===0);ok('세션이 역할 바꾸기 막힘',(await rpc(J,'team_role',{t:T,u:J.uid,r:['leader']})).s===403);
+ok('없는 역할 막힘',(await rpc(L,'team_role',{t:T,u:J.uid,r:['boss']})).s>=400);await rpc(L,'team_role',{t:T,u:J.uid,r:['session']});await rpc(L,'team_role',{t:T,u:M.uid,r:['master']});
+ok('표에 바로 쓰기 막힘',(await req(J,`rest/v1/team_members?team_id=eq.${T}&user_id=eq.${J.uid}`,'PATCH',{roles:['leader']})).s>=400&&(await req(J,`rest/v1/teams?id=eq.${T}`,'PATCH',{name:'x'})).s>=400&&(await req(J,'rest/v1/conti_opens','POST',{team_id:T,id:'permtest1'})).s>=400&&(await req(J,'rest/v1/conti_seen','POST',{team_id:T,id:'permtest1',songs:[]})).s>=400);
+// 콘티
+r=await req(L,'rest/v1/contis','POST',{team_id:T,id:'permtest1',title:'확인',body:{id:'permtest1',songs:[{sheets:[{asset:'permsheet1'}]}]}});ok('인도자가 콘티 만들기',r.s===201,r);
+const see=async(u)=>(await req(u,`rest/v1/contis?team_id=eq.${T}&select=id,body`)).j.length;
+const put=async(u,f)=>(await fetch(`${url}/storage/v1/object/sheets/${T}/${f}`,{method:'POST',headers:{apikey:key,Authorization:`Bearer ${u.access}`,'Content-Type':'image/png'},body:new Uint8Array([137,80,78,71])})).status,img=async(u,f)=>(await fetch(`${url}/storage/v1/object/authenticated/sheets/${T}/${f}`,{headers:{apikey:key,Authorization:`Bearer ${u.access}`}})).status;
+ok('악보 올리기',await put(L,'permsheet1')===200&&await put(L,'permsheet2')===200);ok('세션 악보 올리기 막힘',await put(J,'permsheet3')>=400);
+ok('공개 전: 밴드 마스터는 봄',await see(M)===1);ok('공개 전: 세션 못 봄',await see(J)===0);ok('공개 전: 역할 없는 사람 못 봄',await see(G)===0);ok('공개 전: 악보도 못 봄',await img(J,'permsheet1')>=400);
+ok('세션이 공개 막힘',(await rpc(J,'conti_open',{t:T,c:'permtest1',yes:true})).s===403);ok('밴드 마스터도 공개 막힘(인도자 있음)',(await rpc(M,'conti_open',{t:T,c:'permtest1',yes:true})).s===403);ok('공개 전 확인 막힘',(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[]})).s===403);
+ok('공개',(await rpc(L,'conti_open',{t:T,c:'permtest1',yes:true})).s<300);ok('공개 뒤: 세션 봄',await see(J)===1&&await see(G)===1);ok('공개 뒤: 그 악보만 봄',await img(J,'permsheet1')===200&&await img(J,'permsheet2')>=400);
+r=await req(J,`rest/v1/contis?team_id=eq.${T}&id=eq.permtest1`,'PATCH',{title:'세션이 고침'});ok('세션 고치기 막힘',!(r.j?.length>0),r);ok('판 번호 그대로',(await req(L,`rest/v1/contis?team_id=eq.${T}&select=version`)).j[0].version===1);
+ok('확인했어요',(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[{id:'a'}]})).s<300&&(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[{id:'b'}]})).s<300);r=await req(L,`rest/v1/conti_seen?team_id=eq.${T}&select=user_id,songs`);ok('인도자가 확인 현황 봄',r.j.length===1&&r.j[0].songs[0].id==='b',r);ok('다른 팀원 확인은 안 보임',(await req(G,`rest/v1/conti_seen?team_id=eq.${T}`)).j.length===0);
+ok('악보함은 고치는 사람만',(await req(L,'rest/v1/songs','POST',{team_id:T,id:'permsong1',body:{}})).s===201&&(await req(J,`rest/v1/songs?team_id=eq.${T}`)).j.length===0&&(await req(M,`rest/v1/songs?team_id=eq.${T}`)).j.length===1);
+await rpc(L,'conti_open',{t:T,c:'permtest1',yes:false});ok('거두면 못 봄',await see(J)===0&&await img(J,'permsheet1')>=400);
+// 팀장
+ok('팀장 혼자면 못 나감',(await rpc(L,'team_leave',{t:T})).j?.message==='hand_over');ok('팀장 없는 팀 막힘',(await rpc(L,'team_lead',{t:T,us:[]})).s>=400);ok('자기 내보내기 막힘',(await rpc(L,'team_kick',{t:T,u:L.uid})).s>=400);
+const old=t.code;r=await rpc(L,'team_code',{t:T});ok('새 코드',r.j!==old&&(await rpc(G,'team_find',{c:old})).j===null,r);
+await rpc(L,'team_kick',{t:T,u:G.uid});ok('내보내면 안 보임',!(await mine(G)));await rpc(L,'team_lead',{t:T,us:[L.uid,M.uid]});ok('팀장 둘',(await mine(M)).lead);
+ok('인도자 나가기',(await rpc(L,'team_leave',{t:T})).s<300&&!(await mine(L)));ok('인도자 없으면 밴드 마스터가 공개',(await rpc(M,'conti_open',{t:T,c:'permtest1',yes:true})).s<300&&await see(J)===1);ok('나간 사람 못 봄',await see(L)===0);
+await rpc(J,'team_leave',{t:T});for(const f of ['permsheet1','permsheet2'])await req(M,`storage/v1/object/sheets/${T}/${f}`,'DELETE');ok('마지막 사람이 나가면 지워짐',(await rpc(M,'team_leave',{t:T})).s<300&&!(await mine(M)));
+ok('내 공간은 나갈 수 없음',(await rpc(L,'team_leave',{t:L.team})).s>=400&&(await rpc(L,'conti_open',{t:L.team,c:'x',yes:true})).s>=400);
+ok('내 공간에서 콘티 그대로',(await req(L,`rest/v1/contis?team_id=eq.${L.team}&select=id`)).j.length>0);
+console.log(`${n}개 가운데 ${n-bad}개 통과`);

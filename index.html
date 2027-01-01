@@ -656,6 +656,39 @@ dialog.fdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;bo
 @media(min-width:841px) and (max-height:960px){.pickside #memo{background:#FAFAFE}}
 @media(min-width:1300px) and (max-width:1399px){header .undo span{display:none}}
 @media(min-width:1300px){header{position:relative}#app>header .btn.text:not(.back){padding-inline:10px}#app>header{gap:4px}:is(#steps,.places){position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}#saved{margin-left:auto}header>.places~.undo+.btn.text{margin-left:auto}header .title{max-width:calc(50vw - 380px)}}
+/* 팀 화면과 팀원이 보는 화면(2027-01-01) */
+#app:not([data-at=crew])>#crew{display:none}#app[data-at=crew]{grid-template:68px minmax(0,1fr)/minmax(0,1fr)}#app[data-at=crew]>:not(header,#crew){display:none}#crew{overflow:auto;scrollbar-gutter:stable}#crew .none{margin:6px 0 0;color:var(--sub);font-size:16px}
+.places.p3{width:348px;grid-template-columns:repeat(3,1fr)}.places.p2r{width:264px}.places button em{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:var(--now);color:#fff;font:600 12px/1 var(--sans)}
+.spc{max-width:200px}.spc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.face{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--now-soft);color:var(--now);font-size:13px;font-weight:700}
+.chero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;border-bottom:1px solid var(--line);overflow:hidden}.chero>div{padding-bottom:32px}.chero img{height:264px;margin:0 24px 0 0}.chero h1{font-size:32px}
+.ccode{display:flex;align-items:baseline;gap:12px;margin:20px 0 16px}.ccode span{color:var(--sub);font-size:14px}.ccode b{font-size:28px;font-weight:700;letter-spacing:.06em}
+.ccols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;margin-top:32px;align-items:start}.ccols h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.03em}.csec+.csec{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}.csec p{margin:8px 0 12px;color:var(--sub)}.csec p b{color:var(--ink);font-weight:600}
+.cask{margin-bottom:24px;padding:20px;border-radius:16px;background:var(--now-soft)}.cask .row+.row,.cask h2+.row{margin-top:14px}.cask .face{background:#fff}.cask b{font-weight:600}
+.cmen{list-style:none;margin:12px 0 0;padding:0}.cmen li+li{border-top:1px solid var(--line)}.cmen :is(button,li>div){display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 8px;text-align:left}.cmen button{border-radius:12px}.cmen button:hover{background:var(--soft)}.cmen button .ic{color:var(--faint)}.cmen b{font-weight:600}.cmen em{margin-left:8px;padding:2px 8px;border-radius:8px;background:var(--soft);font-style:normal;font-size:12px;font-weight:600;color:var(--sub)}.cmen small{display:block;font-size:13px;color:var(--sub)}.cmen .ask1{color:var(--now);font-weight:600}.seenl>li>div{min-height:60px;padding:8px 0}.seenl .grow+span{font-size:14px;color:var(--sub)}.seenl .good{color:var(--ok);font-weight:600}
+.csw{display:flex;align-items:center;gap:16px;width:100%;margin:8px 0 16px;padding:8px 0;text-align:left;font-weight:600}.csw span{flex:1}.csw small{display:block;font-size:13px;font-weight:500;color:var(--sub)}.csw i{flex:none;width:46px;height:28px;border-radius:14px;background:var(--edge);position:relative;transition:background .2s}.csw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,21,31,.24);transition:transform .2s var(--ease)}.csw[aria-checked=true] i{background:var(--now)}.csw[aria-checked=true] i:after{transform:translateX(18px)}
+.cfirst{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:48px;align-items:center;min-height:min(640px,calc(100dvh - 190px))}.ctrio{display:flex;justify-content:center;align-items:flex-end}.ctrio img{height:min(430px,52vh);margin:0 -44px}.ctrio img:first-child{margin-right:-76px}.ctrio img:nth-child(2){height:min(470px,57vh);z-index:1}
+.cways{display:grid;gap:12px;margin-top:24px}.cways button{display:grid;grid-template-columns:1fr 20px;align-items:center;text-align:left;padding:18px 20px;border-radius:16px;background:var(--white);box-shadow:0 0 0 1px var(--line);transition:box-shadow .16s}.cways button:hover{box-shadow:0 0 0 1px var(--faint)}.cways b{font-size:18px;font-weight:700;letter-spacing:-.02em}.cways small{grid-row:2;color:var(--sub);font-size:14px}.cways .ic{grid-area:1/2/3/3;color:var(--faint)}.cways .main{background:var(--pick);color:var(--on);box-shadow:none}.cways .main small,.cways .main .ic{color:#C9CAD8}
+.cwait{display:flex;align-items:center;gap:12px;margin-top:20px;padding:16px 20px;border-radius:16px;background:var(--now-soft)}.cwait span{flex:1}.cwait b{font-weight:600}.cwait small{display:block;color:var(--sub);font-size:14px}
+/* 팀 창 */
+.cend{justify-content:flex-end;margin-top:24px}.db .bad{margin:12px 0 0;color:var(--red);font-size:14px;font-weight:600}.db .f+.f,.db .hint+.f,.cfound+.f{margin-top:16px}.f1{margin:20px 0 10px;font-size:14px;font-weight:600}.f1 small{margin-left:6px;color:var(--sub);font-weight:500;font-size:13px}.btn.danger{color:var(--red)}.cend .btn.danger{background:var(--red);color:#fff}.cend .btn.danger:hover{background:#A33120}
+.in.codein{height:64px;margin-top:12px;text-align:center;font-size:28px;font-weight:700;letter-spacing:.14em}.cfound{padding:20px;border-radius:14px;background:var(--soft)}.cfound b{display:block;font-size:20px;font-weight:700}.cfound small{color:var(--sub);font-size:14px}
+.croles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.croles label{position:relative;display:block;padding:16px 16px 18px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .16s,background .16s}.croles label:hover{box-shadow:inset 0 0 0 1px var(--faint)}.croles label:has(:checked){box-shadow:inset 0 0 0 2px var(--now);background:var(--now-soft)}.croles label:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}.croles input{position:absolute;right:14px;top:14px;width:20px;height:20px;accent-color:var(--now)}.croles img{display:block;height:170px;margin:0 auto 10px}.croles b{display:block;font-size:16px;font-weight:700}.croles small{color:var(--sub);font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.cmenu,.cpick{display:grid;gap:4px;margin:12px 0}.cmenu button{padding:12px 14px;border-radius:12px;text-align:left}.cmenu button:hover{background:var(--soft)}.cmenu b{font-weight:600}.cmenu small,.cpick small{display:block;color:var(--sub);font-size:13px}.cmenu [aria-current]{background:var(--now-soft)}.cmenu [aria-current] b{color:var(--now)}.cpick{max-height:46dvh;overflow:auto}.cpick label{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:12px;cursor:pointer}.cpick label:hover{background:var(--soft)}.cpick input{width:20px;height:20px;accent-color:var(--now)}.cpick b{font-weight:600}
+.db .talk{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}
+/* 공개 */
+.copen{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}.copen span{display:flex;align-items:center;gap:6px;flex:1}.copen.on span{color:var(--ok);font-weight:600}.copen .btn.go1{background:var(--now-tint);color:var(--now)}.copen .btn.go1:hover{background:#CFCFF3}
+/* 팀원 화면 */
+.weeks:has(.read1){grid-template-columns:minmax(0,1fr)}.read1 .cov{width:260px}.cnews{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--sub);font-size:16px}.cnews.good{color:var(--ok);font-weight:600}.cnews.new{color:var(--now);font-weight:700}
+.csongs,.wk ol.csongs{display:block;list-style:none;margin:14px 0 0;padding:0}.sec .csongs{margin:0}.csongs li,.wk .csongs li{display:block}.csongs li+li{border-top:1px solid var(--line)}.csongs button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 8px 8px 4px;text-align:left;border-radius:10px}.csongs button:hover{background:var(--soft)}.csongs .k,.wk .csongs li .k{width:38px;height:38px;font-size:16px;border-radius:10px}.csongs button>span:not(.k){flex:1;min-width:0}.csongs b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csongs small{display:block;font-size:13px;font-weight:500;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csongs em{flex:0 1 auto;max-width:46%;padding:4px 10px;border-radius:8px;background:var(--now-tint);color:var(--now);font-style:normal;font-size:13px;font-weight:600}.csongs .ic{color:var(--faint)}
+.cempty{display:grid;justify-items:center;text-align:center;padding:24px 0 40px}.cempty img{height:300px}.cempty h1{margin-top:16px}.cempty p{margin:8px 0 20px;color:var(--sub);font-size:16px}
+.ctitle{overflow:hidden;text-overflow:ellipsis}.cnew{background:var(--now-soft)!important;box-shadow:none!important}.cnew h3{color:var(--now)}.cnew p,.cnote{margin:0;font-weight:500;white-space:pre-wrap}.clines{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.clines span{font-size:13px;color:var(--sub)}.clines b{display:block;font-size:20px;font-weight:700;color:var(--ink)}.clines small{font-size:12px}.sec .chip small{margin-left:6px;font-size:12px;font-weight:500}.reader #sec-key .singkey+.singkey,.reader #hear+.singkey{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.mynote{display:inline-flex;align-items:center;gap:8px;padding:0 6px 0 12px;height:34px;border-radius:10px;background:var(--now-soft);color:var(--now);font-size:13px;font-weight:600;white-space:nowrap}.mynote button{height:26px;padding:0 10px;border-radius:8px;background:#fff;font-weight:600;position:relative}.mynote button:after{content:"";position:absolute;inset:-9px -6px}.stab i.new{background:var(--now)}
+.reader #turns [data-act=fold]{margin-left:auto}.reader #stage .over{cursor:default}.cues .cue.ro{grid-template-columns:50px 1fr auto}
+@media(max-width:1000px){.ccols{grid-template-columns:minmax(0,1fr);gap:24px}.cfirst{grid-template-columns:minmax(0,1fr);min-height:0}.ctrio{display:none}}
+@media(max-width:840px){.chero img{height:180px;margin:0}.chero{gap:0}.chero h1,#crew h1{font-size:26px}.ccode{margin:14px 0 12px}.read1{flex-direction:column}.read1 .cov{display:none}.read1 .go .btn{flex:1 1 auto}.croles label{display:grid;grid-template-columns:56px 1fr 24px;column-gap:12px;align-items:center;padding:12px}.croles{grid-template-columns:minmax(0,1fr);gap:8px}.croles img{height:72px;grid-row:1/3;margin:0}.croles input{position:static;grid-area:1/3/3/4}.croles b{align-self:end}.croles small{align-self:start}.places.p3{width:auto}.places button{font-size:14px}.spc{max-width:128px;padding:0 10px}.copen{flex-wrap:wrap}.csongs em{max-width:40%}header .btn.seenb{height:36px;padding:0 12px;margin-left:auto}.cempty img{height:220px}.tools .mynote{flex:none}}
+@media(max-width:599px){.copen span{flex:1 1 100%}#app[data-at=crew]{grid-template-rows:auto minmax(0,1fr)}#app[data-at=crew]>header{padding-bottom:8px}.reader.reader #app[data-at=work]>header{flex-wrap:nowrap}.csongs em{white-space:normal;font-size:12px;padding:3px 8px}}
+@media(min-width:600px) and (max-width:840px){.places.p3{flex:0 0 300px}}
 </style>
 </head>
 <body>
@@ -1831,7 +1864,7 @@ function drawQR(g, text, x, y, size) { const q = makeQR(text); if (!q) return fa
 const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 const Store = {
   db: null, ok: false, mem: { contis: new Map(), assets: new Map(), sync: new Map() },
-  name: () => `contibook-${Cloud.me.uid}`, // 로그인 없이 쓰던 때의 보관함 contibook은 Cloud.old가 읽는다
+  name: (t = Cloud.me.team) => `contibook-${Cloud.me.uid}${Team.home && t !== Team.home ? `-${t}` : ''}`, // 팀마다 보관함이 따로다. // 로그인 없이 쓰던 때의 보관함 contibook은 Cloud.old가 읽는다
   link(name) {
     return new Promise((done, fail) => {
       const r = indexedDB.open(name, 1);
@@ -1866,7 +1899,7 @@ const Cloud = {
   can: /^https?:$/.test(location.protocol) && !!CLOUD.url, me: null, meta: new Map(), state: '', busy: null, again: false, timer: 0,
   read() { try { return JSON.parse(localStorage.getItem(CLOUD_KEY)); } catch { return null; } },
   keep(r, team) { const s = { uid: r.user.id, email: r.user.email, access: r.access_token, refresh: r.refresh_token, exp: Date.now() + r.expires_in * 1000, team }; localStorage.setItem(CLOUD_KEY, JSON.stringify(s)); return s; },
-  init() { this.me = this.can ? this.read() : null; },
+  init() { this.me = this.can ? this.read() : null; Team.init(); },
   async auth(path, body, token) {
     const r = await fetch(`${CLOUD.url}/auth/v1/${path}`, { method: 'POST', headers: { apikey: CLOUD.key, 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body || {}) });
     return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
@@ -1878,7 +1911,7 @@ const Cloud = {
   },
   async admit(data, known) { // 받은 로그인을 이 기기에 두고 앱을 새로 연다
     const get = (path) => fetch(`${CLOUD.url}/rest/v1/${path}`, { headers: { apikey: CLOUD.key, Authorization: `Bearer ${data.access_token}` } });
-    try { const t = await get(`teams?select=id&personal=eq.true&created_by=eq.${data.user.id}&limit=1`), team = t.ok && (await t.json())[0]?.id; if (!team) return '내 공간을 찾지 못했습니다. 잠시 뒤에 다시 해 주세요.'; if (S.started) await save(); this.keep(data, team); if (known) { const w = await get(`profiles?select=last_role&id=eq.${data.user.id}`).catch(() => null), role = w?.ok && (await w.json())[0]?.last_role; if (role) localStorage.setItem(DOOR_KEY, role); } } catch (e) { console.error(e); return '로그인을 마치지 못했습니다. 잠시 뒤에 다시 해 주세요.'; }
+    try { const t = await get(`teams?select=id&personal=eq.true&created_by=eq.${data.user.id}&limit=1`), team = t.ok && (await t.json())[0]?.id; if (!team) return '내 공간을 찾지 못했습니다. 잠시 뒤에 다시 해 주세요.'; if (S.started) await save(); this.keep(data, team); if (known) { const w = await get(`profiles?select=last_role,created_at&id=eq.${data.user.id}`).catch(() => null), me = w?.ok && (await w.json())[0], role = me?.last_role; if (role && Date.now() - new Date(me.created_at) > 6e5) localStorage.setItem(DOOR_KEY, role); } } catch (e) { console.error(e); return '로그인을 마치지 못했습니다. 잠시 뒤에 다시 해 주세요.'; }
     S.started = false; location.reload(); return '';
   },
   async google() { // 구글 화면으로 보낸다. 같은 이메일로 가입한 계정이 있으면 서버가 그 계정에 묶는다
@@ -1914,7 +1947,7 @@ const Cloud = {
   sync() {
     if (!this.me || !Store.ok) return Promise.resolve(); if (this.busy) { this.again = true; return this.busy; } clearTimeout(this.timer);
     this.busy = (async () => {
-      try { do { this.again = false; await this.pull(); await this.pullSongs(); S.contis.forEach((c) => Lib.learn(c)); await this.push(); await this.pushSongs(); } while (this.again); this.state = 'ok'; Known.seed(); }
+      try { if (Team.reader) { await Team.pull(); this.state = 'ok'; return; } do { this.again = false; await this.pull(); await this.pullSongs(); S.contis.forEach((c) => Lib.learn(c)); await this.push(); await this.pushSongs(); } while (this.again); this.state = 'ok'; Known.seed(); }
       catch (e) { this.state = e.login ? 'login' : e instanceof TypeError ? 'off' : 'err'; if (this.state === 'err') console.error(e); if (!e.login) this.touch(30000); }
       finally { this.busy = null; this.paint(); }
     })(); return this.busy;
@@ -1951,7 +1984,7 @@ const Cloud = {
     const [r] = await this.rows(`contis?select=body,version&team_id=eq.${this.me.team}&id=eq.${id}`); if (!r) return; const c = fixConti(r.body), open = S.conti.id === id; if (open) { await needAssets(c); if (this.dirty(S.conti)) return; } // 받는 사이에 고치기 시작했으면 push에서 맞춘다
     await Store.put('contis', c); await this.mark(id, { v: r.version, sent: c.updated }); S.contis = [...S.contis.filter((x) => x.id !== id), c]; if (open) await this.show(fixConti(JSON.parse(JSON.stringify(c))));
   },
-  async show(c) { await needAssets(c); clearTimeout(saveTimer); S.conti = c; S.undo = []; S.redo = []; if (S.sel !== 'cover' && !song()) S.sel = 'cover'; if (S.at === 'choose' && !song() && c.songs.length) S.sel = c.songs[0].id; refreshAll(); },
+  async show(c) { await needAssets(c); clearTimeout(saveTimer); if (S.look) c = wear(c); S.conti = c; S.undo = []; S.redo = []; if (S.sel !== 'cover' && !song()) S.sel = 'cover'; if (S.at === 'choose' && !song() && c.songs.length) S.sel = c.songs[0].id; refreshAll(); },
   async push() {
     const T = this.me.team;
     for (const m of [...this.meta.values()].filter((x) => x.del)) { await this.rows(`contis?team_id=eq.${T}&id=eq.${m.id}&select=version`, { method: 'PATCH', json: { deleted_at: new Date().toISOString() } }); await this.mark(m.id, { v: 1e9 }); }
@@ -1983,11 +2016,11 @@ const Cloud = {
     try { const r = await this.call(`storage/v1/object/authenticated/sheets/${this.me.team}/${id}`); if (!r.ok) return null; const url = await urlOf(await r.blob()), im = await loadImage(url), got = { id, url, w: im.naturalWidth, h: im.naturalHeight }; await Store.put('assets', got); await this.mark(`a:${id}`, {}); return got; } catch (e) { console.error(e); return null; }
   },
   async start() { // 켤 때: 서버와 맞추고, 빈 화면이면 다가오는 예배를 연다
-    await this.sync(); this.home();
+    await this.sync(); this.home(); Team.start();
     addEventListener('online', () => this.sync()); document.addEventListener('visibilitychange', () => { if (!document.hidden) this.touch(200); }); if (!doorOn()) this.offer();
   },
-  async home() { // 새 컴퓨터에서 처음 받은 콘티가 있으면 내 콘티를 보여 준다. 이미 만들기 시작했으면 그대로 둔다
-    if (S.conti.updated || S.conti.songs.length || !realContis().length) { if (inPlace()) drawRail(); return; } const next = upcoming(), at = S.at === 'lib' ? 'lib' : 'home'; if (next) await openConti(next, at); else goStage(at);
+  async home() { if (Team.reader) { if (inPlace()) drawRail(); return; } // 새 컴퓨터에서 처음 받은 콘티가 있으면 내 콘티를 보여 준다. 이미 만들기 시작했으면 그대로 둔다
+    if (S.conti.updated || S.conti.songs.length || !realContis().length) { if (inPlace()) drawRail(); return; } const next = upcoming(), at = S.at === 'lib' || S.at === 'crew' ? S.at : 'home'; if (next) await openConti(next, at); else goStage(at);
   },
   async old() { // 로그인 없이 쓰던 때에 이 컴퓨터에 만들어 둔 콘티
     const db = await Store.link('contibook'), get = (s, f) => new Promise((ok, no) => { const r = f(db.transaction(s, 'readonly').objectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), seen = new Set(this.meta.get('_moved')?.ids || []);
@@ -1997,7 +2030,7 @@ const Cloud = {
     let l = []; try { l = JSON.parse(localStorage.getItem(ASKED_KEY)) || []; if (add.some((id) => !l.includes(id))) localStorage.setItem(ASKED_KEY, JSON.stringify(l = [...new Set([...l, ...add])])); } catch { /* 저장을 막은 화면 */ } return l;
   },
   async offer() {
-    const done = this.asked(this.meta.get('_moved')?.ids || []); if (dlg().open) return false; let o; try { o = await this.old(); } catch (e) { console.error(e); return false; } o.list = o.list.filter((c) => !done.includes(c.id)); if (!o.list.length || dlg().open) return false;
+    const done = this.asked(this.meta.get('_moved')?.ids || []); if (dlg().open || !Team.solo()) return false; let o; try { o = await this.old(); } catch (e) { console.error(e); return false; } o.list = o.list.filter((c) => !done.includes(c.id)); if (!o.list.length || dlg().open) return false;
     this.offered = o.list.map((c) => c.id); dlg().addEventListener('close', () => { if (this.offered) this.asked(this.offered); this.offered = null; }, { once: true }); // X나 Esc로 닫은 것도 답한 것이다
     openDialog('예전 콘티를 내 계정에 올릴까요?', `<p>로그인하기 전에 이 컴퓨터에서 만들어 둔 예전 콘티가 <b>${o.list.length}개</b> 있습니다. 내 계정에 올리면 다른 기기에서도 볼 수 있습니다.</p><p class="hint">올리지 않아도 지우지 않습니다. 이 안내는 한 번만 나옵니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="moveup">${o.list.length}개 올리기</button><button class="btn text" data-act="moveno">올리지 않기</button></div>`); return true;
   },
@@ -2007,14 +2040,14 @@ const Cloud = {
     this.asked(ids); await this.mark('_moved', { ids }); if (!yes) return; toast(`콘티 ${o.list.length}개를 올리고 있습니다.`); await this.home(); await this.sync(); if (this.state === 'ok') toast(`콘티 ${o.list.length}개를 내 계정에 올렸습니다.`);
   },
   async leave(sure) { // 로그아웃. 다 올렸으면 이 컴퓨터의 사본을 지우고, 못 올린 것이 있으면 남겨 둔다
-    await save(); await this.sync(); const left = S.contis.filter((c) => this.dirty(c)).length + [...this.meta.values()].filter((m) => m.del).length;
+    await save(); await this.sync(); const left = S.contis.filter((c) => this.dirty(c)).length + [...this.meta.values()].filter((m) => m.del).length + await Team.pending();
     if (left && !sure) { openDialog('아직 올리지 못한 것이 있습니다', `<p>올리지 못한 변경이 <b>${left}개</b> 있습니다. 지금 로그아웃해도 이 컴퓨터에 남아 있다가, 같은 계정으로 다시 로그인하면 올라갑니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="logout" data-sure="1">그래도 로그아웃</button><button class="btn text" data-act="account">돌아가기</button></div>`); return; }
     S.started = false; try { const s = this.read(); if (s) await this.auth('logout?scope=local', {}, s.access); } catch { /* 끊겨 있어도 이 컴퓨터에서는 나간다 */ }
     clearTimeout(Lib.timer); const name = Store.name(); Store.db?.close(); if (!left) await new Promise((ok) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = ok; });
-    try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(DOOR_KEY); } catch { /* 저장을 막은 화면 */ } this.me = null; location.reload();
+    try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(DOOR_KEY); if (!left) [TEAM_KEY, SPACE_KEY, MINE_KEY].forEach((k) => localStorage.removeItem(k)); } catch { /* 저장을 막은 화면 */ } this.me = null; location.reload();
   },
   dialog() {
-    const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : '콘티와 악보가 이 계정에 저장됩니다.'}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}<button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button><button class="btn" data-act="role">역할 다시 고르기</button><button class="btn text" data-act="logout">로그아웃</button></div>`);
+    const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : `콘티와 악보가 이 계정에 저장됩니다.${Team.solo() ? '' : ` 지금은 ‘${esc(Team.now().name)}’을 보고 있습니다.`}`}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}${Team.reader ? '' : '<button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button>'}${Team.on ? '<button class="btn" data-act="crew">팀</button>' : ''}<button class="btn" data-act="role">역할 다시 고르기</button><button class="btn text" data-act="logout">로그아웃</button></div>`);
   },
 };
 addEventListener('storage', (e) => { if (e.key === CLOUD_KEY && Cloud.can && (Cloud.read()?.uid || '') !== (Cloud.me?.uid || '')) location.reload(); }); // 다른 창에서 로그인하거나 나갔다
@@ -2619,6 +2652,7 @@ function toast(text, label, fn) {
 /* 고치기: 되돌리기 기록 → 변경 → 저장 예약 → 화면 갱신 */
 let lastSoft = 0, saveTimer, saving = Promise.resolve();
 function edit(fn, { soft = false, part } = {}) {
+  if (S.look || Team.reader) return; // 팀원 화면은 보기만 한다. 서버도 막는다
   const now = Date.now();
   if (!soft || now - lastSoft > 900) { S.undo.push(JSON.stringify(S.conti)); if (S.undo.length > 80) S.undo.shift(); S.redo = []; }
   lastSoft = soft ? now : 0;
@@ -2634,7 +2668,7 @@ function pinKey(s, was) {
 }
 const askKey = (s) => !!(s.key && !s.sheetKey && chordsOf(s).length && !chordsOf(s).every((m) => m.added)); // 코드는 있는데 무슨 키로 적혔는지 모른다
 function save() {
-  clearTimeout(saveTimer); const c = S.conti, copy = JSON.parse(JSON.stringify(c)); if (!copy.updated) return saving; if (!S.kept) { S.kept = true; navigator.storage?.persist?.().catch(() => {}); } // 공간이 모자라도 브라우저가 콘티를 먼저 지우지 않게 부탁한다
+  clearTimeout(saveTimer); if (S.look || Team.reader) return saving; const c = S.conti, copy = JSON.parse(JSON.stringify(c)); if (!copy.updated) return saving; if (!S.kept) { S.kept = true; navigator.storage?.persist?.().catch(() => {}); } // 공간이 모자라도 브라우저가 콘티를 먼저 지우지 않게 부탁한다
   const i = S.contis.findIndex((x) => x.id === c.id); if (i >= 0) S.contis[i] = copy; else S.contis.push(copy); Lib.later(copy);
   saving = Store.put('contis', copy).then(() => { Cloud.touch(); const el = $('#saved'); if (el) { el.innerHTML = Store.ok ? savedAt(copy.updated) : '저장 안 됨: 편집 파일로 보관하세요'; el.className = Store.ok ? '' : 'bad'; } }, () => { const el = $('#saved'); if (el) { el.textContent = '저장 공간이 부족합니다'; el.className = 'bad'; } toast('저장하지 못했습니다. 편집 파일로 내려받아 보관하세요.', '내려받기', saveHandoff); });
   return saving;
@@ -2664,6 +2698,7 @@ async function wayGo(w) {
   if (!Cloud.me && (!w.door || w.door === 'role')) w = { door: 'home' }; await save(); if (deck && !L.paused) playPause(); // 로그아웃한 뒤 뒤로 가도 앱으로 들어가지 않는다
   if (w.door) { const step = w.door === 'login' && Cloud.me ? 'home' : w.door; if (doorOn()) doorStep(step); else doorOpen(step); return; }
   if (doorOn()) { $('#door').remove(); $('#app').inert = false; }
+  if (Team.reader && w.at === 'work') { await lookAt(w.id, w.sel); return; }
   if (w.id && w.id !== S.conti.id) { const c = await Store.get('contis', w.id); if (!c) { toast('지운 콘티라 내 콘티로 왔습니다.'); goStage('home'); return; } await openConti(fixConti(c), w.at === 'work' ? 'board' : w.at); }
   if (w.at !== 'work') goStage(w.at); else if (w.sel === 'cover' || songById(w.sel)) select(w.sel); else goStage('board');
 }
@@ -2710,7 +2745,7 @@ function shell() {
   <main id="board"><div class="wrap"><div class="hero"><div class="lead"><p class="say1">어떤 예배의<br><em>콘티를</em> 만들까요?</p><p class="sub2">예배 이름만 적고 시작하세요. 곡과 악보는 다음 화면에서 넣습니다.</p><div id="bhead"></div><div id="start"></div>
     <form id="sayform" data-form="say"><div class="saycard"><textarea id="say" rows="1" spellcheck="false" aria-label="곡 넣기" placeholder="곡 이름을 적으세요. 여러 곡은 쉼표로"></textarea><div id="hints" class="hints"></div></div><button class="btn main">넣기</button><button type="button" class="btn text" id="load" data-act="load">선곡한 곡 불러오기</button></form>
     <div id="next"></div></div><div id="fan"></div></div><div id="rows"></div></div></main>
-  <section id="choose" aria-label="선곡 준비"><h1>선곡 목록</h1><div id="adder"></div><div id="cands"></div><div id="chosen"></div></section><section id="send" aria-label="PDF와 공유"></section><section id="home" aria-label="내 콘티"></section><section id="lib" aria-label="내 악보함"></section>
+  <section id="choose" aria-label="선곡 준비"><h1>선곡 목록</h1><div id="adder"></div><div id="cands"></div><div id="chosen"></div></section><section id="send" aria-label="PDF와 공유"></section><section id="home" aria-label="내 콘티"></section><section id="lib" aria-label="악보함"></section><section id="crew" aria-label="팀"></section>
   <nav id="tabs" aria-label="곡 옮겨 가기"></nav><section id="stage"></section>
   <aside id="panel" aria-label="곡 설정"><div id="turns" hidden></div><div id="phead"></div><button id="vbar" data-act="video" hidden></button><div class="vid" data-video="off"><div class="vbox"></div><div class="vmsg"></div><canvas class="lane" hidden></canvas></div><div id="side"></div></aside>
   <section id="compare" aria-label="이번 주 선곡 비교"></section><div class="mob"></div><dialog id="auto" aria-label="영상 판독"></dialog><dialog id="ear" aria-labelledby="ear-h"></dialog><div class="drop"><div><b>여기에 놓으세요</b><small></small></div></div>`;
@@ -2727,11 +2762,11 @@ function glide(box, key) {
 }
 function drawHeader() { // 진한 단추는 한 화면에 하나, 지금 할 일에만 쓴다: 키가 없으면 영상, 키가 있으면 악보, 다 채웠으면 보내기
   const c = S.conti, work = S.at === 'work'; if (S.view === 'tune' && S.at !== 'choose') S.view = 'panel';
-  $('header').innerHTML = `${work ? `<button class="btn text back" data-act="board">${icon('prev')}<span>곡 목록</span></button>` : `<button class="logo" data-act="home" title="맨 처음 페이지로">${LOGO}<span><b lang="en">Worship Note</b><small>찬양 인도자를 위한 개인 콘티북</small></span></button>`}${work ? `<div class="title"><b>${esc(shortDay(c.date))} ${esc(shelfName(c))}</b></div>` : ''}${inPlace() ? `<nav class="shelf-top places" aria-label="내 콘티와 내 악보함">${[['home', 'contis', '내 콘티'], ['lib', 'lib', '내 악보함']].map(([k, a, t]) => `<button data-act="${a}" ${S.at === k ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>` : stepNav()}<button id="saved" ${inPlace() ? 'hidden' : ''} data-act="where" title="어디에 저장되는지 보기">${savedAt(c.updated)}</button>
-  <button class="btn text hidem undo" ${inPlace() ? 'hidden' : ''} data-act="undo" title="방금 한 일을 되돌립니다 (Ctrl+Z)" aria-label="되돌리기">${icon('undo')}<span>되돌리기</span></button>
-  ${work ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}${inPlace() ? '' : `<button class="btn text" data-act="contis">내 콘티</button>${work ? '' : '<button class="btn text hidem" data-act="lib">내 악보함</button>'}`}${work && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}PDF 미리 보기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="내 계정" aria-label="내 계정">${icon('user')}</button>`}`;
+  $('header').innerHTML = `${work ? `<button class="btn text back" data-act="board">${icon('prev')}<span>${S.look ? '콘티' : '곡 목록'}</span></button>` : `<button class="logo" data-act="home" title="맨 처음 페이지로">${LOGO}<span><b lang="en">Worship Note</b><small>${Team.solo() ? '찬양 인도자를 위한 개인 콘티북' : esc(Team.now().name)}</small></span></button>`}${work ? `<div class="title"><b>${esc(shortDay(c.date))} ${esc(shelfName(c))}</b></div>` : ''}${inPlace() ? `<nav class="shelf-top places ${Team.reader || !Team.on ? 'p2r' : 'p3'}" aria-label="콘티와 악보함, 팀">${[['home', 'contis', Team.word('내 콘티', '콘티')], ...(Team.reader ? [] : [['lib', 'lib', Team.word('내 악보함', '악보함')]]), ...(Team.on ? [['crew', 'crew', Team.word('팀', '팀원'), Team.note()]] : [])].map(([k, a, t, n]) => `<button data-act="${a}" ${S.at === k ? 'aria-current="page"' : ''}>${t}${n ? `<em aria-label="할 일 ${n}개">${n}</em>` : ''}</button>`).join('')}</nav>` : S.look ? `<span class="grow"></span><button class="btn" data-act="live" data-id="${c.id}">${icon('book')}<span>예배 모드</span></button>${okNow(c) ? `<span class="good hidem">확인했습니다</span>` : `<button class="btn main seenb" data-act="seenok" data-id="${c.id}">확인했어요</button>`}` : stepNav()}<button id="saved" ${inPlace() || S.look ? 'hidden' : ''} data-act="where" title="어디에 저장되는지 보기">${savedAt(c.updated)}</button>
+  <button class="btn text hidem undo" ${inPlace() || S.look ? 'hidden' : ''} data-act="undo" title="방금 한 일을 되돌립니다 (Ctrl+Z)" aria-label="되돌리기">${icon('undo')}<span>되돌리기</span></button>
+  ${inPlace() && Team.crews().length ? `<button class="btn text spc" data-act="spaces" title="다른 팀이나 내 공간으로 옮깁니다"><span>${esc(Team.solo() ? '내 공간' : Team.now().name)}</span>${icon('dn')}</button>` : ''}${work || Team.reader ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}${inPlace() || S.look ? '' : `<button class="btn text" data-act="contis">${Team.word('내 콘티', '팀 콘티')}</button>${work ? '' : `<button class="btn text hidem" data-act="lib">${Team.word('내 악보함', '팀 악보함')}</button>${Team.on && Team.solo() ? '<button class="btn text hidem" data-act="crew">팀</button>' : ''}`}`}${work && !S.look && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}PDF 미리 보기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="내 계정" aria-label="내 계정">${icon('user')}</button>`}`;
   glide($('#steps'), 'steps'); glide($('.places'), 'places');
-  $('.mob').innerHTML = (S.at === 'choose' ? [['stage', '곡 목록'], ...(S.conti.songs.length ? [['panel', '영상'], ['tune', '키와 확정']] : [['panel', '첫 곡 넣기']])] : [['stage', S.sel === 'cover' ? '표지 보기' : '악보 보기'], ['panel', S.sel === 'cover' ? '내용 적기' : '키·순서 정하기']]).map(([k, t]) => `<button data-act="view" data-k="${k}" class="${S.view === k ? 'on' : ''}">${t}</button>`).join('');
+  $('.mob').innerHTML = (S.at === 'choose' ? [['stage', '곡 목록'], ...(S.conti.songs.length ? [['panel', '영상'], ['tune', '키와 확정']] : [['panel', '첫 곡 넣기']])] : [['stage', S.sel === 'cover' ? '표지 보기' : '악보 보기'], ['panel', S.look ? (S.sel === 'cover' ? '이번 순서' : '연습하기') : S.sel === 'cover' ? '내용 적기' : '키·순서 정하기']]).map(([k, t]) => `<button data-act="view" data-k="${k}" class="${S.view === k ? 'on' : ''}">${t}</button>`).join('');
   $('#app').dataset.view = S.view; $('#app').dataset.at = S.at; $('#app').dataset.fold = S.at === 'work' && (S.fold || S.big) ? '1' : ''; $('#app').dataset.big = S.at === 'work' && S.big ? '1' : ''; $('#app').dataset.tab = S.tab; wayMark();
 }
 function songLacks(s) {
@@ -2762,9 +2797,9 @@ function nextJob() {
 }
 
 /* ───────── 이번 주 곡 한눈에 보기 ───────── */
-function drawRail() { if (S.at === 'home') drawHome(); else if (S.at === 'lib') drawLib(); else if (S.at === 'board') drawBoard(); else if (S.at === 'choose') drawChoose(); else if (S.at === 'send') drawSend(); else drawTabs(); }
+function drawRail() { if (S.at === 'home') { drawHome(); if (S.started) Team.look(); } else if (S.at === 'crew') drawCrew(); else if (S.at === 'lib') drawLib(); else if (S.at === 'board') drawBoard(); else if (S.at === 'choose') drawChoose(); else if (S.at === 'send') drawSend(); else drawTabs(); }
 function drawTabs() {
-  const nums = songNumbers(S.conti), tab = (s) => `<button class="stab ${S.sel === s.id ? 'sel' : ''} ${s.out ? 'out' : ''}" data-act="pick" data-id="${s.id}" ${S.sel === s.id ? 'aria-current="true"' : ''} ${!s.out && songLacks(s).length ? `title="남은 일: ${esc(songLacks(s).join(', '))}"` : ''}>${tile(s.key)}<b>${esc(nums.get(s.id) || '')}${esc(s.title || '제목 없는 곡')}</b>${!s.out && songLacks(s).length ? '<i class="lack" aria-hidden="true"></i>' : ''}</button>`;
+  const news = S.look ? newsOf(S.conti).tags : null, nums = songNumbers(S.conti), tab = (s) => `<button class="stab ${S.sel === s.id ? 'sel' : ''} ${s.out ? 'out' : ''}" data-act="pick" data-id="${s.id}" ${S.sel === s.id ? 'aria-current="true"' : ''} ${!S.look && !s.out && songLacks(s).length ? `title="남은 일: ${esc(songLacks(s).join(', '))}"` : ''}>${tile(teamKey(s))}<b>${esc(nums.get(s.id) || '')}${esc(s.title || '제목 없는 곡')}</b>${S.look ? (news.has(s.id) ? '<i class="new" title="바뀐 곡"></i>' : '') : !s.out && songLacks(s).length ? '<i class="lack" aria-hidden="true"></i>' : ''}</button>`;
   $('#tabs').innerHTML = `<button class="stab ${S.sel === 'cover' ? 'sel' : ''}" data-act="pick" data-id="cover"><b>0. 표지</b></button>${S.conti.songs.map(tab).join('')}`; $('#tabs .sel')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 const Small = new Map(); // 곡 목록의 작은 악보: 큰 그림을 바로 줄이면 오선이 깨져 보여, 부드럽게 줄인 그림을 한 번 만들어 쓴다
@@ -2800,7 +2835,7 @@ function drawNext() { const j = nextJob(), el = $('#next'); el.hidden = !j; if (
 let stageToken = 0;
 const canFilm = (s) => !!s && !!ytId(s.link) && innerWidth > 840 && Tube.state !== 'none' && Tube.state !== 'blocked';
 const filmOn = (s) => S.at === 'work' && canFilm(s) && showVid(s) && S.film === true; // 가운데는 악보 자리다. 영상은 사람이 옮겼을 때만 크게 나온다
-const showVid = (s) => (S.at === 'choose' ? !!ytId(s?.link) : false) || (S.at !== 'choose' && S.open.has('video')) || !!(deck && !deck.web && !deck.tube && L.for === s?.id); // 곡 화면에서는 영상이 접혀 있고, 듣는 중인 소리가 있으면 펼쳐 둔다
+const showVid = (s) => (!S.look || !!ytId(s?.link)) && ((S.at === 'choose' ? !!ytId(s?.link) : false) || (S.at !== 'choose' && S.open.has('video')) || !!(deck && !deck.web && !deck.tube && L.for === s?.id)); // 곡 화면에서는 영상이 접혀 있고, 듣는 중인 소리가 있으면 펼쳐 둔다
 // 화면의 실제 화소 수만큼 그린다. 손가락으로 확대하면 확대한 만큼 다시 그려 제목과 송폼, 악보가 함께 또렷하다. 너무 크면 휴대폰이 버거우므로 2400칸까지
 const sharpWidth = (w) => { const d = devicePixelRatio || 1; return Math.round(Math.max(w * d, Math.min(2400, w * d * Math.max(1, window.visualViewport?.scale || 1)))); };
 let sharpWait; window.visualViewport?.addEventListener('resize', () => { clearTimeout(sharpWait); sharpWait = setTimeout(() => {
@@ -2813,8 +2848,8 @@ function drawStage(turn = 0) {
   const s = song(), page = PAGES[S.page], onSheet = page?.kind === 'song' && page.blocks?.length, scroll = $('.scroll', st);
   const whole = !s || !hasSheet(s), fit = whole ? 'page' : S.fit, fitName = fit === 'page' ? '한 장 맞춤' : '너비 맞춤'; // 표지와 악보 없는 곡은 늘 한 장이 다 보인다. 키우면 안내와 단추가 밀려난다
   const film = filmOn(s); $('#app').classList.toggle('film', film);
-  $('.tools', st).innerHTML = film ? `<button class="btn s on" data-act="film">${hasSheet(s) ? '악보 보기' : '빈 악보 보기'}</button>${hasSheet(s) ? '' : '<button class="btn s" data-act="findsheet">악보 찾기</button><button class="btn s" data-act="files">악보 파일 고르기</button>'}<span class="sep"></span><span class="tip">← → 10초 이동, 스페이스 재생·멈춤</span>` : `${onSheet ? `${S.tool ? toolBar(s) : ''}<span class="sep"></span>${S.tool ? '' : verSegs(s)}` : `<span class="sep"></span>${s?.other ? verSegs(s) : ''}`}${onSheet && s.sheets.length ? '<button class="btn s swapb" data-act="findsheet" title="이 곡의 악보를 다시 찾아 바꿉니다">악보 바꾸기</button>' : ''}${canFilm(s) ? '<button class="btn s" data-act="film">영상을 가운데로</button>' : ''}<div class="zoomer"><button data-act="scale" data-n="-1" aria-label="작게" title="작게">−</button><button data-act="fit" ${whole && S.scale === 1 ? 'disabled' : ''} title="${S.scale === 1 ? `누르면 ${S.fit === 'page' ? '너비' : '한 장'}에 맞춥니다` : '원래 크기로 되돌립니다'}">${S.scale === 1 ? fitName : `${Math.round(S.scale * 100)}%`}</button><button data-act="scale" data-n="1" aria-label="크게" title="크게">+</button></div><button class="btn s hidem ${S.big ? 'on' : ''}" data-act="zoom" aria-pressed="${S.big}" title="${S.big ? '조정판과 곡 줄을 다시 보입니다 (Esc)' : '조정판과 곡 줄을 접고 악보만 크게 봅니다'}">${S.big ? '돌아가기' : '크게 보기'}</button>${S.fold && !S.big ? `<button class="btn s hidem" data-act="fold">${icon('tune')}조정 열기</button>` : ''}`;
-  const kit = $('.toolbox', st); kit.hidden = film || !onSheet; $$('button', kit).forEach((x) => x.setAttribute('aria-pressed', (x.dataset.k || '') === (S.tool?.type || ''))); drawAsk(s, film || (!onSheet && !page?.chart)); drawStrip(s);
+  $('.tools', st).innerHTML = film ? `<button class="btn s on" data-act="film">${hasSheet(s) ? '악보 보기' : '빈 악보 보기'}</button>${hasSheet(s) || S.look ? '' : '<button class="btn s" data-act="findsheet">악보 찾기</button><button class="btn s" data-act="files">악보 파일 고르기</button>'}<span class="sep"></span><span class="tip">← → 10초 이동, 스페이스 재생·멈춤</span>` : `${S.look ? `${lookNote(s)}<span class="sep"></span>${canFilm(s) ? '<button class="btn s" data-act="film">영상을 가운데로</button>' : ''}` : `${onSheet ? `${S.tool ? toolBar(s) : ''}<span class="sep"></span>${S.tool ? '' : verSegs(s)}` : `<span class="sep"></span>${s?.other ? verSegs(s) : ''}`}${onSheet && s.sheets.length ? '<button class="btn s swapb" data-act="findsheet" title="이 곡의 악보를 다시 찾아 바꿉니다">악보 바꾸기</button>' : ''}${canFilm(s) ? '<button class="btn s" data-act="film">영상을 가운데로</button>' : ''}`}<div class="zoomer"><button data-act="scale" data-n="-1" aria-label="작게" title="작게">−</button><button data-act="fit" ${whole && S.scale === 1 ? 'disabled' : ''} title="${S.scale === 1 ? `누르면 ${S.fit === 'page' ? '너비' : '한 장'}에 맞춥니다` : '원래 크기로 되돌립니다'}">${S.scale === 1 ? fitName : `${Math.round(S.scale * 100)}%`}</button><button data-act="scale" data-n="1" aria-label="크게" title="크게">+</button></div><button class="btn s hidem ${S.big ? 'on' : ''}" data-act="zoom" aria-pressed="${S.big}" title="${S.big ? '조정판과 곡 줄을 다시 보입니다 (Esc)' : '조정판과 곡 줄을 접고 악보만 크게 봅니다'}">${S.big ? '돌아가기' : '크게 보기'}</button>${S.fold && !S.big ? `<button class="btn s hidem" data-act="fold">${icon('tune')}조정 열기</button>` : ''}`;
+  const kit = $('.toolbox', st); kit.hidden = film || !onSheet || !!S.look; $$('button', kit).forEach((x) => x.setAttribute('aria-pressed', (x.dataset.k || '') === (S.tool?.type || ''))); drawAsk(s, !!S.look || film || (!onSheet && !page?.chart)); drawStrip(s);
   $('.nav', st).innerHTML = `<button class="icon" data-act="prev" aria-label="이전 쪽" ${S.page ? '' : 'disabled'}>${icon('prev')}</button><span>${S.page + 1} / ${PAGES.length}</span><button class="icon" data-act="next" aria-label="다음 쪽" ${S.page < PAGES.length - 1 ? '' : 'disabled'}>${icon('next')}</button>`;
   const stand = $('.stand', st), paper = $('.paper', st), cv = $('canvas', paper);
   const many = !$('.pagelist', st).hidden, pad = innerWidth < 840 ? 28 : many ? 150 : 56, fitW = Math.max(240, scroll.clientWidth - pad), fitH = Math.max(300, scroll.clientHeight - 70);
@@ -2897,7 +2932,7 @@ function penDrop(e) { // 펜 끝을 대고 자리를 맞춘 뒤 떼는 곳에 �
 }
 function drawHits(k) {
   const over = $('.over'), page = PAGES[S.page]; if (!over) return; over.innerHTML = ''; over.className = `over ${S.tool ? 'place' : ''} ${S.tool?.type === 'white' ? 'wipe' : ''}`; over.style.cssText = 'position:absolute;inset:0'; if (page?.kind !== 'song') return;
-  const g = measure;
+  const g = measure; if (S.look) { if (!page.blocks.length && !page.chart) { const top = headHeight(page.song, page.first) * k + 20; over.innerHTML = `<div class="blank" style="top:${top}px;height:${PH * k - top - 34 * k}px"><b>아직 악보가 없습니다</b><span>인도자가 넣으면 여기에 바로 나옵니다.</span></div>`; } return; }
   if (!page.blocks.length && !page.chart) { const top = headHeight(page.song, page.first) * k + 20; over.innerHTML = `<div class="blank" style="top:${top}px;height:${PH * k - top - 34 * k}px">${sheetGuide(page.song)}<div class="row wrap" style="justify-content:center"><button class="btn main" data-act="findsheet">악보 찾기</button><button class="btn" data-act="files">파일 고르기</button><button class="btn" data-act="chartopen">코드와 가사로 적기</button></div></div>`; return; }
   page.blocks.forEach((b, bi) => [...b.sheet.marks].sort((p, q) => zoomOf(q) - zoomOf(p)).forEach((m) => { if (HIDE.has(m.type)) return; // 크게 키운 것이 옆의 작은 표시를 덮어도 작은 것을 누를 수 있게 한다
     const r = markBox(g, b, m, page.song, viewFor(page, view())), el = document.createElement('button'); el.className = `hit ${m.sure === false ? 'unsure' : ''} ${S.active === m.id ? 'act' : ''}`; el.dataset.m = m.id; el.dataset.b = bi;
@@ -2922,6 +2957,7 @@ function tapOnly(e, then) {
   ['pointermove', 'pointerup', 'pointercancel', 'pointerdown'].forEach((k) => addEventListener(k, on, true));
 }
 function stagePointer(e, tapped) {
+  if (S.look) return;
   if (e.target.closest('.sizegrip')) { if (!e.button && !Pen.palm(e)) Size.drag(e); return; }
   if (!e.target.closest('.over') || e.button || Pen.palm(e)) return; const pen = e.pointerType === 'pen', soft = e.pointerType === 'touch'; if (pen && !tapped && S.tool && S.tool.type !== 'white' && !Draft && !e.target.closest('.hit')) { e.preventDefault(); penDrop(e); return; } if (pen && !tapped && (Draft || S.tool || e.target.closest('.hit:not(.missed)'))) Pen.hold = true;
   if (soft && !tapped && !e.target.closest('.draft') && (Draft || (S.tool && S.tool.type !== 'white' && !e.target.closest('.hit')))) { e.preventDefault(); tapOnly(e, () => stagePointer(e, true)); return; }
@@ -3504,9 +3540,9 @@ document.addEventListener('focusout', (e) => { if (e.target.id === 'obpm') e.tar
    로그인해야 앱이 열린다. 로그인하지 않으면 boot가 첫 화면에서 멈춘다. 한 번 로그인한 기기는 인터넷이 끊겨도 그 계정으로 열린다. */
 const DOOR_KEY = 'conti-door';
 const ROLES = [ // 화면에 서는 순서. neck·hand: 휘는 자리(그림 안 좌표), low: 이 아래는 움직이지 않음, side: 이 왼쪽은 움직이지 않음
-  { k: 'master', t: '밴드 마스터', d: '악보를 보며 편곡과 밴드 연습을 챙깁니다', soon: true, neck: [470, 352], hand: [726, 500, 774, 440, 105], tap: [450, 690, 70], low: 700, side: 0, beat: 0.9, eyes: [473, 233.5, 22, 16, 542.5, 237.5, 17.5, 14], lips: [504, 308, 46, 30], says: ['진행 순서는 제가 챙길게요', '전조는 마지막 코러스에서!'] },
+  { k: 'master', t: '밴드 마스터', d: '악보를 보며 편곡과 밴드 연습을 챙깁니다', neck: [470, 352], hand: [726, 500, 774, 440, 105], tap: [450, 690, 70], low: 700, side: 0, beat: 0.9, eyes: [473, 233.5, 22, 16, 542.5, 237.5, 17.5, 14], lips: [504, 308, 46, 30], says: ['진행 순서는 제가 챙길게요', '전조는 마지막 코러스에서!'] },
   { k: 'leader', t: '찬양 인도자', d: '곡을 고르고 키를 정해 이번 주 콘티를 만듭니다', neck: [466, 290], hand: [195, 465, 178, 372, 125], tap: [0, 0, 1], low: 1290, side: 0, beat: 0.8, eyes: [394.5, 172.5, 16, 10.8, 455.5, 172.5, 20, 10.8], lips: [425, 252, 54, 34], says: ['이번 주 콘티, 같이 만들까요?', '이 곡은 G키로 불러요'] },
-  { k: 'session', t: '세션', d: '내가 연주할 악보와 진행 순서를 봅니다', soon: true, neck: [496, 296], hand: [0, 0, -500, -500, 1], tap: [352, 592, 85], low: 1290, side: 330, beat: 1.1, eyes: [412.5, 196.5, 16, 11, 476, 189.5, 21, 11.5], lips: [455, 256, 46, 26], says: ['악보가 한 권에 다 있네요', '코드도 키에 맞게 바뀌었어요'] }]; // eyes·lips: 눈 둘과 입의 가운데와 크기
+  { k: 'session', t: '세션', d: '내가 연주할 악보와 진행 순서를 봅니다', neck: [496, 296], hand: [0, 0, -500, -500, 1], tap: [352, 592, 85], low: 1290, side: 330, beat: 1.1, eyes: [412.5, 196.5, 16, 11, 476, 189.5, 21, 11.5], lips: [455, 256, 46, 26], says: ['악보가 한 권에 다 있네요', '코드도 키에 맞게 바뀌었어요'] }]; // eyes·lips: 눈 둘과 입의 가운데와 크기
 const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
 const doorSeen = () => { try { return ROLES.some((r) => !r.soon && r.k === localStorage.getItem(DOOR_KEY)); } catch { return false; } };
 const doorOn = () => !!$('#door');
@@ -3584,7 +3620,7 @@ function doorShow(k) { // 한 사람만 앞으로. 설명과 단추는 아래 �
   say.innerHTML = `<h2>${r.t}</h2><p>${r.d}</p>${r.soon ? '<button class="btn" disabled>준비 중입니다</button>' : `<button class="btn main" data-enter>${r.t}로 시작</button>`}<button class="btn text s" data-step="home">시작 화면으로</button>`;
 }
 function doorEnter(role) { // 고른 역할은 기억한다. 다음에 열 때는 바로 작업 화면이 나온다
-  if (!Cloud.me) { doorStep('login'); return; } try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; wayMark(); Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) firstTalk(); });
+  if (!Cloud.me) { doorStep('login'); return; } try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; wayMark(); Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (role !== 'leader' && Team.on && Team.solo()) { goStage('crew'); return; } if (realContis().length || !Team.solo()) goStage('home'); else { if (S.at === 'crew') goStage('board'); if (!S.conti.songs.length || !S.conti.begun) firstBox(); } Cloud.offer().then((on) => { if (!on) firstTalk(); });
 }
 
 /* ───────── 시작 준비 ─────────
@@ -3636,7 +3672,7 @@ function phoneNote() { // 휴대 기기에서 안 되는 것을 한 번 알린�
   d.showModal(); $('h2', d).focus({ preventScroll: true }); return true;
 }
 const phoneSeen = () => { try { localStorage.setItem(PHONE_KEY, '1'); } catch { /* 저장을 막은 화면 */ } dlg().close(); };
-const firstTalk = () => phoneNote() || helloFirst();
+const firstTalk = () => !Team.solo() || S.at === 'crew' || phoneNote() || helloFirst();
 
 /* ───────── 콘티 시작하기, 선곡한 곡 불러오기, 옆 미리 보기 ─────────
    콘티는 예배 이름부터 시작한다(begun). 선곡 준비에서 확정한 곡이 있으면 시작할 때 함께 들어온다. */
@@ -3681,11 +3717,12 @@ Object.assign(S, { peek: 'cover:1' });
 /* ───────── 오른쪽 설정판 ───────── */
 const field = (label, bind, value, extra = '') => `<label class="f"><span>${label}</span><input class="in" data-bind="${bind}" value="${esc(value)}" ${extra}></label>`;
 function drawPanel(part) {
-  const el = $('#panel'), s = onSong() ? song() : null, film = !!s && showVid(s), bar = $('#vbar'); $('.vid').hidden = !film; bar.hidden = !s || S.at !== 'work'; if (S.at === 'choose' && !s) { $('#phead').innerHTML = $('#turns').innerHTML = ''; $('#turns').hidden = true; if (!$('#side .first')) { $('#side').innerHTML = chooseEmpty(); firstPlay(); } syncTube(null); return; } if (!onSong()) { $('#side').innerHTML = $('#phead').innerHTML = $('#turns').innerHTML = ''; syncTube(null); return; }
+  const el = $('#panel'), s = onSong() ? song() : null, film = !!s && showVid(s), bar = $('#vbar'); $('.vid').hidden = !film; bar.hidden = !s || S.at !== 'work' || (!!S.look && !ytId(s.link)); if (S.at === 'choose' && !s) { $('#phead').innerHTML = $('#turns').innerHTML = ''; $('#turns').hidden = true; if (!$('#side .first')) { $('#side').innerHTML = chooseEmpty(); firstPlay(); } syncTube(null); return; } if (!onSong()) { $('#side').innerHTML = $('#phead').innerHTML = $('#turns').innerHTML = ''; syncTube(null); return; }
   const top = el.scrollTop, focus = document.activeElement, back = el.contains(focus) && focus.dataset ? (focus.id ? '#' + focus.id : focus.dataset.act ? '[data-act="' + focus.dataset.act + '"]' + ['k', 'i', 'n', 'id'].filter((k) => focus.dataset[k] !== undefined).map((k) => '[data-' + k + '="' + focus.dataset[k] + '"]').join('') : '') : '';
   $('#turns').hidden = !s && S.at !== 'work'; turnBar(s);
-  if (!bar.hidden) { bar.setAttribute('aria-expanded', film); bar.innerHTML = `${icon('film')}<span>참고 영상과 연습<small>${ytId(s.link) ? '듣기, 키와 템포 다시 찾기, 구간 반복' : '없어도 됩니다. 넣으면 키와 템포를 찾아 줍니다'}</small></span>${icon('dn')}`; }
+  if (!bar.hidden) { bar.setAttribute('aria-expanded', film); bar.innerHTML = `${icon('film')}<span>참고 영상과 연습<small>${S.look ? (ytId(s.link) ? '듣기, 빠르기, 구간 반복' : '아직 영상이 없습니다') : ytId(s.link) ? '듣기, 키와 템포 다시 찾기, 구간 반복' : '없어도 됩니다. 넣으면 키와 템포를 찾아 줍니다'}</small></span>${icon('dn')}`; }
   syncTube(film ? s : null); if (deck && !deck.tube && !deck.web && s?.id !== L.for) { deck.stop(true); toast('다른 쪽으로 넘어가 듣기를 멈췄습니다.'); }
+  if (S.look) { lookPanel(s); el.scrollTop = top; if (back) try { $(`#panel ${back}`)?.focus({ preventScroll: true }); } catch { /* 사라진 단추 */ } return; }
   if (!s) { const c = S.conti; $('#phead').innerHTML = `<span class="k lg">${icon('pic')}</span><b class="ctitle">표지</b>`;
     $('#side').innerHTML = `${backRow(c)}<section class="sec"><h3>시작 멘트</h3><textarea class="in" id="ment" data-bind="c.ment" rows="12" placeholder="예배를 여는 말, 말씀 구절, 기도 제목을 적으세요. 맨 앞장에 그대로 나옵니다." aria-label="시작 멘트">${esc(c.ment)}</textarea>
     <div class="row wrap" style="gap:5px;margin-top:8px">${[['강조', '강조'], ['빨강', '빨간 글자'], ['파랑', '파란 글자']].map(([k, t]) => `<button class="btn s ink-${k}" data-act="mentmark" data-k="${k}">${t}</button>`).join('')}<span class="grow"></span><button class="btn s ${c.align === 'center' ? 'on' : ''}" data-act="align">가운데 맞춤</button></div><p class="hint">글자가 놓인 줄 전체에 색을 입힙니다.</p></section>
@@ -3746,7 +3783,7 @@ const turnList = () => (S.at === 'choose' ? S.conti.songs : setSongs(S.conti)), 
 const SHOWN = [['band', '진행 순서(송폼) 띠'], ['form', '악보 위 구간 이름'], ['cue', '악보 위 큐'], ['memo', '악보 위 메모'], ['note', '이 곡에서 전할 말'], ['next', '아래쪽 다음 곡 안내']];
 const showBox = () => `<section class="sec" id="sec-show"><h3>PDF에 넣을 것</h3>${SHOWN.map(([k, t]) => `<label class="check"><input type="checkbox" data-show="${k}" ${S.conti.hide.includes(k) ? '' : 'checked'}> ${t}</label>`).join('')}<p class="hint">모든 곡에 똑같이 적용됩니다. 꺼도 적어 둔 내용은 남습니다.</p></section>`; // PDF와 공유 단계에 나온다
 function turnBar(s) { // 어디까지 내려가 있어도 보이는 곡 넘기기. 콘티 제작에서는 조정판 머리를 겸한다
-  const work = S.at === 'work', head = work ? `<button class="peekgo" data-act="peekon" title="PDF로 나갈 모습을 크게 봅니다">${icon('eye')}미리 보기</button>` : '', shut = work ? `<button class="icon hidem" data-act="fold" title="조정판 접기" aria-label="조정판 접기">${icon('x')}</button>` : ''; $('#turns').classList.toggle('adj', work); if (!s) { $('#turns').innerHTML = `${head}<span>표지</span>${shut}`; return; }
+  const work = S.at === 'work', head = work && !S.look ? `<button class="peekgo" data-act="peekon" title="PDF로 나갈 모습을 크게 봅니다">${icon('eye')}미리 보기</button>` : '', shut = work ? `<button class="icon hidem" data-act="fold" title="조정판 접기" aria-label="조정판 접기">${icon('x')}</button>` : ''; $('#turns').classList.toggle('adj', work); if (!s) { $('#turns').innerHTML = `${head}<span>표지</span>${shut}`; return; }
   const all = turnList(), i = all.indexOf(s), go = (x, html, name, key) => `<button data-act="pick" data-id="${x?.id || ''}" ${x ? '' : 'disabled'} title="${x ? `${esc(x.title || '제목 없는 곡')} (${key})` : ''}" aria-label="${name}">${html}</button>`;
   $('#turns').innerHTML = i < 0 ? `${head}<span>후보곡</span>${shut}` : `${head}${go(turnTo(s, -1), `${icon('prev')}이전 곡`, '이전 곡', 'Shift+P')}<span>${i + 1} / ${all.length}</span>${go(turnTo(s, 1), `다음 곡${icon('next')}`, '다음 곡', 'Shift+N')}${shut}`;
 }
@@ -3946,7 +3983,7 @@ const heardFrom = (s) => s.origKey || (L.for === s.id && L.result?.key) || ''; /
 let deck = null; // 켜져 있는 소리 장치: {ctx, shift, el, stop}
 
 const spot = () => (deck?.el ? { t: deck.el.currentTime, total: deck.el.duration || 0, paused: deck.el.paused } : L.src === 'tube' || L.src === 'web' ? { t: L.t, total: L.total, paused: L.paused } : null);
-function takeHeard(s) { // 찾은 키와 템포는 바로 곡에 넣는다. 손으로 정한 값은 덮지 않는다.
+function takeHeard(s) { if (S.look) return; // 찾은 키와 템포는 바로 곡에 넣는다. 손으로 정한 값은 덮지 않는다.
   const r = L.for === s?.id ? L.result : null; if (!r || Auto.on || (s.origKey && (!s.auto || s.via === 'known'))) return; // 판독 창이 듣는 동안에는 그쪽이 넣는다
   const v = judge(r, L.tempo, L.src === 'tube' ? Tube.title : '', L.seconds, L.src === 'file'); if (!v || v.key === s.origKey && (s.origBpm || !v.bpm)) return; const first = !s.origKey;
   putHeard(s, v, L.src === 'tube' ? 'ear' : 'file'); if (first) toast(`찾은 값을 넣었습니다. 들리는 키 ${v.key}${v.bpm ? `, 템포 ${v.bpm}` : ''}`, '되돌리기', A.undo);
@@ -3954,11 +3991,11 @@ function takeHeard(s) { // 찾은 키와 템포는 바로 곡에 넣는다. 손�
 /* 키 칸 안의 듣기: 어떤 키로 들을지는 부를 키를 고르는 바로 아래에서 정한다. 재생과 구간은 영상 밑에 있다 */
 function hearBox(s) {
   if (!L.src || L.for !== s.id || L.busy) return L.busy || !ytId(s.link) || showVid(s) ? '' : `<button class="btn s" data-act="video">${icon('film')}영상 열고 들어 보기</button>`;
-  const web = L.src === 'web', from = heardFrom(s), off = from && s.key && keyDistance(from, s.key), r = L.result;
+  const web = L.src === 'web', from = heardFrom(s), off = from && s.key && keyDistance(from, heardKey(s)), r = L.result;
   const pair = !L.loud ? '<p class="hint warn">이 소리는 키를 바꿔 들을 수 없습니다. 공유 창에서 화면 전체가 아니라 유튜브 ‘탭’을 골라 주세요.</p>'
-    : !from ? web && S.at !== 'choose' ? '<button class="btn main" data-act="listenself">키와 템포 찾기</button>' : ''
+    : !from ? web && S.at !== 'choose' && !S.look ? '<button class="btn main" data-act="listenself">키와 템포 찾기</button>' : ''
       : !s.key ? '<p class="hint">부를 키를 고르면 그 키로 들어 볼 수 있습니다.</p>'
-        : web && off && !Cap.win && CAN_HEAR ? `<button class="btn fill" data-act="tuned">${esc(s.key)}키 소리로 듣기</button><p class="hint">크롬이 물으면 ‘허용’을 눌러 주세요. 한 번 허용하면 그다음부터는 키를 고르는 대로 소리가 바뀝니다.</p>` : '';
+        : web && off && !Cap.win && CAN_HEAR ? `<button class="btn fill" data-act="tuned">${esc(heardKey(s))}키 소리로 듣기</button><p class="hint">크롬이 물으면 ‘허용’을 눌러 주세요. 한 번 허용하면 그다음부터는 키를 고르는 대로 소리가 바뀝니다.</p>` : '';
   const tell = [L.now ? `지금은 <b class="red">${L.now}</b>키로 전조했습니다.` : '', r && s.origKey && (!s.auto || s.via === 'known') && r.key !== s.origKey ? `소리로는 ${r.key}키로 들립니다.` : '', r && Math.abs(r.cents) > 25 ? `녹음 조율이 표준보다 ${Math.abs(r.cents)}센트 ${r.cents > 0 ? '높습니다' : '낮습니다'}.` : ''].filter(Boolean).join(' ');
   return `${pair}<p class="check1" id="lv-check"></p>${tell ? `<p class="hint">${tell}</p>` : ''}`;
 }
@@ -3979,7 +4016,7 @@ function playBar(s, note = '') {
   ${more('cues', `구간 표시 ${s.cues.length || ''}`, cueBox(s))}</div>`;
 }
 function cueBox(s) { // 곡 안의 자리 표시: 누르면 그 자리로 가고, 다음 표시까지 되풀이할 수 있다
-  const list = [...s.cues].sort((a, b) => a.t - b.t); return `<div class="cues">${list.map((q, i) => { const end = list[i + 1]?.t ?? null, on = L.a === q.t && L.b !== null; return `<div class="cue"><button data-act="cuego" data-id="${q.id}">${clock(q.t)}</button><input class="in" data-cue="${q.id}" value="${esc(q.name)}" aria-label="${clock(q.t)} 자리 이름"><button class="btn s ${on ? 'on' : ''}" data-act="cueloop" data-a="${q.t}" data-b="${end ?? ''}">반복</button><button class="icon" data-act="cuedel" data-id="${q.id}" aria-label="${esc(q.name)} 표시 지우기">${icon('x')}</button></div>`; }).join('')}<button class="btn s" data-act="cueadd">지금 자리에 표시</button></div>`;
+  const list = [...s.cues].sort((a, b) => a.t - b.t); if (S.look) return list.length ? `<div class="cues">${list.map((q, i) => `<div class="cue ro"><button data-act="cuego" data-id="${q.id}">${clock(q.t)}</button><span>${esc(q.name)}</span><button class="btn s ${L.a === q.t && L.b !== null ? 'on' : ''}" data-act="cueloop" data-a="${q.t}" data-b="${list[i + 1]?.t ?? ''}">반복</button></div>`).join('')}</div>` : '<p class="hint">인도자가 적은 구간 표시가 없습니다.</p>'; return `<div class="cues">${list.map((q, i) => { const end = list[i + 1]?.t ?? null, on = L.a === q.t && L.b !== null; return `<div class="cue"><button data-act="cuego" data-id="${q.id}">${clock(q.t)}</button><input class="in" data-cue="${q.id}" value="${esc(q.name)}" aria-label="${clock(q.t)} 자리 이름"><button class="btn s ${on ? 'on' : ''}" data-act="cueloop" data-a="${q.t}" data-b="${end ?? ''}">반복</button><button class="icon" data-act="cuedel" data-id="${q.id}" aria-label="${esc(q.name)} 표시 지우기">${icon('x')}</button></div>`; }).join('')}<button class="btn s" data-act="cueadd">지금 자리에 표시</button></div>`;
 }
 async function firstSpot(w, at) { // 광고가 먼저 나오면 옮기라는 말이 사라지므로, 그 자리에 닿을 때까지 2초마다 다시 옮긴다
   for (let i = 0, last = 0, ok = 0; i < 600 && Tube.web === w && ok < 4; i += 1) { await nap(200); const s = w.st, t = s.currentTime || 0; if (s.playerState === 2) return; if (s.playerState !== 1 || L.ad) continue; if (Math.abs(t - at) < 6) ok += 1; else if (Date.now() - last > 2000) { ok = 0; last = Date.now(); w.cmd('seekTo', at, true); } }
@@ -4036,7 +4073,7 @@ function listenBox(s) {
   if (L.busy) return `<p class="hint">${esc(L.busy)}</p>`; const ways = !ytId(s.link) || (Tube.state === 'blocked' && Tube.for === s.id) ? otherWays() : ''; if (!L.src) return ways || '<p class="hint">영상이 열리면 여기에 재생 줄이 나옵니다.</p>'; const ear = L.src !== 'web', note = `${ear ? `<div class="row noterow"><span class="grow hint" id="lv-note" style="margin:0">${esc(listenNote())}</span>${L.src === 'tab' ? '<button class="btn s" data-act="listenagain">처음부터 다시</button>' : ''}${L.src === 'tube' ? '' : `<button class="btn s" data-act="listenstop">${icon('stop')}그만 듣기</button>`}</div>` : ''}`;
   return `${L.src === 'tab' ? '<div class="meter"><i></i></div>' : ''}${playBar(s, note)}${ways}`;
 }
-const otherWays = () => `<div class="bring"><h4>불러오기</h4><div class="pick"><button class="btn s" data-act="audiofile">음원 파일 열기</button>${CAN_HEAR ? '<button class="btn s" data-act="listen">재생 중인 다른 탭 소리</button>' : ''}${CAN_MIC && S.at === 'choose' ? '<button class="btn s" data-act="micread">마이크로 듣기</button>' : ''}</div>${CAN_HEAR ? '<p class="hint">다른 탭 소리는 공유 창에서 유튜브를 고르고 ‘탭 오디오도 공유’를 켜면 됩니다. 소리는 이 컴퓨터 안에서만 다룹니다.</p>' : ''}</div>`;
+const otherWays = () => S.look ? '' : `<div class="bring"><h4>불러오기</h4><div class="pick"><button class="btn s" data-act="audiofile">음원 파일 열기</button>${CAN_HEAR ? '<button class="btn s" data-act="listen">재생 중인 다른 탭 소리</button>' : ''}${CAN_MIC && S.at === 'choose' ? '<button class="btn s" data-act="micread">마이크로 듣기</button>' : ''}</div>${CAN_HEAR ? '<p class="hint">다른 탭 소리는 공유 창에서 유튜브를 고르고 ‘탭 오디오도 공유’를 켜면 됩니다. 소리는 이 컴퓨터 안에서만 다룹니다.</p>' : ''}</div>`;
 function refill(el, html) { // 다시 그린다. 막대를 잡고 있으면 건너뛰고, 보던 단추로 초점을 돌려놓는다
   if (!el) return; const at = document.activeElement, mine = el.contains(at); if (mine && at.type === 'range' && at.matches(':active')) return;
   const act = mine && at.dataset.act, k = mine && at.dataset.k, id = mine && at.id; el.innerHTML = el.was = html; if (id && !act) $(`#${id}`)?.focus({ preventScroll: true }); if (act) $(`[data-act="${act}"]${k ? `[data-k="${k}"]` : ''}`, el)?.focus({ preventScroll: true });
@@ -4049,7 +4086,7 @@ function tickListen() { // 자주 바뀌는 숫자만 고친다. 누르고 있�
   const c = $('#lv-check'), html = checkText(); if (c && c.innerHTML !== html) c.innerHTML = html;
 }
 // 부를 키로 듣는 중에 원래 키 짐작이 바뀌면 옮기는 폭도 다시 맞춘다
-function aimKey(s) { const from = s && heardFrom(s); if (L.aim && from && s.key) tuneTo(keyDistance(from, s.key)); }
+function aimKey(s) { const from = s && heardFrom(s); if (L.aim && from && s.key) tuneTo(keyDistance(from, heardKey(s))); }
 function tuneTo(semis, cents = L.cents) { L.semis = Math.max(-12, Math.min(12, semis)); L.cents = cents; if (deck?.web && !Cap.win) { L.semis = L.cents = 0; return; } deck?.shift.tune(L.semis, L.cents); (deck?.web ? Cap.check : deck?.check)?.start(L.semis + L.cents / 100); pipDraw(); }
 const paceOf = (s) => { const from = +s?.origBpm, to = +s?.bpm; return from >= 30 && to >= 30 ? Math.max(0.5, Math.min(2, Math.round(to / from * 1000) / 1000)) : 1; }; // 우리 팀 템포로 들으려면 몇 배로 틀어야 하는가
 function pace() { // 우리 팀 템포가 달라졌을 때만 빠르기를 맞춘다. 연습하려고 따로 늦춘 빠르기는 건드리지 않는다. 탭 템포를 두드리는 동안에는 기다린다
@@ -4339,6 +4376,7 @@ function drawLineAdds(over, page, k) { // 이름표가 아직 없는 줄에만 �
 const onSong = () => S.at === 'work' || S.at === 'choose'; // 한 곡을 펼쳐 놓고 일하는 화면
 const inMake = () => S.at === 'board' || S.at === 'work';
 function goStage(at) {
+  if (Team.reader && at !== 'crew') at = 'home'; if (S.look) { S.look = null; S.conti = newConti(); }
   closePop(); S.tool = null; deck?.stop(true); if (!Auto.on) Cap.close(); $('#app').classList.remove('film');
   const had = S.sel; S.at = at; $('#app').scrollTop = 0; S.sel = at === 'choose' ? (songById(had) || S.conti.songs.find((s) => s.out) || S.conti.songs[0])?.id || 'cover' : 'cover'; if (at === 'choose') S.view = 'stage';
   syncTube(null); refreshPages(); drawHeader(); drawRail(); drawPanel(); $('#panel').scrollTop = 0; if (at === 'send') $('#send').scrollTop = 0;
@@ -4386,7 +4424,7 @@ function drawSend() {
   $('#send').innerHTML = `<div class="sheets"><h1>이대로 PDF가 됩니다</h1><p>모두 ${pages.length}쪽입니다. 쪽을 누르면 크게 보입니다.</p>
   <section style="--n:${Math.max(1, at('cover').length)}"><div class="ph"><h2>표지</h2><span>${esc([shortDay(c.date), c.service || '예배 이름 없음'].join(' '))}</span><span>${c.ment.trim() ? '시작 멘트 있음' : '시작 멘트 없음'}</span><button class="btn s" data-act="pick" data-id="cover">표지 고치기</button></div>${shots('cover')}</section>
   ${ins.filter((s) => at(s.id).length).map((s) => { const set = at(s.id)[0][0].group || [s]; return `<section style="--n:${Math.max(1, at(s.id).length)}"><div class="ph ${set.length > 1 ? 'many' : ''}"><h2>${esc(nums.get(s.id) || '')}${esc(set.map(nameOf).join(' + '))}</h2>${set.length > 1 ? '' : stateChip(s)}<span>${set.length > 1 ? '한 쪽에 이어 부릅니다' : esc([s.key ? `부를 키 ${s.key}` : '', s.bpm ? `${s.bpm} BPM` : ''].filter(Boolean).join(', ') || '키와 템포 없음')}</span>${set.length < 2 && joined(c, s) ? `<span>${[s, ins[ins.indexOf(s) - 1]].some((x) => x.chart.trim()) ? '글로 적은 악보는 앞 곡과 한 쪽에 묶이지 않습니다' : '앞 곡과 한 쪽에 다 들어가지 않아 따로 나갑니다. 악보를 부르는 부분만 남기면 묶입니다'}</span>` : ''}${set.map((x, n) => `<button class="btn s" data-act="pick" data-id="${x.id}">${set.length > 1 ? `${n + 1}번째 곡` : '악보'} 고치기</button>`).join('')}</div>${shots(s.id)}</section>`; }).join('')}</div>
-  <aside class="give"><section class="sec"><h3>보내기 전 점검</h3>${!ins.length ? '<p class="msg warn">아직 콘티에 넣은 곡이 없어 표지만 나갑니다.</p><div class="pick"><button class="btn s" data-act="board">곡 넣으러 가기</button><button class="btn s" data-act="choose">들어 보고 고르기</button></div>' : todo.length ? `<div class="todo"><p class="hint">아래 ${todo.length}가지가 남았습니다. 누르면 그 자리로 갑니다. 그대로 보내도 됩니다.</p><ul>${todo.map(([s, t]) => `<li><button data-act="fix" data-id="${s.id}" data-t="${/진행/.test(t) ? 'form' : /적힌 키/.test(t) ? 'key' : /악보|코드/.test(t) ? 'sheet' : 'key'}"><span><b>${esc(s.title || '제목 없는 곡')}</b> ${t}</span>${icon('next')}</button></li>`).join('')}</ul></div>` : `<p class="good">${ins.length}곡 모두 악보, 부를 키, 진행 순서가 있습니다.</p>`}</section>
+  <aside class="give"><div id="opensec">${openSec(c)}</div><section class="sec"><h3>보내기 전 점검</h3>${!ins.length ? '<p class="msg warn">아직 콘티에 넣은 곡이 없어 표지만 나갑니다.</p><div class="pick"><button class="btn s" data-act="board">곡 넣으러 가기</button><button class="btn s" data-act="choose">들어 보고 고르기</button></div>' : todo.length ? `<div class="todo"><p class="hint">아래 ${todo.length}가지가 남았습니다. 누르면 그 자리로 갑니다. 그대로 보내도 됩니다.</p><ul>${todo.map(([s, t]) => `<li><button data-act="fix" data-id="${s.id}" data-t="${/진행/.test(t) ? 'form' : /적힌 키/.test(t) ? 'key' : /악보|코드/.test(t) ? 'sheet' : 'key'}"><span><b>${esc(s.title || '제목 없는 곡')}</b> ${t}</span>${icon('next')}</button></li>`).join('')}</ul></div>` : `<p class="good">${ins.length}곡 모두 악보, 부를 키, 진행 순서가 있습니다.</p>`}</section>
   ${ins.length ? `<section class="sec golive"><h3>예배 모드</h3><p class="hint">악보만 화면 가득 보며 넘깁니다. ${Live.word(c) || '한 번 켜면 이 기기에 저장되어, 예배 중에 인터넷이 끊겨도 넘어갑니다'}.</p><button class="btn fill" data-act="live">${icon('book')}예배 모드로 보기</button></section>` : ''}<section class="sec"><button class="btn main fill first" data-act="outboth">PDF 받고 단톡방 글 복사</button><p class="hint">PDF ${pages.length}쪽이 ‘다운로드’ 폴더에 들어갑니다. 글은 단톡방에서 Ctrl+V를 누르면 붙습니다.</p><pre class="talk">${esc(contiText(false))}</pre>
   ${more('out', '다른 방법으로', `<div class="exp"><button data-act="outpdf"><b>PDF만</b><small>표지부터 마지막 곡까지</small></button><button data-act="outtext"><b>글만 복사</b><small>순번, 키, 곡 이름, 유튜브 주소</small></button><button data-act="outtext" data-full="1"><b>자세한 글 복사</b><small>템포, 진행 순서, 전할 말까지</small></button><button data-act="outzip"><b>이미지로 받기</b><small>쪽마다 PNG</small></button><button data-act="outprint"><b>인쇄하기</b><small>A4 세로</small></button><button data-act="handoff"><b>편집 파일로 넘기기</b><small>받은 사람도 로그인해서 열고, 고쳐 돌려주면 그 곡만 합칩니다</small></button></div>`)}</section>${showBox()}</aside>`;
   paintSend(pages);
@@ -4580,7 +4618,7 @@ async function makeSheet({ cv, deg, flat, found, missed, plan }, small = false, 
 const nameTitle = (n) => n.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/^\s*\d{1,2}[.)\-\s]+/, '').trim();
 const plain = (t) => t.toLowerCase().replace(/[\s\-_.,()[\]]+/g, '');
 const VAGUE = /^(?:kakaotalk|img|image|dsc|photo|scan|screenshot|screen shot|capture|download|unnamed|untitled|스크린샷|화면 캡처|캡처|사진|스캔|이미지|제목 없음|붙여 넣은|가져온|[\d\s\-_.()]+$)/i; // 곡 이름을 알 수 없는 파일 이름
-async function importFiles(files, target, quiet = false, swap = false) { // quiet: 화면을 옮기지 않고 조용히 넣는다. swap: 있던 악보를 빼고 넣는다
+async function importFiles(files, target, quiet = false, swap = false) { if (S.look || Team.reader) return; // quiet: 화면을 옮기지 않고 조용히 넣는다. swap: 있던 악보를 빼고 넣는다
   files = [...files].filter((f) => f.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp|pdf)$/i.test(f.name) || f.type === 'application/pdf');
   if (!files.length) { toast('악보로 읽을 수 없는 파일입니다. PNG, JPG 같은 그림이나 PDF로 넣어 주세요.'); return; }
   toast(`악보 ${files.length}개를 정리하고 있습니다.`); await new Promise((r) => setTimeout(r, 40)); const got = [], failed = [];
@@ -4988,17 +5026,18 @@ async function fromLib(r, key, out) { // 악보함의 곡을 이번 콘티에 �
 const libBack = () => { A.undo(); A.undo(); drawHeader(); };
 
 /* ───────── 내 콘티: 이번 주 콘티와 새 콘티가 맨 위, 지난 콘티는 표지로 고른다 ───────── */
-const inPlace = () => S.at === 'home' || S.at === 'lib', realContis = () => S.contis.filter((c) => c.songs.length || c.begun);
-const land = () => { S.at = realContis().length ? 'home' : 'board'; }; // 콘티가 하나도 없으면 바로 새 콘티를 만드는 화면이 나온다
+const inPlace = () => S.at === 'home' || S.at === 'lib' || S.at === 'crew', realContis = () => S.contis.filter((c) => c.songs.length || c.begun);
+const land = () => { let role = ''; try { role = localStorage.getItem(DOOR_KEY); } catch { /* 저장을 막은 화면 */ } S.at = realContis().length || !Team.solo() ? 'home' : Team.on && role && role !== 'leader' ? 'crew' : 'board'; }; // 콘티가 하나도 없으면 바로 새 콘티를 만드는 화면이 나온다
 const dayFull = (iso) => { const d = new Date(`${iso}T00:00`); return Number.isNaN(+d) ? '날짜 없음' : `${shelfDay(iso)} (${'일월화수목금토'[d.getDay()]})`; };
 const daysTo = (iso) => Math.round((new Date(`${iso}T00:00`) - new Date(`${isoDay(new Date())}T00:00`)) / 864e5);
 function weekCard(c) {
   const ins = setSongs(c), n = ins.filter(hasSheet).length, d = daysTo(c.date), ready = ins.length && ins.every((s) => songState(s).ok), nums = songNumbers(c);
   return `<article class="week"><button class="cov" data-act="open" data-id="${c.id}" tabindex="-1" aria-hidden="true"><canvas></canvas></button><div class="wk"><p class="when">${d ? `${d}일 남았어요` : '오늘이에요'}</p><h2>${esc(dayFull(c.date))} <span>${esc(shelfName(c))}</span></h2>
   ${ins.length ? `<ol>${ins.slice(0, 6).map((s) => `<li>${tile(s.key)}<span>${esc(nums.get(s.id) || '')}${esc(s.title || '제목 없는 곡')}</span></li>`).join('')}</ol>${ins.length > 6 ? `<p class="hint">외 ${ins.length - 6}곡</p>` : ''}` : `<p class="none">${c.songs.length ? `후보 ${c.songs.length}곡이 있습니다. 부를 곡을 정해 보세요.` : '아직 곡이 없습니다. 첫 곡을 넣어 보세요.'}</p>`}
-  <div class="go">${n && !d ? `<button class="btn main" data-act="live" data-id="${c.id}">${icon('book')}예배 모드</button>` : ''}<button class="btn ${n && !d ? '' : 'main'}" data-act="open" data-id="${c.id}">${ready ? '콘티 열기' : '이어서 만들기'}${n && !d ? '' : icon('go')}</button>${n && d ? `<button class="btn" data-act="live" data-id="${c.id}">${icon('book')}예배 모드</button>` : ''}${ins.length ? `<small>${n && Live.kept(c) ? Live.word(c) : ready ? '준비를 마쳤습니다' : n < ins.length ? `악보 ${n}/${ins.length}` : '키와 진행 순서를 확인하세요'}</small>` : ''}<span class="grow"></span><button class="icon" data-act="delconti" data-id="${c.id}" title="지우기" aria-label="${esc(dayFull(c.date))} 콘티 지우기">${icon('trash')}</button></div></div></article>`;
+  <div class="go">${n && !d ? `<button class="btn main" data-act="live" data-id="${c.id}">${icon('book')}예배 모드</button>` : ''}<button class="btn ${n && !d ? '' : 'main'}" data-act="open" data-id="${c.id}">${ready ? '콘티 열기' : '이어서 만들기'}${n && !d ? '' : icon('go')}</button>${n && d ? `<button class="btn" data-act="live" data-id="${c.id}">${icon('book')}예배 모드</button>` : ''}${ins.length ? `<small>${n && Live.kept(c) ? Live.word(c) : ready ? '준비를 마쳤습니다' : n < ins.length ? `악보 ${n}/${ins.length}` : '키와 진행 순서를 확인하세요'}</small>` : ''}<span class="grow"></span><button class="icon" data-act="delconti" data-id="${c.id}" title="지우기" aria-label="${esc(dayFull(c.date))} 콘티 지우기">${icon('trash')}</button></div>${openLine(c)}</div></article>`;
 }
 function drawHome() {
+  if (Team.reader) { readerHome(); return; }
   const el = $('#home'); if (!el.firstElementChild) {
     el.innerHTML = `<div class="hm"><div class="hmtop"><h1></h1><button class="btn" data-act="new">${icon('plus')}새 콘티</button></div><div class="weeks"></div><div class="hmbar"><h2>지난 콘티</h2><span class="grow"></span><button class="btn text" data-act="flow">크게 넘겨 보기</button><label class="shelf-find">${icon('search')}<input id="hm-q" placeholder="날짜, 예배, 곡 이름으로 찾기" aria-label="콘티 찾기" autocomplete="off" spellcheck="false"></label></div><div class="shelf-grid"></div></div>`;
     $('#hm-q').addEventListener('input', (e) => { Shelf.q = e.target.value; drawHome(); }); $('#hm-q').value = Shelf.q;
@@ -5006,7 +5045,7 @@ function drawHome() {
   const today = isoDay(new Date()), all = shelfAll(), coming = all.filter((c) => c.date >= today), past = all.filter((c) => !(c.date >= today)).reverse(), near = coming.some((c) => daysTo(c.date) < 7), q = Shelf.q.trim(), w = plain(q), num = q.replace(/\s/g, ''), old = past.find((c) => setSongs(c).length);
   const hits = q ? all.reverse().filter((c) => [shelfDay(c.date), slashDay(c.date), c.date, c.service, c.title, c.leader, ...c.songs.map((s) => s.title)].some((t) => t && ((w && plain(t).includes(w)) || t.replace(/\s/g, '').includes(num)))) : past;
   $('h1', el).textContent = near || !coming.length ? '이번 주 콘티' : '다가오는 콘티'; $('.hmtop .btn', el).hidden = !coming.length; $('.hmtop', el).hidden = $('.weeks', el).hidden = !!q;
-  $('.weeks', el).innerHTML = coming.length ? coming.map(weekCard).join('') : `<article class="week empty"><div class="wk"><h2>${esc(dayFull(nextSunday()))} 콘티를 준비해 볼까요?</h2><p class="none">${old ? '새로 만들어도 되고, 지난 콘티를 복사해서 곡만 바꿔도 됩니다.' : '날짜와 예배 이름을 적고 곡을 넣으면 됩니다.'}</p><div class="go"><button class="btn main" data-act="new">새 콘티 만들기${icon('go')}</button>${old ? `<button class="btn" data-act="copy" data-id="${old.id}">${esc(shelfDay(old.date))} 콘티 복사해서 시작</button>` : ''}</div></div></article>`;
+  $('.weeks', el).innerHTML = coming.length ? coming.map(weekCard).join('') : `<article class="week empty"><div class="wk"><h2>${esc(dayFull(nextSunday()))} 콘티를 준비해 볼까요?</h2><p class="none">${old ? '새로 만들어도 되고, 지난 콘티를 복사해서 곡만 바꿔도 됩니다.' : '날짜와 예배 이름을 적고 곡을 넣으면 됩니다.'}</p><div class="go"><button class="btn main" data-act="new">새 콘티 만들기${icon('go')}</button>${old ? `<button class="btn" data-act="copy" data-id="${old.id}">${esc(shelfDay(old.date))} 콘티 복사해서 시작</button>` : ''}${Team.solo() ? '' : '<button class="btn" data-act="bring">내 공간에서 가져오기</button>'}</div></div></article>`;
   coming.forEach((c, i) => shelfCover($$('.weeks canvas', el)[i], c));
   $('.hmbar', el).hidden = !past.length && !q; $('.hmbar h2', el).textContent = q ? `찾은 콘티 ${hits.length}개` : '지난 콘티'; $('.hmbar .btn', el).hidden = !!q || past.length < 3;
   const grid = $('.shelf-grid', el); grid.innerHTML = hits.map((c) => `<div class="book"><button data-act="open" data-id="${c.id}"><canvas></canvas><b>${esc(shelfDay(c.date))}</b><small>${esc(shelfName(c))}</small><small>${esc(setSongs(c).map((s) => s.title).join(', ')) || '아직 곡이 없습니다'}</small></button><div><button class="btn s" data-act="copy" data-id="${c.id}">복사해서 시작</button><button class="icon" data-act="delconti" data-id="${c.id}" title="지우기" aria-label="${esc(shelfDay(c.date))} 콘티 지우기">${icon('trash')}</button></div></div>`).join('') || (q ? `<p class="empty">‘${esc(q)}’에 맞는 콘티가 없습니다. 날짜는 ‘12월 27일’이나 ‘12/27’처럼 적어 보세요.</p>` : '');
@@ -5016,7 +5055,7 @@ function drawHome() {
 /* ───────── 내 악보함 화면: 왼쪽에서 곡을 고르고, 오른쪽에서 키별 악보를 본다 ───────── */
 function drawLib() {
   const el = $('#lib'); if (!el.firstElementChild) {
-    el.innerHTML = `<div class="lblist"><h1>내 악보함</h1><label class="shelf-find">${icon('search')}<input id="lb-q" placeholder="곡 이름으로 찾기" aria-label="악보함에서 찾기" autocomplete="off" spellcheck="false"></label><div class="lbrows"></div></div><div class="lbone"></div>`;
+    el.innerHTML = `<div class="lblist"><h1>${Team.word('내 악보함', '팀 악보함')}</h1><label class="shelf-find">${icon('search')}<input id="lb-q" placeholder="곡 이름으로 찾기" aria-label="악보함에서 찾기" autocomplete="off" spellcheck="false"></label><div class="lbrows"></div></div><div class="lbone"></div>`;
     $('#lb-q').addEventListener('input', (e) => { Lib.q = e.target.value; Lib.sel = ''; Lib.key = null; drawLib(); }); $('.lbone', el).addEventListener('change', (e) => { if (e.target.id === 'lb-name') libRename(e.target.value); });
   }
   const w = plain(Lib.q), all = Lib.all(), list = all.filter((r) => !w || r.names.some((n) => n.includes(w))).sort((a, b) => Lib.last(b).localeCompare(Lib.last(a)) || a.title.localeCompare(b.title)), r = list.find((x) => x.id === Lib.sel) || list[0], one = $('.lbone', el), rows = $('.lbrows', el), top = rows.scrollTop;
@@ -5182,7 +5221,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.id === 'formtext') { e.preventDefault(); e.target.blur(); return; }
   if (e.key === 'Escape' && !dlg().open) { if ($('.pop') || S.tool || typing) { const wrote = !!$('.pop'); closePop(); if (S.tool && !wrote) { S.tool = null; drawStage(); } if (typing) e.target.blur(); return; } }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing && S.started) { e.preventDefault(); e.shiftKey ? A.redo() : A.undo(); return; }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && S.started) { e.preventDefault(); save(); toast(Store.ok ? '저장했습니다. 고칠 때마다 자동으로도 저장됩니다.' : '이 브라우저에는 저장할 수 없습니다. 편집 파일로 내려받으세요.'); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && S.started) { e.preventDefault(); if (S.look || Team.reader) return; save(); toast(Store.ok ? '저장했습니다. 고칠 때마다 자동으로도 저장됩니다.' : '이 브라우저에는 저장할 수 없습니다. 편집 파일로 내려받으세요.'); return; }
   if (typing || dlg().open || !S.started) return;
   if ((e.key === 'Delete' || e.key === 'Backspace') && e.target.closest?.('.fb')) { e.preventDefault(); A.formdel(e.target.closest('.fb')); return; }
   const el = e.target.closest?.('[data-act]'); if ((e.key === 'Enter' || e.key === ' ') && el && !/^(BUTTON|A)$/.test(el.tagName)) { e.preventDefault(); A[el.dataset.act](el); return; }
@@ -5196,6 +5235,7 @@ document.addEventListener('keydown', (e) => {
   if (e.target.type === 'range' || S.at !== 'work') return; if (e.key === 'ArrowRight' || e.key === 'PageDown') flip(1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') flip(-1);
 });
 document.addEventListener('paste', (e) => {
+  if (S.look || Team.reader) return;
   if (coverOn()) return;
   if (coverOn()) return;
   const sent = /^콘티북 곡 (\{.*\})$/s.exec((e.clipboardData?.getData('text') || '').trim()); if (sent) { e.preventDefault(); takeSong(sent[1]); return; }
@@ -5223,13 +5263,13 @@ async function takeSong(json) { // 크롬 확장 ‘콘티 키맞춤’이 복�
 /* 웹페이지에서 끌어온 그림: 파일이 함께 오지 않으면 그림 주소로 받아 온다. 막아 둔 사이트는 복사해 붙여 넣도록 알려 준다. */
 const webDrag = (d) => ['text/uri-list', 'text/html'].some((t) => d?.types.includes(t));
 function dragUrl(d) { const src = new DOMParser().parseFromString(d.getData('text/html') || '', 'text/html').querySelector('img')?.getAttribute('src') || (d.getData('text/uri-list') || '').split(/\r?\n/).find((l) => l && !l.startsWith('#')) || ''; return /^(https?:\/\/|data:image\/)/i.test(src) ? src : ''; }
-async function takeWebImage(url, target) { toast('그림을 가져오고 있습니다.'); const f = await webPicture(url); if (f) await importFiles([f], target); }
+async function takeWebImage(url, target) { if (S.look || Team.reader) return; toast('그림을 가져오고 있습니다.'); const f = await webPicture(url); if (f) await importFiles([f], target); }
 let dragDepth = 0;
-addEventListener('dragenter', (e) => { if (e.dataTransfer?.types.includes('Files') || webDrag(e.dataTransfer)) { dragDepth += 1; document.body.classList.add('dropping'); const s = Seek.id ? songById(Seek.id) : onSong() ? song() : null; $('.drop small').textContent = s ? `${s.title || '이 곡'}의 악보로 들어갑니다` : '파일 이름과 같은 곡에 들어갑니다. 여러 장도 됩니다.'; } });
+addEventListener('dragenter', (e) => { if (S.look || Team.reader) return; if (e.dataTransfer?.types.includes('Files') || webDrag(e.dataTransfer)) { dragDepth += 1; document.body.classList.add('dropping'); const s = Seek.id ? songById(Seek.id) : onSong() ? song() : null; $('.drop small').textContent = s ? `${s.title || '이 곡'}의 악보로 들어갑니다` : '파일 이름과 같은 곡에 들어갑니다. 여러 장도 됩니다.'; } });
 addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) document.body.classList.remove('dropping'); });
 addEventListener('dragover', (e) => e.preventDefault());
 addEventListener('drop', (e) => {
-  e.preventDefault(); dragDepth = 0; document.body.classList.remove('dropping'); if (coverOn()) return; const files = [...(e.dataTransfer?.files || [])], row = e.target.closest?.('.song:not(.cover)')?.dataset.id, target = onSong() ? (S.sel !== 'cover' ? S.sel : null) : row || null; const url = !files.length && webDrag(e.dataTransfer) ? dragUrl(e.dataTransfer) : ''; if (Seek.id && (url || files.length)) { seekTake(files, url); return; } if (!files.length) { if (url) takeWebImage(url, target); return; }
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove('dropping'); if (coverOn() || S.look || Team.reader) return; const files = [...(e.dataTransfer?.files || [])], row = e.target.closest?.('.song:not(.cover)')?.dataset.id, target = onSong() ? (S.sel !== 'cover' ? S.sel : null) : row || null; const url = !files.length && webDrag(e.dataTransfer) ? dragUrl(e.dataTransfer) : ''; if (Seek.id && (url || files.length)) { seekTake(files, url); return; } if (!files.length) { if (url) takeWebImage(url, target); return; }
   if (files.length === 1 && /\.(html|json)$/i.test(files[0].name)) { openHandoff(files[0]); return; } if (files.length === 1 && files[0].type.startsWith('audio/') && song()) { listenFile(files[0]); return; }
   importFiles(files, S.at === 'board' && files.length > 1 ? null : target);
 });
@@ -5253,7 +5293,7 @@ addEventListener('pagehide', () => { if (S.started) save(); }); document.addEven
 const Live = {
   on: false, el: null, id: '', at: 0, pages: [], imgs: new Map(), have: new Map(), shell: false, lock: null, hide: 0, turn: 0, wide: null, back: 0, ended: null, end: null,
   async load() { try { const l = Store.ok ? await Store.run('assets', 'readonly', (s) => s.getAll(IDBKeyRange.bound('live:', 'live;'))) : []; this.have = new Map(l.map((r) => [r.cid, r])); if (WEBHOST && window.caches) this.shell = !!await caches.match(new URL('./', location.href).href); } catch (e) { console.warn(e); } },
-  conti: (id) => (S.conti?.id === id ? S.conti : S.contis.find((c) => c.id === id)),
+  conti: (id) => (S.conti?.id === id && !S.look ? S.conti : S.contis.find((c) => c.id === id)),
   kept(c) { const r = this.have.get(c.id); return !!r && r.updated === c.updated; },
   word(c) { return this.kept(c) ? (this.shell ? '이 기기에 받아 두어 인터넷 없이도 열립니다' : '이 기기에 받아 두었습니다') : ''; },
   frame() {
@@ -5334,15 +5374,228 @@ addEventListener('keydown', (e) => { // 블루투스 페달은 화살표나 Page
 addEventListener('resize', () => { if (Live.on && Live.pages.length && $('.lvview', Live.el)) Live.show(); }); document.addEventListener('visibilitychange', () => Live.awake());
 A.live = (el) => Live.open(el.dataset.id || S.conti.id);
 
+/* ───────── 팀(2027-01-01, 서버 규칙은 supabase/08_team.sql) ─────────
+   콘티와 악보함은 팀마다 따로다. 혼자 쓰는 ‘내 공간’도 팀 하나로 본다. 공간을 옮기면 보관함을 바꿔 새로 연다.
+   인도자와 밴드 마스터는 지금까지의 화면 그대로 만들고, 그 밖의 팀원(reader)은 공개한 콘티만 본다.
+   본 서버에 08을 아직 넣지 않았으면 team_all이 없다고 나온다. 그때는 팀 화면을 모두 감추고 전처럼 쓴다. */
+const TEAM_KEY = 'conti-team', SPACE_KEY = 'conti-space', INVITE_KEY = 'conti-invite', SAY_KEY = 'conti-say', CARRY_KEY = 'conti-carry', MINE_KEY = 'conti-mine';
+const ROLE_WORD = { leader: '찬양 인도자', master: '밴드 마스터', session: '세션' }, rolesSay = (r) => r.map((k) => ROLE_WORD[k]).join(', '), isEditor = (m) => m.roles.includes('leader') || m.roles.includes('master');
+const box = { get(k, s = localStorage) { try { return JSON.parse(s.getItem(k)); } catch { return null; } }, set(k, v, s = localStorage) { try { if (v === null) s.removeItem(k); else s.setItem(k, JSON.stringify(v)); } catch { /* 저장을 막은 화면 */ } } };
+const Team = {
+  on: false, home: '', name: '', list: [], waits: [], reader: false, opens: new Map(), seen: [], ready: false, beat: 0, form: {},
+  init() { // 켤 때는 지난번에 받은 팀 정보로 먼저 그린다
+    const me = Cloud.me; if (!me) return; this.home = me.team; const k = box.get(TEAM_KEY); if (k?.uid === me.uid) Object.assign(this, { on: true, name: k.name, list: k.list, waits: k.waits });
+    const at = box.get(SPACE_KEY); if (at?.uid === me.uid && this.list.some((t) => t.id === at.id)) me.team = at.id; this.fit();
+    const code = new URLSearchParams(location.search).get('team'); if (code) { box.set(INVITE_KEY, code.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6)); history.replaceState(history.state, '', location.pathname); }
+  },
+  now() { return this.list.find((t) => t.id === Cloud.me?.team) || null; }, mine(t = this.now()) { return t?.men.find((m) => m.id === Cloud.me.uid); }, crews() { return this.list.filter((t) => !t.personal); },
+  solo() { return !this.now() || this.now().personal; }, fit() { const t = this.now(); this.reader = !!t && !t.personal && !isEditor(t); document.body.classList.toggle('reader', this.reader); },
+  word: (solo, crew) => (Team.solo() ? solo : crew), mayOpen() { const t = this.now(); return !!t && !t.personal && (t.roles.includes('leader') || (t.roles.includes('master') && !t.men.some((m) => m.roles.includes('leader')))); },
+  readers() { return this.now().men.filter((m) => !isEditor(m) && m.id !== Cloud.me.uid); }, note() { return this.list.reduce((n, t) => n + (t.lead ? t.asks.length + t.men.filter((m) => !m.roles.length).length : 0), 0); },
+  async rpc(fn, body = {}) {
+    const r = await Cloud.call(`rest/v1/rpc/${fn}`, { method: 'POST', json: body }), t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { /* 글이 아닌 답 */ } if (r.ok) return j; throw Object.assign(new Error(j?.message || `${r.status}`), { status: r.status, why: j?.message });
+  },
+  async load() {
+    if (!Cloud.me) return; let d; try { d = await this.rpc('team_all'); } catch (e) { if (e.status === 404) { this.on = false; box.set(TEAM_KEY, null); if (!this.solo()) await this.go(this.home); if (S.started) { if (S.at === 'crew') goStage('home'); else drawHeader(); } } return; }
+    const was = JSON.stringify([this.list, this.waits]), had = this.now(), before = this.crews().map((t) => t.id), first = !this.ready, waited = this.waits.map((w) => w.id); this.ready = true;
+    Object.assign(this, { on: true, name: d.name, list: d.teams, waits: d.waits }); box.set(TEAM_KEY, { uid: Cloud.me.uid, name: d.name, list: d.teams, waits: d.waits });
+    if (had && !had.personal && !this.now()) { await Store.db?.close(); indexedDB.deleteDatabase(Store.name()); await this.go(this.home, `‘${had.name}’에서 나왔습니다. 내 공간을 엽니다.`, true); return; }
+    const got = this.crews().find((t) => waited.includes(t.id) && !before.includes(t.id)); if (got) { await this.go(got.id, `‘${got.name}’에 들어왔습니다.`); return; } // 기다리던 팀에서 들여 주었다
+    const old = this.reader; this.fit(); if (had && old !== this.reader) { await this.go(Cloud.me.team, this.reader ? '역할이 바뀌어 공개한 콘티를 보는 화면이 됐습니다.' : '이제 이 팀의 콘티를 고칠 수 있습니다.'); return; }
+    if (first && !box.get(SPACE_KEY) && this.crews().length && !realContis().length) { await this.go(this.crews()[0].id); return; } // 새 기기: 내 공간이 비어 있으면 팀을 먼저 연다
+    if (was !== JSON.stringify([this.list, this.waits]) && S.started) { if (S.at === 'crew' || S.at === 'home') drawRail(); drawHeader(); }
+  },
+  async look() { // 이 팀에서 무엇을 공개했고 누가 확인했나
+    if (this.solo()) return; const T = Cloud.me.team, was = JSON.stringify([[...this.opens], this.seen]);
+    try { const [o, s] = await Promise.all([Cloud.rows(`conti_opens?select=id,opened_at&team_id=eq.${T}`), Cloud.rows(`conti_seen?select=id,user_id,songs,seen_at&team_id=eq.${T}`)]); this.opens = new Map(o.map((x) => [x.id, x])); this.seen = s; this.known = true; } catch (e) { if (!(e instanceof TypeError) && !e.login) console.warn(e); return; }
+    if (was !== JSON.stringify([[...this.opens], this.seen]) && S.started) this.paint();
+  },
+  paint() { if (S.at === 'home') drawHome(); else if (S.at === 'send') { const el = $('#opensec'); if (el) el.innerHTML = openSec(S.conti); } else if (S.look) { drawHeader(); drawTabs(); drawPanel(); } },
+  async go(id, say = '', drop = false) { // 다른 공간으로. 올리던 것을 잠시 기다린 뒤 새로 연다
+    if (S.started && !S.look && !this.reader && !drop) { await save(); await Promise.race([Cloud.sync(), nap(4000)]); }
+    box.set(SPACE_KEY, { uid: Cloud.me.uid, id }); if (say) box.set(SAY_KEY, say, sessionStorage); S.started = false; Live.on && Live.close(true); location.reload(); await new Promise(() => {});
+  },
+  async pull() { // 팀원: 공개한 콘티만 받고, 거둔 것은 이 기기에서도 지운다
+    const T = Cloud.me.team, list = await Cloud.rows(`contis?select=id,version&team_id=eq.${T}`); let drew = false; await this.look();
+    for (const c of [...S.contis]) if (!list.some((r) => r.id === c.id)) { S.contis = S.contis.filter((x) => x !== c); await Store.del('contis', c.id); await Cloud.mark(c.id, { v: 0 }); drew = true; if (S.look?.id === c.id) { goStage('home'); toast('인도자가 이 콘티의 공개를 거두었습니다.'); } }
+    for (const r of list) { if ((Cloud.meta.get(r.id)?.v || 0) >= r.version && S.contis.some((c) => c.id === r.id)) continue; const open = S.look?.id === r.id; await Cloud.take(r.id); drew = true; if (open) toast('콘티가 바뀌어 새 악보로 보여 드립니다.'); }
+    if (drew && !doorOn() && S.at === 'home') drawHome();
+  },
+  start() {
+    const say = box.get(SAY_KEY, sessionStorage); if (say) { box.set(SAY_KEY, null, sessionStorage); setTimeout(() => toast(say), 300); }
+    this.load().then(async () => { await this.look(); await this.carry(); if (box.get('conti-made', sessionStorage)) { box.set('conti-made', null, sessionStorage); goStage('crew'); if (!this.solo()) inviteBox(); } this.invited(); }); setInterval(() => this.tick(), 10000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.beat = 0; this.tick(); } });
+  },
+  async tick() { // 실시간 연결을 붙이기 전까지는 10초마다 바뀐 것이 있는지 묻는다. 혼자 쓰는 사람은 묻지 않는다
+    if (document.hidden || !Cloud.me || !this.on || !S.started || Cloud.state === 'login' || navigator.onLine === false) return; this.beat += 1;
+    if (S.at === 'crew' || this.waits.length || (this.crews().length && this.beat % 3 === 1)) await this.load(); if (this.solo()) return; if (this.reader) Cloud.sync(); else if (this.beat % 2 && (inPlace() || S.at === 'send')) { await this.look(); if (inPlace()) Cloud.touch(0); }
+  },
+  async invited() { const c = box.get(INVITE_KEY); if (!c || !this.on) return; box.set(INVITE_KEY, null); if (doorOn()) { $('#door').remove(); $('#app').inert = false; } if (S.at !== 'crew') goStage('crew'); this.form = { code: c }; if (c.length === 6) await findTeam(c); else joinBox(); },
+  async pending() { // 로그아웃할 때: 다른 공간에 아직 못 올린 것이 있는지. 다 올린 공간은 이 기기에서 지운다
+    let left = 0; const all = [this.home, ...this.list.map((t) => t.id)].filter((id, i, l) => id !== Cloud.me.team && l.indexOf(id) === i), have = (await indexedDB.databases?.().catch(() => null))?.map((d) => d.name);
+    for (const id of all) { const n = Store.name(id); if (have && !have.includes(n)) continue; try { const db = await Store.link(n), get = (s) => new Promise((ok, no) => { const r = db.transaction(s, 'readonly').objectStore(s).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), [c, m] = [await get('contis'), new Map((await get('sync')).map((x) => [x.id, x]))], k = c.filter((x) => x.updated && m.get(x.id)?.sent !== x.updated).length + [...m.values()].filter((x) => x.del).length; db.close(); left += k; if (!k) indexedDB.deleteDatabase(n); } catch (e) { console.warn(e); } } return left;
+  },
+  async carry() { // ‘팀으로 보내기’로 고른 콘티를 이 팀에 복사한다
+    const k = box.get(CARRY_KEY, sessionStorage); if (!k || k.to !== Cloud.me.team || this.solo() || this.reader) return; box.set(CARRY_KEY, null, sessionStorage); await bringContis(k.ids);
+  },
+};
+const WHY = { not_lead: '팀장만 할 수 있습니다.', not_leader: '공개는 찬양 인도자가 합니다.', no_team: '그 코드의 팀이 없습니다. 코드를 다시 확인해 주세요.', slow_down: '너무 여러 번 넣었습니다. 한 시간 뒤에 다시 해 주세요.', full: '팀이 가득 찼습니다.', too_many: '팀을 더 만들 수 없습니다.', hand_over: '나가기 전에 팀장을 넘겨 주세요.', no_lead: '팀장은 한 명 이상 있어야 합니다.', gone: '그사이 바뀌었습니다. 다시 확인해 주세요.' }, whyOf = (e) => WHY[e.why] || (e.login ? '다시 로그인해 주세요.' : e instanceof TypeError ? '인터넷 연결을 확인해 주세요.' : '하지 못했습니다. 잠시 뒤에 다시 해 주세요.');
+async function teamDo(fn, body, say) { // 서버에 시키고, 되면 새로 받아 그린다
+  try { await Team.rpc(fn, body); } catch (e) { console.warn(e); const b = $('.bad', dlg()); if (dlg().open && b) { b.textContent = whyOf(e); b.hidden = false; } else toast(whyOf(e)); Team.load(); return false; } await Team.load(); if (say) toast(say); if (S.at === 'crew') drawCrew(); return true;
+}
+const codeSay = (c) => `${c.slice(0, 3)}-${c.slice(3)}`, rolePic = (k) => demoSheets().roles[k] || demoSheets().roles.leader, faceOf = (n) => `<span class="face" aria-hidden="true">${esc([...n.replace(/\s/g, '')].slice(-2).join(''))}</span>`;
+const inviteText = (t) => `[워십 노트] ‘${t.name}’에 초대합니다.\n아래 링크를 누르거나 팀 코드를 넣어 주세요.\n\n팀 코드: ${codeSay(t.code)}\n${location.protocol === 'https:' ? new URL('./', location.href).href : WEB ? `${location.origin}/` : HOME}?team=${t.code}`;
+const readCode = (t) => { const u = t.toUpperCase(), m = u.match(/(?:TEAM=|코드:?\s*)([A-Z0-9]{3}-?[A-Z0-9]{3})/); return (m ? m[1] : u).replace(/[^A-Z0-9]/g, ''); };
+
+/* 팀 화면 */
+function drawCrew() {
+  const el = $('#crew'), t = Team.now(); if (!Team.on) { el.innerHTML = '<div class="hm"><h1>팀</h1><p class="none">팀 정보를 받지 못했습니다. 인터넷 연결을 확인해 주세요.</p></div>'; return; } const top = el.scrollTop, at = document.activeElement, back = el.contains(at) && at.dataset.act ? `[data-act=${at.dataset.act}]${at.dataset.id ? `[data-id="${at.dataset.id}"]` : ''}` : '';
+  el.innerHTML = `<div class="hm">${Team.solo() ? crewFirst() : crewHome(t)}</div>`; el.scrollTop = top; if (back) $(back, el)?.focus({ preventScroll: true });
+}
+function crewFirst() {
+  const l = Team.crews(), role = (() => { try { return localStorage.getItem(DOOR_KEY); } catch { return ''; } })();
+  return `<div class="cfirst"><div><h1>${l.length ? '내 팀' : '팀과 함께 준비하기'}</h1><p class="none">${l.length ? '팀을 고르면 그 팀의 콘티를 봅니다. 지금은 나만 보는 내 공간입니다.' : '인도자가 콘티를 공개하면 팀원이 자기 기기에서 바로 악보를 봅니다.'}</p>
+  ${Team.waits.map((w) => `<div class="cwait"><span><b>‘${esc(w.name)}’ 팀장이 확인하면 들어갑니다</b><small>확인되면 이 화면이 팀 화면으로 바뀝니다.</small></span><button class="btn text s" data-act="unwait" data-id="${w.id}">그만두기</button></div>`).join('')}
+  ${l.length ? `<div class="cways">${l.map((t) => `<button data-act="space" data-id="${t.id}"><b>${esc(t.name)}</b><small>${[t.lead ? '팀장' : '', rolesSay(t.roles)].filter(Boolean).join(', ') || '역할 정하기 전'}, 모두 ${t.men.length}명</small>${icon('next')}</button>`).join('')}</div>` : ''}
+  <div class="cways">${[['teamjoin', '팀 코드로 들어가기', '받은 초대 링크나 여섯 자리 코드로 들어갑니다'], ['teammake', l.length ? '새 팀 만들기' : '팀 만들기', '내가 팀장이 되고, 코드로 팀원을 부릅니다']].sort((a) => (a[0] === (role === 'leader' || !role ? 'teammake' : 'teamjoin') ? -1 : 1)).map(([a, b, d], i) => `<button data-act="${a}" class="${i || l.length || Team.waits.length ? '' : 'main'}"><b>${b}</b><small>${d}</small>${icon('next')}</button>`).join('')}</div></div>
+  <div class="ctrio" aria-hidden="true">${['master', 'leader', 'session'].map((k) => `<img src="${rolePic(k)}" alt="">`).join('')}</div></div>`;
+}
+function crewHome(t) {
+  const me = Cloud.me.uid, lead = t.lead, L = t.men.filter((m) => m.lead), need = t.men.filter((m) => !m.roles.length), alone = t.men.length === 1, sw = (k, on, name, sub) => `<button class="csw" role="switch" aria-checked="${on}" data-act="${k}"><span>${name}<small>${sub}</small></span><i></i></button>`;
+  return `<section class="chero"><div><h1>${esc(t.name)}</h1><p class="none">팀장 ${L.map((m) => esc(m.name)).join(', ')}, 모두 ${t.men.length}명</p><div class="ccode"><span>팀 코드</span><b>${codeSay(t.code)}</b></div><div class="row wrap"><button class="btn main" data-act="invite">팀원 부르기</button><button class="btn" data-act="codecopy">코드 복사</button></div></div><img src="${rolePic(t.roles[0])}" alt=""></section>
+  <div class="ccols"><div>${lead && t.asks.length ? `<section class="cask"><h2>들어오고 싶어 하는 사람 ${t.asks.length}명</h2>${t.asks.map((w) => `<div class="row">${faceOf(w.name)}<b class="grow">${esc(w.name)}</b><button class="btn text" data-act="deny" data-id="${w.id}">거절</button><button class="btn main" data-act="allow" data-id="${w.id}">들이기</button></div>`).join('')}</section>` : ''}
+  ${lead && need.length ? `<section class="cask"><div class="row"><h2 class="grow">역할을 정할 사람 ${need.length}명</h2><button class="btn main" data-act="rolenext">차례로 정하기</button></div></section>` : ''}
+  <section class="csec"><div class="row"><h2 class="grow">팀원 ${t.men.length}명</h2>${lead && !alone ? '<button class="btn text s" data-act="leads">팀장 정하기</button>' : ''}</div><ul class="cmen">${t.men.map((m) => { const act = lead, in1 = `${faceOf(m.name)}<span class="grow"><b>${esc(m.name)}${m.id === me ? ' (나)' : ''}</b>${m.lead ? '<em>팀장</em>' : ''}<small${m.roles.length ? '' : ' class="ask1"'}>${rolesSay(m.roles) || (lead ? '역할을 정해 주세요' : '역할 정하기 전')}</small></span>`; return `<li>${act ? `<button data-act="man" data-id="${m.id}">${in1}${icon('next')}</button>` : `<div>${in1}</div>`}</li>`; }).join('')}</ul></section></div>
+  <div><section class="csec"><h2>내 이름과 역할</h2><p><b>${esc(Team.mine(t).name)}</b><br>${rolesSay(t.roles) || '팀장이 역할을 정하면 여기에 나옵니다'}${lead || !t.roles.length ? '' : '. 바꾸려면 팀장에게 말해 주세요'}</p><div class="row wrap"><button class="btn s" data-act="myname">이름 바꾸기</button>${lead ? `<button class="btn s" data-act="roleof" data-id="${me}">내 역할 바꾸기</button>` : ''}</div></section>
+  ${lead ? `<section class="csec"><h2>팀 설정</h2>${sw('gate', t.gate, '팀장이 확인한 뒤 들어오기', t.gate ? '코드를 넣어도 팀장이 들여야 들어옵니다' : '코드를 넣으면 바로 들어옵니다')}<div class="row wrap"><button class="btn s" data-act="teamname">팀 이름 바꾸기</button><button class="btn s" data-act="recode">새 코드로 바꾸기</button></div></section>` : ''}
+  <section class="csec"><h2>${alone ? '팀 지우기' : '팀 나가기'}</h2><p>${alone ? '나 혼자라서, 나가면 팀과 콘티가 지워집니다.' : lead && L.length === 1 ? '나가기 전에 팀장을 넘겨야 합니다.' : '나가도 팀의 콘티는 그대로 남습니다.'}</p><button class="btn s danger" data-act="teamleave">${alone ? '팀 지우기' : '나가기'}</button></section></div></div>`;
+}
+
+/* 팀 창 */
+const BADP = '<p class="bad" role="alert" hidden></p>', endRow = (t, off = false, red = false) => `<div class="row cend"><button class="btn text" type="button" data-act="closedlg">취소</button><button class="btn ${red ? 'danger' : 'main'}"${off ? ' disabled' : ''}>${t}</button></div>`, nameField = (v) => `<label class="f"><span>팀원에게 보일 내 이름</span><input class="in" name="me" maxlength="20" required autocomplete="name" value="${esc(v === '이름 없음' ? '' : v)}" placeholder="예: 한지우"></label>`;
+const roleCards = (on) => `<div class="croles">${ROLES.filter((r) => r.k === 'leader').concat(ROLES.filter((r) => r.k !== 'leader')).map((r) => `<label><input type="checkbox" name="role" value="${r.k}" ${on.includes(r.k) ? 'checked' : ''}><img src="${rolePic(r.k)}" alt=""><b>${r.t}</b><small>${r.d}</small></label>`).join('')}</div>`;
+const sure = (h, p, form, id, go, red = true) => openDialog(h, `<form data-form="${form}" data-id="${id}"><p>${p}</p>${BADP}${endRow(go, false, red)}</form>`);
+function joinBox() { openDialog('팀 코드를 넣어 주세요', `<form data-form="teamcode"><p class="hint">받은 초대 글을 통째로 붙여 넣어도 됩니다.</p><input class="in codein" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="팀 코드 여섯 자리" placeholder="K7M-2QP" value="${esc(Team.form.code || '')}">${BADP}${endRow('다음')}</form>`); $('.codein').focus(); }
+async function findTeam(c) {
+  const no = (t) => { if (!$('.codein', dlg()) || !dlg().open) joinBox(); const b = $('.bad', dlg()); b.textContent = t; b.hidden = false; }; if (c.length !== 6) { no('코드는 여섯 자리입니다.'); return; } Team.form = { code: c }; let t; try { t = await Team.rpc('team_find', { c }); } catch (e) { no(whyOf(e)); return; } if (!t) { no(WHY.no_team); return; }
+  if (t.in) { dlg().close(); if (Cloud.me.team === t.id) toast(`‘${t.name}’에 이미 들어와 있습니다.`); else await Team.go(t.id, `‘${t.name}’을 엽니다.`); return; }
+  openDialog(t.wait ? '팀장이 확인하기를 기다리고 있습니다' : '이 팀이 맞나요?', `<form data-form="teamjoin"><div class="cfound"><b>${esc(t.name)}</b><small>팀장 ${t.leads.map(esc).join(', ')}, 모두 ${t.n}명</small></div>${t.wait ? `<p class="hint">확인되면 이 화면이 팀 화면으로 바뀝니다.</p><div class="row cend"><button class="btn main" type="button" data-act="closedlg">알겠습니다</button></div>` : `${nameField(Team.name)}<p class="hint">역할은 들어간 뒤 팀장이 정합니다.</p>${BADP}${endRow(t.gate ? '들어가고 싶다고 알리기' : '들어가기')}`}</form>`);
+}
+function inviteBox(t = Team.now()) { openDialog('팀원 부르기', `<p>이 글을 카톡에 붙여 넣으세요. 링크를 누르면 코드가 이미 들어가 있습니다.</p><pre class="talk">${esc(inviteText(t))}</pre><p class="hint">${t.gate ? '코드를 넣은 사람은 팀장이 들여야 들어옵니다.' : '코드를 넣으면 바로 들어옵니다.'}</p><div class="row cend"><button class="btn" data-act="codecopy">코드만 복사</button><button class="btn main" data-act="invitecopy">초대 글 복사</button></div>`); }
+function roleBox(id, chain = false) { const t = Team.now(), m = t.men.find((x) => x.id === id), more1 = chain ? t.men.filter((x) => !x.roles.length && x.id !== id).length : 0; if (!m) return; openDialog(id === Cloud.me.uid ? '내 역할을 고르세요' : `${esc(m.name)} 님의 역할`, `<form data-form="teamrole" data-id="${id}" data-chain="${chain ? 1 : ''}"><p class="hint">여러 개 골라도 됩니다. 콘티는 찬양 인도자와 밴드 마스터만 고칩니다.${more1 ? ` 뒤에 ${more1}명 더 있습니다.` : ''}</p>${roleCards(m.roles)}${BADP}${endRow(more1 ? '저장하고 다음' : '저장')}</form>`, true); }
+function manBox(id) { const m = Team.now().men.find((x) => x.id === id); if (!m) return; if (id === Cloud.me.uid) { roleBox(id); return; } openDialog(esc(m.name), `<p class="hint">${[m.lead ? '팀장' : '', rolesSay(m.roles)].filter(Boolean).join(', ') || '역할 정하기 전'}</p><div class="cmenu"><button data-act="roleof" data-id="${id}"><b>역할 ${m.roles.length ? '바꾸기' : '정하기'}</b></button><button data-act="leadone" data-id="${id}"><b>${m.lead ? '팀장에서 빼기' : '함께 팀장 하기'}</b><small>${m.lead ? '팀원으로 남습니다' : '나도 팀장으로 남습니다'}</small></button>${m.lead ? '' : `<button data-act="hand" data-id="${id}"><b>팀장 넘기기</b><small>이 사람이 팀장이 되고, 나는 팀원이 됩니다</small></button>`}<button class="red" data-act="kick" data-id="${id}"><b>팀에서 내보내기</b></button></div>`); }
+function spacesBox() { openDialog('어디에서 볼까요?', `<div class="cmenu">${Team.list.map((t) => `<button data-act="space" data-id="${t.id}" ${t.id === Cloud.me.team ? 'aria-current="true"' : ''}><b>${esc(t.name)}</b><small>${t.personal ? '나만 봅니다' : `${[t.lead ? '팀장' : '', rolesSay(t.roles)].filter(Boolean).join(', ') || '역할 정하기 전'}, 모두 ${t.men.length}명`}</small></button>`).join('')}</div><div class="row wrap"><button class="btn s" data-act="teammake">새 팀 만들기</button><button class="btn s" data-act="teamjoin">팀 코드로 들어가기</button></div>`); }
+async function saveName(v) { const n = v.trim(); if (!n || n === Team.name) return; const r = await Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { name: n.slice(0, 20) } }); if (!r.ok) throw Object.assign(new Error('name'), { status: r.status }); Team.name = n; }
+const pickTeam = (to, ids) => { box.set(CARRY_KEY, { to, ids }, sessionStorage); return Team.go(to); };
+async function bringBox() { // 내 공간에서 만들던 콘티를 이 팀으로 복사해 온다
+  openDialog('내 공간에서 가져오기', '<p class="hint">콘티 목록을 받고 있습니다.</p>'); let l; try { l = await Cloud.rows(`contis?select=id,date,service,title,body&deleted_at=is.null&team_id=eq.${Team.home}&order=date.desc.nullslast&limit=60`); } catch (e) { dlg().close(); toast(whyOf(e)); return; } l = l.filter((r) => r.body.songs?.length); if (!dlg().open) return;
+  openDialog('내 공간에서 가져오기', l.length ? `<form data-form="bring"><p class="hint">고른 콘티를 이 팀에 복사합니다. 내 공간의 것은 그대로 남습니다. 공개하기 전까지는 인도자와 밴드 마스터만 봅니다.</p><div class="cpick">${l.map((r, i) => `<label><input type="checkbox" name="conti" value="${r.id}" ${i ? '' : 'checked'}><span><b>${esc(shelfDay(r.date))} ${esc(shelfName(r.body))}</b><small>${esc(setSongs(r.body).map((s) => s.title).join(', '))}</small></span></label>`).join('')}</div>${BADP}${endRow('가져오기')}</form>` : '<p>내 공간에 만든 콘티가 없습니다.</p>');
+}
+async function bringContis(ids) {
+  if (!ids.length) return; toast('콘티와 악보를 가져오고 있습니다.'); const from = Team.home, pic = async (id) => { if (await Store.get('assets', id)) return; const r = await Cloud.call(`storage/v1/object/authenticated/sheets/${from}/${id}`); if (!r.ok) throw new Error(`악보 ${r.status}`); const url = await urlOf(await r.blob()), im = await loadImage(url); await Store.put('assets', { id, url, w: im.naturalWidth, h: im.naturalHeight }); };
+  try { const l = await Cloud.rows(`contis?select=body&team_id=eq.${from}&id=in.(${ids.join(',')})`); let n = 0; for (const r of l) { const c = fixConti(r.body); for (const a of assetIds(c)) await pic(a); Object.assign(c, { id: uid(), begun: true, made: Date.now(), updated: Date.now() + n }); n += 1; await Store.put('contis', c); S.contis.push(c); }
+    goStage('home'); await Cloud.sync(); toast(`콘티 ${n}개를 이 팀에 복사했습니다. 아직 공개하지 않았습니다.`); } catch (e) { console.error(e); drawRail(); toast('가져오지 못한 것이 있습니다. 인터넷 연결을 확인하고 다시 해 주세요.'); }
+}
+
+/* 콘티가 어떻게 바뀌었나: 확인한 때의 모습(digest)과 지금을 견준다 */
+const hash = (t) => { let h = 5381; for (let i = 0; i < t.length; i += 1) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }, r3 = (v) => Math.round((v || 0) * 1000), formOf = (s) => s.form.map((f) => `${f.kind === 'UP' ? `전조 ${signed(f.semis)}` : formLabel(f)}${f.times > 1 ? `×${f.times}` : ''}${f.bars ? ` ${f.bars}마디` : ''}`);
+function digest(c) { return setSongs(c).map((s) => { const m = (k) => s.sheets.flatMap((x, i) => x.marks.filter((q) => q.type === k).map((q) => ({ i: q.id, t: q.text || '', p: hash(`${i} ${r3(q.x)} ${r3(q.y)} ${q.text || ''}`) }))); return { id: s.id, t: nameOf(s), k: s.teamKey ?? s.key, b: s.bpm, m: s.meter, f: formOf(s), fm: hash(JSON.stringify(s.form.map((f) => [f.memo, f.hot]))), n: s.note, s: hash(JSON.stringify([s.chart, s.sheets.map((x) => [x.asset, x.crop])])), c: hash(JSON.stringify([m('chord').map((q) => q.p), m('white').map((q) => q.p), m('memo').map((q) => q.p)])), q: m('cue').slice(0, 40), g: m('form').slice(0, 40) }; }); }
+const lessOf = (a, b) => { const l = [...b]; return a.filter((x) => { const i = l.indexOf(x); if (i < 0) return true; l.splice(i, 1); return false; }); }, same = (a, b) => flat(a) === flat(b); // 서버를 거치면 안의 차례가 바뀐다
+function diffs(was, now) {
+  const tags = new Map(), left = was.filter((a) => !now.some((b) => b.id === a.id)), stay = was.filter((a) => now.some((b) => b.id === a.id)), kept = now.filter((b) => was.some((a) => a.id === b.id));
+  now.forEach((b) => { const a = was.find((x) => x.id === b.id), l = []; if (!a) { tags.set(b.id, ['새 곡']); return; } if (a.t !== b.t) l.push('곡 이름'); if (a.k !== b.k) l.push(`키 ${a.k || '미정'} → ${b.k || '미정'}`); if (a.b !== b.b) l.push(`템포 ${a.b || '?'} → ${b.b || '?'}`); if (a.m !== b.m) l.push(`박자 ${b.m}`); if (stay.indexOf(a) !== kept.indexOf(b)) l.push(`순서 ${was.indexOf(a) + 1} → ${now.indexOf(b) + 1}`);
+    if (!same(a.f, b.f)) l.push(`송폼 ${lessOf(b.f, a.f).map((f) => `${f} 더함`).concat(lessOf(a.f, b.f).map((f) => `${f} 뺌`)).slice(0, 3).join(', ') || '순서 바뀜'}`); else if (a.fm !== b.fm) l.push('송폼 메모'); if (a.s !== b.s) l.push('악보 바뀜'); else if (a.c !== b.c) l.push('코드나 메모 고침'); if (a.n !== b.n) l.push('전할 말');
+    for (const [k, w, f] of [['q', '큐', cueSay], ['g', '구간 이름', (t) => t]]) { const add = b[k].filter((x) => !a[k].some((y) => y.i === x.i && y.t === x.t)); if (add.length) l.push(`${w} ${add.slice(0, 3).map((x) => f(x.t)).join(', ')}`); else if (a[k].length > b[k].length) l.push(`${w} 지움`); else if (!same(a[k], b[k])) l.push(`${w} 옮김`); } if (l.length) tags.set(b.id, l); });
+  return { tags, left, n: tags.size + left.length };
+}
+const seenOf = (c, u = Cloud.me.uid) => Team.seen.find((x) => x.id === c.id && x.user_id === u), teamBody = (c) => S.contis.find((x) => x.id === c.id) || c, newsOf = (c) => { const k = seenOf(c); return k ? diffs(k.songs, digest(teamBody(c))) : { tags: new Map(), left: [], n: 0 }; }, okNow = (c, u) => { const k = seenOf(c, u); return !!k && flat(k.songs) === flat(digest(teamBody(c))); };
+
+/* 공개 */
+function openLine(c) { // 이번 주 카드 아래 한 줄
+  if (!Team.on || !c.songs.length) return ''; if (Team.solo()) return Team.crews().some(isEditor) ? `<div class="copen"><span>나만 보는 콘티입니다</span><button class="btn s" data-act="carry" data-id="${c.id}">팀으로 보내기</button></div>` : ''; if (!Team.known) return ''; const on = Team.opens.has(c.id), R = Team.readers(), n = R.filter((m) => okNow(c, m.id)).length;
+  return on ? `<div class="copen on"><span>${icon('check')}팀에 공개했습니다.${R.length ? ` ${R.length}명 가운데 ${n}명 확인` : ''}</span><button class="btn s" data-act="openstat" data-id="${c.id}">확인 현황</button></div>` : `<div class="copen"><span>아직 인도자와 밴드 마스터만 봅니다</span>${Team.mayOpen() ? `<button class="btn s go1" data-act="openask" data-id="${c.id}">팀에 공개</button>` : '<small>공개는 인도자가 합니다</small>'}</div>`;
+}
+function openSec(c) { if (!Team.on || Team.solo() || !c.songs.length) return ''; const on = Team.opens.has(c.id); return `<section class="sec"><h3>${on ? '팀에 공개했습니다' : '팀에 공개'}</h3><p class="hint">${on ? '고치면 팀원 화면도 바로 바뀝니다.' : '팀원이 자기 기기에서 악보를 보고 연습합니다. PDF를 보내지 않아도 됩니다.'}</p>${on ? `<button class="btn fill" data-act="openstat" data-id="${c.id}">확인 현황 보기</button>` : Team.mayOpen() ? `<button class="btn main fill" data-act="openask" data-id="${c.id}">팀에 공개하기</button>` : '<p class="hint">공개는 찬양 인도자가 합니다.</p>'}</section>`; }
+const openText = (c) => `[워십 노트] ${Team.now().name}\n${shortDay(c.date)} ${shelfName(c)} 콘티를 올렸습니다.\n\n${setSongs(c).map((s, i) => `${i + 1}. ${s.key ? `${s.key} ` : ''}${nameOf(s)}`).join('\n')}\n\n악보와 연습은 여기서\n${WEB ? new URL('./', location.href).href : HOME}`;
+function openAsk(c) { const ins = setSongs(c), lack = ins.filter((s) => !hasSheet(s)).length, n = Team.now().men.filter((m) => !isEditor(m)).length; openDialog(`${esc(shelfDay(c.date))} 콘티를 공개할까요?`, `<form data-form="openconti" data-id="${c.id}"><p>${n ? `팀원 ${n}명이 바로 볼 수 있습니다.` : '아직 볼 팀원이 없습니다. 팀원이 들어오면 바로 보입니다.'} 공개한 뒤에 고치는 것도 팀원 화면에 바로 나타납니다.</p>${!ins.length ? '<p class="msg warn">부를 곡이 아직 없습니다.</p>' : lack ? `<p class="msg">악보가 없는 곡이 ${lack}개 있습니다. 지금 공개하고 나중에 넣어도 됩니다.</p>` : ''}${BADP}${endRow('공개하기')}</form>`); }
+function openStat(c, fresh = false) { const R = Team.readers(), n = R.filter((m) => okNow(c, m.id)).length, when = (k) => { const d = new Date(k.seen_at); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2, '0')}분`; };
+  openDialog(fresh ? '공개했습니다' : `${esc(shelfDay(c.date))} 콘티`, `${fresh ? '<p>단톡방에 이 글을 붙여 넣어 알려 주세요.</p>' : `<p class="hint">${R.length ? `팀원 ${R.length}명 가운데 ${n}명이 지금 모습을 확인했습니다.` : '아직 볼 팀원이 없습니다.'}</p><ul class="cmen seenl">${R.map((m) => { const k = seenOf(c, m.id), ok = okNow(c, m.id); return `<li><div>${faceOf(m.name)}<span class="grow"><b>${esc(m.name)}</b><small>${rolesSay(m.roles) || '역할 정하기 전'}</small></span><span class="${ok ? 'good' : ''}">${ok ? `${when(k)} 확인` : k ? '바뀌기 전에 확인' : '확인 전'}</span></div></li>`; }).join('')}</ul>`}<pre class="talk">${esc(openText(c))}</pre><div class="row cend">${Team.mayOpen() && !fresh ? `<button class="btn text red" data-act="openoff" data-id="${c.id}">공개 거두기</button><span class="grow"></span>` : ''}<button class="btn main" data-act="opencopy" data-id="${c.id}">단톡방 글 복사</button></div>`); }
+
+/* 팀원이 보는 첫 화면: 공개한 콘티 */
+function readerCard(c) {
+  const ins = setSongs(c), nums = songNumbers(c), d = daysTo(c.date), k = seenOf(c), news = newsOf(c), ok = okNow(c), some = ins.some(hasSheet);
+  return `<article class="week read1"><button class="cov" data-act="lookat" data-id="${c.id}" tabindex="-1" aria-hidden="true"><canvas></canvas></button><div class="wk"><p class="when">${d ? `${d}일 남았어요` : '오늘이에요'}</p><h2>${esc(dayFull(c.date))} <span>${esc(shelfName(c))}</span></h2><p class="cnews ${ok ? 'good' : news.n ? 'new' : ''}">${ok ? `${icon('check')}확인했습니다. 바뀌면 여기에 표시됩니다` : !k ? `이번에 부를 곡은 ${ins.length}곡입니다` : `지난번에 확인한 뒤로 ${news.n || 1}곡이 바뀌었습니다`}</p>
+  <ol class="csongs">${ins.map((s) => `<li><button data-act="lookat" data-id="${c.id}" data-song="${s.id}">${tile(s.key)}<span><b>${esc(nums.get(s.id) || '')}${esc(s.title || '제목 없는 곡')}</b><small>${esc([s.bpm && `템포 ${s.bpm}`, s.meter, s.note].filter(Boolean).join(', '))}</small></span>${news.tags.has(s.id) ? `<em>${esc(news.tags.get(s.id).join(', '))}</em>` : ''}${icon('next')}</button></li>`).join('')}</ol>${news.left.length ? `<p class="hint">빠진 곡: ${news.left.map((x) => esc(x.t)).join(', ')}</p>` : ''}
+  <div class="go"><button class="btn main" data-act="${!d && some ? 'live' : 'lookat'}" data-id="${c.id}">${!d && some ? `${icon('book')}예배 모드` : '악보 보기'}</button>${!d || !some ? '' : `<button class="btn" data-act="live" data-id="${c.id}">${icon('book')}예배 모드</button>`}${!d && some ? `<button class="btn" data-act="lookat" data-id="${c.id}">악보 보기</button>` : ''}${ok ? '' : `<button class="btn" data-act="seenok" data-id="${c.id}">확인했어요</button>`}</div></div></article>`;
+}
+function readerHome() {
+  const el = $('#home'), t = Team.now(), today = isoDay(new Date()), all = shelfAll().filter((c) => c.songs.length && c.id !== S.conti.id), coming = all.filter((c) => c.date >= today), past = all.filter((c) => !(c.date >= today)).reverse();
+  el.innerHTML = `<div class="hm">${coming.length ? `<div class="hmtop"><h1>${coming.some((c) => daysTo(c.date) < 7) ? '이번 주 콘티' : '다가오는 콘티'}</h1></div><div class="weeks">${coming.map(readerCard).join('')}</div>` : `<section class="cempty"><img src="${rolePic('leader')}" alt=""><h1>${t.men.some(isEditor) ? '인도자가 콘티를 준비하고 있어요' : '콘티를 만들 사람을 정해 주세요'}</h1><p>${t.men.some(isEditor) ? '공개하면 여기에 바로 나옵니다.' : t.lead ? '팀원 화면에서 찬양 인도자나 밴드 마스터를 정하면 시작할 수 있습니다.' : '팀장이 찬양 인도자나 밴드 마스터를 정하면 시작할 수 있습니다.'}</p>${t.lead && !t.men.some(isEditor) ? '<button class="btn main" data-act="crew">팀원 보기</button>' : ''}</section>`}${past.length ? `<div class="hmbar"><h2>지난 콘티</h2></div><div class="shelf-grid">${past.map((c) => `<div class="book"><button data-act="lookat" data-id="${c.id}"><canvas></canvas><b>${esc(shelfDay(c.date))}</b><small>${esc(shelfName(c))}</small><small>${esc(setSongs(c).map((s) => s.title).join(', '))}</small></button></div>`).join('')}</div>` : ''}</div>`;
+  coming.forEach((c, i) => shelfCover($$('.weeks canvas', el)[i], c)); past.forEach((c, i) => shelfCover($$('.shelf-grid canvas', el)[i], c));
+}
+
+/* 팀원이 보는 악보: 본 앱의 곡 화면을 고치는 것만 빼고 그대로 쓴다. S.conti는 내 키와 카포를 입힌 사본이라 저장하지 않는다 */
+const mineAll = () => box.get(MINE_KEY) || {}, mineOf = (id) => mineAll()[S.look.id]?.[id] || {}, teamKey = (s) => s.teamKey ?? s.key, heardKey = (s) => (S.look ? mineOf(s.id).key || teamKey(s) : s.key);
+function wear(c) { const out = fixConti(JSON.parse(JSON.stringify(c))); out.songs = out.songs.filter((s) => !s.out); out.songs.forEach((s) => { s.teamKey = s.key; dress(s); }); return out; }
+function dress(s) { const was = s.key, m = mineOf(s.id), k = m.key || s.teamKey; s.key = k && m.capo ? shiftKey(k, -m.capo) : k; pinKey(s, was); }
+async function lookAt(id, songId) { const c = S.contis.find((x) => x.id === id); if (!c) { toast('지금은 볼 수 없는 콘티입니다.'); goStage('home'); return; } S.look = { id }; if (innerWidth > 840) S.open.add('video'); await openConti(wear(c), 'work'); const s = songById(songId) || S.conti.songs.find((x) => newsOf(c).tags.has(x.id)) || S.conti.songs[0]; select(s ? s.id : 'cover'); }
+function setMine(s, v) { const all = mineAll(), c = (all[S.look.id] ??= {}), m = { ...c[s.id], ...v }; if (m.key === s.teamKey) delete m.key; if (!m.capo) delete m.capo; c[s.id] = m; const ids = Object.keys(all); if (ids.length > 30) delete all[ids[0]]; box.set(MINE_KEY, all); dress(s); refreshPages(); drawTabs(); drawStage(); drawPanel(); ours(s); }
+const capoPicks = (k) => [1, 2, 3, 4, 5, 6, 7].map((n) => [n, shiftKey(k, -n)]).filter(([, h]) => ['C', 'D', 'E', 'G', 'A', 'Am', 'Em', 'Dm'].includes(h)).slice(0, 4);
+function lookNote(s) { if (!s) return ''; const m = mineOf(s.id), t = [m.key && `나만 ${m.key}키로 보고 있습니다`, m.capo && `카포 ${m.capo}칸, ${s.key} 코드로 잡기`].filter(Boolean).join('. '); return t ? `<span class="mynote">${esc(t)}<button data-act="myreset">팀 악보로</button></span>` : ''; }
+function lookPanel(s) {
+  const el = $('#panel'), c = S.conti, news = newsOf(c); if (!s) { $('#phead').innerHTML = '<b class="ctitle">이번 순서</b>'; $('#side').innerHTML = `<section class="sec"><ol class="csongs">${c.songs.map((x) => `<li><button data-act="pick" data-id="${x.id}">${tile(teamKey(x))}<span><b>${esc(nameOf(x))}</b></span>${icon('next')}</button></li>`).join('')}</ol></section>`; return; }
+  const m = mineOf(s.id), my = heardKey(s), tags = news.tags.get(s.id), step = (n, t, name) => `<button data-act="mykey" data-n="${n}" aria-label="${name}" title="${name}" ${my ? '' : 'disabled'}>${t}</button>`;
+  $('#phead').innerHTML = `${tile(teamKey(s), 'lg')}<b class="ctitle">${esc(nameOf(s))}</b>`;
+  $('#side').innerHTML = `${tags ? `<section class="sec cnew"><h3>지난번과 달라진 것</h3><p>${esc(tags.join(', '))}</p></section>` : ''}${s.note ? `<section class="sec"><h3>전할 말</h3><p class="cnote">${esc(s.note)}</p></section>` : ''}
+  <section class="sec"><div class="clines"><span>우리 팀 키<b>${esc(teamKey(s) || '미정')}</b>${s.origKey ? `<small>원곡 ${esc(s.origKey)}</small>` : ''}</span><span>템포<b>${esc(s.bpm || '미정')}</b>${s.origBpm ? `<small>원곡 ${esc(s.origBpm)}</small>` : ''}</span><span>박자<b>${esc(s.meter)}</b></span></div>${s.form.length ? `<div class="chips">${s.form.map((f, i) => `<span class="chip" style="${chipLook(f.kind)}">${esc(f.kind === 'UP' ? `${upName(f)} ${s.key ? shiftKey(s.key, formSteps(s.form)[i]) : signed(f.semis)}` : formLabel(f))}${f.times > 1 ? ` ×${f.times}` : ''}${f.memo ? `<small>${esc(f.memo)}</small>` : ''}</span>`).join('')}</div>` : ''}${!ytId(s.link) ? '<p class="hint">참고 영상은 아직 없습니다.</p>' : ''}</section>
+  ${$('.vid').hidden ? '' : `<section class="sec" id="sec-video"><div id="listen">${listenBox(s)}</div></section>`}
+  <section class="sec" id="sec-key"><div class="singkey"><span>나만 볼 키<small class="kdiff">${m.key ? `팀 키 ${esc(teamKey(s))}는 그대로입니다` : '팀 키와 같습니다'}</small></span><div class="kstep">${step(-1, '−', '반음 내리기')}<b aria-live="polite">${esc(my || '미정')}</b>${step(1, '+', '반음 올리기')}</div></div><div id="hear">${hearBox(s)}</div>
+  ${my && majorOf(my) ? `<div class="singkey"><span>기타 카포<small class="kdiff">${m.capo ? `${esc(s.key)} 코드로 잡으면 ${esc(my)}키로 들립니다` : '손으로 잡는 코드로 악보를 바꿉니다'}</small></span><div class="kstep"><button data-act="capo" data-n="${(m.capo || 0) - 1}" aria-label="카포 내리기" ${m.capo ? '' : 'disabled'}>−</button><b aria-live="polite" class="${m.capo ? '' : 'yet'}">${m.capo ? `${m.capo}칸` : '없음'}</b><button data-act="capo" data-n="${(m.capo || 0) + 1}" aria-label="카포 올리기" ${m.capo >= 9 ? 'disabled' : ''}>+</button></div></div><div class="pick">${capoPicks(my).map(([n, h]) => `<button class="btn s ${m.capo === n ? 'on' : ''}" data-act="capo" data-n="${n}">${n}칸이면 ${h} 코드</button>`).join('')}</div>` : ''}</section>`;
+  tickListen();
+}
+
+const byId = (id) => S.contis.find((c) => c.id === id) || (S.conti.id === id ? S.conti : null);
+Object.assign(A, {
+  crew: async () => { if (!S.look) await save(); if (dlg().open) dlg().close(); goStage('crew'); Team.load(); }, spaces: spacesBox, space: async (el) => { if (el.dataset.id === Cloud.me.team) { dlg().close(); return; } el.disabled = true; await Team.go(el.dataset.id); },
+  teammake: () => { openDialog('팀을 만듭니다', `<form data-form="teammake"><p class="hint">만든 사람이 팀장이 됩니다. 나중에 넘기거나 함께 맡을 수 있습니다.</p><label class="f"><span>팀 이름</span><input class="in" name="title" maxlength="30" required autocomplete="off" placeholder="예: 주일 1부 찬양팀"></label>${nameField(Team.name)}<p class="f1">내 역할 <small>여러 개 골라도 됩니다</small></p>${roleCards(['leader'])}${BADP}${endRow('만들기')}</form>`, true); $('[name=title]', dlg()).focus(); },
+  teamjoin: () => { Team.form = {}; joinBox(); }, unwait: (el) => teamDo('team_unwait', { t: el.dataset.id }), invite: () => inviteBox(), codecopy: async () => { await copyText(codeSay(Team.now().code)); toast('팀 코드를 복사했습니다.'); }, invitecopy: async () => { await copyText(inviteText(Team.now())); toast('초대 글을 복사했습니다. 카톡에 붙여 넣으세요.'); },
+  allow: async (el) => { el.disabled = true; const t = Team.now(), w = t.asks.find((x) => x.id === el.dataset.id); if (await teamDo('team_answer', { t: t.id, u: w.id, ok: true }, `${w.name} 님이 들어왔습니다. 역할을 정해 주세요.`)) roleBox(w.id); }, deny: (el) => { const t = Team.now(), w = t.asks.find((x) => x.id === el.dataset.id); teamDo('team_answer', { t: t.id, u: w.id, ok: false }, `${w.name} 님을 들이지 않았습니다.`); },
+  man: (el) => manBox(el.dataset.id), roleof: (el) => roleBox(el.dataset.id), rolenext: () => roleBox(Team.now().men.find((m) => !m.roles.length).id, true), gate: (el) => { const t = Team.now(); el.setAttribute('aria-checked', !t.gate); teamDo('team_set', { t: t.id, g: !t.gate }, t.gate ? '이제 코드를 넣으면 바로 들어옵니다.' : '이제 팀장이 확인해야 들어옵니다.'); },
+  leads: () => { const t = Team.now(); openDialog('팀장을 정합니다', `<form data-form="teamleads"><p class="hint">여러 명이 함께 맡을 수 있습니다. 팀장은 팀원을 들이고, 내보내고, 역할을 정합니다.</p><div class="cpick">${t.men.map((m) => `<label><input type="checkbox" name="lead" value="${m.id}" ${m.lead ? 'checked' : ''}><span><b>${esc(m.name)}${m.id === Cloud.me.uid ? ' (나)' : ''}</b><small>${rolesSay(m.roles) || '역할 정하기 전'}</small></span></label>`).join('')}</div>${BADP}${endRow('저장')}</form>`); },
+  leadone: async (el) => { const t = Team.now(), m = t.men.find((x) => x.id === el.dataset.id); dlg().close(); await teamDo('team_lead', { t: t.id, us: t.men.filter((x) => (x === m ? !x.lead : x.lead)).map((x) => x.id) }, m.lead ? `${m.name} 님을 팀장에서 뺐습니다.` : `${m.name} 님도 팀장이 됐습니다.`); },
+  hand: (el) => { const m = Team.now().men.find((x) => x.id === el.dataset.id); sure(`${esc(m.name)} 님에게 팀장을 넘길까요?`, '넘기면 나는 팀원이 됩니다. 다시 팀장이 되려면 새 팀장이 정해 줘야 합니다.', 'teamhand', m.id, '팀장 넘기기', false); }, kick: (el) => { const m = Team.now().men.find((x) => x.id === el.dataset.id); sure(`${esc(m.name)} 님을 내보낼까요?`, '이 팀의 콘티를 더 볼 수 없습니다. 코드를 아는 사람은 다시 들어올 수 있으니, 막으려면 새 코드로 바꿔 주세요.', 'teamkick', m.id, '내보내기'); },
+  recode: () => sure('새 코드로 바꿀까요?', '지금 코드와 전에 보낸 링크로는 더 들어올 수 없습니다. 이미 들어온 팀원은 그대로입니다.', 'teamrecode', '', '새 코드로 바꾸기', false), teamname: () => { openDialog('팀 이름을 바꿉니다', `<form data-form="teamname"><label class="f"><span>팀 이름</span><input class="in" name="title" maxlength="30" required autocomplete="off" value="${esc(Team.now().name)}"></label>${BADP}${endRow('저장')}</form>`); $('[name=title]', dlg()).select(); }, myname: () => { openDialog('내 이름을 바꿉니다', `<form data-form="myname">${nameField(Team.name)}<p class="hint">내가 속한 모든 팀에서 이 이름으로 보입니다.</p>${BADP}${endRow('저장')}</form>`); $('[name=me]', dlg()).select(); },
+  teamleave: () => { const t = Team.now(), L = t.men.filter((m) => m.lead), rest = t.men.filter((m) => m.id !== Cloud.me.uid); if (!rest.length) sure(`‘${esc(t.name)}’을 지울까요?`, '이 팀의 콘티와 악보도 함께 지워지고, 되돌릴 수 없습니다.', 'teamleave', '', '팀 지우기'); else if (t.lead && L.length === 1) openDialog('누구에게 팀장을 넘길까요?', `<form data-form="teamleave"><p class="hint">팀장이 나 혼자라서, 넘긴 뒤에 나갈 수 있습니다.</p><div class="cpick">${rest.map((m, i) => `<label><input type="radio" name="to" value="${m.id}" ${i ? '' : 'checked'}><span><b>${esc(m.name)}</b><small>${rolesSay(m.roles) || '역할 정하기 전'}</small></span></label>`).join('')}</div>${BADP}${endRow('넘기고 나가기', false, true)}</form>`); else sure(`‘${esc(t.name)}’에서 나갈까요?`, '다시 들어오려면 팀 코드가 있어야 합니다. 팀의 콘티는 그대로 남습니다.', 'teamleave', '', '나가기'); },
+  bring: bringBox, carry: (el) => { const l = Team.crews().filter(isEditor); if (l.length === 1) pickTeam(l[0].id, [el.dataset.id]); else openDialog('어느 팀으로 보낼까요?', `<div class="cmenu">${l.map((t) => `<button data-act="carryto" data-id="${t.id}" data-c="${el.dataset.id}"><b>${esc(t.name)}</b><small>모두 ${t.men.length}명</small></button>`).join('')}</div>`); }, carryto: (el) => pickTeam(el.dataset.id, [el.dataset.c]),
+  openask: async (el) => { await save(); openAsk(byId(el.dataset.id)); }, openstat: async (el) => { await save(); await Promise.race([Team.look(), nap(3000)]); openStat(byId(el.dataset.id)); }, opencopy: async (el) => { await copyText(openText(byId(el.dataset.id))); toast('복사했습니다. 단톡방에 붙여 넣으세요.'); }, openoff: (el) => sure('공개를 거둘까요?', '팀원 화면에서 이 콘티가 사라집니다. 콘티는 지워지지 않고, 다시 공개할 수 있습니다.', 'openoff', el.dataset.id, '공개 거두기'),
+  lookat: (el) => lookAt(el.dataset.id, el.dataset.song), seenok: async (el) => { const c = byId(el.dataset.id), songs = digest(teamBody(c)); el.disabled = true; try { await Team.rpc('conti_ok', { t: Cloud.me.team, c: c.id, s: songs }); } catch (e) { el.disabled = false; toast(whyOf(e)); return; } Team.seen = [...Team.seen.filter((x) => x.id !== c.id || x.user_id !== Cloud.me.uid), { id: c.id, user_id: Cloud.me.uid, songs, seen_at: new Date().toISOString() }]; Team.paint(); toast('확인했다고 인도자에게 알렸습니다.'); },
+  mykey: (el) => { const s = song(); setMine(s, { key: shiftKey(heardKey(s), +el.dataset.n) }); }, capo: (el) => { const s = song(), n = +el.dataset.n; setMine(s, { capo: n === mineOf(s.id).capo && el.matches('.btn') ? 0 : n }); }, myreset: () => setMine(song(), { key: undefined, capo: 0 }),
+});
+const TeamForms = { // 창에서 누른 마지막 단추. 안 되면 창 안에 까닭을 적는다
+  async teammake(f) { await saveName(f.me.value); const id = await Team.rpc('team_make', { title: f.title.value.trim(), my_roles: $$('[name=role]:checked', f).map((i) => i.value) }); box.set('conti-made', id, sessionStorage); await Team.load(); await Team.go(id); },
+  teamcode: (f) => findTeam(readCode(f.code.value)), async teamjoin(f) { await saveName(f.me.value); const r = await Team.rpc('team_join', { c: Team.form.code }); if (r.in) { await Team.load(); await Team.go(r.id, '팀에 들어왔습니다.'); return; } dlg().close(); await Team.load(); if (S.at !== 'crew') goStage('crew'); else drawCrew(); toast('팀장에게 알렸습니다. 확인되면 이 화면이 바뀝니다.'); },
+  async teamrole(f) { const id = f.dataset.id, chain = f.dataset.chain; await Team.rpc('team_role', { t: Cloud.me.team, u: id, r: $$('[name=role]:checked', f).map((i) => i.value) }); dlg().close(); await Team.load(); const next = chain && Team.now().men.find((m) => !m.roles.length && m.id !== id); if (next) roleBox(next.id, true); else toast('역할을 저장했습니다.'); },
+  async teamleads(f) { await Team.rpc('team_lead', { t: Cloud.me.team, us: $$('[name=lead]:checked', f).map((i) => i.value) }); dlg().close(); await Team.load(); toast('팀장을 정했습니다.'); }, async teamhand(f) { const t = Team.now(); await Team.rpc('team_lead', { t: t.id, us: [f.dataset.id, ...t.men.filter((m) => m.lead && m.id !== Cloud.me.uid).map((m) => m.id)] }); dlg().close(); await Team.load(); toast('팀장을 넘겼습니다.'); },
+  async teamkick(f) { await Team.rpc('team_kick', { t: Cloud.me.team, u: f.dataset.id }); dlg().close(); await Team.load(); toast('내보냈습니다.'); }, async teamrecode() { await Team.rpc('team_code', { t: Cloud.me.team }); dlg().close(); await Team.load(); toast('팀 코드를 바꿨습니다.'); }, async teamname(f) { await Team.rpc('team_set', { t: Cloud.me.team, title: f.title.value }); dlg().close(); await Team.load(); drawHeader(); }, async myname(f) { await saveName(f.me.value); dlg().close(); await Team.load(); },
+  async teamleave(f) { const t = Team.now(), to = f.to?.value; if (to) await Team.rpc('team_lead', { t: t.id, us: [Cloud.me.uid, to] }); if (t.men.length === 1) await dropSheets(t.id); await Team.rpc('team_leave', { t: t.id }); await Team.load(); },
+  async bring(f) { const ids = $$('[name=conti]:checked', f).map((i) => i.value); dlg().close(); await bringContis(ids); },
+  async openconti(f) { const c = byId(f.dataset.id); await Cloud.sync(); if (Cloud.dirty(byId(c.id))) throw Object.assign(new Error('not sent'), { why: 'unsent' }); await Team.rpc('conti_open', { t: Cloud.me.team, c: c.id, yes: true }); await Team.look(); openStat(byId(c.id), true); Team.paint(); }, async openoff(f) { await Team.rpc('conti_open', { t: Cloud.me.team, c: f.dataset.id, yes: false }); dlg().close(); await Team.look(); toast('공개를 거두었습니다.'); },
+};
+WHY.unsent = '콘티를 아직 서버에 올리지 못했습니다. 잠시 뒤에 다시 눌러 주세요.';
+async function dropSheets(t) { // 팀을 지울 때 악보 그림도 지운다
+  for (let i = 0; i < 20; i += 1) { const r = await Cloud.call('storage/v1/object/list/sheets', { method: 'POST', json: { prefix: `${t}/`, limit: 500 } }), l = r.ok ? await r.json() : []; if (!l.length) return; const d = await Cloud.call('storage/v1/object/sheets', { method: 'DELETE', json: { prefixes: l.map((x) => `${t}/${x.name}`) } }); if (!d.ok || !(await d.json()).length) return; }
+}
+document.addEventListener('submit', async (e) => { const f = e.target, go = TeamForms[f.dataset.form]; if (!go) return; e.preventDefault(); const b = $('.btn.main,.btn.danger', f); if (b) b.disabled = true; try { await go(f); } catch (x) { console.warn(x); const p = $('.bad', f); if (p?.isConnected) { p.textContent = whyOf(x); p.hidden = false; } else toast(whyOf(x)); } if (b) b.disabled = false; });
+
 (async function boot() {
   Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (location.hash === '#start') document.fonts.ready.then(() => openGuide());
   if (Cloud.can && Cloud.came()) { doorOpen('login'); doorLogin('wait'); const why = await Cloud.back(); if (!why) return; doorLogin('back'); $('#door .door-err').textContent = why; }
   if (!Cloud.me) { if (!doorOn()) doorOpen('home'); if (!Cloud.can) oldFile(); return; } // 로그인해야 쓴다. 첫 화면에서 멈춘다
+  if (box.get(INVITE_KEY) && !doorSeen()) try { localStorage.setItem(DOOR_KEY, 'session'); } catch { /* 저장을 막은 화면 */ } // 초대받아 온 사람에게는 역할을 묻지 않는다. 팀장이 정한다
   if (!doorSeen() && !doorOn() && location.hash !== '#start') doorOpen('role');
   await Store.open(); await Live.load(); if (Live.resume()) await Live.ended; try { S.contis = (await Store.all('contis')).map(fixConti); for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); await Lib.load(); [...S.contis].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach((c) => Lib.learn(c)); } catch (e) { console.error(e); }
   await Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px "Pretendard Variable"`, '가A')).concat(document.fonts.load('500 16px "Conti Serif"', '가A'), loadSea()));
   const now = upcoming();
-  land(); if (now) await openConti(now, S.at); else refreshAll(); Store.sweep(S.contis); await dirWake(); const synced = Cloud.start(); if (!doorOn()) extBack(); if (!coverOn() && S.at === 'board') firstBox(); await synced; firstTalk();
+  land(); if (now && !Team.reader) await openConti(now, S.at); else refreshAll(); Store.sweep(S.contis); await dirWake(); const synced = Cloud.start(); if (!doorOn()) extBack(); if (!coverOn() && S.at === 'board') firstBox(); await synced; firstTalk();
 }());
 
 })();</script>
