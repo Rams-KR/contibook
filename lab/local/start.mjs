@@ -2,24 +2,36 @@
    본 사이트 파일은 고치지 않는다. 실제 서버 주소가 화면에 하나라도 남으면 열지 않는다.
      node lab/local/start.mjs        켜기 (http://127.0.0.1:8790)
      node lab/local/start.mjs open   켜고 브라우저로 열기 (연습용 켜기.cmd)
-     node lab/local/start.mjs stop   끄기 (넣어 둔 콘티와 계정은 남는다) */
+     node lab/local/start.mjs stop   끄기 (넣어 둔 콘티와 계정은 남는다)
+   도커는 쓸 때만 돈다: 켤 때 Docker Desktop도 켜고, 창을 닫거나 끄면 연습용 서버와 Docker Desktop을 함께 끈다. 다른 도커 프로그램이 돌고 있으면 Docker Desktop은 그대로 둔다. */
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { networkInterfaces } from 'node:os';
+import { networkInterfaces, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../..'), PORT = 8790, NET = 'worship-note-local', BOOK = join(HERE, 'accounts.local.json');
 const LIVE = 'ztbcfguuesuufkxfnelm', OPEN = process.argv[2] === 'open', TEAM = [['leader', '한지우', '찬양 인도자'], ['master', '김서연', '밴드 마스터'], ['session', '박준호', '세션'], ['guest', '최민지', '역할 없음']];
 const show = () => OPEN && spawnSync('cmd', ['/c', 'start', '', `http://127.0.0.1:${PORT}`], { stdio: 'ignore' });
-const say = (t) => console.log(t), quit = (t) => { console.error(`\n${t}`); process.exit(1); };
-const cli = (args, quiet) => spawnSync(`npx --yes supabase@3.8.0 ${args}`, { cwd: HERE, shell: true, encoding: 'utf8', stdio: quiet ? 'pipe' : ['ignore', 'inherit', 'inherit'] });
+const say = (t) => console.log(t), quit = (t, keep) => { console.error(`\n${t}`); if (woke && !keep) off(); process.exit(1); }; let woke = false; // woke: 이번에 도커를 켰다
+const cli = (args, quiet) => spawnSync(`npx --yes supabase@3.8.0 ${args}`, { cwd: HERE, shell: true, windowsHide: true, encoding: 'utf8', stdio: quiet ? 'pipe' : ['ignore', 'inherit', 'inherit'] });
 
-if (process.argv[2] === 'stop') { cli(`stop --network-id ${NET}`); process.exit(0); }
-try { execFileSync('docker', ['info'], { stdio: 'ignore' }); } catch { quit('도커가 꺼져 있습니다. Docker Desktop을 켠 뒤 다시 해 주세요.'); }
+const docker = (...args) => spawnSync('docker', args, { windowsHide: true, encoding: 'utf8' }), ready = () => docker('info').status === 0, wait = (ms) => new Promise((r) => setTimeout(r, ms)), alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+const names = () => (docker('ps', '--format', '{{.Names}}').stdout || '').split(/\s+/).filter(Boolean), ours = (n) => n.startsWith('supabase_') && n.endsWith('_worship-note'), MARK = join(tmpdir(), 'worship-note-off');
+function off() { // 연습용 서버를 끄고, 다른 것이 돌고 있지 않으면 Docker Desktop도 끈다
+  if (!ready()) return '도커는 이미 꺼져 있습니다.'; writeFileSync(MARK, `${process.pid}`);
+  try { cli(`stop --network-id ${NET}`, true); const left = names(); if (left.some(ours)) docker('stop', ...left.filter(ours)); const other = left.filter((n) => !ours(n)); if (other.length) return `연습용 서버를 껐습니다. 다른 프로그램이 도커를 쓰고 있어 Docker Desktop은 켜 두었습니다: ${other.join(', ')}`; return docker('desktop', 'stop').status === 0 ? '연습용 서버와 도커를 껐습니다.' : '연습용 서버는 껐지만 Docker Desktop을 끄지 못했습니다. 작업 표시줄의 고래 아이콘에서 꺼 주세요.'; } finally { rmSync(MARK, { force: true }); }
+}
+if (process.argv[2] === 'after') { while (alive(+process.argv[3])) await wait(1000); off(); process.exit(0); } // 창이 닫히기를 기다렸다가 뒤에서 끈다
+if (process.argv[2] === 'stop') {
+  say('연습용 서버와 도커를 끕니다. 잠시 걸립니다.'); const shut = await fetch(`http://127.0.0.1:${PORT}/local/off`, { method: 'POST', headers: { 'x-local': '1' } }).then((r) => r.ok, () => false); // 열린 창이 있으면 그 창이 꺼지면서 끈다
+  if (!shut) { say(off()); process.exit(0); } for (let i = 0; i < 90 && ready(); i += 1) await wait(1000); say(ready() ? '연습용 서버를 껐습니다. 도커는 아직 켜져 있습니다.' : '연습용 서버와 도커를 껐습니다.'); process.exit(0);
+}
+for (let i = 0; i < 120 && existsSync(MARK) && alive(+readFileSync(MARK, 'utf8')); i += 1) { if (!i) say('앞서 켠 것을 끄는 중입니다. 끝나면 다시 켭니다.'); await wait(1000); }
+if (!ready()) { say('도커를 켭니다. 1분쯤 걸립니다.'); woke = true; docker('desktop', 'start'); for (let i = 0; i < 90 && !ready(); i += 1) await wait(2000); if (!ready()) quit('도커를 켜지 못했습니다. Docker Desktop을 직접 켠 뒤 다시 해 주세요.', true); }
 const status = () => { const r = cli('status -o json', true); try { return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))); } catch { return null; } };
 let at = status();
 if (!at?.API_URL) {
@@ -29,6 +41,7 @@ if (!at?.API_URL) {
   if (cli(`start --network-id ${NET} -x imgproxy,edge-runtime,logflare,vector,supavisor,mailpit`).status) quit('연습용 서버를 켜지 못했습니다. 위의 글을 확인해 주세요.');
   at = status();
 }
+const mine = names().filter(ours); if (mine.length) docker('update', '--restart', 'no', ...mine); // 다음에 도커를 켰을 때 저절로 따라 켜지지 않게
 const url = at?.API_URL, key = at?.PUBLISHABLE_KEY || at?.ANON_KEY, admin = at?.SECRET_KEY || at?.SERVICE_ROLE_KEY;
 if (!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url || '') || !key || !admin) quit('연습용 서버의 주소를 읽지 못했습니다.');
 
@@ -66,6 +79,7 @@ createServer(async (q, r) => {
   const out = (code, body, type = 'text/plain; charset=utf-8') => r.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' }).end(body);
   try {
     if (![`127.0.0.1:${PORT}`, `localhost:${PORT}`].includes(q.headers.host)) return out(403, '이 컴퓨터에서만 열립니다');
+    if (q.url === '/local/off' && q.method === 'POST' && q.headers['x-local']) { out(200, '끔'); say('\n연습용 서버와 도커를 끕니다.'); setTimeout(() => process.exit(0), 300); return; }
     const path = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1), who = path.match(/^local\/login\/(\w+)$/)?.[1];
     if (who) { if (q.method !== 'POST' || !book[who]) return out(404, ''); return out(200, JSON.stringify(await enter(who)), TYPE['.json']); }
     if (path === 'api/cover') return out(403, '{"why":"off"}', TYPE['.json']); // AI 표지는 Cloudflare에서만 그린다
@@ -73,4 +87,4 @@ createServer(async (q, r) => {
     let f = resolve(ROOT, path); if (!f.startsWith(ROOT + sep) || CLOSED.test(path)) return out(404, '없음'); if (!extname(f)) f += existsSync(`${f}.html`) ? '.html' : `${sep}index.html`;
     return out(200, await readFile(f), TYPE[extname(f)] || 'application/octet-stream');
   } catch (e) { if (e.code === 'ENOENT') return out(404, '없음'); console.error(e); return out(500, e.message); }
-}).listen(PORT, '127.0.0.1', () => { show(); say(`\n열렸습니다: http://127.0.0.1:${PORT}\n자료 들여다보기: ${at.STUDIO_URL || 'http://127.0.0.1:54323'}\n${wide ? '주의: 같은 공유기의 다른 기기에서도 연습용 서버에 들어올 수 있습니다. 실제 콘티는 넣지 마세요. Docker Desktop의 Settings > Resources > Network에서 이 컴퓨터에서만 열리게 바꾸면 됩니다.\n' : ''}이 창을 닫으면 화면이 닫힙니다.`); }).on('error', (e) => { if (e.code === 'EADDRINUSE') show(); quit(e.code === 'EADDRINUSE' ? `이미 열려 있습니다: http://127.0.0.1:${PORT}` : e.message); });
+}).listen(PORT, '127.0.0.1', () => { spawn(process.execPath, [fileURLToPath(import.meta.url), 'after', `${process.pid}`], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); show(); say(`\n열렸습니다: http://127.0.0.1:${PORT}\n자료 들여다보기: ${at.STUDIO_URL || 'http://127.0.0.1:54323'}\n${wide ? '주의: 같은 공유기의 다른 기기에서도 연습용 서버에 들어올 수 있습니다. 실제 콘티는 넣지 마세요. Docker Desktop의 Settings > Resources > Network에서 이 컴퓨터에서만 열리게 바꾸면 됩니다.\n' : ''}이 창을 닫으면 연습용 서버와 도커가 함께 꺼집니다.`); }).on('error', (e) => { if (e.code === 'EADDRINUSE') show(); quit(e.code === 'EADDRINUSE' ? `이미 열려 있습니다: http://127.0.0.1:${PORT}` : e.message, e.code === 'EADDRINUSE'); });
