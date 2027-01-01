@@ -28,6 +28,15 @@ ok('공개',(await rpc(L,'conti_open',{t:T,c:'permtest1',yes:true})).s<300);ok('
 r=await req(J,`rest/v1/contis?team_id=eq.${T}&id=eq.permtest1`,'PATCH',{title:'세션이 고침'});ok('세션 고치기 막힘',!(r.j?.length>0),r);ok('판 번호 그대로',(await req(L,`rest/v1/contis?team_id=eq.${T}&select=version`)).j[0].version===1);
 ok('확인했어요',(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[{id:'a'}]})).s<300&&(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[{id:'b'}]})).s<300);r=await req(L,`rest/v1/conti_seen?team_id=eq.${T}&select=user_id,songs`);ok('인도자가 확인 현황 봄',r.j.length===1&&r.j[0].songs[0].id==='b',r);ok('다른 팀원 확인은 안 보임',(await req(G,`rest/v1/conti_seen?team_id=eq.${T}`)).j.length===0);
 ok('악보함은 고치는 사람만',(await req(L,'rest/v1/songs','POST',{team_id:T,id:'permsong1',body:{}})).s===201&&(await req(J,`rest/v1/songs?team_id=eq.${T}`)).j.length===0&&(await req(M,`rest/v1/songs?team_id=eq.${T}`)).j.length===1);
+// 내 표시: 본인만 읽고 쓴다
+const at=`rest/v1/conti_notes?team_id=eq.${T}`,ink=(u,x={})=>req(u,'rest/v1/conti_notes?select=version','POST',{team_id:T,id:'permtest1',song:'abcd1234',body:{ink:[],tx:[]},...x});
+r=await ink(J);ok('내 표시 쓰기',r.s===201&&r.j[0].version===1,r);ok('남은 내 표시 못 봄',(await req(L,at)).j.length===0&&(await req(M,at)).j.length===0&&(await req(J,at)).j.length===1);
+await ink(L,{user_id:J.uid,song:'abcd9999'});r=await req(L,at);ok('남의 이름으로 써도 본인 것이 됨',(await req(J,at)).j.length===1&&r.j.length===1&&r.j[0].user_id===L.uid,r);r=await req(M,at,'PATCH',{body:{ink:[1]}});ok('남의 표시 고치기 막힘',!(r.j?.length>0),r);
+r=await req(J,`${at}&version=eq.1&select=version`,'PATCH',{body:{ink:[],tx:[1]}});ok('고치면 판 번호가 오름',r.j?.[0]?.version===2,r);r=await req(J,`${at}&version=eq.1&select=version`,'PATCH',{body:{}});ok('옛 판으로는 못 고침',r.j?.length===0,r);
+ok('밴드 마스터도 확인 기록',(await rpc(M,'conti_ok',{t:T,c:'permtest1',s:[{id:'b'}]})).s<300);
+// 바로 알리기: 팀원만 들을 수 있다
+const hear=(u)=>new Promise((ok)=>{const w=new WebSocket(`${url.replace(/^http/,'ws')}/realtime/v1/websocket?apikey=${key}&vsn=1.0.0`),end=(x)=>{clearTimeout(z);w.close();ok(x)},z=setTimeout(()=>end('대답 없음'),8000);w.onopen=()=>w.send(JSON.stringify({topic:`realtime:team:${T}`,event:'phx_join',ref:'1',join_ref:'1',payload:{config:{broadcast:{self:false},presence:{key:''},private:true},access_token:u.access}}));w.onmessage=(e)=>{const m=JSON.parse(e.data);if(m.event==='phx_reply')end(m.payload.status)}});
+r=await Promise.all([hear(J),hear({access:key})]);ok('팀원은 소식 들음',r[0]==='ok',r);ok('로그인 안 하면 소식 막힘',r[1]!=='ok',r);
 await rpc(L,'conti_open',{t:T,c:'permtest1',yes:false});ok('거두면 못 봄',await see(J)===0&&await img(J,'permsheet1')>=400);
 // 팀장
 ok('팀장 혼자면 못 나감',(await rpc(L,'team_leave',{t:T})).j?.message==='hand_over');ok('팀장 없는 팀 막힘',(await rpc(L,'team_lead',{t:T,us:[]})).s>=400);ok('자기 내보내기 막힘',(await rpc(L,'team_kick',{t:T,u:L.uid})).s>=400);
