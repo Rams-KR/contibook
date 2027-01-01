@@ -1,0 +1,15 @@
+// 워십 노트 연습용 서버. 이 컴퓨터의 도커 안에서만 돈다. 실제 서버와 이어지지 않는다.
+// 적지 않은 것은 Supabase 기본값이다. 표와 권한은 본 서버에 실행한 SQL(저장소의 supabase/0*.sql)을 번호 순서로 그대로 넣는다.
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "worship-note",
+  "api": { "enabled": true, "port": 54321, "schemas": ["public"], "max_rows": 1000 },
+  "db": { "port": 54322, "shadow_port": 54320, "major_version": 17, "seed": { "enabled": true, "sql_paths": ["../../../supabase/0*.sql"] } },
+  "studio": { "enabled": true, "port": 54323, "api_url": "http://127.0.0.1" },
+  "local_smtp": { "enabled": false },
+  "storage": { "enabled": true, "file_size_limit": "50MiB" },
+  // 본 서버는 구글로만 새 가입을 받는다. 여기서는 연습용 계정을 이메일로 만들므로 그 훅(04)을 켜지 않는다
+  "auth": { "enabled": true, "site_url": "http://127.0.0.1:8790", "additional_redirect_urls": ["http://127.0.0.1:8790/", "http://localhost:8790/"], "enable_signup": true, "email": { "enabled": true, "enable_confirmations": false } },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}
