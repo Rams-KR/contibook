@@ -3551,27 +3551,27 @@ function doorShow(k) { // 한 사람만 앞으로. 설명과 단추는 아래 �
   say.innerHTML = `<h2>${r.t}</h2><p>${r.d}</p>${r.soon ? '<button class="btn" disabled>준비 중입니다</button>' : `<button class="btn main" data-enter>${r.t}로 시작</button>`}<button class="btn text s" data-step="home">시작 화면으로</button>`;
 }
 function doorEnter(role) { // 고른 역할은 기억한다. 다음에 열 때는 바로 작업 화면이 나온다
-  if (!Cloud.me) { doorStep('login'); return; } try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; setupCheck(); wayMark(); Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) firstTalk(); });
+  if (!Cloud.me) { doorStep('login'); return; } try { localStorage.setItem(DOOR_KEY, role); } catch { /* 저장을 막은 화면에서는 열 때마다 묻는다 */ } $('#door')?.remove(); $('#app').inert = false; wayMark(); Cloud.call(`rest/v1/profiles?id=eq.${Cloud.me.uid}`, { method: 'PATCH', json: { last_role: role } }).catch(() => {}); if (realContis().length) goStage('home'); else if (!S.conti.songs.length || !S.conti.begun) firstBox(); Cloud.offer().then((on) => { if (!on) firstTalk(); });
 }
 
 /* ───────── 시작 준비 ─────────
-   PC는 크롬 확장을 설치해야 들어간다(하람님 결정 2027-01-01). 아이폰·아이패드·안드로이드는 안 되는 것을 한 번 알리고 그대로 쓴다.
+   PC의 선곡 준비는 크롬 확장을 설치해야 쓴다. 콘티 제작, PDF, 예배 모드는 확장 없이 열린다(하람님 결정 2027-01-01). 아이폰·아이패드·안드로이드는 안 되는 것을 한 번 알리고 그대로 쓴다.
    같은 화면 아래에 휴대 기기에서 되는 것과 홈 화면에 추가하는 법이 있다. 메뉴 그림은 애플 안내(iOS 26·27)의 이름과 순서를 따랐다. */
 const isPC = () => !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) && !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
 const isChromium = () => /Chrome\//.test(navigator.userAgent); // 크롬, 웨일, 엣지. 사파리와 파이어폭스에는 이 확장을 넣을 수 없다
 const needExt = () => WEBHOST && isPC() && !!Cloud.me && !extHears();
 const coverOn = () => doorOn() || !!$('#setup');
 const atHome = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-const Setup = { timer: 0, step: 1, held: false };
+const Setup = { timer: 0, step: 1, held: false, still: false }; // still: 설치했다고 했는데 아직 보이지 않는다
 const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M8.5 10.5H6.8A1.8 1.8 0 0 0 5 12.3v6.9A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8v-6.9a1.8 1.8 0 0 0-1.8-1.8h-1.7"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
 const HOMESTEPS = [['사파리에서 공유 단추를 누릅니다', '네모에서 화살표가 나오는 그림입니다. 보이지 않으면 주소 옆 메뉴 단추를 누르세요. 그 안에 ‘공유’가 있습니다.'], ['목록을 내려 ‘홈 화면에 추가’를 누릅니다', '보이지 않으면 맨 아래 ‘동작 편집’에서 꺼낼 수 있습니다.'], ['‘웹 앱으로 열기’를 켠 채로 ‘추가’를 누릅니다', '이 스위치가 없는 기기는 바로 ‘추가’를 누르면 됩니다.'], ['홈 화면의 워십 노트를 누르면 앱처럼 열립니다', '처음 한 번은 다시 로그인해야 할 수 있습니다.']];
 function setupOpen(way = 'pc', still = false) {
   if ($('#setup')) return; const d = document.createElement('dialog'), pc = way === 'pc', gate = pc && needExt(), ok = isChromium(), ico = 'assets/icons/app-192-v2.png', copy = (v, t, c = 's') => `<button class="btn ${c}" data-s="copy" data-v="${v}">${t}</button>`; d.id = 'setup'; d.dataset.way = way; d.setAttribute('aria-labelledby', 'setup-h');
   const steps = [['확장 파일을 받아 압축을 풉니다', '<small>지우거나 옮기지 않을 자리에 두세요. 폴더가 없어지면 확장도 꺼집니다.</small>'], ['새 탭 주소창에 chrome://extensions 를 넣습니다', copy('chrome://extensions', '주소 복사')], ['오른쪽 위 ‘개발자 모드’를 켭니다', ''], ['‘압축해제된 확장 프로그램 로드’를 누릅니다', '<small>압축을 푼 worship-note-key 폴더를 고릅니다.</small>'], ['돌아와서 아래 ‘설치했어요’를 누릅니다', '']];
-  const top = !pc ? '' : `<section class="su-pc"><h1 id="setup-h" tabindex="-1">${ok ? still ? '아직 확장이 보이지 않습니다' : '크롬 확장을 설치하면 시작할 수 있습니다' : '크롬에서 열어 주세요'}</h1><p class="lead">${ok ? still ? '크롬 확장 목록에 ‘콘티 키맞춤’이 있고 켜져 있는지 확인한 뒤 ‘설치했어요’를 다시 눌러 주세요.' : '유튜브 영상의 키와 템포를 찾고, 부를 키로 바꿔 듣는 데 씁니다. 이 컴퓨터에서 처음 한 번만 하면 됩니다.' : '이 브라우저에는 워십 노트 확장을 설치할 수 없습니다. 아래 주소를 크롬에 붙여 넣어 주세요.'}</p>
-    ${ok ? `<div class="extgo"><img src="ext-guide.gif" width="720" height="500" alt="압축을 풀고, 크롬 확장 화면에서 개발자 모드를 켜고, 폴더를 불러오는 순서를 보여 주는 움직이는 그림"><ol>${steps.map(([b, t], i) => `<li><i>${i + 1}</i><span><b>${b}</b>${t}</span></li>`).join('')}</ol></div><div class="extact"><a class="btn main" href="worship-note-key.zip" download>확장 파일 받기</a><button class="btn" data-s="done">설치했어요</button></div>` : `<div class="extact" style="margin-top:22px">${copy(location.href.split('#')[0], '주소 복사', 'main')}</div>`}</section>`;
-  d.innerHTML = `<header><b>${LOGO}Worship Note</b>${gate ? '<button class="btn text" data-s="guide">사용법</button><button class="btn text" data-s="out">로그아웃</button>' : `<button class="btn" data-s="close">닫기</button>`}</header><main>${top}
+  const top = !pc ? '' : `<section class="su-pc"><h1 id="setup-h" tabindex="-1">${ok ? still ? '아직 확장이 보이지 않습니다' : '선곡 준비는 크롬 확장을 설치하면 쓸 수 있습니다' : '선곡 준비는 크롬에서 열어 주세요'}</h1><p class="lead">${ok ? still ? '크롬 확장 목록에 ‘콘티 키맞춤’이 있고 켜져 있는지 확인한 뒤 ‘설치했어요’를 다시 눌러 주세요.' : '유튜브 영상의 키와 템포를 찾고, 부를 키로 바꿔 듣는 데 씁니다. 이 컴퓨터에서 처음 한 번만 하면 됩니다. 곡을 이미 정했다면 설치하지 않고 콘티 제작에서 시작하세요.' : '이 브라우저에는 워십 노트 확장을 설치할 수 없습니다. 아래 주소를 크롬에 붙여 넣어 주세요.'}</p>
+    ${ok ? `<div class="extgo"><img src="ext-guide.gif" width="720" height="500" alt="압축을 풀고, 크롬 확장 화면에서 개발자 모드를 켜고, 폴더를 불러오는 순서를 보여 주는 움직이는 그림"><ol>${steps.map(([b, t], i) => `<li><i>${i + 1}</i><span><b>${b}</b>${t}</span></li>`).join('')}</ol></div><div class="extact"><a class="btn main" href="worship-note-key.zip" download>확장 파일 받기</a><button class="btn" data-s="done">설치했어요</button>${gate ? '<button class="btn text" data-s="skip">콘티 제작으로 가기</button>' : ''}</div>` : `<div class="extact" style="margin-top:22px">${copy(location.href.split('#')[0], '주소 복사', 'main')}${gate ? '<button class="btn text" data-s="skip">콘티 제작으로 가기</button>' : ''}</div>`}</section>`;
+  d.innerHTML = `<header><b>${LOGO}Worship Note</b>${gate ? '<button class="btn text" data-s="guide">사용법</button><button class="btn" data-s="skip">콘티 제작으로</button>' : `<button class="btn" data-s="close">닫기</button>`}</header><main>${top}
     <section class="su-ph"><h2 ${pc ? '' : 'id="setup-h" tabindex="-1"'}>아이폰과 아이패드에서는</h2><p class="lead">확장을 설치하지 않고 그대로 씁니다. 다만 영상 분석은 PC 크롬에서만 됩니다.</p>
     <div class="cando"><div><h3>그대로 됩니다</h3><p>악보 넣기, 코드와 키 바꾸기, 송폼, 큐와 메모, 표지, PDF, 예배 모드. 노래를 스피커로 틀면 마이크로 들어 키를 찾을 수도 있습니다.</p></div><div><h3>PC 크롬에서만 됩니다</h3><p>유튜브 영상 소리를 바로 분석해 키와 템포 찾기, 영상 소리를 다른 키로 바꿔 듣기.</p></div></div>
     <h2>홈 화면에 추가하면 앱처럼 열립니다</h2><p class="lead">사파리에서 이 사이트를 열고 따라 하세요.</p><div class="devpick"><button data-dev="phone" aria-pressed="true">아이폰</button><button data-dev="pad" aria-pressed="false">아이패드</button></div>
@@ -3580,17 +3580,18 @@ function setupOpen(way = 'pc', still = false) {
   Object.assign(Setup, { step: 1, held: false }); document.body.append(d); setupDev(/iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1) ? 'pad' : 'phone');
   d.addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.s;
     if (b.dataset.dev) { setupDev(b.dataset.dev); Setup.held = false; setupStep(1); } else if (b.dataset.home) { Setup.held = true; setupStep(+b.dataset.home); }
-    else if (k === 'copy') { await copyText(b.dataset.v); toast(`복사했습니다. ${ok ? '새 탭의' : '크롬'} 주소창에 붙여 넣으세요.`); } else if (k === 'done') { b.disabled = true; extReload(); } else if (k === 'guide') openGuide(); else if (k === 'out') { A.logout(b); } else if (k === 'close') setupClose(); });
-  d.addEventListener('cancel', (e) => { e.preventDefault(); if (!gate) setupClose(); }); d.addEventListener('close', () => { if (d.isConnected) d.showModal(); }); // 설치 전에는 Esc로 닫히지 않는다
+    else if (k === 'copy') { await copyText(b.dataset.v); toast(`복사했습니다. ${ok ? '새 탭의' : '크롬'} 주소창에 붙여 넣으세요.`); } else if (k === 'done') { b.disabled = true; extReload(); } else if (k === 'guide') openGuide(); else if (k === 'skip') setupSkip(); else if (k === 'close') setupClose(); });
+  d.addEventListener('cancel', (e) => { e.preventDefault(); if (gate) setupSkip(); else setupClose(); }); d.addEventListener('close', () => { if (d.isConnected) d.showModal(); });
   d.showModal(); d.scrollTop = 0; $('#setup-h', d).focus({ preventScroll: true }); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) Setup.timer = setInterval(() => { if (!Setup.held && !document.hidden) setupStep(Setup.step % 4 + 1); }, 2600);
 }
 function setupStep(n) { const d = $('#setup'); if (!d) return; Setup.step = n; $('.dev', d).dataset.s = n; $$('[data-home]', d).forEach((b) => { if (+b.dataset.home === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
 function setupDev(k) { const d = $('#setup'); $('.dev', d).classList.toggle('pad', k === 'pad'); $$('[data-dev]', d).forEach((b) => b.setAttribute('aria-pressed', b.dataset.dev === k)); }
 function setupClose() { clearInterval(Setup.timer); const d = $('#setup'); if (!d) return; d.remove(); }
+function setupSkip() { Setup.still = false; goStage('board'); if (!S.conti.songs.length) firstBox(); } // 확장 없이 쓸 수 있는 콘티 제작으로 간다
 async function extReload() { await save(); try { sessionStorage.setItem('conti-ext-back', '1'); } catch { /* 저장을 막은 화면 */ } location.reload(); } // 확장은 새로 연 화면에서만 보인다
-function setupCheck() { // 들어올 때마다 본다. 확장이 필요한데 없으면 막고 true를 돌려준다
-  let back = false; try { back = !!sessionStorage.getItem('conti-ext-back'); sessionStorage.removeItem('conti-ext-back'); } catch { /* 저장을 막은 화면 */ }
-  if (needExt()) { setupOpen('pc', back); return true; } if (back) toast('확장이 연결됐습니다. 영상을 틀면 키와 템포를 바로 찾습니다.'); return false;
+function extBack() { // ‘설치했어요’로 새로 열었으면 선곡 준비로 돌아와 결과를 알려 준다
+  try { if (!sessionStorage.getItem('conti-ext-back')) return; sessionStorage.removeItem('conti-ext-back'); } catch { return; }
+  Setup.still = needExt(); goStage('choose'); if (!Setup.still) toast('확장이 연결됐습니다. 영상을 틀면 키와 템포를 바로 찾습니다.');
 }
 const PHONE_KEY = 'conti-phone-note';
 function phoneNote() { // 휴대 기기에서 안 되는 것을 한 번 알린다. 확인을 누르면 다시 나오지 않는다
@@ -4305,6 +4306,7 @@ function goStage(at) {
   closePop(); S.tool = null; deck?.stop(true); if (!Auto.on) Cap.close(); $('#app').classList.remove('film');
   const had = S.sel; S.at = at; $('#app').scrollTop = 0; S.sel = at === 'choose' ? (songById(had) || S.conti.songs.find((s) => s.out) || S.conti.songs[0])?.id || 'cover' : 'cover'; if (at === 'choose') S.view = 'stage';
   syncTube(null); refreshPages(); drawHeader(); drawRail(); drawPanel(); $('#panel').scrollTop = 0; if (at === 'send') $('#send').scrollTop = 0;
+  if (at !== 'choose') setupClose(); else if (needExt()) setupOpen('pc', Setup.still); // 선곡 준비만 확장이 있어야 쓴다
 }
 function stepNav() {
   const c = S.conti, ins = setSongs(c), now = S.at === 'choose' ? 1 : inMake() ? 2 : 3, ready = ins.length > 0 && ins.every((s) => songState(s).ok);
@@ -4768,10 +4770,10 @@ async function rotateSheet(s, i) {
    화면이 바뀌면 다시 녹화하고 VER를 올린다. 주소 끝에 #start 를 붙이면 바로 열린다. */
 const WEBHOST = WEB && location.host !== 'localhost:4747', OLDHOST = location.hostname.endsWith('.github.io');
 const GUIDE = [
-  { name: '확장 설치', file: 'install', title: '먼저 크롬 확장을 설치하세요', lead: 'PC 크롬에서 처음 한 번만 하면 됩니다. 유튜브 영상을 틀면 키와 템포를 찾고, 부를 키로 바꿔 들려줍니다. 휴대폰과 태블릿에서는 설치하지 않습니다.', cam: [[0.25,1,0.5,0.5],[8.17,1.2,0.5,0.5],[11.08,1.3,0.8,0.15],[13.9,1.3,0.25,0.2],[17.02,1.4,0.5,0.35],[20.55,1,0.5,0.5]],
-    steps: [[WEBHOST ? '확장 파일을 받아 압축을 풉니다' : '‘콘티 키맞춤 (크롬 확장)’ 폴더를 찾습니다', WEBHOST ? 'PC에서 처음 들어오면 설치 화면이 나옵니다. 아래 단추로 받아도 됩니다.' : '워십 노트와 함께 받은 폴더입니다. 압축 파일이면 먼저 푸세요.', 0.25, '폴더를 지우거나 옮기면 확장이 꺼집니다. 계속 둘 자리에 푸세요.'],
-      ['새 탭 주소창에 chrome://extensions 를 넣습니다', '아래 단추로 복사해 붙여 넣으면 됩니다.', 8.17], ['오른쪽 위 ‘개발자 모드’를 켭니다', '켜면 왼쪽 위에 단추 세 개가 나타납니다.', 11.08],
-      ['‘압축해제된 확장 프로그램 로드’를 누릅니다', '압축을 푼 worship-note-key 폴더를 고르면 목록에 콘티 키맞춤이 생깁니다.', 13.9], ['워십 노트로 돌아와 ‘설치했어요’를 누릅니다', '화면이 새로 열리면 준비가 끝납니다.', 20.55]],
+  { name: '확장 설치', file: 'install', title: '먼저 크롬 확장을 설치하세요', lead: 'PC 크롬에서 처음 한 번만 하면 됩니다. 유튜브 영상을 틀면 키와 템포를 찾고, 부를 키로 바꿔 들려줍니다. 휴대폰이나 태블릿을 쓰거나 곡을 이미 정했다면 건너뛰어도 됩니다.', cam: [[0.25,1,0.5,0.5],[8.54,1.2,0.5,0.5],[11.45,1.3,0.8,0.15],[14.27,1.3,0.25,0.2],[17.39,1.4,0.5,0.35],[21.02,1,0.5,0.5]],
+    steps: [[WEBHOST ? '확장 파일을 받아 압축을 풉니다' : '‘콘티 키맞춤 (크롬 확장)’ 폴더를 찾습니다', WEBHOST ? 'PC에서 선곡 준비에 처음 들어가면 설치 화면이 나옵니다. 아래 단추로 받아도 됩니다.' : '워십 노트와 함께 받은 폴더입니다. 압축 파일이면 먼저 푸세요.', 0.25, '폴더를 지우거나 옮기면 확장이 꺼집니다. 계속 둘 자리에 푸세요.'],
+      ['새 탭 주소창에 chrome://extensions 를 넣습니다', '아래 단추로 복사해 붙여 넣으면 됩니다.', 8.54], ['오른쪽 위 ‘개발자 모드’를 켭니다', '켜면 왼쪽 위에 단추 세 개가 나타납니다.', 11.45],
+      ['‘압축해제된 확장 프로그램 로드’를 누릅니다', '압축을 푼 worship-note-key 폴더를 고르면 목록에 콘티 키맞춤이 생깁니다.', 14.27], ['워십 노트로 돌아와 ‘설치했어요’를 누릅니다', '화면이 새로 열리면 준비가 끝납니다.', 21.02]],
     extra: () => `<button class="btn" data-g="copy">chrome://extensions 복사</button>${WEBHOST ? '<a class="btn" href="worship-note-key.zip" download>확장 파일 받기</a><button class="btn" data-g="phone">아이폰·아이패드 안내</button>' : ''}` },
   { name: '선곡 준비', file: 'listen', title: '들어 보고 곡과 키를 정하세요', lead: '유튜브 영상을 들으며 원곡 키와 템포를 찾고, 우리 팀이 부를 키로 바꿔 들어 보는 단계입니다. 곡을 이미 정했다면 건너뛰고 3번부터 하세요.', cam: [[0.29,1.35,0.594,0.319],[7.45,1.15,0.5,0.5],[12.32,1.2,0.5,0.5],[15.78,1.25,0.5,0.45],[20.21,1.3,0.8,0.35],[31.76,1.15,0.6,0.6],[33.73,1.3,0.15,0.8]],
     steps: [['유튜브 주소를 붙여 넣고 ‘넣기’를 누릅니다', '곡 이름만 적어도 됩니다. 그때는 ‘유튜브에서 찾기’로 영상을 고르세요. 여러 곡은 쉼표로 나눠 적습니다.', 0.29],
@@ -4801,7 +4803,7 @@ const GUIDE = [
       ['예배 때는 ‘예배 모드’로 봅니다', '화면 오른쪽을 누르면 다음 쪽, 왼쪽을 누르면 앞 쪽입니다.', 11.2, '예배 전에 인터넷이 되는 곳에서 한 번 켜 두세요. 그러면 도중에 끊겨도 넘어갑니다.'],
       ['다음 주에는 ‘복사해서 시작’을 누릅니다', '‘내 콘티’에서 지난 콘티를 복사해 곡만 바꾸면 됩니다.', 20.21]] },
 ];
-const Guide = { el: null, i: 0, turn: 0, paused: false, vids: new Map(), VER: 2 }, MainGuide = Guide;
+const Guide = { el: null, i: 0, turn: 0, paused: false, vids: new Map(), VER: 3 }, MainGuide = Guide;
 const STOP = Symbol('stop');
 /* 한 단계의 움직임을 이끄는 손. 단계가 바뀌면 다음 기다림에서 멈춘다. at번째 글로 건너뛸 때는 그 앞을 기다리지 않는다. */
 function guideHand(root, turn, from, Guide = MainGuide) {
@@ -5304,7 +5306,7 @@ A.live = (el) => Live.open(el.dataset.id || S.conti.id);
   await Store.open(); await Live.load(); if (Live.resume()) await Live.ended; try { S.contis = (await Store.all('contis')).map(fixConti); for (const m of await Store.all('sync')) Cloud.meta.set(m.id, m); await Lib.load(); [...S.contis].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach((c) => Lib.learn(c)); } catch (e) { console.error(e); }
   await Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 16px "Pretendard Variable"`, '가A')).concat(document.fonts.load('500 16px "Conti Serif"', '가A'), loadSea()));
   const now = upcoming();
-  land(); if (now) await openConti(now, S.at); else refreshAll(); Store.sweep(S.contis); await dirWake(); const synced = Cloud.start(); if (!doorOn()) setupCheck(); if (!coverOn() && S.at === 'board') firstBox(); await synced; firstTalk();
+  land(); if (now) await openConti(now, S.at); else refreshAll(); Store.sweep(S.contis); await dirWake(); const synced = Cloud.start(); if (!doorOn()) extBack(); if (!coverOn() && S.at === 'board') firstBox(); await synced; firstTalk();
 }());
 
 })();</script>
