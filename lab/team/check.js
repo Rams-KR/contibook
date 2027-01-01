@@ -10,7 +10,7 @@
     who('jun'); ck('바뀐 곡 2개', /2곡이 바뀌/.test(main()) && /키 G → A/.test(main()) && /새 곡/.test(main()) && /후렴 더함/.test(main())); who('me'); ck('인도자: 1명 확인', /2명 가운데 1명/.test(main()) && /바뀌기 전에 확인함/.test(main())); who('jun'); a('seen'); ck('확인하면 안내가 사라짐', !$('[data-a=seen]') && /확인했습니다/.test(main())); who('me'); ck('인도자에게 바로 보임', /2명 가운데 2명/.test(main()));
     // 연습 값은 나만
     who('jun'); open(1); ck('팀 키로 시작', /A 키, 100%/.test(pan()) && /F#m/.test(sheet())); a('pkey', '[data-n="-1"]'); a('pkey', '[data-n="-1"]'); a('pkey', '[data-n="-1"]'); ck('나만 F#으로', /나만 F# 키로/.test(pan()) && conti().songs[1].key === 'A'); a('teamkey'); ck('팀 키로 돌아옴', /영상도 팀 키 A/.test(pan())); a('rate', '[data-n="-1"]'); ck('템포 95%', /95%/.test(pan()) && /68/.test(pan())); a('teambpm');
-    set('#dev', 'pad'); ck('아이패드: 영상은 원곡 키', /원곡 키 G로만/.test(pan()) && /G 키, 100%/.test(pan())); a('origkey'); ck('원곡 키로 맞추기', /모두 G 키/.test(pan()) && /Em/.test(sheet())); a('teamkey'); a('file'); ck('음원 파일이면 아이패드도 키가 바뀜', /내 음원 파일을 A 키로/.test(pan()) && /A 키, 100%/.test(pan())); set('#dev', 'pc'); ck('기기를 바꾸면 팀 키', /영상도 팀 키 A/.test(pan()));
+    set('#dev', 'pad'); ck('아이패드: 영상은 원곡 키', /원곡 키 G로 나옵니다/.test(pan()) && $$('.panel [data-a=pkey]').every((b) => b.disabled) && !/음원 파일/.test(pan()) && /G 키, 100%/.test(pan())); a('origkey'); ck('원곡 키로 맞추기', /모두 G 키/.test(pan()) && /Em/.test(sheet())); a('teamkey'); set('#dev', 'pc'); ck('기기를 바꾸면 팀 키', /영상도 팀 키 A/.test(pan()));
     a('guitar'); a('capo', '[data-n="2"]'); ck('카포 2칸은 G 코드', /카포 2칸, G 코드/.test(sheet()));
     // 구간 반복
     a('play'); await wait(1400); a('loopa'); await wait(1400); a('loopb'); ck('구간 반복', /까지 반복/.test(pan())); a('play'); a('loopoff');
