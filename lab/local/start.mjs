@@ -86,8 +86,8 @@ docker('exec', 'supabase_db_worship-note', 'psql', '-U', 'postgres', '-c', `inse
 const badge = `<div id="local-bar" role="region" aria-label="연습용 서버"><style>#local-bar{position:fixed;left:12px;bottom:12px;z-index:2147483000;font:500 13px/1.4 Pretendard,sans-serif;color:#15161F}#local-bar summary{list-style:none;cursor:pointer;padding:8px 12px;border-radius:10px;background:#FFE08A;box-shadow:0 2px 8px rgba(20,21,31,.16)}#local-bar summary::-webkit-details-marker{display:none}#local-bar div{display:grid;gap:2px;margin-bottom:6px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 4px 20px rgba(20,21,31,.2)}#local-bar details{display:flex;flex-direction:column-reverse}#local-bar button{display:flex;justify-content:space-between;gap:24px;padding:10px 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}#local-bar button:hover{background:#F4F4F6}#local-bar small{color:#565869;font-size:12px}@media print{#local-bar{display:none}}</style>
 <details><summary>연습용 서버</summary><div>${TEAM.map(([id, n, r]) => `<button data-who="${id}">${n}<small>${r}</small></button>`).join('')}<button data-who="new">새로 가입하기<small>처음부터</small></button></div></details></div>
 <script>document.querySelector('#local-bar').addEventListener('click',async(e)=>{const b=e.target.closest('[data-who]');if(!b)return;const r=await fetch('/local/login/'+b.dataset.who,{method:'POST'});if(!r.ok){alert('연습용 서버가 꺼져 있습니다.');return}if(b.dataset.who==='new')['conti-door','conti-team','conti-space','conti-alone'].forEach((k)=>localStorage.removeItem(k));localStorage.setItem('conti-cloud',await r.text());location.reload()});try{const me=JSON.parse(localStorage.getItem('conti-cloud'));if(me)document.querySelector('#local-bar summary').textContent='연습용 서버: '+(${JSON.stringify({ ...Object.fromEntries(TEAM.map(([id, n]) => [book[id].email, n])), 'new@worship-note.test': '새로 가입한 사람' })}[me.email]||me.email)}catch{}</script>`;
-async function page() {
-  let h = await readFile(join(ROOT, 'index.html'), 'utf8'), n = 0;
+async function page(file = 'index.html') { // 서버 주소가 적힌 두 화면: index.html, admin.html
+  let h = await readFile(join(ROOT, file), 'utf8'), n = 0;
   h = h.replace(/const CLOUD = \{ url: '[^']*', key: '[^']*' \};/g, () => { n += 1; return `const CLOUD = { url: '${url}', key: '${key}' };`; });
   if (n !== 1 || h.includes(LIVE)) throw new Error('실제 서버 주소가 남아 있어 열지 않습니다');
   const end = h.lastIndexOf('</body>'); return end < 0 ? h + badge : h.slice(0, end) + badge + h.slice(end);
@@ -102,7 +102,7 @@ createServer(async (q, r) => {
     const path = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1), who = path.match(/^local\/login\/(\w+)$/)?.[1];
     if (who) { if (q.method !== 'POST' || !(book[who] || who === 'new')) return out(404, ''); if (who === 'new') await fresh(); return out(200, JSON.stringify(await enter(who)), TYPE['.json']); }
     if (path === 'api/cover') return out(403, '{"why":"off"}', TYPE['.json']); // AI 표지는 Cloudflare에서만 그린다
-    if (path === '' || path === 'index.html') return out(200, await page(), TYPE['.html']);
+    if (path === '' || path === 'index.html') return out(200, await page(), TYPE['.html']); if (path === 'admin' || path === 'admin.html') return out(200, await page('admin.html'), TYPE['.html']);
     let f = resolve(ROOT, path); if (!f.startsWith(ROOT + sep) || CLOSED.test(path)) return out(404, '없음'); if (!extname(f)) f += existsSync(`${f}.html`) ? '.html' : `${sep}index.html`;
     return out(200, await readFile(f), TYPE[extname(f)] || 'application/octet-stream');
   } catch (e) { if (e.code === 'ENOENT') return out(404, '없음'); console.error(e); return out(500, e.message); }

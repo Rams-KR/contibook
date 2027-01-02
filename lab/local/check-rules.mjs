@@ -67,6 +67,17 @@ r=await ink(J);ok('내 표시 쓰기',r.s===201&&r.j[0].version===1,r);ok('남�
 await ink(L,{user_id:J.uid,song:'abcd9999'});r=await req(L,at);ok('남의 이름으로 써도 본인 것이 됨',(await req(J,at)).j.length===1&&r.j.length===1&&r.j[0].user_id===L.uid,r);r=await req(M,at,'PATCH',{body:{ink:[1]}});ok('남의 표시 고치기 막힘',!(r.j?.length>0),r);
 r=await req(J,`${at}&version=eq.1&select=version`,'PATCH',{body:{ink:[],tx:[1]}});ok('고치면 판 번호가 오름',r.j?.[0]?.version===2,r);r=await req(J,`${at}&version=eq.1&select=version`,'PATCH',{body:{}});ok('옛 판으로는 못 고침',r.j?.length===0,r);
 ok('밴드 마스터도 확인 기록',(await rpc(M,'conti_ok',{t:T,c:'permtest1',s:[{id:'b'}]})).s<300);
+// 관리자 페이지: 팀에 들어가지 않은 마스터 관리자(H)는 모든 팀을 보고, 다른 사람은 팀장이라도 아무것도 못 부른다
+if(await mine(H))await rpc(H,'team_leave',{t:T});ok('관리자는 이 팀 사람이 아님',!(await mine(H)));
+const ADMIN=[['admin_people',{}],['admin_team',{t:T}],['admin_conti',{t:T,c:'permtest1'}],['admin_song',{t:T,s:'permsong1'}],['admin_keys',{}],['admin_key',{v:'aqz-KE-bpKQ',title:'x',good:false}],['admin_key_undo',{n:1}]];
+for(const u of [L,M,J,G])ok('다른 사람은 관리자 함수 막힘',(await Promise.all(ADMIN.map(([f,b])=>rpc(u,f,b)))).every(x=>x.s===403));ok('로그인 안 하면 관리자 함수 막힘',(await Promise.all(ADMIN.map(([f,b])=>rpc(null,f,b)))).every(x=>[401,403,404].includes(x.s)));
+r=(await rpc(H,'admin_people')).j;ok('관리자가 가입한 사람 봄',r.find(p=>p.id===J.uid)?.teams.some(x=>x.t===T&&x.roles[0]==='session')&&r.find(p=>p.id===H.uid)?.boss,r);r=(await rpc(H,'admin_team',{t:T})).j;ok('관리자가 콘티함과 악보함 봄',r.contis.some(c=>c.id==='permtest1'&&c.open)&&r.songs.some(s=>s.id==='permsong1'),r);
+ok('관리자가 콘티와 악보 봄',(await rpc(H,'admin_conti',{t:T,c:'permtest1'})).j?.id==='permtest1'&&await img(H,'permsheet1')===200&&await img(H,'permsheet2')===200);ok('관리자도 콘티를 바로 못 고침',!((await req(H,`rest/v1/contis?team_id=eq.${T}&id=eq.permtest1`,'PATCH',{title:'x'})).j?.length>0));
+ok('관리자도 개인 펜 표시는 못 봄',(await req(H,at)).j.length===0&&!JSON.stringify([await rpc(H,'admin_team',{t:T}),await rpc(H,'admin_conti',{t:T,c:'permtest1'}),await rpc(H,'admin_people')]).includes('"ink"'));r=await rpc(H,'admin_team',{t:L.team});ok('관리자도 내 공간은 못 봄',r.s>=400&&(await rpc(H,'admin_conti',{t:L.team,c:'x'})).s>=400,r);
+ok('관리자가 역할 바꿈',(await rpc(H,'team_role',{t:T,u:G.uid,r:['session']})).s<300&&(await mine(G)).roles[0]==='session');await rpc(H,'team_role',{t:T,u:G.uid,r:[]});ok('관리자도 밴드 마스터 셋째는 막힘',(await rpc(H,'team_role',{t:T,u:G.uid,r:['master']})).s<300&&(await rpc(H,'team_role',{t:T,u:J.uid,r:['master']})).j?.message==='two_masters');await rpc(H,'team_role',{t:T,u:G.uid,r:[]});
+// 키 정답: 엔진이 본 키는 서버 값으로 적는다
+await rpc(L,'reading_put',{vid:'permtest_01',k:'D',b:90,m:'4/4',how:'ear'});r=(await rpc(H,'admin_keys')).j;ok('확인할 영상에 나옴',r.todo.some(x=>x.v==='permtest_01'&&x.k==='D'),r);r=await rpc(H,'admin_key',{v:'permtest_01',title:'시험',good:false,k:'G'});ok('실제 키 적기',r.s===200,r);let w=(await rpc(H,'admin_keys')).j.done.find(x=>x.v==='permtest_01');ok('틀림과 실제 키',w?.k==='D'&&w.ok===false&&w.a==='G',w);await rpc(H,'admin_key_undo',{n:w.id});
+r=(await rpc(H,'admin_key',{v:'permtest_01',title:'시험',good:true})).j;w=(await rpc(H,'admin_keys')).j.done.find(x=>x.v==='permtest_01');ok('맞음',w?.ok===true&&w.a==='D',w);await rpc(H,'admin_key_undo',{n:r});ok('판독한 적 없는 영상은 못 적음',(await rpc(H,'admin_key',{v:'permtest_99',title:'',good:true})).s>=400);
 // 바로 알리기: 팀원만 들을 수 있다
 const hear=(u)=>new Promise((ok)=>{const w=new WebSocket(`${url.replace(/^http/,'ws')}/realtime/v1/websocket?apikey=${key}&vsn=1.0.0`),end=(x)=>{clearTimeout(z);w.close();ok(x)},z=setTimeout(()=>end('대답 없음'),8000);w.onopen=()=>w.send(JSON.stringify({topic:`realtime:team:${T}`,event:'phx_join',ref:'1',join_ref:'1',payload:{config:{broadcast:{self:false},presence:{key:''},private:true},access_token:u.access}}));w.onmessage=(e)=>{const m=JSON.parse(e.data);if(m.event==='phx_reply')end(m.payload.status)}});
 r=await Promise.all([hear(J),hear({access:key})]);ok('팀원은 소식 들음',r[0]==='ok',r);ok('로그인 안 하면 소식 막힘',r[1]!=='ok',r);
@@ -84,4 +95,5 @@ ok('인도자 나가기',(await rpc(L,'team_leave',{t:T})).s<300&&!(await mine(L
 await rpc(J,'team_leave',{t:T});for(const f of ['permsheet1','permsheet2'])await req(M,`storage/v1/object/sheets/${T}/${f}`,'DELETE');ok('마지막 사람이 나가면 지워짐',(await rpc(M,'team_leave',{t:T})).s<300&&!(await mine(M)));
 ok('내 공간은 나갈 수 없음',(await rpc(L,'team_leave',{t:L.team})).s>=400&&(await rpc(L,'conti_open',{t:L.team,c:'x',yes:true})).s>=400);
 ok('내 공간에서 콘티 그대로',(await req(L,`rest/v1/contis?team_id=eq.${L.team}&select=id`)).j.length>0);
+(await import('node:child_process')).spawnSync('docker',['exec','supabase_db_worship-note','psql','-U','postgres','-c',"delete from private.readings where video_id like 'permtest%'"]); // 시험용 판독은 앱으로 지울 수 없어 연습용 데이터베이스에서 바로 지운다
 console.log(`${n}개 가운데 ${n-bad}개 통과`);
