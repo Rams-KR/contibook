@@ -5,6 +5,7 @@
 --   표를 짜고 고치는 것은 팀장만 한다. 팀원은 팀장이 알린 날부터 표 전체를 보고, 자기 자리만 다른 사람에게 부탁할 수 있다.
 --   부탁받은 사람이 수락하면 바로 바뀐다. 팀장의 승인은 받지 않고 알림만 간다.
 --   콘티 확인과 공유 알림은 그 날짜에 서는 사람에게만 간다. 그 날짜의 로테이션이 없으면 전처럼 모두에게 간다. 밴드 마스터는 편곡을 해야 하므로 늘 알림을 받는다.
+--   포지션(누가 어느 파트를 맡는지)은 팀장만 정하고 팀장만 본다. 한 사람이 여러 파트를 맡아도 되고, 달이 바뀌어도 그대로 남는다. 표에 넣을 때 여기서 끌어다 놓는다.
 --   가입하지 않은 사람은 이름만 적는다. 주일 말고 다른 예배와 행사도 날짜마다 더한다. 인도자는 표에 넣지 않는다.
 -- 표는 앱에서 바로 읽지 못하고 아래 함수로만 읽고 쓴다.
 begin;
@@ -17,6 +18,15 @@ create table private.rota_parts (   -- 파트. 팀마다 팀장이 정한다
   gone boolean not null default false   -- 뺀 파트. 지난 표에는 그대로 보인다
 );
 create index rota_parts_team on private.rota_parts (team_id);
+create table private.rota_crew (   -- 포지션: 이 파트를 맡는 사람. 달과 상관없이 남는다
+  id bigint primary key generated always as identity,
+  part_id uuid not null references private.rota_parts on delete cascade,
+  user_id uuid references auth.users on delete cascade,
+  name text check (length(name) between 1 and 20),   -- 가입하지 않은 사람
+  check ((user_id is null) <> (name is null)),
+  unique (part_id, user_id),
+  unique (part_id, name)
+);
 create table private.rota_days (   -- 예배나 행사 하루
   id uuid primary key default gen_random_uuid(),
   team_id uuid not null references public.teams on delete cascade,
@@ -52,10 +62,11 @@ create table private.rota_swaps (   -- 교체 부탁
 create unique index rota_swaps_one on private.rota_swaps (slot_id) where state = 'ask';
 create index rota_swaps_team on private.rota_swaps (team_id);
 alter table private.rota_parts enable row level security;
+alter table private.rota_crew enable row level security;
 alter table private.rota_days enable row level security;
 alter table private.rota_slots enable row level security;
 alter table private.rota_swaps enable row level security;
-revoke all on private.rota_parts, private.rota_days, private.rota_slots, private.rota_swaps from public, anon, authenticated;
+revoke all on private.rota_parts, private.rota_crew, private.rota_days, private.rota_slots, private.rota_swaps from public, anon, authenticated;
 
 create function private.kst() returns date language sql stable set search_path = '' as $$ select (now() at time zone 'Asia/Seoul')::date $$;
 create function private.rota_now(d uuid) returns text[] language sql stable security definer set search_path = '' as
@@ -65,7 +76,7 @@ create function private.is_lead(t uuid) returns boolean language sql stable secu
 create function private.rota_seed(t uuid) returns void language plpgsql security definer set search_path = '' as $$
 begin
   if not exists (select 1 from private.rota_parts where team_id = t) then
-    insert into private.rota_parts (team_id, name, pos) select t, p, i from unnest(array['싱어', '메인 건반', '세컨 건반', '통기타', '일렉', '베이스', '드럼']) with ordinality x(p, i);
+    insert into private.rota_parts (team_id, name, pos) select t, p, i from unnest(array['메인 건반', '세컨 건반', '통기타', '일렉', '베이스', '드럼']) with ordinality x(p, i);
   end if;
 end $$;
 -- 이 콘티의 날짜에 서는 사람. 로테이션이 없으면 null. 같은 날 예배가 여럿이면 이름이 같은 것을, 없으면 그날 모두를 본다. 앱의 Rota.of와 같은 규칙이다
@@ -80,6 +91,7 @@ declare nm text := left(private.name_of(old.user_id), 20);
 begin
   delete from private.rota_swaps where team_id = old.team_id and state = 'ask' and old.user_id in (by_id, to_id);
   delete from private.rota_slots s using private.rota_days d where d.id = s.day_id and d.team_id = old.team_id and s.user_id = old.user_id and (d.date >= private.kst() or nm is null);
+  delete from private.rota_crew c using private.rota_parts p where p.id = c.part_id and p.team_id = old.team_id and c.user_id = old.user_id;
   update private.rota_slots s set user_id = null, name = nm from private.rota_days d where d.id = s.day_id and d.team_id = old.team_id and s.user_id = old.user_id;
   return old;
 end $$;
@@ -95,6 +107,7 @@ begin
   if lead and not exists (select 1 from private.rota_parts where team_id = t) then perform private.must_lead(t); perform private.rota_seed(t); end if;
   return jsonb_build_object(
     'parts', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'n', p.name, 'gone', p.gone) order by p.pos, p.id) from private.rota_parts p where p.team_id = t), '[]'),
+    'crew', case when lead then coalesce((select jsonb_agg(jsonb_build_object('p', c.part_id, 'u', c.user_id, 'n', c.name) order by c.id) from private.rota_crew c join private.rota_parts p on p.id = c.part_id where p.team_id = t and not p.gone), '[]') else '[]' end,
     'days', coalesce((select jsonb_agg(jsonb_build_object('id', d.id, 'd', d.date, 'n', d.name, 'told', d.told is not null, 'new', lead and (d.told is null or d.told <> private.rota_now(d.id)),
         'slots', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'p', s.part_id, 'u', s.user_id, 'n', s.name) order by s.seq) from private.rota_slots s where s.day_id = d.id), '[]')) order by d.date, d.name)
       from private.rota_days d where d.team_id = t and d.date between a and b and (lead or d.told is not null)), '[]'),
@@ -114,6 +127,25 @@ begin
   delete from private.rota_parts p where p.team_id = t and p.gone and not exists (select 1 from private.rota_slots s where s.part_id = p.id);
   update private.rota_parts p set name = left(trim(x.v ->> 'n'), 20), pos = x.i, gone = false from jsonb_array_elements(l) with ordinality x(v, i) where p.team_id = t and p.id = (x.v ->> 'id')::uuid;
   insert into private.rota_parts (team_id, name, pos) select t, left(trim(x.v ->> 'n'), 20), x.i from jsonb_array_elements(l) with ordinality x(v, i) where x.v ->> 'id' is null;
+  perform private.tell(t, 'rota');
+end $$;
+-- 포지션 한 칸을 정한다. us는 팀원, ns는 이름만 적는 사람
+create function public.rota_crew_set(t uuid, p uuid, us uuid[], ns text[]) returns void language plpgsql security definer set search_path = '' as $$
+declare l text[];
+begin
+  perform private.must_lead(t); us := coalesce(us, '{}');
+  select coalesce(array_agg(distinct left(trim(n), 20)), '{}') into l from unnest(ns) n where trim(n) <> '';
+  if not exists (select 1 from private.rota_parts where id = p and team_id = t and not gone) then raise exception 'gone'; end if;
+  if cardinality(us) + cardinality(l) > 40 or exists (select 1 from unnest(us) u where not exists (select 1 from public.team_members where team_id = t and user_id = u)) then raise exception 'bad'; end if;
+  delete from private.rota_crew where part_id = p and ((user_id is not null and user_id <> all (us)) or (name is not null and name <> all (l)));
+  insert into private.rota_crew (part_id, user_id) select p, u from unnest(us) with ordinality q(u, i) order by i on conflict do nothing;
+  insert into private.rota_crew (part_id, name) select p, n from unnest(l) n on conflict do nothing; perform private.tell(t, 'rota');
+end $$;
+-- 이미 짜 둔 표에 있는 사람으로 포지션을 채운다. 적어 둔 것은 그대로 둔다
+create function public.rota_crew_fill(t uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform private.must_lead(t);
+  insert into private.rota_crew (part_id, user_id, name) select s.part_id, s.user_id, s.name from private.rota_slots s join private.rota_parts p on p.id = s.part_id where p.team_id = t and not p.gone group by 1, 2, 3 order by count(*) desc on conflict do nothing;
   perform private.tell(t, 'rota');
 end $$;
 create function public.rota_days_add(t uuid, n text, ds date[]) returns integer language plpgsql security definer set search_path = '' as $$
@@ -172,7 +204,9 @@ create function public.rota_link(t uuid, n text, u uuid) returns void language p
 begin
   perform private.must_lead(t); if not exists (select 1 from public.team_members where team_id = t and user_id = u) then raise exception 'gone'; end if;
   delete from private.rota_slots s using private.rota_days d where d.id = s.day_id and d.team_id = t and s.name = n and exists (select 1 from private.rota_slots o where o.day_id = s.day_id and o.part_id = s.part_id and o.user_id = u);
-  update private.rota_slots s set user_id = u, name = null from private.rota_days d where d.id = s.day_id and d.team_id = t and s.name = n; perform private.tell(t, 'rota');
+  update private.rota_slots s set user_id = u, name = null from private.rota_days d where d.id = s.day_id and d.team_id = t and s.name = n;
+  insert into private.rota_crew (part_id, user_id) select c.part_id, u from private.rota_crew c join private.rota_parts p on p.id = c.part_id where p.team_id = t and c.name = n on conflict do nothing;
+  delete from private.rota_crew c using private.rota_parts p where p.id = c.part_id and p.team_id = t and c.name = n; perform private.tell(t, 'rota');
 end $$;
 
 -- 알림. 누가 받는지를 일에 함께 적어 둔다
@@ -244,7 +278,7 @@ begin
   return (select jsonb_build_object('team', x.name, 'day', to_char(y.date, 'FMMM"월" FMDD"일"'), 'subs', coalesce((select jsonb_agg(jsonb_build_object('e', s.endpoint, 'p', s.p256dh, 'a', s.auth)) from private.push_subs s where s.user_id = any (who)), '[]')) from public.teams x join public.contis y on y.team_id = x.id and y.id = c where x.id = t);
 end $$;
 
-revoke all on function public.rota_get(uuid, date, date), public.rota_parts_set(uuid, jsonb), public.rota_days_add(uuid, text, date[]), public.rota_day_set(uuid, uuid, text, date), public.rota_day_del(uuid, uuid), public.rota_fill(uuid, date, boolean), public.rota_put(uuid, uuid, uuid, uuid[], text[], uuid[]), public.rota_link(uuid, text, uuid), public.rota_tell(uuid, date), public.rota_ask(uuid, uuid, uuid, text), public.rota_unask(uuid), public.rota_answer(uuid, boolean) from public, anon;
-grant execute on function public.rota_get(uuid, date, date), public.rota_parts_set(uuid, jsonb), public.rota_days_add(uuid, text, date[]), public.rota_day_set(uuid, uuid, text, date), public.rota_day_del(uuid, uuid), public.rota_fill(uuid, date, boolean), public.rota_put(uuid, uuid, uuid, uuid[], text[], uuid[]), public.rota_link(uuid, text, uuid), public.rota_tell(uuid, date), public.rota_ask(uuid, uuid, uuid, text), public.rota_unask(uuid), public.rota_answer(uuid, boolean) to authenticated;
+revoke all on function public.rota_get(uuid, date, date), public.rota_parts_set(uuid, jsonb), public.rota_crew_set(uuid, uuid, uuid[], text[]), public.rota_crew_fill(uuid), public.rota_days_add(uuid, text, date[]), public.rota_day_set(uuid, uuid, text, date), public.rota_day_del(uuid, uuid), public.rota_fill(uuid, date, boolean), public.rota_put(uuid, uuid, uuid, uuid[], text[], uuid[]), public.rota_link(uuid, text, uuid), public.rota_tell(uuid, date), public.rota_ask(uuid, uuid, uuid, text), public.rota_unask(uuid), public.rota_answer(uuid, boolean) from public, anon;
+grant execute on function public.rota_get(uuid, date, date), public.rota_parts_set(uuid, jsonb), public.rota_crew_set(uuid, uuid, uuid[], text[]), public.rota_crew_fill(uuid), public.rota_days_add(uuid, text, date[]), public.rota_day_set(uuid, uuid, text, date), public.rota_day_del(uuid, uuid), public.rota_fill(uuid, date, boolean), public.rota_put(uuid, uuid, uuid, uuid[], text[], uuid[]), public.rota_link(uuid, text, uuid), public.rota_tell(uuid, date), public.rota_ask(uuid, uuid, uuid, text), public.rota_unask(uuid), public.rota_answer(uuid, boolean) to authenticated;
 notify pgrst, 'reload schema';
 commit;
