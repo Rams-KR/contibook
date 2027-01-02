@@ -40,6 +40,8 @@ ok('신청하지 않은 사람은 관리자도 못 넣음',(await rpc(H,'team_an
 await rpc(L,'team_set',{t:T,g:false});r=await rpc(M,'team_join',{c:t.code});ok('확인 끄면 바로 들어옴',r.j?.in===true,r);await rpc(G,'team_join',{c:t.code});
 ok('역할 없이 들어옴',(await mine(J)).roles.length===0);ok('세션이 역할 바꾸기 막힘',(await rpc(J,'team_role',{t:T,u:J.uid,r:['leader']})).s===403);
 ok('없는 역할 막힘',(await rpc(L,'team_role',{t:T,u:J.uid,r:['boss']})).s>=400);await rpc(L,'team_role',{t:T,u:J.uid,r:['session']});await rpc(L,'team_role',{t:T,u:M.uid,r:['master']});
+// 밴드 마스터는 두 명까지. 들어와 있는 마스터 관리자(H)는 세지 않는다
+ok('밴드 마스터 둘째',(await rpc(L,'team_role',{t:T,u:G.uid,r:['master']})).s<300);r=await rpc(L,'team_role',{t:T,u:J.uid,r:['session','master']});ok('밴드 마스터 셋째 막힘',r.j?.message==='two_masters',r);ok('이미 밴드 마스터면 다른 역할 더하기',(await rpc(L,'team_role',{t:T,u:G.uid,r:['master','session']})).s<300);ok('밴드 마스터가 스스로 못 바꿈',(await rpc(M,'team_role',{t:T,u:M.uid,r:['leader']})).s===403);await rpc(L,'team_role',{t:T,u:G.uid,r:[]});
 ok('표에 바로 쓰기 막힘',(await req(J,`rest/v1/team_members?team_id=eq.${T}&user_id=eq.${J.uid}`,'PATCH',{roles:['leader']})).s>=400&&(await req(J,`rest/v1/teams?id=eq.${T}`,'PATCH',{name:'x'})).s>=400&&(await req(J,'rest/v1/conti_opens','POST',{team_id:T,id:'permtest1'})).s>=400&&(await req(J,'rest/v1/conti_seen','POST',{team_id:T,id:'permtest1',songs:[]})).s>=400);
 // 콘티
 r=await req(L,'rest/v1/contis','POST',{team_id:T,id:'permtest1',title:'확인',body:{id:'permtest1',songs:[{sheets:[{asset:'permsheet1'}]}]}});ok('인도자가 콘티 만들기',r.s===201,r);
@@ -52,6 +54,10 @@ await rpc(L,'conti_ok',{t:T,c:'permtest1',s:[{id:'z'}]});ok('공개 전: 확인 
 ok('세션이 공개 막힘',(await rpc(J,'conti_open',{t:T,c:'permtest1',yes:true})).s===403);ok('밴드 마스터도 공개 막힘(인도자 있음)',(await rpc(M,'conti_open',{t:T,c:'permtest1',yes:true})).s===403);ok('공개 전 확인 막힘',(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[]})).s===403);
 ok('공개',(await rpc(L,'conti_open',{t:T,c:'permtest1',yes:true})).s<300);ok('공개 뒤: 세션 봄',await see(J)===1&&await see(G)===1);ok('공개 뒤: 그 악보만 봄',await img(J,'permsheet1')===200&&await img(J,'permsheet2')>=400);
 ok('공개 뒤: 밴드 마스터 봄',await see(M)===1&&await img(M,'permsheet1')===200&&await img(M,'permsheet2')>=400);r=await cat(M,{deleted_at:new Date().toISOString()});ok('밴드 마스터가 지우기 막힘',r.s===403&&await see(M)===1,r);
+// 고치는 중: 한 곡은 한 사람씩
+const hold=(u,s='songa')=>rpc(u,'song_hold',{t:T,c:'permtest1',s}),holds=async(u)=>(await rpc(u,'song_holds',{t:T})).j;
+r=await hold(L);ok('먼저 고친 사람이 잡음',r.j?.u===L.uid&&r.j.left>50&&r.j.left<=60,r);r=await hold(M);ok('다음 사람은 못 잡음',r.j?.u===L.uid,r);ok('다른 곡은 잡음',(await hold(M,'songb')).j?.u===M.uid);ok('둘 다 보임',(await holds(M)).length===2&&(await holds(L)).length===2);
+ok('세션은 못 잡고 못 봄',(await hold(J)).s===403&&(await holds(J)).length===0);ok('남의 것 못 풂',(await rpc(M,'song_free',{t:T,c:'permtest1',s:'songa'})).s<300&&(await hold(M)).j?.u===L.uid);await rpc(L,'song_free',{t:T,c:'permtest1',s:'songa'});ok('풀면 다음 사람이 잡음',(await hold(M)).j?.u===M.uid);ok('표는 바로 못 읽음',(await req(L,'rest/v1/song_holds')).s>=400);
 r=await req(J,`rest/v1/contis?team_id=eq.${T}&id=eq.permtest1`,'PATCH',{title:'세션이 고침'});ok('세션 고치기 막힘',!(r.j?.length>0),r);ok('판 번호 그대로',(await req(L,`rest/v1/contis?team_id=eq.${T}&select=version`)).j[0].version===1);
 ok('확인했어요',(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[{id:'a'}]})).s<300&&(await rpc(J,'conti_ok',{t:T,c:'permtest1',s:[{id:'b'}]})).s<300);r=await req(L,`rest/v1/conti_seen?team_id=eq.${T}&select=user_id,songs`);ok('인도자가 확인 현황 봄',r.j.find(x=>x.user_id===J.uid)?.songs[0].id==='b',r);ok('밴드 마스터가 편곡',(await cat(M,{title:'편곡함'})).j?.length===1);ok('다른 팀원 확인은 안 보임',(await req(G,`rest/v1/conti_seen?team_id=eq.${T}`)).j.length===0);
 ok('악보함은 인도자만',(await req(L,'rest/v1/songs','POST',{team_id:T,id:'permsong1',body:{}})).s===201&&(await req(J,`rest/v1/songs?team_id=eq.${T}`)).j.length===0&&(await req(M,`rest/v1/songs?team_id=eq.${T}`)).j.length===0&&(await req(M,'rest/v1/songs','POST',{team_id:T,id:'permsong2',body:{}})).s===403);
