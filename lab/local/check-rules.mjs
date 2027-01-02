@@ -5,8 +5,20 @@ const req=async(u,p,method='GET',body)=>{const r=await fetch(`${url}/${p}`,{meth
 const rpc=(u,f,b={})=>req(u,`rest/v1/rpc/${f}`,'POST',b);
 let bad=0,n=0;const ok=(t,c,x)=>{n++;if(!c){bad++;console.log('실패:',t,JSON.stringify(x))}};
 const [L,M,J,G,H]=await Promise.all(['leader','master','session','new','boss'].map(who));
-let r=await rpc(L,'team_make',{title:'권한 확인 팀',my_roles:['leader']});ok('팀 만들기',r.s===200,r);const T=r.j;
-const all=async(u)=>(await rpc(u,'team_all')).j, mine=async(u)=>(await all(u)).teams.find(t=>t.id===T);
+const all=async(u)=>(await rpc(u,'team_all')).j;
+// 새 팀: 마스터 관리자(H)가 승인하기 전에는 팀이 없다
+let r=await rpc(L,'team_make',{title:'권한 확인 팀',my_roles:['leader']});ok('새 팀은 신청만 됨',r.s===200&&r.j?.in===false,r);const A=r.j.id,had=(await all(L)).teams.length;
+ok('신청한 사람에게 기다림으로 보임',(await all(L)).news.some(x=>x.id===A&&x.name==='권한 확인 팀')&&!(await all(L)).teams.some(x=>x.name==='권한 확인 팀'));ok('남에게는 신청이 안 보임',!(await all(M)).news.some(x=>x.id===A));
+ok('승인 전 신청 번호로 콘티 못 만듦',(await req(L,'rest/v1/contis','POST',{team_id:A,id:'permtest0',title:'x',body:{}})).s>=400);ok('팀 표에 바로 못 만듦',(await req(L,'rest/v1/teams','POST',{name:'몰래 팀',created_by:L.uid})).s>=400&&(await req(L,'rest/v1/team_members','POST',{team_id:A,user_id:L.uid,roles:['leader'],is_admin:true})).s>=400);
+ok('신청 표는 못 읽음',(await req(L,'rest/v1/team_asks')).s>=400);ok('안쪽 함수 못 부름',(await rpc(L,'team_open',{u:L.uid,title:'x',my_roles:[]})).s>=400);
+ok('스스로 승인 막힘',(await rpc(L,'master_answer',{a:A,ok:true})).s===403&&(await rpc(M,'master_answer',{a:A,ok:true})).s===403&&[401,403,404].includes((await rpc(null,'master_answer',{a:A,ok:true})).s));
+await rpc(M,'team_unask',{a:A});ok('남의 신청은 못 거둠',(await all(L)).news.some(x=>x.id===A));ok('관리자에게 새 팀 신청이 보임',(await rpc(H,'master_all')).j.news.some(x=>x.id===A&&x.by==='한지우'));
+r=(await rpc(L,'team_make',{title:'거절할 팀',my_roles:['leader']})).j.id;ok('관리자가 새 팀 거절',(await rpc(H,'master_answer',{a:r,ok:false})).j===null&&!(await all(L)).news.some(x=>x.id===r)&&(await all(L)).teams.length===had);
+r=(await rpc(L,'team_make',{title:'거둘 팀',my_roles:[]})).j.id;await rpc(L,'team_unask',{a:r});ok('스스로 거둠',!(await all(L)).news.some(x=>x.id===r));
+const extra=[];for(let i=(await all(L)).news.length;i<3;i++)extra.push((await rpc(L,'team_make',{title:'많이 '+i,my_roles:[]})).j.id);ok('신청은 셋까지',(await rpc(L,'team_make',{title:'넷째',my_roles:[]})).j?.message==='too_many_asks');for(const a of extra)await rpc(L,'team_unask',{a});
+r=await Promise.all([rpc(H,'master_answer',{a:A,ok:true}),rpc(H,'master_answer',{a:A,ok:true})]);ok('두 번 승인해도 팀은 하나',r.filter(x=>x.s===200).length===1&&(await all(L)).teams.length===had+1,r);const T=r.find(x=>x.s===200).j;
+r=await rpc(H,'team_make',{title:'관리자 팀',my_roles:['leader']});ok('관리자가 만들면 바로 열림',r.j?.in===true&&(await all(H)).teams.some(x=>x.id===r.j.id&&x.lead),r);await rpc(H,'team_leave',{t:r.j.id});
+const mine=async(u)=>(await all(u)).teams.find(t=>t.id===T);
 let t=await mine(L);
 // 가입: 새로 온 사람(G)은 이름과 동의 없이는 팀에 다가갈 수 없다
 r=await all(G);ok('새 사람에게 가입 화면',r.ask===true&&r.agreed===false,r);ok('전에 가입한 사람은 그대로',(await all(L)).ask===false);
