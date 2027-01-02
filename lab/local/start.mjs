@@ -14,7 +14,7 @@ import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../..'), PORT = 8790, NET = 'worship-note-local', BOOK = join(HERE, 'accounts.local.json');
-const LIVE = 'ztbcfguuesuufkxfnelm', OPEN = process.argv[2] === 'open', TEAM = [['leader', '한지우', '찬양 인도자'], ['master', '김서연', '밴드 마스터'], ['session', '박준호', '세션'], ['guest', '최민지', '역할 없음']];
+const LIVE = 'ztbcfguuesuufkxfnelm', OPEN = process.argv[2] === 'open', TEAM = [['leader', '한지우', '찬양 인도자'], ['master', '김서연', '밴드 마스터'], ['session', '박준호', '세션'], ['guest', '최민지', '역할 없음'], ['boss', '하람', '마스터 관리자']];
 const show = () => OPEN && spawnSync('cmd', ['/c', 'start', '', `http://127.0.0.1:${PORT}`], { stdio: 'ignore' });
 const say = (t) => console.log(t), quit = (t, keep) => { console.error(`\n${t}`); if (woke && !keep) off(); process.exit(1); }; let woke = false; // woke: 이번에 도커를 켰다
 const cli = (args, quiet) => spawnSync(`npx --yes supabase@3.8.0 ${args}`, { cwd: HERE, shell: true, windowsHide: true, encoding: 'utf8', stdio: quiet ? 'pipe' : ['ignore', 'inherit', 'inherit'] });
@@ -50,8 +50,9 @@ const lan = Object.values(networkInterfaces()).flat().filter((x) => x.family ===
 const wide = (await Promise.all(lan.map((ip) => fetch(`http://${ip}:${new URL(url).port}/auth/v1/health`, { signal: AbortSignal.timeout(2000) }).then(() => true, () => false)))).some(Boolean);
 
 /* 연습용 계정. 비밀번호는 처음 켤 때 만들어 이 컴퓨터의 accounts.local.json에만 적는다(저장소에 올리지 않음) */
-const book = existsSync(BOOK) ? JSON.parse(readFileSync(BOOK, 'utf8')) : Object.fromEntries(TEAM.map(([id]) => [id, { email: `${id}@worship-note.test`, password: randomBytes(9).toString('base64url') }]));
-if (!existsSync(BOOK)) writeFileSync(BOOK, `${JSON.stringify(book, null, 2)}\n`);
+const made = existsSync(BOOK) ? JSON.parse(readFileSync(BOOK, 'utf8')) : Object.fromEntries(TEAM.map(([id]) => [id, { email: `${id}@worship-note.test`, password: randomBytes(9).toString('base64url') }]));
+const book = { ...Object.fromEntries(TEAM.map(([id]) => [id, { email: `${id}@worship-note.test`, password: randomBytes(9).toString('base64url') }])), ...made };
+if (!existsSync(BOOK) || TEAM.some(([id]) => !made[id])) writeFileSync(BOOK, `${JSON.stringify(book, null, 2)}\n`);
 const auth = (path, body, k) => fetch(`${url}/auth/v1/${path}`, { method: 'POST', headers: { apikey: k, 'Content-Type': 'application/json', ...(k === admin ? { Authorization: `Bearer ${k}` } : {}) }, body: JSON.stringify(body) });
 const login = (id) => auth('token?grant_type=password', book[id], key);
 async function enter(id) { // 본 앱이 이 브라우저에 두는 로그인 모양 그대로(index.html의 Cloud.keep)
@@ -69,6 +70,8 @@ for (const [id, name] of TEAM) {
   if ((await login(id)).ok) { if (id !== 'guest') await sure(id, name); continue; }
   const r = await enroll(id, name); if (!r.ok) quit(`${name} 계정을 만들지 못했습니다: ${r.status} ${await r.text()}`); if (id !== 'guest') await sure(id, name);
 }
+
+docker('exec', 'supabase_db_worship-note', 'psql', '-U', 'postgres', '-c', `insert into private.masters select id from auth.users where email = '${book.boss.email}' on conflict do nothing`); // 마스터 관리자는 앱이 아니라 데이터베이스에서만 정한다
 
 const badge = `<div id="local-bar" role="region" aria-label="연습용 서버"><style>#local-bar{position:fixed;left:12px;bottom:12px;z-index:2147483000;font:500 13px/1.4 Pretendard,sans-serif;color:#15161F}#local-bar summary{list-style:none;cursor:pointer;padding:8px 12px;border-radius:10px;background:#FFE08A;box-shadow:0 2px 8px rgba(20,21,31,.16)}#local-bar summary::-webkit-details-marker{display:none}#local-bar div{display:grid;gap:2px;margin-bottom:6px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 4px 20px rgba(20,21,31,.2)}#local-bar details{display:flex;flex-direction:column-reverse}#local-bar button{display:flex;justify-content:space-between;gap:24px;padding:10px 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}#local-bar button:hover{background:#F4F4F6}#local-bar small{color:#565869;font-size:12px}@media print{#local-bar{display:none}}</style>
 <details><summary>연습용 서버</summary><div>${TEAM.map(([id, n, r]) => `<button data-who="${id}">${n}<small>${r}</small></button>`).join('')}<button data-who="new">새로 가입하기<small>처음부터</small></button></div></details></div>

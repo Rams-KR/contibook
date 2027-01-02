@@ -4,7 +4,7 @@ const who=async(w)=>(await fetch(`${B}/local/login/${w}`,{method:'POST'})).json(
 const req=async(u,p,method='GET',body)=>{const r=await fetch(`${url}/${p}`,{method,headers:{apikey:key,...(u?{Authorization:`Bearer ${u.access}`}:{}),...(body?{'Content-Type':'application/json',Prefer:'return=representation'}:{})},body:body&&JSON.stringify(body)});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch{}return {s:r.status,j}};
 const rpc=(u,f,b={})=>req(u,`rest/v1/rpc/${f}`,'POST',b);
 let bad=0,n=0;const ok=(t,c,x)=>{n++;if(!c){bad++;console.log('실패:',t,JSON.stringify(x))}};
-const [L,M,J,G]=await Promise.all(['leader','master','session','new'].map(who));
+const [L,M,J,G,H]=await Promise.all(['leader','master','session','new','boss'].map(who));
 let r=await rpc(L,'team_make',{title:'권한 확인 팀',my_roles:['leader']});ok('팀 만들기',r.s===200,r);const T=r.j;
 const all=async(u)=>(await rpc(u,'team_all')).j, mine=async(u)=>(await all(u)).teams.find(t=>t.id===T);
 let t=await mine(L);
@@ -20,6 +20,11 @@ ok('틀린 코드',(await rpc(J,'team_find',{c:'ZZZZZZ'})).j===null);r=await rpc
 r=await rpc(J,'team_join',{c:t.code});ok('기다림',r.j?.in===false,r);ok('기다리는 동안 못 봄',!(await mine(J))&&(await all(J)).waits.length>=1);
 ok('기다리는 사람이 스스로 들이기 막힘',(await rpc(J,'team_answer',{t:T,u:J.uid,ok:true})).s===403);
 t=await mine(L);ok('팀장에게 보임',t.asks[0]?.name==='박준호',t);ok('들이기',(await rpc(L,'team_answer',{t:T,u:J.uid,ok:true})).s<300);
+// 마스터 관리자(H): 어느 팀의 신청에나 답하고 들어갈 수 있다. 다른 사람은 팀장이라도 못 한다
+ok('관리자 표시',(await all(H)).boss===true&&(await all(L)).boss===false);ok('팀장도 관리자 화면 막힘',(await rpc(L,'master_all')).s===403&&(await rpc(L,'master_enter',{t:T})).s===403&&[401,403,404].includes((await rpc(null,'master_all')).s));
+await rpc(G,'team_join',{c:t.code});r=(await rpc(H,'master_all')).j;ok('관리자에게 신청이 보임',r.asks.some(a=>a.t===T&&a.name==='이새봄')&&r.teams.some(x=>x.id===T&&!x.in),r);ok('내 공간은 안 보임',!r.teams.some(x=>x.id===L.team||x.id===J.team));
+ok('관리자가 거절',(await rpc(H,'team_answer',{t:T,u:G.uid,ok:false})).s<300&&!(await mine(G))&&(await all(G)).waits.length===0);await rpc(G,'team_join',{c:t.code});ok('관리자가 승인',(await rpc(H,'team_answer',{t:T,u:G.uid,ok:true})).s<300&&!!(await mine(G)));await rpc(L,'team_kick',{t:T,u:G.uid});
+ok('신청하지 않은 사람은 관리자도 못 넣음',(await rpc(H,'team_answer',{t:T,u:M.uid,ok:true})).s<300&&!(await mine(M)));ok('들어가기 전에는 관리자도 못 봄',!(await mine(H)));ok('관리자가 들어감',(await rpc(H,'master_enter',{t:T})).s<300&&(await mine(H)).roles[0]==='master');ok('팀원에게 관리자로 보임',(await all(J)).bosses.includes(H.uid));ok('내 공간에는 못 들어감',(await rpc(H,'master_enter',{t:L.team})).s>=400);ok('관리자가 나감',(await rpc(H,'team_leave',{t:T})).s<300&&!(await mine(H)));
 await rpc(L,'team_set',{t:T,g:false});r=await rpc(M,'team_join',{c:t.code});ok('확인 끄면 바로 들어옴',r.j?.in===true,r);await rpc(G,'team_join',{c:t.code});
 ok('역할 없이 들어옴',(await mine(J)).roles.length===0);ok('세션이 역할 바꾸기 막힘',(await rpc(J,'team_role',{t:T,u:J.uid,r:['leader']})).s===403);
 ok('없는 역할 막힘',(await rpc(L,'team_role',{t:T,u:J.uid,r:['boss']})).s>=400);await rpc(L,'team_role',{t:T,u:J.uid,r:['session']});await rpc(L,'team_role',{t:T,u:M.uid,r:['master']});
