@@ -669,7 +669,7 @@ dialog.fdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;bo
 .ccols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;margin-top:32px;align-items:start}.ccols h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.03em}.csec+.csec{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}.csec p{margin:8px 0 12px;color:var(--sub)}.csec p b{color:var(--ink);font-weight:600}
 .cask{margin-bottom:24px;padding:20px;border-radius:16px;background:var(--now-soft)}.cask .row+.row,.cask h2+.row{margin-top:14px}.cask .face{background:#fff}.cask b{font-weight:600}
 .cmen{list-style:none;margin:12px 0 0;padding:0}.cmen li+li{border-top:1px solid var(--line)}.cmen :is(button,li>div){display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 8px;text-align:left}.cmen button{border-radius:12px}.cmen button:hover{background:var(--soft)}.cmen button .ic{color:var(--faint)}.cmen b{font-weight:600}.cmen em{margin-left:8px;padding:2px 8px;border-radius:8px;background:var(--soft);font-style:normal;font-size:12px;font-weight:600;color:var(--sub)}.cmen small{display:block;font-size:13px;color:var(--sub)}.cmen .ask1{color:var(--now);font-weight:600}.seenl>li>div{min-height:60px;padding:8px 0}.seenl .grow+span{font-size:14px;color:var(--sub)}.seenl .good{color:var(--ok);font-weight:600}
-.csw{display:flex;align-items:center;gap:16px;width:100%;margin:8px 0 16px;padding:8px 0;text-align:left;font-weight:600}.csw span{flex:1}.csw small{display:block;font-size:13px;font-weight:500;color:var(--sub)}.csw i{flex:none;width:46px;height:28px;border-radius:14px;background:var(--edge);position:relative;transition:background .2s}.csw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,21,31,.24);transition:transform .2s var(--ease)}.csw[aria-checked=true] i{background:var(--now)}.csw[aria-checked=true] i:after{transform:translateX(18px)}
+#donesec{display:contents}#pushrow .csw{margin:18px 0 0;padding-top:18px;border-top:1px solid var(--line)}#pushrow>p{margin:18px 0 0;padding-top:18px;border-top:1px solid var(--line)}#pushrow>.btn{margin-top:12px}.csw{display:flex;align-items:center;gap:16px;width:100%;margin:8px 0 16px;padding:8px 0;text-align:left;font-weight:600}.csw span{flex:1}.csw small{display:block;font-size:13px;font-weight:500;color:var(--sub)}.csw i{flex:none;width:46px;height:28px;border-radius:14px;background:var(--edge);position:relative;transition:background .2s}.csw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,21,31,.24);transition:transform .2s var(--ease)}.csw[aria-checked=true] i{background:var(--now)}.csw[aria-checked=true] i:after{transform:translateX(18px)}
 .cfirst{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:48px;align-items:center;min-height:min(640px,calc(100dvh - 190px))}.ctrio{display:flex;justify-content:center;align-items:flex-end}.ctrio img{height:min(430px,52vh);margin:0 -44px}.ctrio img:first-child{margin-right:-76px}.ctrio img:nth-child(2){height:min(470px,57vh);z-index:1}
 .cways{display:grid;gap:12px;margin-top:24px}.cways button{display:grid;grid-template-columns:1fr 20px;align-items:center;text-align:left;padding:18px 20px;border-radius:16px;background:var(--white);box-shadow:0 0 0 1px var(--line);transition:box-shadow .16s}.cways button:hover{box-shadow:0 0 0 1px var(--faint)}.cways b{font-size:18px;font-weight:700;letter-spacing:-.02em}.cways small{grid-row:2;color:var(--sub);font-size:14px}.cways .ic{grid-area:1/2/3/3;color:var(--faint)}.cways .main{background:var(--pick);color:var(--on);box-shadow:none}.cways .main small,.cways .main .ic{color:#C9CAD8}
 .cwait{display:flex;align-items:center;gap:12px;margin-top:20px;padding:16px 20px;border-radius:16px;background:var(--now-soft)}.cwait span{flex:1}.cwait b{font-weight:600}.cwait small{display:block;color:var(--sub);font-size:14px}
@@ -1969,9 +1969,9 @@ const Cloud = {
     const renew = async () => { const n = this.read(); if (!n) throw gone(); if (n.access !== s.access && n.exp - Date.now() > 60000) return n.access; const r = await this.auth('token?grant_type=refresh_token', { refresh_token: n.refresh }); if (r.ok) return this.keep(r.data, n.team).access; if ([400, 401, 403].includes(r.status)) throw gone(); throw new Error(`auth ${r.status}`); };
     return navigator.locks ? navigator.locks.request('conti-auth', renew) : renew(); // 창 두 개가 한꺼번에 새로 받지 않게
   },
-  async call(path, { method = 'GET', json, blob, headers = {} } = {}) {
+  async call(path, { method = 'GET', json, blob, headers = {}, keepalive = false } = {}) {
     for (let n = 0; ; n += 1) {
-      const token = await this.token(n > 0), r = await fetch(`${CLOUD.url}/${path}`, { method, headers: { apikey: CLOUD.key, Authorization: `Bearer ${token}`, ...(json ? { 'Content-Type': 'application/json' } : blob ? { 'Content-Type': blob.type } : {}), ...headers }, body: json ? JSON.stringify(json) : blob });
+      const token = await this.token(n > 0), r = await fetch(`${CLOUD.url}/${path}`, { method, headers: { apikey: CLOUD.key, Authorization: `Bearer ${token}`, ...(json ? { 'Content-Type': 'application/json' } : blob ? { 'Content-Type': blob.type } : {}), ...headers }, body: json ? JSON.stringify(json) : blob, keepalive });
       if (r.status === 401 && !n) continue; return r;
     }
   },
@@ -1979,7 +1979,7 @@ const Cloud = {
   mark(id, v) { const m = { id, ...v }; this.meta.set(id, m); return Store.put('sync', m); },
   dirty(c) { return !!c?.updated && this.meta.get(c.id)?.sent !== c.updated; },
   word() { if (this.state === 'login') return '다시 로그인 필요'; return !this.dirty(S.conti) ? '저장됨' : this.state === 'off' ? '저장 대기 중' : this.state === 'err' ? '올리지 못함' : '올리는 중'; },
-  paint() { const el = $('#saved'); if (!el || !S.conti?.updated) return; el.innerHTML = savedAt(S.conti.updated); el.className = this.state === 'login' || (this.state === 'err' && this.dirty(S.conti)) ? 'bad' : ''; },
+  paint() { Push.mark(); const el = $('#saved'); if (!el || !S.conti?.updated) return; el.innerHTML = savedAt(S.conti.updated); el.className = this.state === 'login' || (this.state === 'err' && this.dirty(S.conti)) ? 'bad' : ''; },
   touch(wait = 2000) { if (!this.me) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.sync(), wait); },
   sync() {
     if (!this.me || !Store.ok) return Promise.resolve(); if (this.busy) { this.again = true; return this.busy; } clearTimeout(this.timer);
@@ -2088,12 +2088,12 @@ const Cloud = {
   async leave(sure) { // 로그아웃. 다 올렸으면 이 컴퓨터의 사본을 지우고, 못 올린 것이 있으면 남겨 둔다
     await save(); await this.sync(); await Notes.send(); const left = S.contis.filter((c) => this.dirty(c)).length + [...this.meta.values()].filter((m) => m.del).length + await Team.pending() + await Notes.left(() => Store.run('assets', 'readonly', (s) => s.getAll(IDBKeyRange.bound('note:', 'note;'))).catch(() => []));
     if (left && !sure) { openDialog('아직 올리지 못한 것이 있습니다', `<p>올리지 못한 변경이 <b>${left}개</b> 있습니다. 지금 로그아웃해도 이 컴퓨터에 남아 있다가, 같은 계정으로 다시 로그인하면 올라갑니다.</p><div class="row wrap" style="margin-top:16px"><button class="btn main" data-act="logout" data-sure="1">그래도 로그아웃</button><button class="btn text" data-act="account">돌아가기</button></div>`); return; }
-    S.started = false; try { const s = this.read(); if (s) await this.auth('logout?scope=local', {}, s.access); } catch { /* 끊겨 있어도 이 컴퓨터에서는 나간다 */ }
+    S.started = false; await Push.off(); box.set(PUSH_KEY, null); try { const s = this.read(); if (s) await this.auth('logout?scope=local', {}, s.access); } catch { /* 끊겨 있어도 이 컴퓨터에서는 나간다 */ }
     clearTimeout(Lib.timer); const name = Store.name(); Store.db?.close(); if (!left) await new Promise((ok) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = ok; });
     try { localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(DOOR_KEY); if (!left) [TEAM_KEY, SPACE_KEY, MINE_KEY].forEach((k) => localStorage.removeItem(k)); } catch { /* 저장을 막은 화면 */ } this.me = null; location.reload();
   },
   dialog() {
-    const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : `콘티와 악보가 이 계정에 저장됩니다.${Team.solo() ? '' : ` 지금은 ‘${esc(Team.now().name)}’에 있고, 내 역할은 ${rolesSay(Team.now().roles) || '아직 정하기 전'}입니다.`}`}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}${Team.reader || Team.arr || Team.picking() ? '' : '<button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button>'}${Team.on && !Team.picking() ? '<button class="btn" data-act="spaces">팀 바꾸기</button>' : ''}${Team.boss ? '<button class="btn" data-act="boss">관리자 화면</button>' : ''}${Team.on ? '' : '<button class="btn" data-act="role">역할 다시 고르기</button>'}<button class="btn text" data-act="logout">로그아웃</button></div>`);
+    const out = this.state === 'login'; openDialog('내 계정', `<p><b>${esc(this.me.email)}</b></p><p class="hint${out ? ' warn' : ''}">${out ? '로그인이 풀렸습니다. 다시 로그인하면 그동안 고친 것이 올라갑니다.' : `콘티와 악보가 이 계정에 저장됩니다.${Team.solo() ? '' : ` 지금은 ‘${esc(Team.now().name)}’에 있고, 내 역할은 ${rolesSay(Team.now().roles) || '아직 정하기 전'}입니다.`}`}</p><div class="row wrap" style="margin-top:16px">${out ? '<button class="btn main" data-act="login">다시 로그인</button>' : ''}${Team.reader || Team.arr || Team.picking() ? '' : '<button class="btn" data-act="openfile">받은 파일 열기</button><button class="btn" data-act="backup">모든 콘티 파일로 받기</button>'}${Team.on && !Team.picking() ? '<button class="btn" data-act="spaces">팀 바꾸기</button>' : ''}${Team.boss ? '<button class="btn" data-act="boss">관리자 화면</button>' : ''}${Team.on ? '' : '<button class="btn" data-act="role">역할 다시 고르기</button>'}<button class="btn text" data-act="logout">로그아웃</button></div><div id="pushrow"></div>`); Push.row();
   },
 };
 addEventListener('storage', (e) => { if (e.key === CLOUD_KEY && Cloud.can && (Cloud.read()?.uid || '') !== (Cloud.me?.uid || '')) location.reload(); }); // 다른 창에서 로그인하거나 나갔다
@@ -2809,7 +2809,7 @@ function glide(box, key) {
 }
 function drawHeader() { // 진한 단추는 한 화면에 하나, 지금 할 일에만 쓴다: 키가 없으면 영상, 키가 있으면 악보, 다 채웠으면 보내기
   const c = S.conti, work = S.at === 'work'; if (S.view === 'tune' && S.at !== 'choose') S.view = 'panel';
-  $('header').innerHTML = `${work ? `<button class="btn text back" data-act="board">${icon('prev')}<span>${S.look || Team.arr ? '콘티' : '곡 목록'}</span></button>` : `<button class="logo" data-act="home" title="맨 처음 페이지로">${LOGO}<span><b lang="en">Worship Note</b>${Team.on ? '' : '<small>찬양 인도자를 위한 개인 콘티북</small>'}</span></button>`}${Team.on && !work && !Team.picking() ? `<button class="btn spc" data-act="spaces" title="다른 팀으로 바꿉니다"><span>${esc(Team.solo() ? '내 공간' : Team.now().name)}</span>${Team.solo() ? '' : `<em>${Team.now().roles.length ? { leader: '인도자', master: '밴드 마스터', session: '세션' }[Team.now().roles.includes('leader') ? 'leader' : Team.now().roles.includes('master') ? 'master' : 'session'] : '역할 전'}</em>`}${icon('dn')}</button>` : ''}${work ? `<div class="title"><b>${esc(shortDay(c.date))} ${esc(shelfName(c))}</b></div>` : ''}${Team.picking() ? '<span class="grow"></span>' : inPlace() ? `<nav class="shelf-top places ${Team.reader || Team.solo() ? 'p2r' : 'p3'}" aria-label="콘티와 악보함, 팀">${[['home', 'contis', Team.word('내 콘티', '콘티')], ...(Team.reader ? [] : [['lib', 'lib', Team.word('내 악보함', '악보함')]]), ...(Team.on && !Team.solo() ? [['crew', 'crew', '팀원', Team.now().lead ? Team.now().asks.length + Team.now().men.filter((m) => !m.roles.length).length : 0]] : [])].map(([k, a, t, n]) => `<button data-act="${a}" ${S.at === k ? 'aria-current="page"' : ''}>${t}${n ? `<em aria-label="할 일 ${n}개">${n}</em>` : ''}</button>`).join('')}</nav>` : S.look ? `<span class="grow"></span><button class="btn" data-act="live" data-id="${c.id}">${icon('book')}<span>예배 모드</span></button>${okNow(c) ? `<span class="good hidem">확인했습니다</span>` : `<button class="btn main seenb" data-act="seenok" data-id="${c.id}">확인했어요</button>`}` : Team.arr ? `<span class="grow"></span><button class="btn text hidem" data-act="outpdf">PDF 받기</button><button class="btn" data-act="live" data-id="${c.id}">${icon('book')}<span>예배 모드</span></button>` : stepNav()}<button id="saved" ${inPlace() || S.look ? 'hidden' : ''} data-act="where" title="어디에 저장되는지 보기">${savedAt(c.updated)}</button>
+  $('header').innerHTML = `${work ? `<button class="btn text back" data-act="board">${icon('prev')}<span>${S.look || Team.arr ? '콘티' : '곡 목록'}</span></button>` : `<button class="logo" data-act="home" title="맨 처음 페이지로">${LOGO}<span><b lang="en">Worship Note</b>${Team.on ? '' : '<small>찬양 인도자를 위한 개인 콘티북</small>'}</span></button>`}${Team.on && !work && !Team.picking() ? `<button class="btn spc" data-act="spaces" title="다른 팀으로 바꿉니다"><span>${esc(Team.solo() ? '내 공간' : Team.now().name)}</span>${Team.solo() ? '' : `<em>${Team.now().roles.length ? { leader: '인도자', master: '밴드 마스터', session: '세션' }[Team.now().roles.includes('leader') ? 'leader' : Team.now().roles.includes('master') ? 'master' : 'session'] : '역할 전'}</em>`}${icon('dn')}</button>` : ''}${work ? `<div class="title"><b>${esc(shortDay(c.date))} ${esc(shelfName(c))}</b></div>` : ''}${Team.picking() ? '<span class="grow"></span>' : inPlace() ? `<nav class="shelf-top places ${Team.reader || Team.solo() ? 'p2r' : 'p3'}" aria-label="콘티와 악보함, 팀">${[['home', 'contis', Team.word('내 콘티', '콘티')], ...(Team.reader ? [] : [['lib', 'lib', Team.word('내 악보함', '악보함')]]), ...(Team.on && !Team.solo() ? [['crew', 'crew', '팀원', Team.now().lead ? Team.now().asks.length + Team.now().men.filter((m) => !m.roles.length).length : 0]] : [])].map(([k, a, t, n]) => `<button data-act="${a}" ${S.at === k ? 'aria-current="page"' : ''}>${t}${n ? `<em aria-label="할 일 ${n}개">${n}</em>` : ''}</button>`).join('')}</nav>` : S.look ? `<span class="grow"></span><button class="btn" data-act="live" data-id="${c.id}">${icon('book')}<span>예배 모드</span></button>${okNow(c) ? `<span class="good hidem">확인했습니다</span>` : `<button class="btn main seenb" data-act="seenok" data-id="${c.id}">확인했어요</button>`}` : Team.arr ? `<span class="grow"></span><button class="btn text hidem" data-act="outpdf">PDF 받기</button><button class="btn" data-act="live" data-id="${c.id}">${icon('book')}<span>예배 모드</span></button><span id="donesec">${doneSec(c)}</span>` : stepNav()}<button id="saved" ${inPlace() || S.look ? 'hidden' : ''} data-act="where" title="어디에 저장되는지 보기">${savedAt(c.updated)}</button>
   <button class="btn text hidem undo" ${inPlace() || S.look ? 'hidden' : ''} data-act="undo" title="방금 한 일을 되돌립니다 (Ctrl+Z)" aria-label="되돌리기">${icon('undo')}<span>되돌리기</span></button>
   ${work || Team.reader || (Team.on && !inPlace()) ? '' : '<button class="btn text hidem" data-act="guide">사용법</button>'}${inPlace() || S.look || Team.arr ? '' : `<button class="btn text" data-act="contis">${Team.word('내 콘티', '팀 콘티')}</button>${work || !Team.solo() ? '' : '<button class="btn text hidem" data-act="lib">내 악보함</button>'}`}${work && !S.look && !Team.arr && nextJob()?.act === 'export' ? `<button class="btn main hidem" data-act="export">${icon('eye')}공유하러 가기</button>` : ''}${work ? '' : `<button class="icon" data-act="door" title="내 계정" aria-label="내 계정">${icon('user')}</button>`}`;
   glide($('#steps'), 'steps'); glide($('.places'), 'places');
@@ -3684,7 +3684,7 @@ const atHome = () => navigator.standalone === true || matchMedia('(display-mode:
 const Setup = { timer: 0, step: 1, held: false, still: false }; // still: 설치했다고 했는데 아직 보이지 않는다
 const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M8.5 10.5H6.8A1.8 1.8 0 0 0 5 12.3v6.9A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8v-6.9a1.8 1.8 0 0 0-1.8-1.8h-1.7"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
-const HOMESTEPS = [['사파리에서 공유 단추를 누릅니다', '네모에서 화살표가 나오는 그림입니다. 보이지 않으면 주소 옆 메뉴 단추를 누르세요. 그 안에 ‘공유’가 있습니다.'], ['목록을 내려 ‘홈 화면에 추가’를 누릅니다', '보이지 않으면 맨 아래 ‘동작 편집’에서 꺼낼 수 있습니다.'], ['‘웹 앱으로 열기’를 켠 채로 ‘추가’를 누릅니다', '이 스위치가 없는 기기는 바로 ‘추가’를 누르면 됩니다.'], ['홈 화면의 워십 노트를 누르면 앱처럼 열립니다', '처음 한 번은 다시 로그인해야 할 수 있습니다.']];
+const HOMESTEPS = [['사파리에서 공유 단추를 누릅니다', '네모에서 화살표가 나오는 그림입니다. 보이지 않으면 주소 옆 메뉴 단추를 누르세요. 그 안에 ‘공유’가 있습니다.'], ['목록을 내려 ‘홈 화면에 추가’를 누릅니다', '보이지 않으면 맨 아래 ‘동작 편집’에서 꺼낼 수 있습니다.'], ['‘웹 앱으로 열기’를 켠 채로 ‘추가’를 누릅니다', '이 스위치가 없는 기기는 바로 ‘추가’를 누르면 됩니다.'], ['홈 화면의 워십 노트를 누르면 앱처럼 열립니다', '처음 한 번은 다시 로그인해야 할 수 있습니다. 알림은 이렇게 연 화면에서만 받을 수 있습니다.']];
 const DROIDSTEPS = [['크롬이나 삼성 인터넷으로 이 사이트를 엽니다', '카카오톡에서 바로 열린 화면이라면 메뉴에서 ‘다른 브라우저로 열기’를 먼저 누르세요.'], ['메뉴 단추를 누릅니다', '크롬은 오른쪽 위 점 세 개, 삼성 인터넷은 아래쪽 줄 세 개입니다.'], ['‘홈 화면에 추가’를 누릅니다', '삼성 인터넷은 ‘현재 페이지 추가’ 안의 ‘홈 화면’입니다. ‘설치’가 보이면 그것을 눌러도 됩니다.'], ['홈 화면의 워십 노트를 누르면 앱처럼 열립니다', '처음 한 번은 다시 로그인해야 할 수 있습니다.']];
 const homeList = (l) => l.map(([b, t], i) => `<li><button data-home="${i + 1}"${i ? '' : ' aria-current="step"'}><i>${i + 1}</i><span><b>${b}</b><small>${t}</small></span></button></li>`).join('');
 function setupOpen(way = 'pc', still = false) {
@@ -5446,9 +5446,9 @@ const TEAM_KEY = 'conti-team', SPACE_KEY = 'conti-space', INVITE_KEY = 'conti-in
 const ROLE_WORD = { leader: '찬양 인도자', master: '밴드 마스터', session: '세션' }, rolesSay = (r) => r.map((k) => ROLE_WORD[k]).join(', '), isEditor = (m) => m.roles.includes('leader') || m.roles.includes('master');
 const box = { get(k, s = localStorage) { try { return JSON.parse(s.getItem(k)); } catch { return null; } }, set(k, v, s = localStorage) { try { if (v === null) s.removeItem(k); else s.setItem(k, JSON.stringify(v)); } catch { /* 저장을 막은 화면 */ } } };
 const Team = {
-  on: false, agreed: true, ask: false, boss: false, bosses: [], home: '', name: '', list: [], waits: [], news: [], own: 0, reader: false, kind: 'solo', arr: false, opens: new Map(), seen: [], far: [], farKey: '', ready: false, beat: 0, form: {},
+  on: false, agreed: true, ask: false, boss: false, bosses: [], home: '', name: '', list: [], waits: [], news: [], own: 0, reader: false, kind: 'solo', arr: false, opens: new Map(), dones: new Map(), seen: [], far: [], farKey: '', ready: false, beat: 0, form: {},
   init() { // 켤 때는 지난번에 받은 팀 정보로 먼저 그린다
-    const me = Cloud.me; if (!me) return; this.home = me.team; const k = box.get(TEAM_KEY); if (k?.uid === me.uid) this.keep(k);
+    Push.came(); const me = Cloud.me; if (!me) return; this.home = me.team; const k = box.get(TEAM_KEY); if (k?.uid === me.uid) this.keep(k); const to = box.get(GO_KEY, sessionStorage)?.split('.')[0]; if (to && this.crews().some((t) => t.id === to)) box.set(SPACE_KEY, { uid: me.uid, id: to }); // 알림을 눌러 들어왔으면 그 팀부터 연다
     const at = box.get(SPACE_KEY); if (at?.uid === me.uid && this.list.some((t) => t.id === at.id)) me.team = at.id; this.fit();
     const code = new URLSearchParams(location.search).get('team'); if (code) { box.set(INVITE_KEY, code.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6)); history.replaceState(history.state, '', location.pathname); }
   },
@@ -5475,9 +5475,9 @@ const Team = {
   },
   async opened(t) { box.set('conti-made', t.id, sessionStorage); await this.go(t.id, `‘${t.name}’ 팀이 열렸습니다. 이제 팀원을 불러 주세요.`); },
   async look() { // 이 팀에서 무엇을 공유했고 누가 확인했나
-    if (this.solo()) { await this.reach().catch((e) => { if (!(e instanceof TypeError) && !e.login) console.warn(e); }); return; } const T = Cloud.me.team, was = JSON.stringify([[...this.opens], this.seen]);
-    try { const [o, s] = await Promise.all([Cloud.rows(`conti_opens?select=id,opened_at&team_id=eq.${T}`), Cloud.rows(`conti_seen?select=id,user_id,songs,seen_at&team_id=eq.${T}`)]); this.opens = new Map(o.map((x) => [x.id, x])); this.seen = s.filter((x) => x.user_id !== Cloud.me.uid || !Mates.hold.has(x.id)).concat([...Mates.hold.values()]); this.known = true; Mates.meet(); } catch (e) { if (!(e instanceof TypeError) && !e.login) console.warn(e); return; }
-    if (was !== JSON.stringify([[...this.opens], this.seen]) && S.started) this.paint();
+    if (this.solo()) { await this.reach().catch((e) => { if (!(e instanceof TypeError) && !e.login) console.warn(e); }); return; } const T = Cloud.me.team, was = JSON.stringify([[...this.opens], this.seen, [...this.dones]]);
+    try { const [o, s, f] = await Promise.all([Cloud.rows(`conti_opens?select=id,opened_at&team_id=eq.${T}`), Cloud.rows(`conti_seen?select=id,user_id,songs,seen_at&team_id=eq.${T}`), this.reader ? [] : Cloud.rows(`conti_done?select=id,user_id,version&team_id=eq.${T}`).catch((e) => { if (e.status !== 404) throw e; return []; })]); this.dones = new Map(f.map((x) => [x.id, x])); this.opens = new Map(o.map((x) => [x.id, x])); this.seen = s.filter((x) => x.user_id !== Cloud.me.uid || !Mates.hold.has(x.id)).concat([...Mates.hold.values()]); this.known = true; Mates.meet(); } catch (e) { if (!(e instanceof TypeError) && !e.login) console.warn(e); return; }
+    if (was !== JSON.stringify([[...this.opens], this.seen, [...this.dones]]) && S.started) this.paint();
   },
   async reach() { // 내가 공유할 수 있는 팀마다 어떤 콘티가 있고 무엇을 공유했나
     const l = this.crews().filter((t) => this.mayOpen(t)).map((t) => t.id); let far = []; if (l.length) { const [c, o] = await Promise.all([Cloud.rows(`contis?select=id,team_id,root:body->>root&deleted_at=is.null&team_id=in.(${l.join(',')})&order=updated_at.desc&limit=1000`), Cloud.rows(`conti_opens?select=id,team_id&team_id=in.(${l.join(',')})`)]), on = new Set(o.map((x) => `${x.team_id} ${x.id}`)); far = c.map((x) => ({ ...x, on: on.has(`${x.team_id} ${x.id}`) })); }
@@ -5486,7 +5486,7 @@ const Team = {
   spread(c) { // 이 콘티가 팀마다 가 있는지. 복사한 것은 root(처음 만든 콘티)로 알아본다
     const k = rootOf(c); return this.crews().filter((t) => this.mayOpen(t)).map((t) => { const l = this.far.filter((x) => x.team_id === t.id && (t.id === Cloud.me.team ? x.id === c.id : x.id === k || x.root === k)), x = l.find((y) => y.on) || l[0]; return { t, id: x?.id || '', on: !!x?.on }; });
   },
-  paint() { if (S.at === 'home') drawHome(); else if (S.at === 'board' && !Hands.busy()) drawBoard(); else if (S.at === 'work' && !S.look) Mates.stage(song()); else if (S.at === 'send') { const el = $('#opensec'); if (el) el.innerHTML = openSec(S.conti); const sn = $('#seensec'); if (sn) sn.innerHTML = seenPanel(S.conti); } else if (S.look) { drawHeader(); drawTabs(); drawPanel(); } },
+  paint() { if (S.at === 'home') drawHome(); else if (S.at === 'board' && !Hands.busy()) drawBoard(); else if (S.at === 'work' && !S.look) { Mates.stage(song()); Push.mark(); } else if (S.at === 'send') { const el = $('#opensec'); if (el) el.innerHTML = openSec(S.conti); const sn = $('#seensec'); if (sn) sn.innerHTML = seenPanel(S.conti); } else if (S.look) { drawHeader(); drawTabs(); drawPanel(); } },
   async go(id, say = '', drop = false) { // 다른 공간으로. 올리던 것을 잠시 기다린 뒤 새로 연다. id가 비면 팀 고르기로
     if (S.started && !S.look && !this.reader && !drop) { await save(); await Promise.race([Cloud.sync(), nap(4000)]); }
     box.set(SPACE_KEY, id ? { uid: Cloud.me.uid, id } : null); if (id) box.set(LAST_KEY, { uid: Cloud.me.uid, id }); if (say) box.set(SAY_KEY, say, sessionStorage); S.started = false; Live.on && Live.close(true); location.reload(); await new Promise(() => {});
@@ -5499,11 +5499,11 @@ const Team = {
   },
   start() {
     const say = box.get(SAY_KEY, sessionStorage); if (say) { box.set(SAY_KEY, null, sessionStorage); setTimeout(() => toast(say), 300); }
-    this.load().then(async () => { Wire.open(); await this.look(); if (box.get('conti-made', sessionStorage)) { box.set('conti-made', null, sessionStorage); goStage('crew'); if (!this.solo()) inviteBox(); } this.invited(); }); setInterval(() => this.tick(), 10000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.beat = 0; Wire.open(); this.tick(); } }); addEventListener('online', () => Wire.open());
+    this.load().then(async () => { Wire.open(); await this.look(); if (box.get('conti-made', sessionStorage)) { box.set('conti-made', null, sessionStorage); goStage('crew'); if (!this.solo()) inviteBox(); } this.invited(); await Push.wake(); await Push.arrive(); Push.ask(); }); setInterval(() => this.tick(), 10000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.beat = 0; Wire.open(); this.tick(); } }); addEventListener('online', () => Wire.open());
   },
   async tick() { // 바로 알리는 연결(Wire)이 끊겨 있을 때를 받쳐 준다. 이어져 있으면 1분에 한 번만 묻는다. 혼자 쓰는 사람은 묻지 않는다
     if (document.hidden || !Cloud.me || !this.on || !S.started || Cloud.state === 'login' || navigator.onLine === false) return; this.beat += 1; if (Wire.ok && this.beat % 6 !== 1) return; if (!Wire.ok) Wire.open();
-    if (S.at === 'crew' || this.waits.length || this.news.length || (this.crews().length && this.beat % 3 === 1)) await this.load(); if (this.solo()) return; if (!this.reader) await this.look(); Cloud.sync();
+    if (S.at === 'crew' || this.waits.length || this.news.length || (this.crews().length && this.beat % 3 === 1)) { await this.load(); Push.ask(); } if (this.solo()) return; if (!this.reader) await this.look(); Cloud.sync();
   },
   async invited() { const c = box.get(INVITE_KEY); if (!c || !this.on) return; box.set(INVITE_KEY, null); if (doorOn()) { $('#door').remove(); $('#app').inert = false; } if (S.at !== 'crew') goStage('crew'); this.form = { code: c }; if (c.length === 6) await findTeam(c); else joinBox(); },
   async pending() { // 로그아웃할 때: 다른 공간에 아직 못 올린 것이 있는지. 다 올린 공간은 이 기기에서 지운다
@@ -5511,7 +5511,7 @@ const Team = {
     for (const id of all) { const n = Store.name(id); if (have && !have.includes(n)) continue; try { const db = await Store.link(n), get = (s) => new Promise((ok, no) => { const r = db.transaction(s, 'readonly').objectStore(s).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), [c, m] = [await get('contis'), new Map((await get('sync')).map((x) => [x.id, x]))], k = c.filter((x) => x.updated && m.get(x.id)?.sent !== x.updated).length + [...m.values()].filter((x) => x.del).length; const q = await Notes.left(() => get('assets').then((l) => l.filter((r) => r.id.startsWith('note:')))); db.close(); left += k + q; if (!k && !q) indexedDB.deleteDatabase(n); } catch (e) { console.warn(e); } } return left;
   },
 };
-const WHY = { too_many_asks: '승인을 기다리는 새 팀이 이미 세 개 있습니다. 하나를 그만둔 뒤에 다시 해 주세요.', not_master: '관리자만 할 수 있습니다.', no_real_name: '실제 이름을 두 글자 이상 적어 주세요.', agree: '이름을 쓰는 데 먼저 동의해 주세요.', not_lead: '팀장만 할 수 있습니다.', not_leader: '공유는 찬양 인도자가 합니다.', no_team: '그 코드의 팀이 없습니다. 코드를 다시 확인해 주세요.', slow_down: '너무 여러 번 넣었습니다. 한 시간 뒤에 다시 해 주세요.', full: '팀이 가득 찼습니다.', too_many: '팀을 더 만들 수 없습니다.', hand_over: '나가기 전에 팀장을 넘겨 주세요.', no_lead: '팀장은 한 명 이상 있어야 합니다.', gone: '그사이 바뀌었습니다. 다시 확인해 주세요.', unsent: '고친 것을 아직 올리지 못했습니다. 인터넷 연결을 확인하고 다시 해 주세요.', sheet: '악보를 받지 못해 공유하지 않았습니다. 잠시 뒤에 다시 해 주세요.', pick: '공유할 팀을 골라 주세요.' }, whyOf = (e) => WHY[e.why] || (e.login ? '다시 로그인해 주세요.' : e instanceof TypeError ? '인터넷 연결을 확인해 주세요.' : '하지 못했습니다. 잠시 뒤에 다시 해 주세요.');
+const WHY = { not_master_role: '편곡이 끝났다는 알림은 밴드 마스터가 보냅니다.', no_leader: '이 팀에는 인도자가 없어 알릴 사람이 없습니다.', too_many_asks: '승인을 기다리는 새 팀이 이미 세 개 있습니다. 하나를 그만둔 뒤에 다시 해 주세요.', not_master: '관리자만 할 수 있습니다.', no_real_name: '실제 이름을 두 글자 이상 적어 주세요.', agree: '이름을 쓰는 데 먼저 동의해 주세요.', not_lead: '팀장만 할 수 있습니다.', not_leader: '공유는 찬양 인도자가 합니다.', no_team: '그 코드의 팀이 없습니다. 코드를 다시 확인해 주세요.', slow_down: '너무 여러 번 넣었습니다. 한 시간 뒤에 다시 해 주세요.', full: '팀이 가득 찼습니다.', too_many: '팀을 더 만들 수 없습니다.', hand_over: '나가기 전에 팀장을 넘겨 주세요.', no_lead: '팀장은 한 명 이상 있어야 합니다.', gone: '그사이 바뀌었습니다. 다시 확인해 주세요.', unsent: '고친 것을 아직 올리지 못했습니다. 인터넷 연결을 확인하고 다시 해 주세요.', sheet: '악보를 받지 못해 공유하지 않았습니다. 잠시 뒤에 다시 해 주세요.', pick: '공유할 팀을 골라 주세요.' }, whyOf = (e) => WHY[e.why] || (e.login ? '다시 로그인해 주세요.' : e instanceof TypeError ? '인터넷 연결을 확인해 주세요.' : '하지 못했습니다. 잠시 뒤에 다시 해 주세요.');
 async function teamDo(fn, body, say) { // 서버에 시키고, 되면 새로 받아 그린다
   try { await Team.rpc(fn, body); } catch (e) { console.warn(e); const b = $('.bad', dlg()); if (dlg().open && b) { b.textContent = whyOf(e); b.hidden = false; } else toast(whyOf(e)); Team.load(); return false; } await Team.load(); if (say) toast(say); if (S.at === 'crew') drawCrew(); return true;
 }
@@ -5652,7 +5652,7 @@ const seenOf = (c, u = Cloud.me.uid) => Team.seen.find((x) => x.id === c.id && x
 /* 공유 */
 function openLine(c) { // 이번 주 카드 아래 한 줄
   if (!Team.on || !c.songs.length) return ''; if (Team.solo()) { const l = Team.spread(c), on = l.filter((x) => x.on); return l.length ? `<div class="copen ${on.length ? 'on' : ''}"><span>${on.length ? `${icon('check')}${namesOf(on)}에 공유했습니다` : '나만 보는 콘티입니다'}</span><button class="btn s" data-act="shareask" data-id="${c.id}">${on.length === l.length ? '공유한 팀 보기' : '팀에 공유'}</button></div>` : ''; } if (!Team.known) return '';
-  const nw = newsOf(c), us = [...new Set([...nw.by.values()].flat().concat(nw.out).map((x) => x.u))].filter(Boolean), line = nw.n ? `<div class="copen mate"><span>${us.slice(0, 2).map((u) => faceOf(Mates.name(u))).join('')}${esc(us.length ? `${us.map((u) => Mates.name(u)).join(', ')} 님이 ${nw.n}곡을 고쳤습니다` : `${nw.n}곡이 바뀌었습니다`)}</span><button class="btn s" data-act="open" data-id="${c.id}">보기</button></div>` : '';
+  const nw = newsOf(c), us = [...new Set([...nw.by.values()].flat().concat(nw.out).map((x) => x.u))].filter(Boolean), fin = Team.mayOpen() && doneNow(teamBody(c)) ? Team.dones.get(c.id).user_id : '', line = fin ? `<div class="copen mate"><span>${faceOf(Mates.name(fin))}${esc(Mates.name(fin))} 님이 편곡을 마쳤습니다${nw.n ? `. ${nw.n}곡이 바뀌었습니다` : ''}</span>${nw.n ? `<button class="btn s" data-act="open" data-id="${c.id}">보기</button>` : ''}</div>` : nw.n ? `<div class="copen mate"><span>${us.slice(0, 2).map((u) => faceOf(Mates.name(u))).join('')}${esc(us.length ? `${us.map((u) => Mates.name(u)).join(', ')} 님이 ${nw.n}곡을 고쳤습니다` : `${nw.n}곡이 바뀌었습니다`)}</span><button class="btn s" data-act="open" data-id="${c.id}">보기</button></div>` : '';
   return line;
 }
 const whenSay = (k) => { const d = new Date(k.seen_at); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2, '0')}분`; };
@@ -5693,7 +5693,7 @@ async function shareTo(c, t) { // 팀 t에 복사하고 공유한다
     for (const a of assetIds(d)) if (!await Cloud.sendAsset(a, t.id) && need.has(a)) throw Object.assign(new Error('sheet'), { why: 'sheet' });
     await Cloud.rows('contis?select=version', { method: 'POST', json: { team_id: t.id, id: d.id, date: d.date || null, service: d.service || '', title: d.title || '', body: d } }); id = d.id;
   }
-  if (!has?.on) await Team.rpc('conti_open', { t: t.id, c: id, yes: true }); return true;
+  if (!has?.on) { await Team.rpc('conti_open', { t: t.id, c: id, yes: true }); Push.send(t.id, id, 'share'); } return true;
 }
 /* 팀원이 보는 첫 화면: 공유한 콘티 */
 function readerCard(c) {
@@ -6060,6 +6060,67 @@ Object.assign(Live, {
   },
 });
 addEventListener('online', () => Notes.push(500));
+
+/* ───────── 휴대폰 알림(2027-01-02 하람님, 서버 쪽은 supabase/14_push.sql과 supabase/functions/push) ─────────
+   인도자가 공유하면 밴드 마스터와 세션에게, 밴드 마스터가 "편곡 다 했어요"를 누르면 인도자에게 간다. 웹 푸시 표준이라 앱을 내려받지 않아도 되고 돈이 들지 않는다.
+   알림은 기기마다 켠다. 팀에 처음 들어왔을 때 그 기기에서 한 번만 묻고, 그 뒤로는 "내 계정"에서 켜고 끈다. 아이폰과 아이패드는 홈 화면에 추가해 연 화면에서만 된다. */
+const PUSH_KEY = 'conti-push', GO_KEY = 'conti-go';
+const Push = {
+  at: '', key: '', asked: false, // at: none(안 되는 브라우저) home(홈 화면에 추가해야 함) blocked(막아 둠) on off
+  apple: () => !isPC() && !isDroid(), said() { const k = box.get(PUSH_KEY); return k && k.uid === Cloud.me?.uid ? k.on : null; }, say(on) { box.set(PUSH_KEY, { uid: Cloud.me.uid, on, t: Date.now() }); },
+  async sub() { return (await navigator.serviceWorker?.getRegistration())?.pushManager?.getSubscription() || null; },
+  async look() {
+    if (!WEBHOST) return this.at = 'none'; if (this.apple() && !atHome()) return this.at = 'home'; if (!navigator.serviceWorker || !('PushManager' in window) || !('Notification' in window)) return this.at = 'none'; if (Notification.permission === 'denied') return this.at = 'blocked';
+    const s = await this.sub().catch(() => null); return this.at = s && Notification.permission === 'granted' && this.said() ? 'on' : 'off';
+  },
+  async server() { if (this.key) return this.key; try { const r = await Cloud.call('functions/v1/push'); if (r.ok) this.key = (await r.json()).key || ''; } catch { /* 끊겨 있으면 다음에 */ } return this.key; }, // 알림을 켜지 않은 서버면 빈 값이고, 그러면 묻지 않는다
+  async join() { // 이 기기의 알림 주소를 받아 서버에 적는다
+    const key = await this.server(); if (!key) throw new TypeError('push'); await navigator.serviceWorker.register('sw.js'); const reg = await navigator.serviceWorker.ready, b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    let s = await reg.pushManager.getSubscription(); if (s?.options.applicationServerKey && b64(s.options.applicationServerKey) !== key) { await s.unsubscribe(); s = null; } s ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    await Team.rpc('push_on', { e: s.endpoint, p: b64(s.getKey('p256dh')), a: b64(s.getKey('auth')) }); this.say(true); this.at = 'on';
+  },
+  async on(el) { // 누른 바로 그때 물어야 브라우저가 허용 창을 띄운다
+    const was = el.textContent, main = el.matches('.main'); if (main) el.textContent = '허용을 눌러 주세요'; el.disabled = true; let ok = false;
+    try { ok = await Notification.requestPermission() === 'granted'; if (ok) await this.join(); } catch (e) { console.warn(e); toast(e instanceof TypeError ? '인터넷 연결을 확인해 주세요.' : '알림을 켜지 못했습니다. 잠시 뒤에 다시 해 주세요.'); if (main) el.textContent = was; el.disabled = false; return; }
+    if (main) dlg().close(); else await this.row(); toast(ok ? '이제 이 기기로 알림이 옵니다.' : '알림을 허용하지 않아 켜지 못했습니다.');
+  },
+  async off() { try { const s = await this.sub(); if (!s) return; await Promise.race([Team.rpc('push_off', { e: s.endpoint }).catch((e) => console.warn(e)), nap(4000)]); await s.unsubscribe(); } catch (e) { console.warn(e); } },
+  async wake() { // 켤 때마다: 알림 주소가 바뀌었으면 다시 적고, 전에 쓰던 사람의 알림은 이 기기에서 끊는다
+    try { const at = await this.look(); if (at !== 'on' && at !== 'off') return; if (this.said()) { if (Notification.permission === 'granted') await this.join(); else this.say(false); } else { const s = await this.sub(); if (s) await s.unsubscribe(); } } catch (e) { console.warn(e); }
+  },
+  free: () => !!Cloud.me && Team.on && !Team.solo() && Team.now().roles.length > 0 && S.started && S.at === 'home' && !document.hidden && !dlg().open && !coverOn() && !Live.on && !$('#guide'),
+  async ask() { // 팀에 처음 들어왔을 때 한 번
+    if (this.asked || this.said() !== null || !this.free()) return; this.asked = true; const at = await this.look(); if (!['off', 'home'].includes(at) || !await this.server()) return; if (!this.free()) { this.asked = false; return; } this.say(false);
+    const lead = Team.now().roles.includes('leader'), home = at === 'home', d = dlg(), h = home ? '홈 화면에 추가하면 알림을 받을 수 있습니다' : lead ? '편곡이 끝나면 알려 드릴까요?' : '콘티가 공유되면 알려 드릴까요?'; d.className = 'phonenote'; d.setAttribute('aria-label', '알림 받기');
+    d.innerHTML = `<h2 tabindex="-1">${h}</h2><p>${home ? `${lead ? '편곡이 끝나면' : '콘티가 공유되면'} 알려 드리려면, 아이폰과 아이패드는 홈 화면에 추가한 워십 노트로 열어야 합니다. 추가한 것을 열고 로그인하면 알림을 켤지 다시 여쭤봅니다.` : lead ? '밴드 마스터가 ‘편곡 다 했어요’를 누르면 이 기기로 알려 드립니다. 화면을 닫아 두어도 옵니다.' : '인도자가 콘티를 팀에 공유하면 이 기기로 알려 드립니다. 화면을 닫아 두어도 옵니다.'}</p><p>알림에는 팀 이름과 날짜만 나옵니다. ‘내 계정’에서 언제든 켜고 끌 수 있습니다.</p><div class="extact"><button class="btn main" data-act="${home ? 'pushhome' : 'pushon'}">${home ? '추가하는 법 보기' : '알림 받기'}</button><button class="btn text" data-act="closedlg">나중에</button></div>`;
+    d.showModal(); $('h2', d).focus({ preventScroll: true });
+  },
+  async row() { // 내 계정 창의 아래 칸
+    if (!Team.on || !Team.crews().length) return; const at = await this.look(), key = await this.server(), el = $('#pushrow'); if (!el || !key) return; const lead = Team.crews().some((t) => t.roles.includes('leader')), crew = Team.crews().some((t) => !t.roles.includes('leader')), when = [crew && '콘티가 공유되면', lead && '편곡이 끝나면'].filter(Boolean).join(', ');
+    el.innerHTML = at === 'on' || at === 'off' ? `<button class="csw" role="switch" aria-checked="${at === 'on'}" data-act="${at === 'on' ? 'pushoff' : 'pushon'}"><span>이 기기로 알림 받기<small>${when} 알려 드립니다</small></span><i></i></button>`
+      : at === 'home' ? '<p><b>알림 받기</b><br>아이폰과 아이패드는 홈 화면에 추가한 워십 노트에서만 알림을 켤 수 있습니다.</p><button class="btn" data-act="pushhome">추가하는 법 보기</button>'
+      : `<p><b>알림 받기</b><br>${at === 'blocked' ? this.apple() ? '알림이 막혀 있습니다. 설정의 ‘알림’에서 워십 노트를 찾아 허용해 주세요.' : '이 브라우저에서 워십 노트 알림이 막혀 있습니다. 주소창 왼쪽 단추를 눌러 알림을 ‘허용’으로 바꿔 주세요.' : this.apple() ? '이 기기에서는 알림을 받을 수 없습니다. iOS 16.4 이상에서 됩니다.' : '이 브라우저에서는 알림을 받을 수 없습니다. 크롬이나 삼성 인터넷으로 열어 주세요.'}</p>`;
+  },
+  async send(t, c, k) { for (let n = 0; n < 2; n += 1) { try { const r = await Cloud.call('functions/v1/push', { method: 'POST', json: { t, c, k }, keepalive: true }); if (r.ok || r.status < 500) return; } catch (e) { console.warn(e); } await nap(3000); } }, // 공유는 이미 됐으므로 기다리지 않는다
+  came() { const go = new URLSearchParams(location.search).get('go'); if (!go) return; history.replaceState(history.state, '', location.pathname); if (/^[0-9a-f-]{36}\.[\w-]{1,60}$/.test(go)) box.set(GO_KEY, go, sessionStorage); },
+  async arrive() { // 알림을 눌러 들어왔다. 로그인이나 팀 바꾸기를 거쳐도 여기로 이어진다
+    const go = box.get(GO_KEY, sessionStorage); if (!go || !S.started) return; const [t, c] = go.split('.'), end = () => box.set(GO_KEY, null, sessionStorage);
+    if (!Team.crews().some((x) => x.id === t)) { end(); toast('이 알림의 팀에 들어 있지 않습니다.'); return; } if (Cloud.me.team !== t) { await Team.go(t); return; } end(); if (Live.on) Live.close(true); if (dlg().open) dlg().close();
+    if (!S.look) await save(); await Cloud.sync(); if (!byId(c)) { goStage('home'); toast('지금은 볼 수 없는 콘티입니다. 공유를 그만두었을 수 있습니다.'); return; }
+    if (Team.reader) await lookAt(c); else if (S.conti.id !== c || inPlace()) await A.open({ dataset: { id: c } });
+  },
+  mark() { const el = $('#donesec'); if (!el || !Team.arr) return; const h = doneSec(S.conti); if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; } },
+};
+navigator.serviceWorker?.addEventListener('message', (e) => { if (e.data?.conti !== 'go') return; box.set(GO_KEY, e.data.go, sessionStorage); if (Cloud.me) Push.arrive(); });
+function doneNow(c) { const d = Team.dones.get(c.id); return !!d && !Cloud.dirty(c) && d.version === Cloud.meta.get(c.id)?.v; } // 알린 뒤로 콘티가 그대로인가
+function doneSec(c) { return !setSongs(c).length ? '' : doneNow(c) ? '<span class="good"><span class="hidem">인도자에게 </span>알렸습니다</span>' : '<button class="btn main seenb" data-act="donesay">편곡 다 했어요</button>'; }
+Object.assign(A, {
+  pushon: (el) => Push.on(el), pushoff: async (el) => { el.disabled = true; await Push.off(); Push.say(false); await Push.row(); toast('이 기기의 알림을 껐습니다.'); }, pushhome: () => { dlg().close(); setupOpen('phone'); },
+  donesay: async (el) => { // 밴드 마스터: 올린 것을 확인한 뒤 인도자에게 알린다. 같은 모습에는 한 번만 간다
+    el.disabled = true; let first; const t = Cloud.me.team, { id } = S.conti; try { await save(); await Cloud.sync(); if (Cloud.dirty(S.conti)) throw Object.assign(new Error('not sent'), { why: 'unsent' }); first = await Team.rpc('conti_done', { t, c: id }); } catch (e) { el.disabled = false; toast(whyOf(e)); return; }
+    if (first) Push.send(t, id, 'done'); Team.dones.set(id, { id, user_id: Cloud.me.uid, version: Cloud.meta.get(id)?.v }); Push.mark(); toast(first ? '편곡이 끝났다고 인도자에게 알렸습니다.' : '이 편곡은 이미 알렸습니다.');
+  },
+});
 
 (async function boot() {
   Cloud.init(); shell(); S.conti = newConti(); S.started = true; if (location.hash === '#start') document.fonts.ready.then(() => openGuide());

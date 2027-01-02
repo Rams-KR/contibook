@@ -4,7 +4,8 @@
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
-  "display": "minimal-ui",
+  "display": "standalone",
+  "display_override": ["minimal-ui"],
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",
   "icons": [

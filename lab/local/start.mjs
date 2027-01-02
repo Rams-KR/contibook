@@ -3,12 +3,13 @@
      node lab/local/start.mjs        켜기 (http://127.0.0.1:8790)
      node lab/local/start.mjs open   켜고 브라우저로 열기 (연습용 켜기.cmd)
      node lab/local/start.mjs stop   끄기 (넣어 둔 콘티와 계정은 남는다)
+     node lab/local/start.mjs push   알림 보내는 함수(supabase/functions/push)만 다시 켜기. 함수를 고쳤을 때 쓴다
    도커는 쓸 때만 돈다: 켤 때 Docker Desktop도 켜고, 창을 닫거나 끄면 연습용 서버와 Docker Desktop을 함께 끈다. 다른 도커 프로그램이 돌고 있으면 Docker Desktop은 그대로 둔다. */
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
+import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,6 +54,15 @@ const wide = (await Promise.all(lan.map((ip) => fetch(`http://${ip}:${new URL(ur
 const made = existsSync(BOOK) ? JSON.parse(readFileSync(BOOK, 'utf8')) : Object.fromEntries(TEAM.map(([id]) => [id, { email: `${id}@worship-note.test`, password: randomBytes(9).toString('base64url') }]));
 const book = { ...Object.fromEntries(TEAM.map(([id]) => [id, { email: `${id}@worship-note.test`, password: randomBytes(9).toString('base64url') }])), ...made };
 if (!existsSync(BOOK) || TEAM.some(([id]) => !made[id])) writeFileSync(BOOK, `${JSON.stringify(book, null, 2)}\n`);
+/* 휴대폰 알림을 보내는 함수. 본 서버와 같은 실행기로 이 컴퓨터에서 돌린다. 알림 키도 연습용을 따로 만들어 accounts.local.json에만 둔다 */
+if (!book.push) { const k = generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({ format: 'jwk' }); book.push = { public: Buffer.concat([Buffer.from([4]), Buffer.from(k.x, 'base64url'), Buffer.from(k.y, 'base64url')]).toString('base64url'), private: k.d }; writeFileSync(BOOK, `${JSON.stringify({ ...book, new: undefined }, null, 2)}\n`); }
+const SENDER = 'supabase_edge_runtime_worship-note', again = process.argv[2] === 'push';
+if (again || !names().includes(SENDER)) {
+  docker('rm', '-f', SENDER); const env = { SUPABASE_URL: 'http://supabase_kong_worship-note:8000', SUPABASE_ANON_KEY: at.ANON_KEY || key, SUPABASE_SERVICE_ROLE_KEY: at.SERVICE_ROLE_KEY || admin, PUSH_PUBLIC: book.push.public, PUSH_PRIVATE: book.push.private };
+  const r = docker('run', '-d', '--rm', '--name', SENDER, '--label', 'com.supabase.cli.project=worship-note', '--network', NET, '-v', `${join(ROOT, 'supabase', 'functions')}:/home/deno/functions:ro`, ...Object.entries(env).flatMap(([k, v]) => ['-e', `${k}=${v}`]), 'public.ecr.aws/supabase/edge-runtime:v1.79.5', 'start', '--main-service', '/home/deno/functions/push', '-p', '8081');
+  if (r.status) say(`알림 보내는 함수를 켜지 못했습니다. 나머지는 그대로 됩니다.\n${r.stderr}`);
+}
+if (again) { say('알림 보내는 함수를 다시 켰습니다.'); process.exit(0); }
 const auth = (path, body, k) => fetch(`${url}/auth/v1/${path}`, { method: 'POST', headers: { apikey: k, 'Content-Type': 'application/json', ...(k === admin ? { Authorization: `Bearer ${k}` } : {}) }, body: JSON.stringify(body) });
 const login = (id) => auth('token?grant_type=password', book[id], key);
 async function enter(id) { // 본 앱이 이 브라우저에 두는 로그인 모양 그대로(index.html의 Cloud.keep)
