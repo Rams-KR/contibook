@@ -4,10 +4,17 @@ const who=async(w)=>(await fetch(`${B}/local/login/${w}`,{method:'POST'})).json(
 const req=async(u,p,method='GET',body)=>{const r=await fetch(`${url}/${p}`,{method,headers:{apikey:key,...(u?{Authorization:`Bearer ${u.access}`}:{}),...(body?{'Content-Type':'application/json',Prefer:'return=representation'}:{})},body:body&&JSON.stringify(body)});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch{}return {s:r.status,j}};
 const rpc=(u,f,b={})=>req(u,`rest/v1/rpc/${f}`,'POST',b);
 let bad=0,n=0;const ok=(t,c,x)=>{n++;if(!c){bad++;console.log('실패:',t,JSON.stringify(x))}};
-const [L,M,J,G]=await Promise.all(['leader','master','session','guest'].map(who));
+const [L,M,J,G]=await Promise.all(['leader','master','session','new'].map(who));
 let r=await rpc(L,'team_make',{title:'권한 확인 팀',my_roles:['leader']});ok('팀 만들기',r.s===200,r);const T=r.j;
 const all=async(u)=>(await rpc(u,'team_all')).j, mine=async(u)=>(await all(u)).teams.find(t=>t.id===T);
-let t=await mine(L);ok('코드 여섯 자리',/^[A-HJKMNP-Z2-9]{6}$/.test(t.code),t);ok('만든 사람이 팀장',t.lead&&t.roles[0]==='leader'&&t.men[0].name==='한지우',t);
+let t=await mine(L);
+// 가입: 새로 온 사람(G)은 이름과 동의 없이는 팀에 다가갈 수 없다
+r=await all(G);ok('새 사람에게 가입 화면',r.ask===true&&r.agreed===false,r);ok('전에 가입한 사람은 그대로',(await all(L)).ask===false);
+ok('동의 없이 신청 막힘',(await rpc(G,'team_join',{c:t.code})).j?.message==='agree');ok('동의 없이 팀 만들기 막힘',(await rpc(G,'team_make',{title:'x',my_roles:[]})).j?.message==='agree');
+const me=`rest/v1/profiles?id=eq.${G.uid}`;ok('동의한 때를 직접 못 씀',(await req(G,me,'PATCH',{agreed_at:new Date().toISOString()})).s>=400&&(await req(G,me,'PATCH',{early:true})).s>=400);
+ok('이름 없이 가입 막힘',(await rpc(G,'sign_up',{n:' ',v:'2027-01-02'})).j?.message==='no_real_name');ok('로그인 안 하면 가입 막힘',[401,403,404].includes((await rpc(null,'sign_up',{n:'이새봄',v:'2027-01-02'})).s));
+ok('가입',(await rpc(G,'sign_up',{n:'이새봄',v:'2027-01-02'})).s<300);r=(await req(G,`${me}&select=name,agreed_at,agreed_ver`)).j[0];ok('이름과 동의한 때가 남음',r.name==='이새봄'&&!!r.agreed_at&&r.agreed_ver==='2027-01-02'&&(await all(G)).ask===false,r);ok('남의 이름과 동의는 못 봄',(await req(J,me)).j.length===0);
+ok('코드 여섯 자리',/^[A-HJKMNP-Z2-9]{6}$/.test(t.code),t);ok('만든 사람이 팀장',t.lead&&t.roles[0]==='leader'&&t.men[0].name==='한지우',t);
 ok('남은 팀이 안 보임',!(await mine(J)));ok('로그인 안 하면 막힘',[401,403,404].includes((await rpc(null,'team_all')).s));
 ok('틀린 코드',(await rpc(J,'team_find',{c:'ZZZZZZ'})).j===null);r=await rpc(J,'team_find',{c:t.code.toLowerCase()});ok('코드로 찾기',r.j?.name==='권한 확인 팀'&&r.j.leads[0]==='한지우'&&!r.j.in,r);
 r=await rpc(J,'team_join',{c:t.code});ok('기다림',r.j?.in===false,r);ok('기다리는 동안 못 봄',!(await mine(J))&&(await all(J)).waits.length>=1);

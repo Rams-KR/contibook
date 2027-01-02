@@ -4,7 +4,7 @@
   "$schema": "https://supabase.com/schemas/config/v1.json",
   "project_id": "worship-note",
   "api": { "enabled": true, "port": 54321, "schemas": ["public"], "max_rows": 1000 },
-  "db": { "port": 54322, "shadow_port": 54320, "major_version": 17, "seed": { "enabled": true, "sql_paths": ["../../../supabase/0*.sql"] } },
+  "db": { "port": 54322, "shadow_port": 54320, "major_version": 17, "seed": { "enabled": true, "sql_paths": ["../../../supabase/0*.sql", "../../../supabase/1*.sql"] } },
   "studio": { "enabled": true, "port": 54323, "api_url": "http://127.0.0.1" },
   "local_smtp": { "enabled": false },
   "storage": { "enabled": true, "file_size_limit": "50MiB" },

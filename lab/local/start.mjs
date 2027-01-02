@@ -59,14 +59,20 @@ async function enter(id) { // 본 앱이 이 브라우저에 두는 로그인 �
   const t = await fetch(`${url}/rest/v1/teams?select=id&personal=eq.true&created_by=eq.${d.user.id}&limit=1`, { headers: { apikey: key, Authorization: `Bearer ${d.access_token}` } }), team = t.ok && (await t.json())[0]?.id; if (!team) throw new Error(`내 공간을 찾지 못함 ${t.status}`);
   return { uid: d.user.id, email: d.user.email, access: d.access_token, refresh: d.refresh_token, exp: Date.now() + d.expires_in * 1000, team };
 }
+const enroll = (id, name) => auth('admin/users', { ...book[id], email_confirm: true, user_metadata: { name } }, admin);
+const sure = async (id, name) => { const k = (await (await login(id)).json()).access_token, h = { apikey: key, Authorization: `Bearer ${k}`, 'Content-Type': 'application/json' }, [me] = await (await fetch(`${url}/rest/v1/profiles?select=agreed_at`, { headers: h })).json(); if (me && !me.agreed_at) await fetch(`${url}/rest/v1/rpc/sign_up`, { method: 'POST', headers: h, body: JSON.stringify({ n: name, v: '2027-01-02' }) }); }; // 팀에 있는 세 사람은 이미 동의한 것으로 둔다. 최민지는 전에 가입했지만 아직 동의하지 않은 사람이다
+async function fresh() { // 구글로 처음 들어온 사람. 누를 때마다 지우고 새로 만든다
+  book.new = { email: 'new@worship-note.test', password: randomBytes(9).toString('base64url') }; const h = { apikey: admin, Authorization: `Bearer ${admin}` }, l = await (await fetch(`${url}/auth/v1/admin/users?per_page=1000`, { headers: h })).json(), old = l.users?.find((u) => u.email === book.new.email);
+  if (old) { await fetch(`${url}/rest/v1/teams?created_by=eq.${old.id}&personal=eq.true`, { method: 'DELETE', headers: h }); await fetch(`${url}/auth/v1/admin/users/${old.id}`, { method: 'DELETE', headers: h }); } const r = await enroll('new', '구글 별명'); if (!r.ok) throw new Error(`새 사람 ${r.status}`);
+}
 for (const [id, name] of TEAM) {
-  if ((await login(id)).ok) continue;
-  const r = await auth('admin/users', { ...book[id], email_confirm: true, user_metadata: { name } }, admin); if (!r.ok) quit(`${name} 계정을 만들지 못했습니다: ${r.status} ${await r.text()}`);
+  if ((await login(id)).ok) { if (id !== 'guest') await sure(id, name); continue; }
+  const r = await enroll(id, name); if (!r.ok) quit(`${name} 계정을 만들지 못했습니다: ${r.status} ${await r.text()}`); if (id !== 'guest') await sure(id, name);
 }
 
 const badge = `<div id="local-bar" role="region" aria-label="연습용 서버"><style>#local-bar{position:fixed;left:12px;bottom:12px;z-index:2147483000;font:500 13px/1.4 Pretendard,sans-serif;color:#15161F}#local-bar summary{list-style:none;cursor:pointer;padding:8px 12px;border-radius:10px;background:#FFE08A;box-shadow:0 2px 8px rgba(20,21,31,.16)}#local-bar summary::-webkit-details-marker{display:none}#local-bar div{display:grid;gap:2px;margin-bottom:6px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 4px 20px rgba(20,21,31,.2)}#local-bar details{display:flex;flex-direction:column-reverse}#local-bar button{display:flex;justify-content:space-between;gap:24px;padding:10px 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}#local-bar button:hover{background:#F4F4F6}#local-bar small{color:#565869;font-size:12px}@media print{#local-bar{display:none}}</style>
-<details><summary>연습용 서버</summary><div>${TEAM.map(([id, n, r]) => `<button data-who="${id}">${n}<small>${r}</small></button>`).join('')}</div></details></div>
-<script>document.querySelector('#local-bar').addEventListener('click',async(e)=>{const b=e.target.closest('[data-who]');if(!b)return;const r=await fetch('/local/login/'+b.dataset.who,{method:'POST'});if(!r.ok){alert('연습용 서버가 꺼져 있습니다.');return}localStorage.setItem('conti-cloud',await r.text());location.reload()});try{const me=JSON.parse(localStorage.getItem('conti-cloud'));if(me)document.querySelector('#local-bar summary').textContent='연습용 서버: '+(${JSON.stringify(Object.fromEntries(TEAM.map(([id, n]) => [book[id].email, n])))}[me.email]||me.email)}catch{}</script>`;
+<details><summary>연습용 서버</summary><div>${TEAM.map(([id, n, r]) => `<button data-who="${id}">${n}<small>${r}</small></button>`).join('')}<button data-who="new">새로 가입하기<small>처음부터</small></button></div></details></div>
+<script>document.querySelector('#local-bar').addEventListener('click',async(e)=>{const b=e.target.closest('[data-who]');if(!b)return;const r=await fetch('/local/login/'+b.dataset.who,{method:'POST'});if(!r.ok){alert('연습용 서버가 꺼져 있습니다.');return}if(b.dataset.who==='new')['conti-door','conti-team','conti-space','conti-alone'].forEach((k)=>localStorage.removeItem(k));localStorage.setItem('conti-cloud',await r.text());location.reload()});try{const me=JSON.parse(localStorage.getItem('conti-cloud'));if(me)document.querySelector('#local-bar summary').textContent='연습용 서버: '+(${JSON.stringify({ ...Object.fromEntries(TEAM.map(([id, n]) => [book[id].email, n])), 'new@worship-note.test': '새로 가입한 사람' })}[me.email]||me.email)}catch{}</script>`;
 async function page() {
   let h = await readFile(join(ROOT, 'index.html'), 'utf8'), n = 0;
   h = h.replace(/const CLOUD = \{ url: '[^']*', key: '[^']*' \};/g, () => { n += 1; return `const CLOUD = { url: '${url}', key: '${key}' };`; });
@@ -81,7 +87,7 @@ createServer(async (q, r) => {
     if (![`127.0.0.1:${PORT}`, `localhost:${PORT}`].includes(q.headers.host)) return out(403, '이 컴퓨터에서만 열립니다');
     if (q.url === '/local/off' && q.method === 'POST' && q.headers['x-local']) { out(200, '끔'); say('\n연습용 서버와 도커를 끕니다.'); setTimeout(() => process.exit(0), 300); return; }
     const path = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1), who = path.match(/^local\/login\/(\w+)$/)?.[1];
-    if (who) { if (q.method !== 'POST' || !book[who]) return out(404, ''); return out(200, JSON.stringify(await enter(who)), TYPE['.json']); }
+    if (who) { if (q.method !== 'POST' || !(book[who] || who === 'new')) return out(404, ''); if (who === 'new') await fresh(); return out(200, JSON.stringify(await enter(who)), TYPE['.json']); }
     if (path === 'api/cover') return out(403, '{"why":"off"}', TYPE['.json']); // AI 표지는 Cloudflare에서만 그린다
     if (path === '' || path === 'index.html') return out(200, await page(), TYPE['.html']);
     let f = resolve(ROOT, path); if (!f.startsWith(ROOT + sep) || CLOSED.test(path)) return out(404, '없음'); if (!extname(f)) f += existsSync(`${f}.html`) ? '.html' : `${sep}index.html`;
