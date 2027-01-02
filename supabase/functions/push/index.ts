@@ -4,12 +4,13 @@
 //
 // GET              -> { key }  앱이 알림을 켤 때 쓰는 공개 키. 비밀값을 넣지 않은 서버면 404라서 앱이 알림을 권하지 않는다
 // POST { t, c, k } -> { n }    t: 팀, c: 콘티, k: share(공유) 또는 done(편곡 끝). n은 보낸 기기 수
+//                              로테이션(17_rota.sql)은 k: rota(c는 2027-01 같은 달), swap, swapyes, swapno(c는 교체 부탁 번호)
 
 const env = (k: string) => Deno.env.get(k) || '';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
 const say = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const SITE = 'https://worship-note.worshipnote.workers.dev/'; // 알림 서버가 보내는 곳을 알 수 있게 적는 주소. 이메일은 적지 않는다
-const SAY: Record<string, string> = { share: '콘티가 완성됐어요. 확인해 주세요.', done: '편곡이 끝났어요. 확인해 주세요.' };
+const SAY: Record<string, string> = { share: '콘티가 완성됐어요. 확인해 주세요.', done: '편곡이 끝났어요. 확인해 주세요.', rota: '로테이션이 나왔어요. 내 차례를 확인해 주세요.', swap: '교체 부탁이 왔어요. 확인해 주세요.', swapyes: '교체가 됐어요. 바뀐 로테이션을 확인해 주세요.', swapno: '교체가 어렵다고 해요. 다른 사람에게 부탁해 주세요.' };
 
 const enc = (t: string) => new TextEncoder().encode(t);
 const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
     const u = await who(req); if (!u) return say(401, { error: 'login' });
     const { t, c, k } = await req.json().catch(() => ({})); if (!/^[0-9a-f-]{36}$/.test(t) || typeof c !== 'string' || c.length > 60 || !SAY[k]) return say(400, { error: 'bad' });
     const job = await rpc('push_take', { u, t, c, k }); if (!job) return say(200, { n: 0 });
-    const text = JSON.stringify({ title: `${job.team} · ${job.day ? `${job.day} ` : ''}콘티`, body: SAY[k], go: `${t}.${c}`, tag: `${k}.${c}` }), auth = new Map<string, Promise<string>>(), gone: string[] = []; let n = 0;
+    const text = JSON.stringify({ title: `${job.team} · ${job.head || `${job.day ? `${job.day} ` : ''}콘티`}`, body: SAY[k], go: `${t}.${job.head ? 'rota' : c}`, tag: `${k}.${c}` }), auth = new Map<string, Promise<string>>(), gone: string[] = []; let n = 0;
     await Promise.all(job.subs.map(async (s: Sub) => { // 한 대가 안 되어도 나머지는 보낸다
       try {
         const at = new URL(s.e).origin; if (!auth.has(at)) auth.set(at, sign(at));
