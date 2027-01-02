@@ -114,6 +114,10 @@ await rpc(L,'rota_days_add',{t:T,n:'지난 예배',ds:[OLD]});g=(await get(L)).j
 ok('뺀 파트는 지난 표에만',(await rpc(L,'rota_parts_set',{t:T,l:[{id:bass,n:'베이스'},{n:'바이올린'}]})).s<300&&(g=(await get(L)).j).parts.filter(p=>!p.gone).map(p=>p.n).join()==='베이스,바이올린'&&g.parts.some(p=>p.id===drum&&p.gone)&&g.parts.length===3,g.parts);
 const nm=(()=>{const d=new Date(`${D1}T00:00Z`);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+1);return d.toISOString().slice(0,10)})();await rpc(L,'rota_fill',{t:T,m:nm,copy:true});g=(await get(L)).j;const nd=g.days.filter(x=>x.d.startsWith(nm.slice(0,7)));ok('지난달 복사: 주일은 다 있고 사람도 옴',nd.filter(x=>new Date(x.d).getUTCDay()===0).length>=4&&nd.some(x=>x.slots.some(s=>s.u===J.uid)),nd);
 await back();await rpc(L,'team_role',{t:T,u:G.uid,r:had})}
+// AI 표지: 팀에서 인도자 역할을 맡은 사람만
+{const on=async(u)=>(await rpc(u,'cover_state')).j,had=(await mine(G))?.roles||[];ok('인도자는 AI 표지',(await on(L)).on===true,await on(L));r=await on(G);ok('내 공간 인도자만으로는 안 됨',r.on===false&&r.why==='role',r);ok('역할이 없으면 그리기도 막힘',(await rpc(G,'cover_take')).j?.why==='off'&&(await rpc(M,'cover_take')).j?.why==='off');
+await rpc(L,'team_role',{t:T,u:G.uid,r:['leader','session']});ok('인도자로 정하면 바로 열림',(await on(G)).on===true);await rpc(L,'team_role',{t:T,u:G.uid,r:['session']});ok('인도자에서 빠지면 닫힘',(await on(G)).on===false);await rpc(L,'team_role',{t:T,u:G.uid,r:had});
+r=await rpc(L,'cover_take');ok('인도자는 한 장 잡음',r.j?.ok===true,r);await rpc(L,'cover_back');ok('안쪽 함수 못 부름',(await rpc(G,'cover_ok',{u:L.uid})).s>=400);ok('로그인 안 하면 막힘',[401,403,404].includes((await rpc(null,'cover_state')).s))}
 // 팀장
 ok('팀장 혼자면 못 나감',(await rpc(L,'team_leave',{t:T})).j?.message==='hand_over');ok('팀장 없는 팀 막힘',(await rpc(L,'team_lead',{t:T,us:[]})).s>=400);ok('자기 내보내기 막힘',(await rpc(L,'team_kick',{t:T,u:L.uid})).s>=400);
 const old=t.code;r=await rpc(L,'team_code',{t:T});ok('새 코드',r.j!==old&&(await rpc(G,'team_find',{c:old})).j===null,r);
